@@ -1,0 +1,132 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const root = resolve('.local/sp37-qa-b-5b8b2b51');
+const db = resolve(root, 'qa.sqlite');
+const origin = '';
+const sha = '5b8b2b51047497dda70a8edbd2cf7698014832e2';
+const { email, password } = JSON.parse(readFileSync(resolve(root, 'login.json'), 'utf8'));
+const evidence = { ok: false, sha, origin, checks: [], requests: [] };
+let child;
+
+async function start() {
+  child = spawn(resolve(root, 'silkpay.exe'), [], { cwd: resolve(root, 'source'), windowsHide: true,
+    stdio: 'ignore', env: { ...process.env, PORT: '4211', SILKPAY_DB: db, SILKPAY_SHA: sha, SILKPAY_DEMO_PASSWORD: password } });
+  for (let i = 0; i < 50; i++) {
+    if (child.exitCode !== null) throw Error(`App exited: ${child.exitCode}`);
+    const health = await fetch(`${origin}/health`, {signal: AbortSignal.timeout(1000)}).then(r => r.json()).catch(() => null);
+    if (health) { assert.equal(health.sha, sha); return child.pid; }
+    await delay(100);
+  }
+  throw Error('Health endpoint did not come up');
+}
+async function stop() {
+  if (!child || child.exitCode !== null || child.signalCode !== null) return;
+  const exited = once(child, 'exit');
+  child.kill();
+  await exited;
+}
+async function call(label, method, path, { cookie, input } = {}) {
+  const headers = {};
+  if (cookie) headers.Cookie = cookie;
+  if (input !== undefined) headers['Content-Type'] = 'application/json';
+  const response = await fetch(origin + path, { method, headers, body: input === undefined ? undefined : JSON.stringify(input), signal: AbortSignal.timeout(6000) });
+  evidence.requests.push({label, method, path, status: response.status});
+  return {status: response.status, body: await response.json(), response};
+}
+async function signIn(account) {
+  const r = await call('Synthetic sign-in', 'POST', '/api/sign-in', {input: {email: account, password}});
+  assert.equal(r.status, 200);
+  const cookie = r.response.headers.getSetCookie()[0]?.split(';')[0];
+  assert.ok(cookie);
+  return cookie;
+}
+async function expected(label, method, path, status, cookie, input) {
+  const r = await call(label, method, path, {cookie, input});
+  assert.equal(r.status, status, label);
+  return r.body;
+}
+
+try {
+  assert.ok(!existsSync(db), 'Expected a fresh database');
+  const firstPid = await start();
+  let owner = await signIn(email);
+  const other = await signIn('omar@example.test');
+  const draft = await expected('Create synthetic draft', 'POST', '/api/murabaha/drafts', 201, owner, {itemId:'SP-E-LAPTOP'});
+  const base = `/api/murabaha/drafts/${draft.reference}`;
+  for (const action of ['submitted','verified','supplier_purchased','possession_recorded']) {
+    await expected(action, 'POST', `${base}/actions`, 200, owner, {action});
+  }
+  const agreement = await expected('Accept synthetic offer', 'POST', `${base}/offer/accept`, 201, owner, {offerVersion:1});
+  assert.match(agreement.reference, /^MA-[a-f0-9]{32}$/);
+  evidence.agreement = agreement.reference;
+  const agreementPath = `/api/murabaha/agreements/${agreement.reference}`;
+  const path = `${agreementPath}/servicing-requests`;
+  const missing = '/api/murabaha/agreements/unknown/servicing-requests';
+  const request = (topic = 'schedule', version = 1, submissionKey = 'sp37-qa-schedule-001') => ({offerVersion:version, topic, submissionKey});
+  const read = (label, p = path) => expected(label, 'GET', p, 200, owner);
+  const agreementBefore = await read('Agreement before', agreementPath);
+  const accounts = await read('Balances before', '/api/accounts');
+  const activity = await read('Activity before', '/api/activity');
+  const empty = await read('Empty owner history');
+  assert.deepEqual(empty, {offerVersion:1,requests:[]});
+  for (const method of ['GET','POST']) {
+    const input = method === 'POST' ? request() : undefined;
+    await expected('Unauthenticated', method, path, 401, undefined, input);
+    const foreign = await expected('Other customer', method, path, 404, other, input);
+    assert.deepEqual(foreign, await expected('Missing agreement', method, missing, 404, other, input));
+  }
+  const wrong = await expected('Wrong accepted version', 'POST', path, 409, owner, request('schedule', 2));
+  assert.equal(wrong.reason, 'wrong_agreement_version');
+  await expected('Invalid zero version', 'POST', path, 400, owner, request('schedule', 0));
+  await expected('Invalid topic', 'POST', path, 400, owner, request('invalid'));
+  assert.deepEqual(await read('No history after rejected requests'), empty);
+  evidence.checks.push('Owner-only accepted version; unauthorized, foreign, missing, and invalid requests did not create records');
+
+  const replay = await Promise.all([1, 2].map(() => call('Concurrent duplicate', 'POST', path, {cookie:owner,input:request()})));
+  assert.deepEqual(replay.map(r => r.status).sort(), [200,201]);
+  assert.deepEqual(replay[0].body, replay[1].body);
+  const schedule = replay[0].body;
+  assert.deepEqual((await read('Exactly one record after duplicate')).requests, [schedule]);
+  const conflict = await expected('Changed topic under same submission key', 'POST', path, 409, owner, request('agreement'));
+  assert.equal(conflict.reason, 'submission_key_conflict');
+  const receipts = [schedule];
+  for (const topic of ['statement','agreement']) receipts.push(await expected(`Submit ${topic}`, 'POST', path, 201, owner, request(topic, 1, `sp37-qa-${topic}-001`)));
+  assert.equal(new Set(receipts.map(r => r.reply)).size, 3);
+  for (const item of receipts) {
+    assert.match(item.reference, /^SR-/);
+    assert.equal(item.offerVersion, 1);
+    assert.equal(item.status, 'replied');
+    assert.deepEqual(item.events.map(e => e.status), ['submitted','replied']);
+    assert.ok(item.events.every(e => e.at.endsWith('+04:00') && Number.isFinite(Date.parse(e.at))));
+    assert.ok(Date.parse(item.events[0].at) <= Date.parse(item.events[1].at));
+  }
+  const before = await read('Three saved requests before restart');
+  assert.equal(before.requests.length, 3);
+  for (const receipt of receipts) assert.deepEqual(before.requests.find(r => r.reference === receipt.reference), receipt);
+  await expected('Other customer after history exists', 'GET', path, 404, other);
+  assert.deepEqual(await read('Balances after', '/api/accounts'), accounts);
+  assert.deepEqual(await read('Activity after', '/api/activity'), activity);
+  assert.deepEqual(await read('Agreement after', agreementPath), agreementBefore);
+  evidence.checks.push('Duplicate returned one receipt (200/201); altered replay rejected; three distinct replies with UAE timelines; balances, activity and agreement unchanged');
+  await stop();
+  const secondPid = await start();
+  assert.notEqual(secondPid, firstPid);
+  owner = await signIn(email);
+  assert.deepEqual(await read('Same history after executable restart'), before);
+  assert.deepEqual(await expected('Replay after executable restart', 'POST', path, 200, owner, request()), schedule);
+  assert.deepEqual(await read('No added record after restart replay'), before);
+  Object.assign(evidence, {ok:true, firstPid, secondPid, history:before});
+  evidence.checks.push('New process used same SQLite file and returned identical history and replay receipt');
+  console.log(JSON.stringify({sha, agreement:agreement.reference, checks:evidence.checks, requests:evidence.requests.length}));
+} catch (error) {
+  evidence.failure = error.message;
+  throw error;
+} finally {
+  await stop();
+  writeFileSync('center-jobs/SP-37/qa-b/qa-api.json', JSON.stringify(evidence, null, 2) + '\n');
+}

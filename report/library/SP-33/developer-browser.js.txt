@@ -1,0 +1,146 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-33';
+const { origin, debug, sha, email, password } = JSON.parse(readFileSync(`${run}/fixture.json`, 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp33-[a-f0-9]{12}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.innerText`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+const evidence = [];
+const check = async (name, expr) => { assert(await evaluate(expr), name); evidence.push(name); };
+let paused;
+socket.addEventListener('message', ({data}) => { const e = JSON.parse(data); if (e.method === 'Fetch.requestPaused') paused = e.params.requestId; });
+try {
+  await send('Page.enable');
+  await width(1440,900);
+  await send('Page.navigate', {url: origin});
+  await shown('sign-in-email');
+  for (const [id, value] of [['sign-in-email', email], ['sign-in-password', password]]) {
+    await evaluate(`${el(id)}.focus()`);
+    await send('Input.insertText', {text: value});
+  }
+  await click('sign-in-submit');
+  await shown('home-balance');
+  for (const [w,h] of [[1440,900],[390,844]]) {
+    await width(w,h);
+    await click('nav-home');
+    await shown('home-balance');
+    await screenshot(`home-${w}`);
+    await click('nav-accounts');
+    await shown('account-row');
+    await evaluate(`${el('nav-home')}.focus()`);
+    for (const type of ['keyDown','keyUp']) await send('Input.dispatchKeyEvent', {type,key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+    await check(`Accounts focus and active marker at ${w}`, `document.activeElement === ${el('nav-accounts')} && getComputedStyle(document.activeElement).outlineWidth === '2px' && getComputedStyle(document.activeElement,'::before').content !== 'none'`);
+    await screenshot(`accounts-${w}`);
+    await send('Fetch.enable', {patterns:[{urlPattern:`${origin}/api/activity`}]});
+    paused = undefined;
+    await click('nav-activity');
+    await shown('view-loading');
+    await check(`Activity announces loading at ${w}`, `${el('view-loading')}.getAttribute('role') === 'status' && ${el('dashboard')}.getAttribute('aria-busy') === 'true' && !${el('activity-empty')}`);
+    for(let i=0; !paused && i<50; i++) await delay(80);
+    assert(paused, 'Activity API request did not pause');
+    await send('Fetch.failRequest', {requestId: paused,errorReason:'Failed'});
+    await send('Fetch.disable');
+    await shown('view-retry');
+    await check(`Activity announces error at ${w}`, `!!${el('view-unavailable')}.querySelector('[role=alert]') && !${el('activity-empty')}`);
+    await click('view-retry');
+    await shown('activity-empty-accounts');
+    await screenshot(`activity-empty-${w}`);
+    await click('activity-empty-accounts');
+    await shown('account-row');
+    await click('nav-home');
+    await click('nav-equipment');
+    await shown('equipment-heading');
+    await wait(`${el('equipment-art')}.naturalWidth > 0`, 'equipment artwork');
+    await screenshot(`financing-${w}`);
+    await click('nav-transfers');
+    await shown('transfer-amount');
+    await evaluate(`${el('transfer-amount')}.focus()`);
+    await send('Input.insertText', {text:'25.00'});
+    await click('transfer-review');
+    await has('transfer-summary-amount','AED 25.00');
+    await check(`Transfer review moves focus at ${w}`, `document.activeElement === ${el('transfer-review-heading')}`);
+    await screenshot(`transfer-review-${w}`);
+  }
+  await click('transfer-confirm');
+  await shown('transfer-receipt');
+  await check('Posted receipt includes reference and timestamp', `location.hash.startsWith('#transfers/') && !!${el('transfer-posted-at')}.dateTime && !!${el('transfer-reference')}.innerText.trim()`);
+  await screenshot('receipt-390');
+  await width(1440,900);
+  await screenshot('receipt-1440');
+  await click('transfer-receipt-back');
+  await shown('activity-row');
+  await click('activity-row');
+  await shown('transfer-receipt');
+  await click('transfer-receipt-back');
+  await shown('activity-row');
+  await check('Activity return restores saved row focus', `document.activeElement === ${el('activity-row')}`);
+  await width(390,844);
+  await click('activity-row');
+  await shown('transfer-receipt');
+  await evaluate(`(() => { const select=${el('language-select')}; select.value='ar'; select.dispatchEvent(new Event('change')); })()`);
+  await check('RTL mirrors Back but not Receipt or nav glyphs', `document.dir === 'rtl' && getComputedStyle(${el('transfer-receipt-back')}.querySelector('svg')).transform === 'matrix(-1, 0, 0, 1, 0, 0)' && getComputedStyle(${el('transfer-receipt')}.querySelector('svg')).transform === 'none' && !${el('transfer-receipt')}.innerText.includes('Transfer posted') && [...document.querySelectorAll('nav svg')].every(icon => icon.getAttribute('aria-hidden') === 'true' && getComputedStyle(icon).transform === 'none')`);
+  await screenshot('receipt-rtl-390');
+  writeFileSync(`${art}/developer-runtime.json`, JSON.stringify({testedCommit:sha, origin, csp, viewportCssPx:[[1440,900],[390,844]], evidence}, null, 2));
+  console.log(`SP-33 Chromium regression passed on ${sha}`);
+} finally { socket.close(); }

@@ -1,0 +1,19 @@
+{
+  "summary": "Defined SP-25 requirements for synthetic full-instalment settlements stored separately from immutable AED agreement terms, with exact remaining totals, duplicate-event handling, customer-scoped reads and restart persistence. Attached the proposed service contract, open decisions and QA reconciliation scenarios. No application QA or settlement events were run during analysis.",
+  "files": [
+    {
+      "label": "SP-25 settlement requirements and service contract",
+      "name": "requirements.md"
+    },
+    {
+      "label": "Settlement reconciliation and QA acceptance scenarios",
+      "name": "acceptance-scenarios.md"
+    }
+  ],
+  "links": [
+    {
+      "label": "SP-25 analyst requirements",
+      "url": "/work/SP-25/requirements.md"
+    }
+  ]
+}

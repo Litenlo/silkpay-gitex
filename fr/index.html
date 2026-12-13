@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-base="/silkpay-gitex" data-page="home" data-runtime="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>SilkPay · Une application bancaire islamique créée au GITEX GLOBAL 2026</title>
+  <meta name="description" content="Six agents CodeGryphon ont livré 41 tâches pour un prototype bancaire aux Émirats. Découvrez les résultats, le développement et la démo en trois langues.">
+  <link rel="canonical" href="https://litenlo.github.io/silkpay-gitex/fr/">
+  <link rel="alternate" hreflang="en" href="https://litenlo.github.io/silkpay-gitex/en/">
+  <link rel="alternate" hreflang="ar" href="https://litenlo.github.io/silkpay-gitex/ar/">
+  <link rel="alternate" hreflang="fr" href="https://litenlo.github.io/silkpay-gitex/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://litenlo.github.io/silkpay-gitex/en/">
+  <meta property="og:url" content="https://litenlo.github.io/silkpay-gitex/fr/">
+  <meta property="og:title" content="SilkPay · Une application bancaire islamique créée au GITEX GLOBAL 2026">
+  <meta property="og:description" content="Six agents CodeGryphon ont livré 41 tâches pour un prototype bancaire aux Émirats. Découvrez les résultats, le développement et la démo en trois langues.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://litenlo.github.io/silkpay-gitex/report/silkpay.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/silkpay-gitex/report/gryphon.svg">
+  <link rel="preload" as="font" type="font/ttf" href="/silkpay-gitex/report/fonts/plus-jakarta-600.ttf" crossorigin>
+  <link rel="stylesheet" href="/silkpay-gitex/report/site.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/library.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/records.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/pages.css">
+  <script type="module" src="/silkpay-gitex/report/site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.2 2.7-1.4l13 8c1.2.7 1.2 2 0 2.8l-13 8C6.4 22.2 5 21.6 5 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M21 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M8 11l4 4L22 4"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="glyph" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5-10 13zM2 8h20m-10 13L8 8l4-5 4 5-4 13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  </svg>
+  <header id="overview">
+    <div class="wrap top">
+      <a href="/silkpay-gitex/fr/" class="brand"><img src="/silkpay-gitex/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
+      <nav id="links" aria-label="Rapport">
+        <a href="/silkpay-gitex/fr/" class="current" aria-current="page">Aperçu</a>
+        <a href="/silkpay-gitex/fr/demo/" >Démo</a>
+        <a href="/silkpay-gitex/fr/build/" >Déroulement</a>
+        <a href="/silkpay-gitex/fr/artifacts/" >Livrables</a>
+        <a href="/silkpay-gitex/fr/#results">Résultats</a>
+      </nav>
+      <select id="site-language" dir="ltr" aria-label="Langue du site"><option value="en" lang="en" >EN</option><option value="ar" lang="ar" >العربية</option><option value="fr" lang="fr" selected>FR</option></select>
+      <button class="btn subtle" aria-label="Code source" data-source><svg><use href="#code"/></svg>Code source</button>
+      <button class="icon hamburger" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <div class="eyebrow"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>GITEX GLOBAL 2026<span class="slash">/</span><span class="muted">Rapport du projet</span></div>
+          <h1>Six agents IA.<br><span>Une appli bancaire.</span></h1>
+          <p>Découvrez SilkPay, un prototype de banque islamique conçu de A à Z par les agents de CodeGryphon pour les Émirats arabes unis.</p>
+          <div class="actions">
+            <button class="btn primary" data-show="all"><svg><use href="#play"/></svg>Voir la présentation</button>
+            <a class="btn" href="/silkpay-gitex/bank/?lang=fr" target="_blank" rel="noopener">Essayer SilkPay <svg><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div class="art"><img fetchpriority="high" src="/silkpay-gitex/report/silkpay.png" width="1536" height="1024" alt="Carte SilkPay ornée d’une étoile à huit branches sur de la soie violette"></div>
+      </div>
+    </div>
+    <div class="wrap">
+      
+      <dl class="stats" aria-label="Chiffres clés">
+        <div><dt><svg><use href="#users"/></svg>Agents IA</dt><dd>6</dd></div>
+        <div><dt><svg><use href="#check"/></svg>Tâches terminées</dt><dd>41</dd></div>
+        <div><dt><svg><use href="#time"/></svg>Durée des étapes</dt><dd data-total>17 h 39 min</dd></div>
+        <div><dt><svg><use href="#glyph"/></svg>Glyphes utilisés</dt><dd><bdi id="glyphs">18 537</bdi><small><bdi dir="ltr" data-cost>≈ 289,17 $US</bdi></small></dd></div>
+        <div><dt><svg><use href="#world"/></svg>Langues</dt><dd>3</dd></div>
+      </dl>
+      
+      
+      <div class="jump-grid">
+        <a href="/silkpay-gitex/fr/demo/"><span>01</span>SilkPay en action ↗</a>
+        <a href="/silkpay-gitex/fr/build/"><span>02</span>Comment SilkPay a pris forme ↗</a>
+        <a href="/silkpay-gitex/fr/artifacts/"><span>03</span>Livrables du projet ↗</a>
+      </div>
+      
+      
+      <section id="team">
+        <div class="kicker">02 / Équipe IA</div>
+        <h2>Six agents, quatre rôles</h2>
+        <p>Toutes les trois minutes, chaque agent cherchait dans Center une tâche disponible. L’agent suivant recevait la tâche et les fichiers de l’étape précédente.</p>
+        <div id="agents"><div class="agent"><span class="person">Analyste métier</span><span class="muted">A défini les parcours, les règles tarifaires et les critères de validation des comptes et financements en AED.</span></div><div class="agent"><span class="person">Designer Pix</span><span class="muted">A réuni les écrans modifiables, les images, les pages à imprimer et les variantes de droite à gauche dans Pix.</span></div><div class="agent"><span class="person">Développeur 1</span><span class="muted">A développé les relevés, les virements et la refonte graphique de l’application web.</span></div><div class="agent"><span class="person">Développeur 2</span><span class="muted">A travaillé sur les API Go, les transactions SQLite, la traduction française et la comparaison des offres.</span></div><div class="agent"><span class="person">Testeur 1</span><span class="muted">A vérifié les versions selon les critères d’acceptation et préparé les démonstrations interactives.</span></div><div class="agent"><span class="person">Testeur 2</span><span class="muted">A testé les parcours sur ordinateur et mobile, vérifié la refonte et répété la présentation multilingue.</span></div></div>
+      </section>
+      
+      
+      <section id="results">
+        <div class="kicker">04 / Résultats</div>
+        <h2>Comprendre les chiffres</h2>
+        <div class="results">
+          <div>
+            <h3><span data-total>17 h 39 min</span> d’étapes enregistrées</h3><p>Nous comptons le temps entre l’attribution et la remise ou le retour pour correction. Les chevauchements ne comptent qu’une fois. Les pauses et les 67 tentatives sans résultat sont exclues.</p><p>Pour l’ensemble des agents, ces étapes cumulent <strong data-agents-total>29 h 02 min</strong>. Les durées peuvent inclure des attentes pendant une étape.</p>
+            <h3><span id="exact-usage">18 536,58 glyphes</span> <bdi dir="ltr" data-cost>≈ 289,17 $US</bdi></h3>
+            <p id="cost-basis">Estimation de la consommation des six conversations au tarif Pro du 13 décembre 2026, soit 39 $ US pour 2 500 glyphes. Le montant facturé dépend des forfaits achetés.</p>
+            <h3>9 retours pour correction</h3><p>Des tâches ont nécessité des corrections. Un opérateur a aussi relancé le stand, vérifié la version finale et transmis le dernier rapport de test.</p>
+          </div>
+          <div class="checks"><h3>Tests finaux</h3><div id="checks"><div><svg><use href="#check"/></svg>Présentation TV en anglais, arabe et français</div><div><svg><use href="#check"/></svg>Comparaison traduite sur 390 et 1440 px</div><div><svg><use href="#check"/></svg>Validation des demandes, focus et historique après rechargement</div><div><svg><use href="#check"/></svg>Estimation du remboursement anticipé sans modification du grand livre</div><div><svg><use href="#check"/></svg>Parcours Chromium testé dans Desktop</div></div><div class="report-links"><a class="inline" href="/silkpay-gitex/fr/artifacts/#file/SP-40/qa-b/qa-report.json">Lire le rapport final ↗</a><button class="inline" data-task="SP-40">Voir la tâche de livraison ↗</button></div></div>
+        </div>
+      </section>
+      
+      
+      
+      <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>Lancez l’application.</h2></div>
+        <button class="btn primary" data-source><svg><use href="#code"/></svg>Explorer le code</button></div>
+      <div class="language-links"><a href="/silkpay-gitex/en/" lang="en" hreflang="en">English</a><a href="/silkpay-gitex/ar/" lang="ar" hreflang="ar">العربية</a><a href="/silkpay-gitex/fr/" lang="fr" hreflang="fr">Français</a></div>
+      <footer><a class="brand" href="https://codegryphon.ai/"><img src="/silkpay-gitex/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>GITEX GLOBAL 2026 · SilkPay utilise uniquement des données fictives.</span><a href="https://github.com/Litenlo/silkpay-gitex">GitHub ↗</a><a href="#overview">Haut de page ↑</a></footer>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="panel-title"><div class="panel-top"><span id="panel-title"></span><button aria-label="Fermer" class="icon" data-close><svg><use href="#x"/></svg></button></div><div id="panel"></div></dialog>
+  <dialog id="theatre" aria-label="Présentation guidée de SilkPay">
+    <div class="controls">
+      <span class="mark"><img src="/silkpay-gitex/report/gryphon.svg" width="25" height="25" alt="">SilkPay</span>
+      <select aria-label="Mode de présentation" id="language"><option value="all">Toutes les langues</option><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="highlights">Résumé</option></select>
+      <button id="playback" class="icon" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+      <button id="restart" class="icon" aria-label="Recommencer"><svg><use href="#again"/></svg></button>
+      <button id="sound" class="icon" aria-label="Couper le son"><svg><use href="#audio"/></svg></button>
+      <button id="full" aria-label="Plein écran" class="icon"><svg><use href="#expand"/></svg></button>
+      <button class="icon" aria-label="Fermer la présentation" data-close><svg><use href="#x"/></svg></button>
+    </div>
+    <div id="stage"></div>
+    <div id="cue"><span id="chapter"></span><span id="caption" aria-live="polite"></span></div>
+    <progress max="1" value="0" aria-label="Progression de la présentation"></progress>
+  </dialog>
+  <noscript>Activez JavaScript pour le replay et la présentation interactive.</noscript>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"body": "<h1>SP-40 · Go checks on the accepted release archive</h1>\n<p>Candidate: 381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22</p>\n<h2>go test -count=1 ./... Exit code: 0</h2>\n<p>ok  \tsilkpay-personal\t18.938s</p>\n<h2>go vet ./... Exit code: 0</h2>\n<h2>go mod verify Exit code: 0</h2>\n<p>all modules verified</p>\n"}

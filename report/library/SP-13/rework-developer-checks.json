@@ -1,0 +1,30 @@
+{
+  "testedCommit": "65d3c9e72672338464cf03dcbcdcd8a1f83af1e8",
+  "preview": "",
+  "viewport": {
+    "deviceScaleFactor": 1.75,
+    "width": 719,
+    "height": 986
+  },
+  "checks": {
+    "jsSyntax": "passed",
+    "selectedOption": "DEMO-OMAR",
+    "previewCsp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "quote": "Amina to Omar, AED 25.00, no fee",
+    "goVet": "passed",
+    "postedReceipt": "TR-eee236f4a5433d5085417fefdd751f6c",
+    "liveDestinationTestId": "transfer-destinationid",
+    "liveDestinationFieldName": "destinationId",
+    "goTest": "passed"
+  },
+  "screenshot": {
+    "sha256": "82c9b9256a3cb8b0dbd281866cad0ad81639cc3fe3f522f82ab5ea77595f78a8",
+    "name": "rework-developer-receipt.png"
+  },
+  "notRun": [
+    "Formal Center walkthrough",
+    "Native print dialog",
+    "A4 output on this SHA",
+    "Default frame policy on this SHA"
+  ]
+}

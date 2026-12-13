@@ -1,0 +1,14 @@
+{
+  "summary": "Implemented SQLite-backed sign-in, session revocation, and owner-scoped accounts, AED balances, and activity at local commit 5c23b1f324a4f6bddc38ea9a10574307cfa030e4. Go integration tests, vet, build, loopback health and browser smoke passed. No push or full QA walkthrough.",
+  "files": [
+    {
+      "label": "SP-04 build report, API contract, and tested SHA",
+      "name": "build.md"
+    },
+    {
+      "label": "Browser evidence: Amina's verified Accounts view",
+      "name": "sp04-amina-accounts.png"
+    }
+  ],
+  "links": []
+}

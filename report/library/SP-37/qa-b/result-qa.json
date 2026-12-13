@@ -1,0 +1,39 @@
+{
+  "summary": "SP-37 QA passed on 5b8b2b51047497dda70a8edbd2cf7698014832e2. The Go suite and 37 live HTTP requests verified owner isolation, version validation, duplicate handling, three synthetic replies, and identical SQLite history and replay after an executable restart. Desktop confirmed the persisted history.",
+  "links": [
+    {
+      "url": "/#agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing",
+      "label": "Running synthetic servicing history"
+    }
+  ],
+  "files": [
+    {
+      "name": "qa-report.md",
+      "label": "QA report with commands, outcomes, and commit"
+    },
+    {
+      "name": "qa-go.md",
+      "label": "Actual Go verification output"
+    },
+    {
+      "name": "qa-api.json",
+      "label": "Live HTTP statuses and restart evidence"
+    },
+    {
+      "name": "qa-api.js",
+      "label": "Repeatable live API test"
+    },
+    {
+      "name": "qa-servicing-desktop.png",
+      "label": "Desktop servicing history after restart"
+    },
+    {
+      "name": "qa-api-initial-fixture.json",
+      "label": "Initial fixture setup failure"
+    },
+    {
+      "name": "qa-api-initial-assertion.json",
+      "label": "Initial harness assertion failure"
+    }
+  ]
+}

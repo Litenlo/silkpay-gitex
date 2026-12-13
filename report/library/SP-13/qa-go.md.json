@@ -1,0 +1,1 @@
+{"body": "<h1>SP-13 Go verification</h1>\n<p>Commit: 16514cf4b40d22f74b9ee06d758a7b346e6485dc</p>\n<h2>go test — exit 0</h2>\n<p>ok  \tsilkpay-personal\t8.955s</p>\n<h2>go vet — exit 0</h2>\n<h2>go mod — exit 0</h2>\n<p>all modules verified</p>\n<h2>go build — exit 0</h2>\n"}

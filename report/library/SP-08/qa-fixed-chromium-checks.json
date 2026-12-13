@@ -1,0 +1,29 @@
+{
+  "testedCommit": "fcd69d882f32c79bac519026a9b05cff57ca4c01",
+  "results": [
+    {
+      "width": 390,
+      "height": 844,
+      "devicePixelRatio": 1,
+      "origin": "",
+      "amount": "250.00",
+      "reference": "TR-88ac47f9aab3e5793c9c9d60347c7096",
+      "results": [
+        "Four rejected amounts showed authoritative feedback and focused the amount; Edit preserved the draft; Cancel posted nothing.",
+        "Keyboard confirmation posted one real transfer; reload, Activity and the statement reopened the same receipt; searches and resulting balances matched."
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "origin": "",
+      "amount": "125.50",
+      "reference": "TR-d5ac8aef65ede6b002a34bec32bacb6c",
+      "results": [
+        "Four rejected amounts showed authoritative feedback and focused the amount; Edit preserved the draft; Cancel posted nothing.",
+        "Keyboard confirmation posted one real transfer; reload, Activity and the statement reopened the same receipt; searches and resulting balances matched."
+      ]
+    }
+  ]
+}

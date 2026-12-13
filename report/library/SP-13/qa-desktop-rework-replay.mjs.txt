@@ -1,0 +1,187 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { walkthroughLogin, walkthroughSteps } from '../../.local/walkthrough-steps.mjs';
+
+const [rootArg, chromium, sha] = process.argv.slice(2);
+const root = resolve(rootArg);
+const artifacts = resolve('center-jobs/SP-13');
+const scratch = await mkdtemp(resolve(root, 'selector-check-'));
+const reference = 'DEMO-QASP20';
+const name = 'Maya QA Supplier';
+const renamed = `${name} Updated`;
+const edit = 'recipient-rename-demo-qasp20';
+const archive = 'recipient-archive-demo-qasp20';
+const legacyEdit = 'recipient-rename-5463a6fc2a39c2baeb2584bc59fe5ad3';
+walkthroughSteps([{ action: 'click', id: edit }, { action: 'click', id: archive }]);
+
+async function wait(action, label) {
+  for (let attempt = 0; attempt < 150; attempt++) {
+    if (await action()) return;
+    await sleep(80);
+  }
+  throw new Error(`Timed out: ${label}`);
+}
+
+async function runFixture(label, width, height, frameAncestor) {
+  const password = walkthroughLogin.password;
+  const api = spawn(resolve(root, 'silkpay.exe'), [], { cwd: root, windowsHide: true,
+    env: { ...process.env, PORT: label === 'wide' ? '64650' : '64669', SILKPAY_DB: resolve(scratch, `${label}.sqlite`), SILKPAY_SHA: sha,
+      SILKPAY_DEMO_PASSWORD: password, SILKPAY_FRAME_ANCESTOR: frameAncestor }, stdio: ['ignore', 'ignore', 'pipe'] });
+  let stderr = '';
+  api.stderr.on('data', (chunk) => { stderr += chunk; });
+  let browser;
+  let socket;
+  try {
+    await wait(() => { if (api.exitCode !== null) throw Error(stderr.trim()); return stderr.match(/listening at http:\/\/127\.0\.0\.1:(\d+)/); }, 'local Go service');
+    const port = stderr.match(/listening at http:\/\/127\.0\.0\.1:(\d+)/)[1];
+    const origin = `:${port}`;
+    assert.equal((await fetch(`${origin}/health`).then((r) => r.json())).sha, sha);
+    const headers = (await fetch(origin)).headers;
+    const policy = headers.get('content-security-policy');
+    assert.equal(headers.get('x-frame-options'), null);
+    assert.ok(policy.includes(frameAncestor ? `frame-ancestors ${frameAncestor};` : "frame-ancestors 'none';"));
+    const profile = resolve(scratch, `chrome-${label}`);
+    browser = spawn(chromium, ['--no-default-browser-check', '--no-first-run', '--window-size=1200,1050', '--disable-background-networking', '--remote-debugging-port=0',
+      '--remote-debugging-address=demo-host', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
+    let debug;
+    await wait(async () => {
+      try { debug = (await readFile(resolve(profile, 'DevToolsActivePort'), 'utf8')).split(/\r?\n/)[0]; } catch { return false; }
+      return /^\d+$/.test(debug);
+    }, 'isolated Chromium');
+    const target = await fetch(`:${debug}/json/list`).then((r) => r.json()).then((pages) => pages.find((page) => page.type === 'page'));
+    socket = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise((accept, reject) => {
+      socket.addEventListener('open', accept, { once: true });
+      socket.addEventListener('error', reject, { once: true });
+    });
+    const pending = new Map();
+    let next = 0;
+    socket.addEventListener('message', ({ data }) => {
+      const message = JSON.parse(data);
+      const callback = pending.get(message.id);
+      if (!callback) return;
+      pending.delete(message.id);
+      if (message.error) callback.reject(new Error(message.error.message));
+      else callback.accept(message.result);
+    });
+    const send = (method, params = {}) => new Promise((accept, reject) => {
+      const id = ++next;
+      pending.set(id, { accept, reject });
+      socket.send(JSON.stringify({ id, method, params }));
+    });
+    const evaluate = async (expression) => {
+      const response = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+      if (response.exceptionDetails) throw Error('Browser expression failed');
+      return response.result.value;
+    };
+    const selector = (id) => `document.querySelector(${JSON.stringify(`[data-testid="${id}"]`)})`;
+    const visible = (id) => wait(() => evaluate(`!!${selector(id)}?.getClientRects().length`), id);
+    const text = (id, content) => wait(() => evaluate(`!!${selector(id)}?.textContent.includes(${JSON.stringify(content)})`), id);
+    const focused = (id) => wait(() => evaluate(`document.activeElement === ${selector(id)}`), `focus ${id}`);
+    async function click(id) {
+      await visible(id);
+      await evaluate(`${selector(id)}.scrollIntoView({block:'center'}); ${selector(id)}.click()`);
+    }
+    async function fill(id, value) {
+      await visible(id);
+      await evaluate(`${selector(id)}.focus(); ${selector(id)}.select()`);
+      await send('Input.insertText', { text: value });
+    }
+    async function screenshot() {
+      assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+      const { data } = await send('Page.captureScreenshot', { format: 'png' });
+      await writeFile(resolve(artifacts, `qa-desktop-rework-print-${width}.png`), data, 'base64');
+    }
+    const directory = () => evaluate("fetch('/api/recipients').then(r => { if (!r.ok) throw Error(r.status); return r.json(); })");
+    const signIn = [];
+    const loginRequests = new Set();
+    socket.addEventListener('message', ({data}) => {
+      const {method,params} = JSON.parse(data);
+      if (method === 'Network.requestWillBeSent') {
+        if (params.request.url.endsWith('/api/sign-in')) {
+          loginRequests.add(params.requestId); signIn.push({method:params.request.method});
+        }
+      }
+      if (method === 'Network.responseReceived') {
+        if (loginRequests.has(params.requestId)) signIn.push({status:params.response.status});
+      }
+    });
+    await send('Page.enable');
+    await send('Network.enable');
+    await send('Page.bringToFront');
+    await send('Emulation.setDeviceMetricsOverride', {width,height,deviceScaleFactor:1,mobile:false});
+    await send('Page.navigate',{url:origin});
+    const steps=walkthroughSteps(JSON.parse(await readFile(resolve(artifacts,'walkthrough.json'),'utf8')));
+    const completed=[];
+    for(const [index,s] of steps.entries()) {
+      try {
+        if(s.action==='hold') await sleep(s.ms);
+        if(s.action==='wait'){await visible(s.id);if(s.text)await text(s.id,s.text);}
+        if(s.action==='click') await click(s.id);
+        if(s.action==='fill') {
+          await visible(s.id);
+          if(await evaluate(`${selector(s.id)} instanceof HTMLSelectElement`)) {
+            await evaluate(`(()=>{const el=${selector(s.id)};el.value=${JSON.stringify(s.value)};el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+            assert.equal(await evaluate(`${selector(s.id)}.value`),s.value);
+          } else { await fill(s.id,s.value); assert.equal(await evaluate(`${selector(s.id)}.value.length`),s.value.length, `Input length for ${s.id}`); }
+        }
+        completed.push({step:index+1,action:s.action,id:s.id});
+      } catch(error) {
+        const {data}=await send('Page.captureScreenshot',{format:'png'});
+        await writeFile(resolve(artifacts,'qa-desktop-rework-replay-failure.png'), data, 'base64');
+        await writeFile(resolve(artifacts,'qa-desktop-rework-replay-failure.json'),JSON.stringify({sha,completed,signIn,failedStep:index+1,message:error.message,visibleText:await evaluate('document.body.innerText')},null,2));
+        throw Error(`Step ${index+1} (${s.action} ${s.id}): ${error.message}`);
+      }
+    }
+    const read=(path)=>evaluate(`fetch(${JSON.stringify(path)}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})`);
+    const activity=await read('/api/activity');
+    assert.equal(activity.length,3);
+    const sent=activity.find(r=>r.direction==='debit');
+    const internal=activity.find(r=>r.direction==='internal');
+    const agreement=activity.find(r=>r.agreementReference);
+    assert.ok(sent?.reference);assert.ok(internal?.reference);assert.ok(agreement?.agreementReference);
+    const accounts=await read('/api/accounts');
+    const path=`/api/murabaha/agreements/${agreement.agreementReference}`;
+    const saved=await read(path);
+    assert.equal(saved.offer.installments.length,4);
+    await screenshot();
+    await send('Emulation.setEmulatedMedia',{media:'print'});
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".site-header")).display'),'none');
+    assert.equal(await evaluate(`getComputedStyle(${selector('offer-installments')}.tHead).display`),'table-header-group');
+    assert.match(await evaluate(`${selector('agreement-paper')}.innerText`),/Not legally binding/);
+    const {data}=await send('Page.printToPDF',{preferCSSPageSize:true,displayHeaderFooter:false});
+    const pdf=Buffer.from(data,'base64');
+    assert.match(pdf.toString('latin1'),/\/MediaBox\s*\[0 0 59[45](?:\.\d+)? 84[12](?:\.\d+)?\]/);
+    assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,1);
+    await writeFile(resolve(root,'qa-desktop-rework-agreement.pdf'),pdf);
+    assert.deepEqual(await read('/api/accounts'),accounts);
+    assert.deepEqual(await read(path),saved);
+    await send('Emulation.setEmulatedMedia',{media:'screen'});
+    const key=async(k,n)=>{for(const type of ['keyDown','keyUp']) await send('Input.dispatchKeyEvent',{type,key:k,code:k,windowsVirtualKeyCode:n});};
+    for(const entry of [internal,sent]){
+      await click('nav-activity');await fill('activity-search',entry.reference);await click('activity-search-apply');
+      await text('activity-results','1 posted event.');
+      await evaluate(`${selector('activity-row')}.focus()`);await key('Enter',13);
+      await focused('transfer-receipt');await text('transfer-receipt','Transfer posted');
+      await text('transfer-reference',entry.reference);await send('Page.reload');await text('transfer-reference',entry.reference);
+      await evaluate(`${selector('transfer-receipt-back')}.focus()`);await key('Enter',13);
+      await focused('activity-row');assert.equal(await evaluate(`${selector('activity-search')}.value`),entry.reference);
+      const {data}=await send('Page.captureScreenshot',{format:'png'});
+      await writeFile(resolve(artifacts,`qa-desktop-rework-return-${entry.direction}.png`),data,'base64');
+      await click('activity-search-clear');await text('activity-results','3 posted events.');
+    }
+    return {sha,signIn,viewport:[width,height,1],completed,sent:sent.reference,internal:internal.reference,agreement:agreement.agreementReference,accountsUnchangedAfterPrint:true,agreementUnchangedAfterPrint:true,pdf:{portraitA4:true,pages:1,installments:4},keyboardReturnAfterReload:true,framePolicy:policy};
+  } finally {
+    socket?.close();
+    browser?.kill();
+    api.kill();
+  }
+}
+
+const evidence=await runFixture('headed',320,844,'');
+await writeFile(resolve(artifacts,'qa-desktop-rework-chromium.json'),JSON.stringify(evidence,null,2)+'\n');
+console.log(JSON.stringify(evidence));

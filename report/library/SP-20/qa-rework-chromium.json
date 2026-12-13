@@ -1,0 +1,177 @@
+{
+  "sha": "f2a29169cb8e143d574c548ef093b81cb67c86ba",
+  "reference": "DEMO-QASP20",
+  "sameLiteralSelectorsWithDifferentDatabaseIds": true,
+  "runs": [
+    {
+      "fixture": "wide",
+      "viewport": [
+        1440,
+        960,
+        1
+      ],
+      "generatedRecipientId": "3e633fb87bff76bbb4b020b4514697e2",
+      "edit": "recipient-rename-demo-qasp20",
+      "archive": "recipient-archive-demo-qasp20",
+      "checks": [
+        "old literal missing",
+        "stable literal edit after reload",
+        "same ID and reference after rename and reload",
+        "stable literal archive, Escape restores focus",
+        "confirmed archive persists after reload",
+        "own-account transfers unchanged"
+      ],
+      "framePolicy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    },
+    {
+      "fixture": "mobile",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "generatedRecipientId": "e46ab6ad58d0535e21320ef323991572",
+      "edit": "recipient-rename-demo-qasp20",
+      "archive": "recipient-archive-demo-qasp20",
+      "checks": [
+        "old literal missing",
+        "stable literal edit after reload",
+        "same ID and reference after rename and reload",
+        "stable literal archive, Escape restores focus",
+        "confirmed archive persists after reload",
+        "own-account transfers unchanged"
+      ],
+      "framePolicy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'"
+    },
+    {
+      "fixture": "walkthrough",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "completed": [
+        {
+          "step": 1,
+          "action": "wait",
+          "id": "sign-in-submit"
+        },
+        {
+          "step": 2,
+          "action": "fill",
+          "id": "sign-in-email"
+        },
+        {
+          "step": 3,
+          "action": "fill",
+          "id": "sign-in-password"
+        },
+        {
+          "step": 4,
+          "action": "click",
+          "id": "sign-in-submit"
+        },
+        {
+          "step": 5,
+          "action": "wait",
+          "id": "home-balance"
+        },
+        {
+          "step": 6,
+          "action": "click",
+          "id": "nav-recipients"
+        },
+        {
+          "step": 7,
+          "action": "wait",
+          "id": "recipient-empty"
+        },
+        {
+          "step": 8,
+          "action": "click",
+          "id": "recipient-add"
+        },
+        {
+          "step": 9,
+          "action": "wait",
+          "id": "recipient-name"
+        },
+        {
+          "step": 10,
+          "action": "fill",
+          "id": "recipient-name"
+        },
+        {
+          "step": 11,
+          "action": "fill",
+          "id": "recipient-reference"
+        },
+        {
+          "step": 12,
+          "action": "click",
+          "id": "recipient-save"
+        },
+        {
+          "step": 13,
+          "action": "wait",
+          "id": "recipient-status"
+        },
+        {
+          "step": 14,
+          "action": "wait",
+          "id": "recipient-list"
+        },
+        {
+          "step": 15,
+          "action": "click",
+          "id": "recipient-rename-demo-qasp20"
+        },
+        {
+          "step": 16,
+          "action": "wait",
+          "id": "recipient-name"
+        },
+        {
+          "step": 17,
+          "action": "fill",
+          "id": "recipient-name"
+        },
+        {
+          "step": 18,
+          "action": "click",
+          "id": "recipient-save"
+        },
+        {
+          "step": 19,
+          "action": "wait",
+          "id": "recipient-status"
+        },
+        {
+          "step": 20,
+          "action": "click",
+          "id": "recipient-archive-demo-qasp20"
+        },
+        {
+          "step": 21,
+          "action": "wait",
+          "id": "recipient-archive-dialog"
+        },
+        {
+          "step": 22,
+          "action": "click",
+          "id": "recipient-confirm-archive"
+        },
+        {
+          "step": 23,
+          "action": "wait",
+          "id": "recipient-empty"
+        },
+        {
+          "step": 24,
+          "action": "hold"
+        }
+      ],
+      "finalText": "Recipient archived. No saved recipients yet."
+    }
+  ]
+}

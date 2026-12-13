@@ -1,0 +1,178 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { walkthroughSteps } from '../../.local/walkthrough-steps.mjs';
+
+const [port, debug, run, tag, mode] = process.argv.slice(2);
+assert.match(port, /^4427[37]$/);
+assert.match(debug, /^44\d{3}$/);
+assert.match(run, /^\.local\/sp27-qa-6eb9$/);
+assert.match(tag, /^[a-z0-9-]+$/);
+const origin = `:${port}`;
+const sha = '6eb9c5d0838c0ece8edc6934e3fcbc5cb7b6e77a';
+const art = 'center-jobs/SP-27';
+const fixture = JSON.parse(readFileSync(`${run}/fixture.json`, 'utf8'));
+const steps = walkthroughSteps(JSON.parse(readFileSync(`${art}/walkthrough.json`, 'utf8')));
+const result = { ok: false, origin, sha, completedSteps: [], checks: {}, screenshots: [] };
+assert.deepEqual(await fetch(`${origin}/health`).then(r => r.json()), { status: 'ok', sha });
+const target = await fetch(`:${debug}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((ok, fail) => { ws.addEventListener('open', ok, { once: true }); ws.addEventListener('error', fail, { once: true }); });
+const pending = new Map();
+let seq = 0;
+ws.onmessage = ({ data }) => {
+  const { id, result, error } = JSON.parse(data);
+  const cb = pending.get(id);
+  if (!cb) return;
+  pending.delete(id);
+  error ? cb.reject(new Error(error.message)) : cb.resolve(result);
+};
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++seq;
+  pending.set(id, { resolve, reject });
+  ws.send(JSON.stringify({ id, method, params }));
+});
+async function ev(expression) {
+  const r = await send('Runtime.evaluate', { expression, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser expression failed');
+  return r.result.value;
+}
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+function element(id) {
+  assert.match(id, /^[a-z0-9-]+$/);
+  return `Array.from(document.querySelectorAll('[data-testid="${id}"]')).find(e=>e.getClientRects().length && getComputedStyle(e).visibility==='visible')`;
+}
+async function waitFor(check, label) {
+  for (let i = 0; i < 100; i++) { const value = await check(); if (value) return value; await delay(90); }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => waitFor(() => ev(`!!(${element(id)})`), id);
+const contains = (id, text) => waitFor(() => ev(`(${element(id)})?.innerText.includes(${JSON.stringify(text)})`), `${id}: ${text}`);
+async function click(id) {
+  await shown(id);
+  const p = await ev(`(()=>{const e=${element(id)};e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})()`);
+  for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, ...p, button: 'left', clickCount: 1 });
+}
+async function fill(id, value) {
+  await shown(id);
+  await ev(`(()=>{const e=${element(id)};e.focus();e.select();return true;})()`);
+  await send('Input.insertText', { text: value });
+}
+async function size(width, height) {
+  await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+  const [actualWidth, actualHeight, dpr] = await ev('[innerWidth,innerHeight,devicePixelRatio]');
+  assert.deepEqual([actualWidth, actualHeight], [width, height]);
+  assert(Math.abs(dpr - 1) < 0.000001, 'Expected DPR 1');
+}
+async function screenshot(name) {
+  await ev('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  const file = `${tag}-${name}.png`;
+  writeFileSync(`${art}/${file}`, data, 'base64');
+  result.screenshots.push(file);
+}
+async function extended() {
+  await click('nav-home');
+  await contains('home-balance', 'AED 9,500.00');
+  await click('account-row');
+  await contains('account-id', 'SP-A-CUR');
+  await contains('statement-results', '1 posted movement');
+  const downloadPath = resolve(run, 'downloads', tag);
+  mkdirSync(downloadPath, { recursive: true });
+  await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath });
+  await click('statement-download-csv');
+  const csv = await waitFor(() => readdirSync(downloadPath).find(name => name.endsWith('.csv')), 'CSV file');
+  const lines = readFileSync(`${downloadPath}/${csv}`, 'utf8').trim().split(/\r?\n/);
+  assert.equal(lines[0], 'Date and time (UAE),Reference,Description,Direction,Amount (AED)');
+  assert.equal(lines.length, 2);
+  assert.match(lines[1], /,(?:debit|"debit"),-250\.00$/);
+  result.checks.statementExport = { header: lines[0], row: lines[1] };
+  await screenshot('statement');
+  await click('nickname-edit');
+  await fill('nickname-input', 'Expo spending');
+  await click('nickname-save');
+  await contains('nickname-status', 'Nickname saved.');
+  await click('nav-home');
+  await contains('account-row', 'Expo spending');
+  result.checks.nickname = 'Saved label displayed on Home; stable SP-A-CUR checked on statement.';
+  await click('nav-monthly-insights');
+  await contains('monthly-insights-net', 'AED 0.00');
+  await contains('monthly-insights-empty', 'No money moved in or out');
+  result.checks.insights = 'Own-account transfer excluded from consolidated monthly net.';
+  await click('nav-recipients');
+  await contains('recipient-empty', 'No saved recipients yet.');
+  await click('recipient-add');
+  await fill('recipient-name', 'Expo QA Supplier');
+  await fill('recipient-reference', 'DEMO-QASP27');
+  await click('recipient-save');
+  await contains('recipient-status', 'Recipient saved.');
+  await contains('recipient-list', 'Expo QA Supplier');
+  await click('recipient-rename-demo-qasp27');
+  await fill('recipient-name', 'Expo QA Vendor');
+  await click('recipient-save');
+  await contains('recipient-status', 'Recipient name updated.');
+  await contains('recipient-list', 'Expo QA Vendor');
+  await click('recipient-archive-demo-qasp27');
+  await click('recipient-confirm-archive');
+  await contains('recipient-empty', 'No saved recipients yet.');
+  result.checks.recipients = 'Created, renamed and archived a synthetic recipient.';
+  await click('nav-home');
+  await click('nav-equipment');
+  await click('equipment-agreements');
+  await contains('agreement-archive-heading', 'Agreement archive');
+  await contains('archive-version', 'Version');
+  await click('murabaha-agreement-row');
+  await contains('agreement-heading', 'Murabaha agreement');
+  const agreement = await ev('location.hash.split("/")[1].split("?")[0]');
+  assert.match(agreement, /^MA-[a-z0-9-]+$/i);
+  await click('agreement-print-view');
+  await shown('print-agreement');
+  await screenshot('print');
+  await click('agreement-print-back');
+  await contains('agreement-heading', 'Murabaha agreement');
+  result.checks.agreementArchive = { agreement, printable: true, returnedToAgreement: true };
+  execFileSync(`${run}/silkpay.exe`, ['record-demo-settlement', 'DEMO-QA27-1', agreement, '1'], {
+    env: { ...process.env, SILKPAY_DB: resolve(run, port === '44273' ? 'desktop.sqlite' : 'replay-final.sqlite') }, encoding: 'utf8'
+  });
+  await size(390, 844);
+  await click('nav-home');
+  await click('nav-equipment');
+  await click('equipment-payments');
+  await contains('payments-remaining', 'AED 3,300.00');
+  await contains('payments-settled-count', '1 of 4');
+  await contains('payment-instalment-1', 'Settled');
+  assert(await ev('document.documentElement.scrollWidth <= innerWidth'));
+  await screenshot('settled-390');
+  result.checks.settlement = 'One settled, three upcoming; AED 3,300.00 remaining at 390 CSS px.';
+}
+try {
+  await send('Page.enable');
+  await send('Page.navigate', { url: origin });
+  await size(1440, 900);
+  for (const [i, step] of steps.entries()) {
+    if (step.action === 'hold') await delay(step.ms);
+    else if (step.action === 'click') await click(step.id);
+    else if (step.action === 'wait') { if (step.text) await contains(step.id, step.text); else await shown(step.id); }
+    else {
+      const value = step.id === 'sign-in-password' ? fixture.password : step.id === 'sign-in-email' ? fixture.email : step.value;
+      if (step.value !== value) throw new Error('Saved synthetic login does not match the fixture');
+      await fill(step.id, value);
+    }
+    result.completedSteps.push({ n: i + 1, action: step.action, id: step.id });
+    if (step.id === 'transfer-receipt' && i === 10) await screenshot('transfer');
+  }
+  await contains('payments-settled-count', '0 of 4');
+  await screenshot('walkthrough-final');
+  result.checks.walkthrough = 'Synthetic sign-in, opening balance, posted AED 250 transfer, notification read via receipt, accepted firm offer, and upcoming instalments.';
+  if (mode === 'extended') await extended();
+  result.ok = true;
+} catch (error) {
+  result.failure = error.message;
+  try { await screenshot('failure'); } catch { /* Preserve the original failure. */ }
+  process.exitCode = 1;
+} finally {
+  writeFileSync(`${art}/${tag}.json`, JSON.stringify(result, null, 2));
+  console.log(JSON.stringify({ ok: result.ok, completedSteps: result.completedSteps.length, checks: result.checks, failure: result.failure }));
+  ws.close();
+}

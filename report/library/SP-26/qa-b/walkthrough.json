@@ -1,0 +1,148 @@
+[
+  {
+    "action": "wait",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-email",
+    "value": "amina@example.test"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-password",
+    "value": "demo-only"
+  },
+  {
+    "action": "click",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "click",
+    "id": "nav-equipment"
+  },
+  {
+    "action": "click",
+    "id": "equipment-payments"
+  },
+  {
+    "action": "wait",
+    "id": "payments-empty",
+    "text": "No accepted agreements yet"
+  },
+  {
+    "ms": 900,
+    "action": "hold"
+  },
+  {
+    "id": "nav-home",
+    "action": "click"
+  },
+  {
+    "action": "click",
+    "id": "nav-equipment"
+  },
+  {
+    "action": "click",
+    "id": "equipment-create-draft"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-submitted"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-verified"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-supplier-purchased"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-possession-recorded"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-review-offer"
+  },
+  {
+    "action": "wait",
+    "id": "firm-offer-total",
+    "text": "AED 4,400.00"
+  },
+  {
+    "action": "click",
+    "id": "accept-offer"
+  },
+  {
+    "action": "wait",
+    "id": "agreement-heading",
+    "text": "Murabaha agreement"
+  },
+  {
+    "action": "click",
+    "id": "nav-home"
+  },
+  {
+    "action": "click",
+    "id": "nav-equipment"
+  },
+  {
+    "action": "click",
+    "id": "equipment-payments"
+  },
+  {
+    "action": "wait",
+    "id": "payments-remaining",
+    "text": "AED 4,400.00"
+  },
+  {
+    "action": "wait",
+    "id": "payments-settled-count",
+    "text": "0 of 4"
+  },
+  {
+    "action": "wait",
+    "id": "payment-instalment-1",
+    "text": "Upcoming"
+  },
+  {
+    "action": "click",
+    "id": "payments-open-agreement"
+  },
+  {
+    "action": "wait",
+    "id": "agreement-heading",
+    "text": "Murabaha agreement"
+  },
+  {
+    "id": "agreement-print-view",
+    "action": "click"
+  },
+  {
+    "id": "print-agreement",
+    "action": "wait"
+  },
+  {
+    "id": "agreement-print-back",
+    "action": "click"
+  },
+  {
+    "id": "agreement-back-payments",
+    "action": "wait"
+  },
+  {
+    "action": "click",
+    "id": "agreement-back-payments"
+  },
+  {
+    "action": "wait",
+    "id": "payments-remaining",
+    "text": "AED 4,400.00"
+  },
+  {
+    "ms": 1800,
+    "action": "hold"
+  }
+]

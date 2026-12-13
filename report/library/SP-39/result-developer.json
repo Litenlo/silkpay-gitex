@@ -1,0 +1,39 @@
+{
+  "summary": "Fixed the French saved-draft heading and gave the two financing plans unique, stable test IDs. Chromium selected six instalments by ID, saved once, reopened the draft by keyboard, and verified the French heading after reload at 390 and 1440 CSS px. Tested commit aec79cad013ce83caadcfd47b742a02157cdb22f. QA owns the Center walkthrough. No push.",
+  "files": [
+    {
+      "label": "Development build and tested commit",
+      "name": "build.md"
+    },
+    {
+      "label": "Exact-build Chromium assertions",
+      "name": "rework-developer-runtime.json"
+    },
+    {
+      "label": "Repeatable developer regression",
+      "name": "rework-developer-browser.js"
+    },
+    {
+      "label": "Live exact-origin framing headers",
+      "name": "rework-developer-frames.json"
+    },
+    {
+      "label": "Reloaded French six-instalment draft at 390 px",
+      "name": "rework-developer-fr-draft-390.png"
+    },
+    {
+      "label": "Reloaded French six-instalment draft at 1440 px",
+      "name": "rework-developer-fr-draft-1440.png"
+    },
+    {
+      "label": "Design handoff and pinned Pix revisions",
+      "name": "design-handoff.md"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh synthetic QA preview",
+      "url": "/"
+    }
+  ]
+}

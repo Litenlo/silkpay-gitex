@@ -1,0 +1,47 @@
+{
+  "summary": "SP-15 passed QA on 2898b51a4e9a880ca51981a2b69db5b0e1511eeb. Built from a clean detached checkout and verified Go checks, exact-origin frame headers, and all 27 TV walkthrough steps in fresh headed Chromium with synthetic SQLite, from sign-in to an accepted Murabaha agreement. Center iframe playback was not run before submission.",
+  "files": [
+    {
+      "label": "QA report and tested revision",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Final 27-step TV walkthrough",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Clean checkout and Go build evidence",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Live frame-policy evidence",
+      "name": "qa-frames.json"
+    },
+    {
+      "label": "Headed Chromium replay and restart evidence",
+      "name": "qa-chromium.json"
+    },
+    {
+      "label": "Posted transfer receipt",
+      "name": "qa-transfer.png"
+    },
+    {
+      "label": "Filtered AED statement",
+      "name": "qa-statement.png"
+    },
+    {
+      "label": "AED 4,400.00 firm offer",
+      "name": "qa-firm-offer.png"
+    },
+    {
+      "label": "Accepted Murabaha agreement",
+      "name": "qa-agreement.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh synthetic exact-build TV preview",
+      "url": "/"
+    }
+  ]
+}

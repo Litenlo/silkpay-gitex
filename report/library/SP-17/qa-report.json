@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "sha": "2082f86adf496c7bc19312a25262bf8382d6f9eb",
+  "browserChecks": [
+    {
+      "name": "Outgoing, selected account, and UAE date boundaries",
+      "status": "passed",
+      "outcome": "Exactly two outgoing rows matched, at 00:00:00 and 23:59:59 UAE time. Adjacent dates, the credit, and the savings movement were excluded. Signed AED: -2.75 and -125.50.",
+      "evidence": "qa-outgoing-390.png"
+    },
+    {
+      "name": "CSV quoting and spreadsheet text",
+      "status": "passed",
+      "outcome": "Strict CSV parsing preserved the comma, literal quotes and embedded CRLF. The formula-like reference had a leading apostrophe. UTF-8 BOM and CRLF termination verified.",
+      "evidence": "qa-csv-evidence.json"
+    },
+    {
+      "name": "Incoming and text search",
+      "status": "passed",
+      "outcome": "A date, direction, and text filtered export yielded the one expected +0.01 AED row.",
+      "evidence": "qa-csv-evidence.json"
+    },
+    {
+      "name": "Complete filtered export",
+      "status": "passed",
+      "outcome": "The Desktop statement showed 250 matches; all 250 exported rows matched expected order, timestamps, references, direction and exact signed amounts.",
+      "evidence": "qa-csv-evidence.json"
+    },
+    {
+      "name": "Filtered empty result",
+      "status": "passed",
+      "outcome": "The empty-state message was visible and the export had the five headers with no data rows.",
+      "evidence": "qa-empty-390.png"
+    },
+    {
+      "name": "Walkthrough from synthetic sign-in",
+      "status": "passed",
+      "outcome": "On an unseeded SQLite database, signed in, opened Everyday Current, applied an unmatched search, downloaded the header-only CSV and left the filtered result visible.",
+      "evidence": "qa-walkthrough-result.png"
+    }
+  ],
+  "go": {
+    "status": "passed",
+    "evidence": "qa-go.md"
+  },
+  "framePolicy": {
+    "status": "passed",
+    "evidence": "qa-preview-policy.json",
+    "outcome": "Live health confirmed the full SHA for default, exact opt-in and non-exact variants. Default and non-exact denied framing; exact opt-in permitted only the Center origin."
+  },
+  "limitations": "Center opens its iframe after submission. The walkthrough was exercised directly in Desktop Chromium. Spreadsheet applications were not tested."
+}

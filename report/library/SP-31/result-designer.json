@@ -1,0 +1,47 @@
+{
+  "summary": "Completed the SP-31 Arabic RTL design handoff in the existing SilkPay Personal Pix master: six new and two recovered editable frames. Chromium verified the six new pinned exports with their embedded Arabic font at design size, with no horizontal or bottom range overflow on the checked text boxes. Hosted Pix review PNG shaping remains limited. Live application, keyboard, browser print, framing and walkthrough checks were not run in the designer stage.",
+  "files": [
+    {
+      "label": "Arabic RTL design handoff and complete pinned revision index",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Mobile Chromium visual evidence",
+      "name": "design-review-mobile.png"
+    },
+    {
+      "label": "Desktop and A4 Chromium visual evidence",
+      "name": "design-review-wide.png"
+    },
+    {
+      "label": "Pinned export font and geometry checks",
+      "name": "design-render-checks.json"
+    }
+  ],
+  "links": [
+    {
+      "label": "Activity and receipt · 1440",
+      "url": "ref-e8900d38"
+    },
+    {
+      "label": "Posted receipt · 390",
+      "url": "ref-7341036b"
+    },
+    {
+      "label": "Notifications · 390",
+      "url": "ref-86c6e640"
+    },
+    {
+      "label": "Murabaha offer · 1440",
+      "url": "ref-698b930c"
+    },
+    {
+      "label": "Instalment schedule · 390",
+      "url": "ref-dd269ff2"
+    },
+    {
+      "label": "Agreement print specimen · A4",
+      "url": "ref-9b837f0c"
+    }
+  ]
+}

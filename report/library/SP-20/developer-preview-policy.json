@@ -1,0 +1,35 @@
+[
+  {
+    "origin": "",
+    "setting": "",
+    "health": {
+      "sha": "85083e7f1027ec79d558c5943c682cd5ba3f1850",
+      "status": "ok"
+    },
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "nosniff": "nosniff",
+    "xFrameOptions": null
+  },
+  {
+    "origin": "",
+    "setting": "",
+    "health": {
+      "sha": "85083e7f1027ec79d558c5943c682cd5ba3f1850",
+      "status": "ok"
+    },
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "nosniff": "nosniff",
+    "xFrameOptions": null
+  },
+  {
+    "origin": "",
+    "setting": "/",
+    "health": {
+      "sha": "85083e7f1027ec79d558c5943c682cd5ba3f1850",
+      "status": "ok"
+    },
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "nosniff": "nosniff",
+    "xFrameOptions": null
+  }
+]

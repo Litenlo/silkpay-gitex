@@ -1,0 +1,14 @@
+{
+  "summary": "Defined French localization requirements for SilkPay banking and financing using the shared English catalogue, preserving canonical AED values and agreement terms. Specified locale switching, French input and formatting, responsive layouts, print output, Center framing, and a QA-owned French transfer walkthrough. Runtime checks were not run at the analyst stage.",
+  "files": [
+    {
+      "label": "French localization requirements and service contract",
+      "name": "requirements.md"
+    },
+    {
+      "label": "Acceptance scenarios and Desktop walkthrough",
+      "name": "acceptance-scenarios.md"
+    }
+  ],
+  "links": []
+}

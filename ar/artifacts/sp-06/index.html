@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-base="/silkpay-gitex" data-page="task" data-runtime="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>SP-06 · إنشاء تفاصيل الحساب والكشوف ودفتر الحسابات · SilkPay</title>
+  <meta name="description" content="لكل حساب كشف يستند إلى قيود دفتر الحسابات، مع تصفية الحركات بحسب التاريخ ونوع القيد الدائن أو المدين.">
+  <link rel="canonical" href="https://litenlo.github.io/silkpay-gitex/ar/artifacts/sp-06/">
+  <link rel="alternate" hreflang="en" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-06/">
+  <link rel="alternate" hreflang="ar" href="https://litenlo.github.io/silkpay-gitex/ar/artifacts/sp-06/">
+  <link rel="alternate" hreflang="fr" href="https://litenlo.github.io/silkpay-gitex/fr/artifacts/sp-06/">
+  <link rel="alternate" hreflang="x-default" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-06/">
+  <meta property="og:url" content="https://litenlo.github.io/silkpay-gitex/ar/artifacts/sp-06/">
+  <meta property="og:title" content="SP-06 · إنشاء تفاصيل الحساب والكشوف ودفتر الحسابات · SilkPay">
+  <meta property="og:description" content="لكل حساب كشف يستند إلى قيود دفتر الحسابات، مع تصفية الحركات بحسب التاريخ ونوع القيد الدائن أو المدين.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://litenlo.github.io/silkpay-gitex/report/silkpay.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/silkpay-gitex/report/gryphon.svg">
+  <link rel="preload" as="font" type="font/ttf" href="/silkpay-gitex/report/fonts/plus-jakarta-600.ttf" crossorigin>
+  <link rel="stylesheet" href="/silkpay-gitex/report/site.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/library.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/records.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/pages.css">
+  <script type="module" src="/silkpay-gitex/report/site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.2 2.7-1.4l13 8c1.2.7 1.2 2 0 2.8l-13 8C6.4 22.2 5 21.6 5 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M21 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M8 11l4 4L22 4"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="glyph" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5-10 13zM2 8h20m-10 13L8 8l4-5 4 5-4 13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  </svg>
+  <header id="overview">
+    <div class="wrap top">
+      <a href="/silkpay-gitex/ar/" class="brand"><img src="/silkpay-gitex/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
+      <nav id="links" aria-label="التقرير">
+        <a href="/silkpay-gitex/ar/" >نظرة عامة</a>
+        <a href="/silkpay-gitex/ar/demo/" >العرض</a>
+        <a href="/silkpay-gitex/ar/build/" >مراحل الإنجاز</a>
+        <a href="/silkpay-gitex/ar/artifacts/" class="current">المخرجات</a>
+        <a href="/silkpay-gitex/ar/#results">النتائج</a>
+      </nav>
+      <select id="site-language" dir="ltr" aria-label="لغة الموقع"><option value="en" lang="en" >EN</option><option value="ar" lang="ar" selected>العربية</option><option value="fr" lang="fr" >FR</option></select>
+      <button class="btn subtle" aria-label="الكود المصدري" data-source><svg><use href="#code"/></svg>الكود المصدري</button>
+      <button class="icon hamburger" aria-label="القائمة" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+<article class="story">
+  <div class="crumbs"><a href="/silkpay-gitex/ar/">SilkPay</a> / <a href="/silkpay-gitex/ar/artifacts/">المخرجات</a> / <bdi>SP-06</bdi></div>
+  <div class="story-head ">
+    <div><div class="kicker"><bdi>SP-06</bdi> · مكتملة</div>
+      <h1>إنشاء تفاصيل الحساب والكشوف ودفتر الحسابات</h1>
+      <p>لكل حساب كشف يستند إلى قيود دفتر الحسابات، مع تصفية الحركات بحسب التاريخ ونوع القيد الدائن أو المدين.</p>
+      <div class="actions">
+        <a class="btn primary" href="#evidence">ملفات المهمة ↓</a>
+        <a class="btn" href="/silkpay-gitex/ar/demo/">العرض ↗</a>
+      </div>
+    </div>
+    
+  </div>
+  <div class="story-columns">
+    <div>
+      <h2>سجل المهمة</h2>
+      <details class="original"><summary>الوصف الأصلي · EN</summary><p dir="ltr" lang="en">Serve owner-scoped account detail and real posted movements. Support date and direction filters and preserve transaction details and integer fils in SQLite.</p></details>
+      <ol class="handoffs">
+        
+        <li>
+          <strong>المطور الثاني</strong> <span class="outcome submitted">تم التسليم</span>
+          <details><summary>المستندات الأصلية · EN</summary><p dir="ltr" lang="en">Implemented owner-scoped SQLite account statements with inclusive UAE date and debit/credit filters and persisted movement details. Verified exact integer fils, account isolation, restart persistence, and the statement browser flow on local commit d34a4cc7de854bd65eec47da7c2dbb199e46708a. No push performed.</p></details>
+        </li>
+        
+        <li>
+          <strong>مهندس الاختبار الأول</strong> <span class="outcome submitted">تم التسليم</span>
+          <details><summary>المستندات الأصلية · EN</summary><p dir="ltr" lang="en">SP-06 passed QA on d34a4cc7de854bd65eec47da7c2dbb199e46708a. Nine Go tests, 14 live endpoint responses plus two sign-ins, and the Desktop statement walkthrough verified owner scoping, inclusive UAE dates, debit and credit filters, exact integer fils, and persisted movement details against disposable SQLite.</p></details>
+        </li>
+        
+      </ol>
+      <h3>المتطلبات السابقة</h3>
+      <a class="inline task-ref" href="/silkpay-gitex/ar/artifacts/sp-04/"><bdi>SP-04</bdi> · إنشاء الجلسات وواجهة لوحة العميل البرمجية</a>
+    </div>
+    <div id="evidence">
+      <h2>ملفات المهمة</h2>
+      <p>تُعرض الملفات الأصلية بلغاتها التي كُتبت بها.</p>
+      
+        
+      
+        
+      
+        
+        <details class="bundle" open>
+          <summary>التطوير <span>5</span></summary>
+          <div><a href="/silkpay-gitex/ar/artifacts/#file/SP-06/build.md"><bdi dir="ltr">SP-06/build.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/ar/artifacts/#file/SP-06/go-tests.md"><bdi dir="ltr">SP-06/go-tests.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/ar/artifacts/#file/SP-06/ledger-api.json"><bdi dir="ltr">SP-06/ledger-api.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/ar/artifacts/#file/SP-06/result-developer.json"><bdi dir="ltr">SP-06/result-developer.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/ar/artifacts/#file/SP-06/sp06-filtered-statement.png"><bdi dir="ltr">SP-06/sp06-filtered-statement.png</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+        
+        <details class="bundle" open>
+          <summary>الاختبارات <span>5</span></summary>
+          <div><a href="/silkpay-gitex/ar/artifacts/#file/SP-06/qa-api.json"><bdi dir="ltr">SP-06/qa-api.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/ar/artifacts/#file/SP-06/qa-commands.md"><bdi dir="ltr">SP-06/qa-commands.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/ar/artifacts/#file/SP-06/qa-filtered-statement.png"><bdi dir="ltr">SP-06/qa-filtered-statement.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/ar/artifacts/#file/SP-06/qa-report.md"><bdi dir="ltr">SP-06/qa-report.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/ar/artifacts/#file/SP-06/result-qa.json"><bdi dir="ltr">SP-06/result-qa.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+      <a class="inline" href="/silkpay-gitex/ar/artifacts/">جميع مخرجات المشروع ↗</a>
+    </div>
+  </div>
+  <div class="turn-page">
+    <a href="/silkpay-gitex/ar/artifacts/sp-05/">المهمة السابقة · <bdi>SP-05</bdi></a>
+    <a href="/silkpay-gitex/ar/artifacts/sp-07/">المهمة التالية · <bdi>SP-07</bdi></a>
+  </div>
+</article>
+
+      <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>شغّله بنفسك.</h2></div>
+        <button class="btn primary" data-source><svg><use href="#code"/></svg>استعرض الكود</button></div>
+      <div class="language-links"><a href="/silkpay-gitex/en/artifacts/sp-06/" lang="en" hreflang="en">English</a><a href="/silkpay-gitex/ar/artifacts/sp-06/" lang="ar" hreflang="ar">العربية</a><a href="/silkpay-gitex/fr/artifacts/sp-06/" lang="fr" hreflang="fr">Français</a></div>
+      <footer><a class="brand" href="https://codegryphon.ai/"><img src="/silkpay-gitex/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>GITEX GLOBAL 2026 · يستخدم سيلك باي بيانات وهمية فقط.</span><a href="https://github.com/Litenlo/silkpay-gitex">GitHub ↗</a><a href="#overview">العودة إلى الأعلى ↑</a></footer>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="panel-title"><div class="panel-top"><span id="panel-title"></span><button aria-label="إغلاق" class="icon" data-close><svg><use href="#x"/></svg></button></div><div id="panel"></div></dialog>
+  <noscript>فعّل JavaScript لتشغيل عرض المراحل والعرض التفاعلي.</noscript>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"body": "<h1>SP-33 archived candidate 6eb9c5d0838c0ece8edc6934e3fcbc5cb7b6e77a</h1>\n<p>Go test -count=1 ./... (exit 0)\nok  \tsilkpay-personal\t11.139s</p>\n<p>Go vet ./... (exit 0)</p>\n<p>Go mod verify (exit 0)\nall modules verified</p>\n<p>Go build -buildvcs=false -o ../silkpay.exe . (exit 0)\nAll archived root JavaScript files passed node --check.</p>\n"}

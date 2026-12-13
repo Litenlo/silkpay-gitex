@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "sha": "65d3c9e72672338464cf03dcbcdcd8a1f83af1e8",
+  "fixture": "Exact archived Go build; independent disposable loopback SQLite fixtures with synthetic accounts only.",
+  "goChecks": {
+    "status": "passed",
+    "evidence": "qa-rework-go.md",
+    "detail": "Uncached go test, go vet, module verification, exact archive build, and transfer JavaScript syntax check."
+  },
+  "frameChecks": {
+    "status": "passed",
+    "evidence": "qa-rework-frames.json",
+    "detail": "Live health matched the SHA. Default and near-match configurations served frame-ancestors 'none'; only the exact  configuration allowed that origin. No conflicting X-Frame-Options header."
+  },
+  "browserChecks": [
+    {
+      "check": "Center-format walkthrough on the live synthetic application",
+      "status": "passed",
+      "evidence": [
+        "walkthrough.json",
+        "qa-desktop-rework-chromium.json",
+        "qa-rework-chromium.json"
+      ],
+      "detail": "Center's local schema accepted all 35 steps. Fresh headed Chrome at 320 CSS px and independent Chromium at 390 CSS px completed sign-in, the own-account and Omar transfers, equipment acceptance, Activity search and the visible Financing agreement result. Headed replay observed sign-in POST 200. The select uses the corrected lowercase test ID; the QA replay implements select fill by setting the option and dispatching input/change. This is not a run of the Center player."
+    },
+    {
+      "check": "Saved receipts and keyboard focus restoration",
+      "status": "passed",
+      "evidence": [
+        "qa-rework-chromium.json",
+        "qa-rework-return-debit.png",
+        "qa-rework-return-internal.png"
+      ],
+      "detail": "Both receipts reopened from reference-filtered Activity at 390 CSS px, retained their posted references after reload, and restored the original row focus and search on keyboard return. Clearing the filter restored all three posted events."
+    },
+    {
+      "check": "Mobile print route and native Chrome print cancellation",
+      "status": "passed",
+      "evidence": [
+        "qa-desktop-rework-print-320.png",
+        "qa-native-preview.png",
+        "qa-print-cancel-events.json"
+      ],
+      "detail": "The embedded Desktop browser showed the printable agreement and a visible keyboard outline on Print agreement at 390 CSS px. Independent headed Chrome opened the actual chrome://print/ preview from the application button. Activating its Cancel control fired afterprint and returned focus to Print agreement. No physical print job was sent."
+    },
+    {
+      "check": "A4 agreement and multi-page schedule",
+      "status": "passed",
+      "evidence": [
+        "qa-rework-a4.png",
+        "qa-rework-chromium.json",
+        "qa-long-print-chromium.json"
+      ],
+      "detail": "Visually compared the one-page Chromium A4 raster with the pinned SP-16 Pix specimen: the agreement identity, cost breakdown, AED 4,400.00 total, all four AED 1,100.00 installments and demo notice are present without app chrome. The specimen's row numbers and page-footer line are not reproduced; dates and references come from the saved fixture. A separate 60-installment fixture produced three A4 pages; print CSS reported a repeatable table header. Page-by-page inspection of that longer PDF was not performed. In both fixtures, printing left balances and the accepted record unchanged."
+    }
+  ],
+  "pinnedPrintDesign": "ref-459d50bf",
+  "diagnostics": "An initial headed pointer replay did not send a sign-in request (qa-visible-replay-failure.json). Checked field lengths without recording values, then verified successful activation against a clean fixture by dispatching the actual target's click. Native print investigation separately observed the preview target, its Cancel action and afterprint; PDF generation alone was not counted as native-dialog verification.",
+  "notRun": [
+    "Center iframe playback, which Center starts after submission",
+    "Separate 200% zoom, Jan 31 calendar-boundary fixture, and transient read-outage browser scenarios"
+  ],
+  "previewUrl": "/"
+}

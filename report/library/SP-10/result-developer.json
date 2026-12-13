@@ -1,0 +1,22 @@
+{
+  "summary": "Implemented and verified ordered customer submission, simulated bank verification, supplier purchase, and possession at local commit a413a9939f8e8d7477c98a67c3cc462683c2f812. Customer and simulated bank actions are visibly distinct. Out-of-order and duplicate requests were rejected, and the completed browser workflow persisted without charges or agreement creation.",
+  "files": [
+    {
+      "label": "Build report and tested commit",
+      "name": "build.md"
+    },
+    {
+      "label": "Browser evidence: completed workflow and actor-labeled history",
+      "name": "possession-history.png"
+    },
+    {
+      "label": "Go integration and regression test output",
+      "name": "go-tests.md"
+    },
+    {
+      "label": "SQLite evidence: ordered events and unchanged balances",
+      "name": "sqlite-evidence.json"
+    }
+  ],
+  "links": []
+}

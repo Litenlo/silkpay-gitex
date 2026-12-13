@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "sha": "4d6f549c6f3e656b16e255e810d840c7e14cc334",
+  "summary": "Verified financing help from accepted agreements and payments, including localized validation, a persisted synthetic reply and history that reopens after reload.",
+  "environment": "Exact archived Windows Go executable, isolated synthetic SQLite databases and clean Chromium. The regression used 1440×900 and 390×844 CSS pixels at DPR 1; the headed Desktop walkthrough used 390×844 CSS pixels at measured DPR 1.0000000447034836. Port 4210 was occupied, so independently available loopback ports were used without stopping other services.",
+  "goChecks": {
+    "ok": true,
+    "checks": [
+      "Uncached Go tests",
+      "Go vet",
+      "Module verification",
+      "Build"
+    ],
+    "evidence": "qa-go.md"
+  },
+  "browserChecks": [
+    {
+      "name": "Accepted agreement and financing payments entry points",
+      "ok": true,
+      "observed": "The English agreement link and the payments link opened servicing; returning restored focus to the invoking control. Empty history was verified at 1440×900.",
+      "evidence": [
+        "qa-runtime.json",
+        "qa-form-en-1440.png"
+      ]
+    },
+    {
+      "name": "Mobile keyboard validation and Arabic RTL",
+      "ok": true,
+      "observed": "Keyboard submit with no topic displayed the Arabic error, focused the topic control, and set aria-invalid and its error association without sending a POST. The Arabic history load failure showed a localized retry and recovered; reference tokens stayed LTR.",
+      "evidence": [
+        "qa-runtime.json",
+        "qa-validation-ar-390.png"
+      ]
+    },
+    {
+      "name": "Persisted history, localized reply, and idempotent retry",
+      "ok": true,
+      "observed": "The real service returned 201 then 200 for the same request key after a simulated lost response; exactly one request persisted with submitted and replied events. French copy, the selected reference, and its synthetic reply survived reload; the history link reopened the reference. An unavailable reference was announced. Agreement terms and balances were unchanged.",
+      "evidence": [
+        "qa-runtime.json",
+        "qa-history-fr-390.png"
+      ]
+    },
+    {
+      "name": "Center walkthrough in a visible Desktop Chromium session",
+      "ok": true,
+      "observed": "All 29 validated saved actions ran from fresh synthetic sign-in to a selected French history entry. The empty-topic action reached the UI handler and showed its inline validation before any data entry; it made no POST. A valid topic produced exactly one HTTP 201. Reopening and reloading preserved the reference and French reply. The final screenshot was visually inspected.",
+      "evidence": [
+        "walkthrough.json",
+        "qa-walkthrough-replay.json",
+        "qa-desktop-validation.png",
+        "qa-desktop-french-history.png"
+      ]
+    },
+    {
+      "name": "Live framing on the exact build",
+      "ok": true,
+      "observed": "Default and trailing-slash settings returned frame-ancestors 'none'; the exact setting returned only  and no conflicting X-Frame-Options.",
+      "evidence": [
+        "qa-frames.json"
+      ]
+    }
+  ],
+  "replayNotes": "One setup attempt stopped before any steps because Chromium reported a rounding difference in DPR. A subsequent attempt switched language before history navigation had settled. The harness now checks dimensions exactly with a small DPR tolerance and waits for the selected history heading and focus before switching language; the final run used a separate fresh database.",
+  "limitations": "Center's actual post-submission TV iframe was not exercised as part of the pre-submission checks."
+}

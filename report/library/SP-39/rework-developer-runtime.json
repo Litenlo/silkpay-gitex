@@ -1,0 +1,36 @@
+{
+  "sha": "aec79cad013ce83caadcfd47b742a02157cdb22f",
+  "origin": "",
+  "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "browser": "Chrome/158.0.8127.108",
+  "selectors": [
+    "equipment-plan-select-standard",
+    "equipment-plan-select-extended"
+  ],
+  "matchesPerSelector": 1,
+  "selectedById": "extended",
+  "frenchHeadingAfterReload": "Brouillon d’estimation de mourabaha",
+  "reference": "MD-0b4ecd22ff7d8fe2b5492d5045ea7caa",
+  "installmentsFils": [
+    73334,
+    73334,
+    73333,
+    73333,
+    73333,
+    73333
+  ],
+  "balanceUnchanged": true,
+  "draftPosts": 1,
+  "viewports": [
+    [
+      390,
+      844,
+      1
+    ],
+    [
+      1440,
+      1000,
+      1
+    ]
+  ]
+}

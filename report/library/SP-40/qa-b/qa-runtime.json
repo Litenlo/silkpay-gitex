@@ -1,0 +1,39 @@
+{
+  "testedCommit": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+  "framing": [
+    {
+      "name": "default",
+      "health": {
+        "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+        "status": "ok"
+      },
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "xfo": null
+    },
+    {
+      "name": "near-miss",
+      "health": {
+        "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+        "status": "ok"
+      },
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "xfo": null
+    },
+    {
+      "name": "exact",
+      "health": {
+        "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+        "status": "ok"
+      },
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+      "xfo": null
+    }
+  ],
+  "checks": [
+    "Agreement and agreement-from-payments return to the invoking help link",
+    "390 px Arabic RTL: history load/retry, inline validation and focus, pending state, and lost response retried against SQLite with the same key (201 then 200, one record)",
+    "French language and selected reference persist after reload; history link reopens the same request; unavailable reference is announced; agreement and accounts unchanged"
+  ],
+  "passed": true,
+  "request": "SR-P7NEHK7E7GGHYJ6BUXNNUK7H73"
+}

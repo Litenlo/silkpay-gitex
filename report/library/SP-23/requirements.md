@@ -1,0 +1,30 @@
+# SP-23 — Account nicknames
+
+**Analyst handoff.** Let a signed-in customer change the label shown for one of their own accounts on Home, Accounts, and account detail, then restore its original label. This is a display preference in the real local Go/SQLite app; it does not rename a bank product or change the account identifier, balance, ledger, permissions, transfer destination, or any saved receipt. References: [SP-01 fixtures and ownership](/work/SP-01/requirements.md), [SP-05 Home shell](/work/SP-05/build.md), and [SP-06 account detail and statement](/work/SP-06/build.md). The reviewed account API currently reads `accounts.display_name` as `name`; preserve its meaning and add a separate preference.
+
+## Customer behavior
+
+- Show `nickname` when set, otherwise the original `name`. Keep the stable synthetic account ID visibly labeled on the Home account row and account detail in either state, even when nicknames are identical. Use the ID for links and selection, never the nickname. Preserve Home balances, account navigation, and statement filters/history. Display nicknames only on the account-summary and detail surfaces in scope; do not rewrite historical documents or use nicknames as recipient identities.
+- Put an accessible **Edit nickname** action on the owned account detail. Open an inline editor with focus on a labeled input, the current nickname (blank if none), the original label as reference, a length hint, and Save/Cancel. Show **Reset to original label** when a nickname exists; it clears the preference only on explicit activation and uses the same pending/error behavior as Save. Cancel discards the unapplied draft without a write and returns focus to Edit nickname. Blank Save is invalid, not an implicit reset.
+- Save validates and submits only the normalized nickname. While the request is pending, prevent duplicate actions and announce progress. On success, show the canonical saved value or restored label, announce the outcome and return focus to Edit nickname. Home and Accounts reflect the saved value on return without a manual reload. On validation error, retain the draft, associate the inline message with the input and return focus to it. On transient failure, retain the draft and committed label, announce the error and allow retry of the same operation. On session expiry, clear protected UI and return to sign-in; ignore responses from an obsolete page/session.
+- At 390 CSS px, keep the editor, visible input focus, hint/error, account ID and actions reachable with the on-screen keyboard without horizontal scrolling or obscured focus. Allow Enter to submit, Tab/Shift+Tab to reach all controls, and keyboard activation of Cancel and Reset. At desktop width, use the same reading and focus order. Render long labels with wrapping and never replace the account ID with a truncated nickname.
+
+## Validation and persistence
+
+- Default limit: 1–32 Unicode code points after trimming leading/trailing Unicode whitespace (including non-breaking space). Preserve internal spaces, case and diacritics; don't impose an ASCII-only rule. Count code points, not UTF-8 bytes or UTF-16 code units; do not use a code-unit-only `maxlength` as the authoritative limit or silently truncate. For predictable one-line labels, reject controls, line/paragraph separators and explicit bidi formatting controls anywhere in the submitted value, including pasted tabs/newlines; ordinary RTL letters are allowed. Whitespace-only input is invalid. Keep nickname optional and allow duplicates across accounts; the stable ID disambiguates them.
+- Store the normalized value or no override in SQLite scoped to the account and its owner. A migration must preserve existing labels, account rows and history; existing accounts start without an override. Save and reset survive page reload, re-login and server restart without reseeding. Treat the label as plain text, use parameterized storage and avoid logging nickname input. Never accept an owner ID, original label or balance from the write payload.
+
+## Expected service contract
+
+| Operation | Expected behavior |
+| --- | --- |
+| `GET /api/accounts` and `GET /api/accounts/{id}` (existing, additive) | Keep `id`, `name` (original), `currency`, `balanceFils`, and list/detail fields unchanged. Add `nickname: string or null` consistently to the account object on both reads. Home uses the same authoritative account data. |
+| `PATCH /api/accounts/{id}/nickname` (proposed) | Same-origin authenticated JSON object with exactly one required key: `nickname`. A string saves the server-normalized value; explicit JSON `null` resets. Return `200` with `{id, name, nickname}`. Missing key, wrong type, malformed JSON, unknown fields or invalid nickname return `400` without changing the preference. Save/set and reset are idempotent on replay; last successfully committed write wins for separate edits. |
+
+Resolve ownership server-side using the session and account ID before modifying data. An authenticated request for a foreign account or unknown ID receives the same generic `404`; missing or expired session receives `401`. Keep protected responses `Cache-Control: no-store` and reuse the existing cross-origin write protection. A failed write must not report success; retry or re-read if the outcome is uncertain. The write must not mutate balances, statements, quotes or receipts.
+
+## Open decisions and non-goals
+
+Confirm the 32-code-point limit and wording with Product, and the inline layout and reset-control placement with Design in the shared Pix master. Defaults above allow the next stage to proceed. Confirm the final write route with the API owner; equivalent routes must retain explicit reset and the same ownership and error semantics. Out of scope: bulk renames, changing official labels/IDs, editing another customer's account, and applying nicknames to statement exports, transfer history or agreements.
+
+See [acceptance scenarios](acceptance-scenarios.md). No application checks were run in this analyst stage.

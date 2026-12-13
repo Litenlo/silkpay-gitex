@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "sha": "6eb9c5d0838c0ece8edc6934e3fcbc5cb7b6e77a",
+  "summary": "SP-27 passed clean-release QA: banking, Murabaha and the extended features, plus a 35-step Desktop Chrome TV walkthrough ending on upcoming instalments.",
+  "environment": {
+    "source": "git archive of product HEAD; includes accepted SP-26 revision 174bfd0505a14c28b5cd4b3f113b09e634b599c8",
+    "desktopBrowser": "Headed Chrome in a dedicated QA profile, with embedded Desktop settlement cross-check",
+    "fixtures": "Fresh isolated synthetic SQLite; separate reserved TV fixture",
+    "preview": "/"
+  },
+  "goChecks": [
+    {
+      "check": "Uncached Go tests",
+      "status": "passed",
+      "outcome": "Exit 0"
+    },
+    {
+      "check": "Go vet",
+      "status": "passed",
+      "outcome": "Exit 0"
+    },
+    {
+      "check": "Go module verification",
+      "status": "passed",
+      "outcome": "Exit 0"
+    },
+    {
+      "check": "Clean Go build",
+      "status": "passed",
+      "outcome": "Exit 0 with -buildvcs=false -trimpath"
+    }
+  ],
+  "browserChecks": [
+    {
+      "check": "Banking transfer and notification read state",
+      "status": "passed",
+      "outcome": "Signed in with AED 9,500.00; posted AED 250.00 internally; inbox changed from 1 unread to 0 after opening the receipt."
+    },
+    {
+      "check": "Statement CSV download",
+      "status": "passed",
+      "outcome": "\"2026-12-10T16:12:01+04:00\",\"TR-2dba7918daeeda99905ebeb6bdd1575a\",\"Sent transfer\",\"debit\",-250.00"
+    },
+    {
+      "check": "Account nickname",
+      "status": "passed",
+      "outcome": "Saved label displayed on Home; stable SP-A-CUR checked on statement."
+    },
+    {
+      "check": "Monthly insights",
+      "status": "passed",
+      "outcome": "Own-account transfer excluded from consolidated monthly net."
+    },
+    {
+      "check": "Saved recipients",
+      "status": "passed",
+      "outcome": "Created, renamed and archived a synthetic recipient."
+    },
+    {
+      "check": "Murabaha acceptance and agreement archive",
+      "status": "passed",
+      "outcome": "Accepted AED 4,400.00 firm offer; reopened the versioned agreement from the archive, viewed the print page and returned."
+    },
+    {
+      "check": "Upcoming and settled instalments",
+      "status": "passed",
+      "outcome": "One settled, three upcoming; AED 3,300.00 remaining at 390 CSS px."
+    },
+    {
+      "check": "Embedded Desktop settlement",
+      "status": "passed",
+      "outcome": "Displayed AED 3,300.00 remaining, 1 of 4 settled, the settlement reference and three upcoming instalments."
+    },
+    {
+      "check": "Saved TV walkthrough",
+      "status": "passed",
+      "outcome": "All 35 saved actions replayed; final view shows the AED 4,400.00 upcoming instalment schedule."
+    }
+  ],
+  "framePolicy": "Live CSP allowed exact  and denied both the unset and trailing-slash values.",
+  "interruptedAttempts": [
+    "Archive build initially attempted parent-repository VCS stamping; rebuilt the same archive with stamping disabled.",
+    "Corrected sub-pixel DPR assertion and replaced a case-sensitive assertion on an uppercase inbox badge with the visible unread count.",
+    "The downloaded CSV correctly quoted the debit field; the corrected assertion checked the direction and exact amount."
+  ],
+  "limitations": [
+    "Port 4210 was occupied; isolated loopback ports were used without stopping the existing listener.",
+    "Center initiates actual iframe playback after submission; QA checked live CSP and replayed the saved actions in headed Desktop Chrome."
+  ]
+}

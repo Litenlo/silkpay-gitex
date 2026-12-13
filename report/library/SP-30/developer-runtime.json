@@ -1,0 +1,15 @@
+{
+  "testedCommit": "43bdd292d0245a8874946f1df3587a7fa148d528",
+  "origin": "",
+  "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "dubaiTimestamp": "28 févr. 2027, 01:05",
+  "checks": [
+    "English default and Arabic RTL sign-in",
+    "sign-in and Arabic AED on real dashboard",
+    "French switch preserves transfer route, form values and option IDs",
+    "French survives reload and direct Accounts route",
+    "exact large AED and UAE day rollover",
+    "fallback and English format restoration",
+    "archive and payment amount/state updates, notification count, and sign-out"
+  ]
+}

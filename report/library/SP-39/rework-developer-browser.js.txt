@@ -1,0 +1,166 @@
+import { execFileSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-39';
+const { origin, sha } = JSON.parse(readFileSync(`${run}/runtime.json`, 'utf8'));
+const debug = Number(process.env.SP39_CHROMIUM_PORT);
+const { email, password } = JSON.parse(readFileSync('.local/sp32-qa-5dfb/desktop-fixture.json', 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp39-dev-[a-f0-9]{8}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.innerText`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+const lang = (code, dir) => wait(`JSON.stringify([document.documentElement.lang,document.documentElement.dir]) === '${JSON.stringify([code,dir])}'`, code);
+async function select(code) {
+  await shown('language-select');
+  await evaluate(`(() => { const select = ${el('language-select')}; select.focus(); select.value = '${code}'; select.dispatchEvent(new Event('change', {bubbles:true})); })()`);
+  await lang(({en:'en-AE', ar:'ar-AE', fr:'fr'})[code], code === 'ar' ? 'rtl' : 'ltr');
+  assert.equal(await evaluate(`document.activeElement === ${el('language-select')}`), true);
+}
+async function fill(id, value) {
+  await shown(id);
+  await evaluate(`(() => {const input=${el(id)}; input.focus(); input.value='';})()`);
+  if (value) await send('Input.insertText', {text:value});
+}
+async function go(hash) { await evaluate(`location.hash=${JSON.stringify(hash)}; void 0`); }
+const api = path => evaluate(`fetch(${JSON.stringify(path)}).then(r=>r.json())`);
+
+const matches = (id) => evaluate(`document.querySelectorAll('[data-testid="${id}"]').length`);
+const checked = () => evaluate("document.querySelector('input[name=equipment-plan]:checked')?.value ?? null");
+const drafts = async () => (await api('/api/murabaha/drafts')).drafts;
+const posts = [];
+socket.addEventListener('message', ({data}) => {
+  const e = JSON.parse(data);
+  if (e.method !== 'Network.requestWillBeSent' || e.params.request.method !== 'POST') return;
+  posts.push(new URL(e.params.request.url).pathname);
+});
+const heading = 'Brouillon d\u2019estimation de mourabaha';
+const evidence = {sha, origin, csp, browser:(await send('Browser.getVersion')).product};
+try {
+  await send('Page.enable');
+  await send('Network.enable');
+  await send('Page.navigate',{url:origin});
+  await width(1440,1000);
+  await fill('sign-in-email',email);
+  await fill('sign-in-password',password);
+  await click('sign-in-submit');
+  await shown('home-balance');
+  posts.length=0;
+  const balances=await api('/api/accounts');
+  await click('nav-equipment');
+  await click('equipment-compare-plans');
+  await has('equipment-plan-matrix','AED 733.34');
+  const standard='equipment-plan-select-standard';
+  const extended='equipment-plan-select-extended';
+  for (const id of [standard,extended]) assert.equal(await matches(id),1,id);
+  assert.equal(await matches('equipment-plan-select'),0);
+  assert.equal(await checked(),null);
+  await click(extended);
+  assert.equal(await checked(),'extended');
+  await select('ar');
+  assert.equal(await checked(),'extended');
+  await width(390,844);
+  await select('fr');
+  await has('equipment-plan-save','6 \u00e9ch\u00e9ances');
+  assert.equal(await checked(),'extended');
+  assert.deepEqual(await drafts(),[]);
+  assert.deepEqual(posts,[]);
+  await click('equipment-plan-save');
+  await has('equipment-draft-detail',heading);
+  assert.equal(await evaluate(text('equipment-draft-detail')),heading);
+  assert(await evaluate(`document.activeElement === ${el('equipment-draft-detail')}`));
+  await has('equipment-draft-plan','6 \u00e9ch\u00e9ances');
+  const [saved]=await drafts();
+  assert.equal(saved.planId,'extended');
+  await click('equipment-back-drafts');
+  await shown('equipment-draft-row');
+  await evaluate(`${el('equipment-draft-row')}.focus(); void 0`);
+  for (const type of ['rawKeyDown','keyUp']) await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+  try { await has('equipment-draft-detail',heading); }
+  catch (error) {
+    console.error(await evaluate(`({hash: location.hash, heading: ${text('equipment-draft-detail')}, body: document.querySelector('main')?.innerText.slice(0,240)})`));
+    throw error;
+  }
+  await send('Page.reload');
+  await has('equipment-draft-detail',heading);
+  assert.equal(await evaluate(text('equipment-draft-detail')),heading);
+  await lang('fr','ltr');
+  await has('equipment-draft-reference',saved.reference);
+  await has('equipment-draft-plan','6 \u00e9ch\u00e9ances');
+  const detail=await api(`/api/murabaha/drafts/${saved.reference}`);
+  assert.equal(detail.planId,'extended');
+  assert.equal(detail.totalFils,440000);
+  assert.deepEqual(detail.installmentsFils,[73334,73334,73333,73333,73333,73333]);
+  assert.deepEqual(detail.events.map(e=>e.kind),['created']);
+  assert.deepEqual(await api('/api/accounts'),balances);
+  assert.deepEqual(posts,['/api/murabaha/drafts']);
+  assert.equal((await drafts()).length,1);
+  await screenshot('rework-developer-fr-draft-390');
+  await width(1440,1000);
+  await screenshot('rework-developer-fr-draft-1440');
+  await select('ar');
+  await has('equipment-draft-detail','\u0645\u0633\u0648\u062f\u0629 \u062a\u0642\u062f\u064a\u0631 \u0627\u0644\u0645\u0631\u0627\u0628\u062d\u0629');
+  await select('en');
+  assert.equal(await evaluate(text('equipment-draft-detail')),'Murabaha draft estimate');
+  Object.assign(evidence,{selectors:[standard,extended],matchesPerSelector:1,selectedById:'extended',frenchHeadingAfterReload:heading,reference:saved.reference,installmentsFils:detail.installmentsFils,balanceUnchanged:true,draftPosts:posts.length,viewports:[[390,844,1],[1440,1000,1]]});
+  writeFileSync(`${art}/rework-developer-runtime.json`,JSON.stringify(evidence,null,2)+'\n');
+  console.log(JSON.stringify(evidence,null,2));
+} finally { socket.close(); }

@@ -1,0 +1,204 @@
+{
+  "ok": false,
+  "sha": "5b8b2b51047497dda70a8edbd2cf7698014832e2",
+  "origin": "",
+  "checks": [
+    "Owner-only accepted version; unauthorized, foreign, missing, and invalid requests did not create records"
+  ],
+  "requests": [
+    {
+      "label": "Synthetic sign-in",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 200
+    },
+    {
+      "label": "Synthetic sign-in",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 200
+    },
+    {
+      "label": "Create synthetic draft",
+      "method": "POST",
+      "path": "/api/murabaha/drafts",
+      "status": 201
+    },
+    {
+      "label": "submitted",
+      "method": "POST",
+      "path": "/api/murabaha/drafts/MD-4ad4de911722bb802ecdbbf55238f14a/actions",
+      "status": 200
+    },
+    {
+      "label": "verified",
+      "method": "POST",
+      "path": "/api/murabaha/drafts/MD-4ad4de911722bb802ecdbbf55238f14a/actions",
+      "status": 200
+    },
+    {
+      "label": "supplier_purchased",
+      "method": "POST",
+      "path": "/api/murabaha/drafts/MD-4ad4de911722bb802ecdbbf55238f14a/actions",
+      "status": 200
+    },
+    {
+      "label": "possession_recorded",
+      "method": "POST",
+      "path": "/api/murabaha/drafts/MD-4ad4de911722bb802ecdbbf55238f14a/actions",
+      "status": 200
+    },
+    {
+      "label": "Accept synthetic offer",
+      "method": "POST",
+      "path": "/api/murabaha/drafts/MD-4ad4de911722bb802ecdbbf55238f14a/offer/accept",
+      "status": 201
+    },
+    {
+      "label": "Balances before",
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "label": "Activity before",
+      "method": "GET",
+      "path": "/api/activity",
+      "status": 200
+    },
+    {
+      "label": "Empty owner history",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 200
+    },
+    {
+      "label": "Unauthenticated",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 401
+    },
+    {
+      "label": "Other customer",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 404
+    },
+    {
+      "label": "Missing agreement",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/unknown/servicing-requests",
+      "status": 404
+    },
+    {
+      "label": "Unauthenticated",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 401
+    },
+    {
+      "label": "Other customer",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 404
+    },
+    {
+      "label": "Missing agreement",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/unknown/servicing-requests",
+      "status": 404
+    },
+    {
+      "label": "Wrong accepted version",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 409
+    },
+    {
+      "label": "Invalid zero version",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 400
+    },
+    {
+      "label": "Invalid topic",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 400
+    },
+    {
+      "label": "No history after rejected requests",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 200
+    },
+    {
+      "label": "Concurrent duplicate",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 201
+    },
+    {
+      "label": "Concurrent duplicate",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 200
+    },
+    {
+      "label": "Exactly one record after duplicate",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 200
+    },
+    {
+      "label": "Changed topic under same submission key",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 409
+    },
+    {
+      "label": "Submit statement",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 201
+    },
+    {
+      "label": "Submit agreement",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 201
+    },
+    {
+      "label": "Three saved requests before restart",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 200
+    },
+    {
+      "label": "Other customer after history exists",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3/servicing-requests",
+      "status": 404
+    },
+    {
+      "label": "Balances after",
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "label": "Activity after",
+      "method": "GET",
+      "path": "/api/activity",
+      "status": 200
+    },
+    {
+      "label": "Agreement after",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-b405ca0979ea060c0f970c0ae2096ab3",
+      "status": 200
+    }
+  ],
+  "agreement": "MA-b405ca0979ea060c0f970c0ae2096ab3",
+  "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    acceptedAt: '2026-12-10T16:23:24+04:00',\n    draftReference: 'MD-4ad4de911722bb802ecdbbf55238f14a',\n+   earlySettlementEstimate: {\n+     currency: 'AED',\n+     offerVersion: 1,\n+     outstandingFils: 440000,\n+     previouslySettledFils: 0\n+   },\n    offer: {\n      assetId: 'SP-E-LAPTOP',\n      assetName: 'Work Laptop Kit',\n      costFils: 400000,\n      currency: 'AED',\n...\n    reference: 'MA-b405ca0979ea060c0f970c0ae2096ab3',\n+   settlementSummary: {\n+     currency: 'AED',\n+     installments: [\n+       {\n+         sequence: 1,\n+         settlement: null,\n+         state: 'upcoming'\n+       },\n+       {\n+         sequence: 2,\n+         settlement: null,\n+         state: 'upcoming'\n+       },\n+       {\n+         sequence: 3,\n+         settlement: null,\n+         state: 'upcoming'\n+       },\n+       {\n+         sequence: 4,\n+         settlement: null,\n+         state: 'upcoming'\n+       }\n+     ],\n+     remainingFils: 440000,\n+     scheduledFils: 440000,\n+     settledFils: 0\n+   },\n    status: 'active'\n  }\n"
+}

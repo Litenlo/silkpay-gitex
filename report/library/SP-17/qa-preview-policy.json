@@ -1,0 +1,32 @@
+[
+  {
+    "health": {
+      "sha": "2082f86adf496c7bc19312a25262bf8382d6f9eb",
+      "status": "ok"
+    },
+    "url": "",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "mode": "default",
+    "pid": 7804
+  },
+  {
+    "health": {
+      "sha": "2082f86adf496c7bc19312a25262bf8382d6f9eb",
+      "status": "ok"
+    },
+    "url": "",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "mode": "preview",
+    "pid": 17176
+  },
+  {
+    "health": {
+      "sha": "2082f86adf496c7bc19312a25262bf8382d6f9eb",
+      "status": "ok"
+    },
+    "url": "",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "mode": "nonexact",
+    "pid": 9376
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "summary": "Implemented filtered account statement CSV in local commit 2082f86adf496c7bc19312a25262bf8382d6f9eb. Verified UAE date bounds, debit and credit, text search, complete matching rows, signed AED, CSV quoting, formula-safe text, and header-only empty output using Go tests and actual Desktop browser downloads. Both frame-policy configurations returned the tested SHA and expected header.",
+  "files": [
+    {
+      "label": "Build report and tested commit",
+      "name": "build.md"
+    },
+    {
+      "label": "Parsed Desktop CSV downloads",
+      "name": "browser-checks.json"
+    },
+    {
+      "label": "Desktop statement and download action at 390 px",
+      "name": "statement-outgoing-390.png"
+    },
+    {
+      "label": "Live health SHA and frame policy evidence",
+      "name": "preview-policy.json"
+    }
+  ],
+  "links": [
+    {
+      "label": "Running synthetic SilkPay build",
+      "url": "/"
+    }
+  ]
+}

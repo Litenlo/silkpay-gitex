@@ -1,0 +1,47 @@
+{
+  "summary": "SP-14 passed independent QA on 2898b51a4e9a880ca51981a2b69db5b0e1511eeb. Uncached Go checks and exact-origin framing passed. Verified valid and invalid sign-in, AED transfer and rejection, UAE date filtering, the equipment application through the accepted agreement, and unchanged records after a real SQLite restart. The 27-step tester-authored showcase completed in fresh headed Chrome; Center iframe playback was not run before submission.",
+  "files": [
+    {
+      "label": "QA report and tested commit",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Tester-authored 27-step showcase",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Exact-build Go checks",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Live default, near-match and exact frame headers",
+      "name": "qa-frames.json"
+    },
+    {
+      "label": "Headed Chrome replay and SQLite restart evidence",
+      "name": "qa-chromium.json"
+    },
+    {
+      "label": "Desktop: rejected synthetic sign-in",
+      "name": "qa-invalid-sign-in.png"
+    },
+    {
+      "label": "Chrome: UAE-day filtered debit statement",
+      "name": "qa-statement.png"
+    },
+    {
+      "label": "Chrome: AED 4,400.00 firm offer",
+      "name": "qa-firm-offer.png"
+    },
+    {
+      "label": "Chrome: accepted Murabaha agreement",
+      "name": "qa-agreement.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh synthetic exact-build preview",
+      "url": "/"
+    }
+  ]
+}

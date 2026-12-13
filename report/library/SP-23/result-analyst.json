@@ -1,0 +1,19 @@
+{
+  "summary": "Defined SP-23 requirements for owner-only account nicknames, explicit reset, SQLite persistence, stable account IDs, and updates on Home and account detail. Attached the proposed API contract and QA scenarios for Unicode length and whitespace, reload, privacy, mobile keyboard focus, and exact Center framing. No application QA ran during analysis.",
+  "files": [
+    {
+      "label": "SP-23 nickname requirements and service contract",
+      "name": "requirements.md"
+    },
+    {
+      "label": "QA acceptance scenarios and Desktop walkthrough plan",
+      "name": "acceptance-scenarios.md"
+    }
+  ],
+  "links": [
+    {
+      "label": "SP-23 analyst requirements",
+      "url": "/work/SP-23/requirements.md"
+    }
+  ]
+}

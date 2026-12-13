@@ -1,0 +1,97 @@
+{
+  "ok": false,
+  "sha": "16a60bc3eea9bc246e9ef35747e82772259154e4",
+  "status": "failed",
+  "summary": "The Arabic Home screen exposes the English word accounts when its Accounts read fails. Retry restores the real balance but does not resolve the localization defect.",
+  "environment": "Exact archived Go build; isolated synthetic SQLite fixtures; Gryphon Desktop and clean Chromium. The failed check used Chromium 158 at 390×844 CSS pixels, DPR 1.",
+  "goChecks": {
+    "ok": true,
+    "evidence": "qa-go.md",
+    "checks": [
+      "Uncached Go tests",
+      "Go vet",
+      "Module verification",
+      "Build"
+    ]
+  },
+  "browserChecks": [
+    {
+      "name": "Arabic Accounts retry copy (A02/A07)",
+      "ok": false,
+      "status": "failed",
+      "expected": "A fully Arabic error message with a retry action",
+      "observed": "تعذّر التحميل: accounts. — إعادة المحاولة",
+      "reproduction": "Sign in to the isolated exact build, select Arabic, open Accounts and then return to Home while failing only the GET /api/accounts request at the Chromium request layer. The backend stays live. Remove the simulated request failure and activate Retry.",
+      "recovery": "Retry restored AED 9,500.00 and removed the error.",
+      "evidence": [
+        "qa-arabic-outage-390.png",
+        "qa-arabic-outage.json",
+        "qa-outage-browser.js"
+      ]
+    },
+    {
+      "name": "Mobile validation, keyboard focus and posted transfer (A03/A04 subset)",
+      "ok": true,
+      "status": "passed",
+      "observed": "Arabic precision error was field-associated and focused the amount input; Latin, Arabic-Indic and Eastern Arabic-Indic inputs reviewed as AED 125.50. One synthetic posting moved 12,550 fils; locale and receipt survived reload; the canonical reference was isolated.",
+      "evidence": [
+        "qa-runtime.json",
+        "qa-arabic-error-390.png",
+        "qa-arabic-receipt-390.png"
+      ]
+    },
+    {
+      "name": "Accounts, notifications and financing (A02/A05/A06 subsets)",
+      "ok": true,
+      "status": "passed",
+      "observed": "Verified Arabic account labels and monthly insights heading, own-transfer notification and matching receipt, persistent read marker after Desktop sign-in, Arabic Murabaha offer and accepted agreement, and four instalments. Agreement acceptance left balances unchanged.",
+      "evidence": [
+        "qa-runtime.json",
+        "qa-arabic-accounts-1440.png",
+        "qa-arabic-notifications-390.png",
+        "qa-arabic-offer-1440.png",
+        "qa-arabic-payments-390.png"
+      ]
+    },
+    {
+      "name": "Receipt and agreement print output (A08 subset)",
+      "ok": true,
+      "status": "passed",
+      "observed": "Generated actual Arabic and English receipt and agreement PDFs. All four were one A4 page. Print directions matched the selected locale and navigation was hidden. The Arabic output rasters show shaped text and canonical references.",
+      "evidence": [
+        "qa-runtime.json",
+        "qa-print-pages.json",
+        "qa-print-receipt-ar.png",
+        "qa-print-agreement-ar.png"
+      ]
+    },
+    {
+      "name": "Live framing response headers (A10)",
+      "ok": true,
+      "status": "passed",
+      "observed": "Default and nonmatching configuration deny framing. The exact value permits only  without a conflicting X-Frame-Options header.",
+      "evidence": [
+        "qa-frames.json"
+      ]
+    },
+    {
+      "name": "English-to-Arabic walkthrough",
+      "ok": true,
+      "status": "passed",
+      "observed": "Gryphon Desktop reached the Arabic receipt for AED 125.50 following English sign-in, language switch, amount rejection and correction. Independent Chromium replay completed all 23 saved actions on its own fixture.",
+      "evidence": [
+        "walkthrough.json",
+        "qa-desktop-receipt.png",
+        "qa-walkthrough-replay.json",
+        "qa-walkthrough-receipt.png"
+      ]
+    },
+    {
+      "name": "Remaining acceptance-matrix coverage",
+      "ok": false,
+      "status": "not_run",
+      "observed": "Not fully executed: preference storage edge cases, detailed statement and monthly-insights parity, recipient directory mutations and saved-recipient posting, every inbox direction and empty state, stale offers and instalment posting, full error matrix, long-schedule pagination and print cancellation, and full keyboard and assistive-technology checks at both breakpoints. The Center TV iframe was not exercised."
+    }
+  ],
+  "developerNote": "The Home retry uses unavailable('accounts'), which passes the lowercase area key to translate(). The archived catalogue has no Arabic entry for that key. Check the other missing dynamic retry areas activity and the transfer receipt as related candidates; those were not reproduced here."
+}

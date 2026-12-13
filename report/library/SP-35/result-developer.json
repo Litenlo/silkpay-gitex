@@ -1,0 +1,27 @@
+{
+  "summary": "Implemented the read-only early-settlement estimate; verified exact accepted-version totals, customer isolation and no financial writes. Local commit 22fb2066090842c161f6f937ee78b9a028fc81f0. Go tests, live API and browser smoke checks passed.",
+  "files": [
+    {
+      "name": "build.md",
+      "label": "Build report and verified SHA"
+    },
+    {
+      "name": "checks.md",
+      "label": "Go and JavaScript checks"
+    },
+    {
+      "name": "runtime.json",
+      "label": "Live Go API and settlement evidence"
+    },
+    {
+      "name": "estimate-browser.png",
+      "label": "Browser: read-only estimate"
+    }
+  ],
+  "links": [
+    {
+      "url": "/#agreements/MA-2ffb5fb869b916fbe8ca22742798e4b6",
+      "label": "Local synthetic agreement"
+    }
+  ]
+}

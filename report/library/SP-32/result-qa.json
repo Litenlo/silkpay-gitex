@@ -1,0 +1,48 @@
+{
+  "summary": "QA failed on d595a73a0b956e2eeb1d3935fdbcaad21e78a9f1: With exactly one unread notification, the French inbox and navigation accessible name say ‘1 non lues’. Expected singular wording, such as ‘1 notification non lue’. The original account-name defect is fixed.",
+  "links": [
+    {
+      "url": "/",
+      "label": "Exact-build synthetic QA preview"
+    }
+  ],
+  "files": [
+    {
+      "name": "qa-report.json",
+      "label": "Failed QA report and exact tested SHA"
+    },
+    {
+      "name": "walkthrough.json",
+      "label": "26-step Center walkthrough"
+    },
+    {
+      "name": "qa-desktop-inbox-defect.png",
+      "label": "Desktop French unread-count defect"
+    },
+    {
+      "name": "qa-desktop-receipt.png",
+      "label": "Desktop final receipt"
+    },
+    {
+      "name": "qa-chromium-inbox-390.png",
+      "label": "Chromium French inbox at 390 CSS px"
+    },
+    {
+      "name": "qa-chromium-inbox-1440.png",
+      "label": "Chromium French inbox at 1440 CSS px"
+    },
+    {
+      "name": "qa-walkthrough-replay.json",
+      "label": "Replay results"
+    },
+    {
+      "name": "qa-go.md",
+      "label": "Go verification"
+    },
+    {
+      "name": "qa-frames.json",
+      "label": "Live frame headers"
+    }
+  ],
+  "returnToDevelopment": true
+}

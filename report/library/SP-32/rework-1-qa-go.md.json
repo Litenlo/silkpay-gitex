@@ -1,0 +1,1 @@
+{"body": "<h1>SP-32 clean Go verification</h1>\n<p>Commit: 5dfb0f4793e4258d4f32c423520253cd052a4b8b\nSource: exact Git archive.</p>\n<p>Go test -count=1 ./...\nExit: 0\nok  \tsilkpay-personal\t11.046s</p>\n<p>Go vet ./...\nExit: 0</p>\n<p>Go mod verify\nExit: 0\nall modules verified</p>\n<p>Go build -buildvcs=false -trimpath -o [local file] .\nExit: 0</p>\n"}

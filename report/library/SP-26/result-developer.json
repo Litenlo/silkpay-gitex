@@ -1,0 +1,39 @@
+{
+  "summary": "Verified SP-26 on 174bfd0505a14c28b5cd4b3f113b09e634b599c8. The current source already preserves the payments origin; the updated Chromium regression clicks the full print round trip at 1440 and 390 CSS px and confirms the matching agreement, remaining AED, and payment-link focus are restored. Go and JavaScript checks passed on the local build. QA owns the Center walkthrough.",
+  "links": [
+    {
+      "url": "/",
+      "label": "Fresh synthetic SilkPay Personal preview"
+    },
+    {
+      "url": "/work/SP-26/design-handoff.md",
+      "label": "Design handoff and pinned editable Pix revisions"
+    }
+  ],
+  "files": [
+    {
+      "name": "build.md",
+      "label": "Development build report and tested SHA"
+    },
+    {
+      "name": "developer-runtime.json",
+      "label": "Chromium link, focus, and settlement assertions"
+    },
+    {
+      "name": "developer-preview.json",
+      "label": "Live framing and preview evidence"
+    },
+    {
+      "name": "developer-upcoming-1440.png",
+      "label": "Desktop upcoming instalments at 1440 px"
+    },
+    {
+      "name": "developer-settled-390.png",
+      "label": "Mobile settled instalment at 390 px"
+    },
+    {
+      "name": "developer-browser.js",
+      "label": "Repeatable Chromium regression"
+    }
+  ]
+}

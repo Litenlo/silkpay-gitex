@@ -1,0 +1,47 @@
+{
+  "summary": "SP-33 QA passed on 6eb9c5d0838c0ece8edc6934e3fcbc5cb7b6e77a. Verified Go and frame policies, eight-step Desktop walkthrough ending on empty Activity, responsive and accessibility checks at 390 and 1440 CSS px, a real synthetic posted receipt, keyboard focus, and Arabic RTL.",
+  "links": [
+    {
+      "url": "/",
+      "label": "Running synthetic QA preview (after the test transfer)"
+    }
+  ],
+  "files": [
+    {
+      "name": "qa-report.json",
+      "label": "qa-report.json"
+    },
+    {
+      "name": "walkthrough.json",
+      "label": "walkthrough.json"
+    },
+    {
+      "name": "qa-go.md",
+      "label": "qa-go.md"
+    },
+    {
+      "name": "qa-frames.json",
+      "label": "qa-frames.json"
+    },
+    {
+      "name": "qa-chromium.json",
+      "label": "qa-chromium.json"
+    },
+    {
+      "name": "desktop-activity-390.png",
+      "label": "desktop-activity-390.png"
+    },
+    {
+      "name": "transfer-review-1440.png",
+      "label": "transfer-review-1440.png"
+    },
+    {
+      "name": "activity-error-390.png",
+      "label": "activity-error-390.png"
+    },
+    {
+      "name": "receipt-rtl-390.png",
+      "label": "receipt-rtl-390.png"
+    }
+  ]
+}

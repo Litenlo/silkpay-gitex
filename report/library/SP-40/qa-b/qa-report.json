@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+  "browserChecks": [
+    {
+      "status": "passed",
+      "check": "Complete TV finale in English, Arabic and French",
+      "evidence": "qa-finale-rehearsal.json"
+    },
+    {
+      "status": "passed",
+      "check": "Localized comparison cards at 390 px and matrix at 1440 px",
+      "evidence": "qa-report.json#responsivePlanEvidence"
+    },
+    {
+      "status": "passed",
+      "check": "Servicing validation, focus, reload and durable saved history",
+      "evidence": "qa-runtime.json"
+    },
+    {
+      "status": "passed",
+      "check": "Early-settlement estimate uses accepted agreement data and leaves the ledger unchanged",
+      "evidence": "qa-estimate.json"
+    },
+    {
+      "status": "passed",
+      "check": "Original QA Desktop Chromium walkthrough",
+      "evidence": "qa-walkthrough-replay.json"
+    }
+  ],
+  "goChecks": [
+    "go test -count=1 ./...",
+    "go vet ./...",
+    "go mod verify"
+  ],
+  "goEvidence": "qa-go-rehearsal.md",
+  "rehearsal": "Native Gryphon QA evidence and additional exhibition operator verification on the same accepted release SHA",
+  "independentJourneys": [
+    {
+      "locale": "en-AE",
+      "direction": "ltr",
+      "passed": true,
+      "checks": [
+        "Browser sign-in, accounts, localized transfer and receipt reload, plan comparison, accepted financing, print view at 390/1440, servicing validation and saved history reload"
+      ]
+    },
+    {
+      "locale": "ar-AE",
+      "direction": "rtl",
+      "passed": true,
+      "checks": [
+        "Browser sign-in, accounts, localized transfer and receipt reload, plan comparison, accepted financing, print view at 390/1440, servicing validation and saved history reload"
+      ]
+    },
+    {
+      "locale": "fr",
+      "direction": "ltr",
+      "passed": true,
+      "checks": [
+        "Browser sign-in, accounts, localized transfer and receipt reload, plan comparison, accepted financing, print view at 390/1440, servicing validation and saved history reload"
+      ]
+    }
+  ],
+  "responsivePlanEvidence": {
+    "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+    "checks": [
+      {
+        "locale": "en",
+        "mobileCards": 2,
+        "desktopMatrix": true,
+        "direction": "ltr"
+      },
+      {
+        "locale": "ar",
+        "mobileCards": 2,
+        "desktopMatrix": true,
+        "direction": "rtl"
+      },
+      {
+        "locale": "fr",
+        "mobileCards": 2,
+        "desktopMatrix": true,
+        "direction": "ltr"
+      }
+    ]
+  },
+  "screenshots": [
+    "ar-print-390.png",
+    "qa-desktop-french-history.png"
+  ],
+  "limitations": [
+    "Browser print view checked; physical printer output was not tested.",
+    "Center opens its actual iframe after submission; QA verified the live exact-origin and default CSP headers."
+  ]
+}

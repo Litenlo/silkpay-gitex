@@ -1,0 +1,44 @@
+{
+  "testedCommit": "5fdf2d01164758dcad1642899bccce941190022b",
+  "origin": "",
+  "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "defaultCsp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+  "reference": "MA-7c3b86e23cb8e706b2137194ddf2189d",
+  "states": [
+    {
+      "paid": 0,
+      "outstanding": 440000,
+      "status": "No payments recorded",
+      "count": 0,
+      "date": "2026-12-11T12:04:45+04:00",
+      "displayed": "11 Dec 2026, 12:04 PM"
+    },
+    {
+      "paid": 110000,
+      "outstanding": 330000,
+      "status": "Partially settled",
+      "count": 1,
+      "date": "2026-12-11T12:04:45+04:00",
+      "displayed": "11 Dec 2026, 12:04 PM"
+    },
+    {
+      "paid": 440000,
+      "outstanding": 0,
+      "status": "All instalments settled",
+      "count": 4,
+      "date": "2026-12-11T12:04:46+04:00",
+      "displayed": "11 Dec 2026, 12:04 PM"
+    }
+  ],
+  "checks": [
+    "no estimate without an accepted agreement",
+    "keyboard entry and focus restoration on schedule return",
+    "matching server amounts, agreement version and Dubai calculation timestamp",
+    "direct route reload",
+    "English, Arabic RTL and French live catalogue",
+    "no horizontal overflow at 1440 and 390 CSS pixels",
+    "read-only view and unchanged offer and settlement records on repeated reads",
+    "missing reference hides amounts",
+    "live exact and default frame-ancestors headers"
+  ]
+}

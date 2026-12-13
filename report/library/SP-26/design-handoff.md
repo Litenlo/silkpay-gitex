@@ -1,0 +1,26 @@
+# SP-26 · Financing payments — design handoff
+
+Add a **Financing payments** entry in authenticated Financing. This is a read-only view of one accepted agreement at a time, not a payment action. Use the existing agreement archive list to select an accepted reference when more than one is available; preserve selection when returning. No illustration is needed for this data view. Do not alter the agreement print layout or add a customer settlement control.
+
+## Editable Pix revisions
+
+Both frames are grouped on **Agreement and Activity** in the existing SilkPay Personal master. Open these application-relative links in Gryphon.
+
+- Upcoming instalments · 1440 (ref-f79996f2)
+- One instalment settled · 390 (ref-8a7637cb)
+- Matching saved agreement specimen · SP-24 (ref-cd009614)
+
+The Open saved agreement controls target the existing specimen. In the app, open the exact selected reference and return to the payments view with the same selection, scroll, and focus; the old specimen’s own archive return is unchanged. The specimen reference and calendar dates are illustrative, based on the January 2027 controlled test schedule. They are not the literal reference or timestamp from the SP-25 live evidence.
+
+## Data and state contract
+
+- List owned accepted agreements using `GET /api/murabaha/agreements`. Use `GET /api/murabaha/agreements/{reference}` for the immutable `offer.installments` and current `settlementSummary` in the same response. Match rows by sequence, never by index, amount or date. Render scheduled due date and amount, state, and, only when settled, the distinct settlement reference and recorded timestamp. Use Asia/Dubai for timestamps and preserve schedule calendar dates without UTC reinterpretation. Render integer fils as AED to two decimals. Use the server’s `remainingFils`; do not treat it as a deposit balance or payable action. Count settled rows from returned states.
+- **Upcoming:** choose the earliest future date among `upcoming` rows (sequence breaks ties). **Unsettled:** use the service state as-is, including rows due today; surface a separate count or visible notice for due and unsettled instalments so a later “Next due” is not misleading. Do not label every `unsettled` row overdue. If none are upcoming and some remain unsettled, show “No upcoming instalments” alongside the unsettled notice. **Fully settled:** show AED 0.00, “All instalments settled,” the full history and no next-due date. Keep status text visible independently of color.
+- **No agreements:** show “No accepted agreements yet” only for a successful empty list. **Loading:** announce the current read and hide figures for other agreements. **Unavailable:** keep Retry scoped to the same reference and never substitute zeros for a missing, inconsistent or failed summary. **Missing or foreign:** same generic unavailable state. **Session expiry:** clear protected UI and return to sign-in. Ignore older responses after selection/session changes; re-fetch on entry, return, and explicit refresh so operator-recorded updates surface without a browser write route. Announce changed totals/status without stealing focus.
+- At 390 × 844 use 24 px insets; stack summary metrics and use readable wrapped rows with at least 44 px targets. At 1440 × 900 use the existing 96 px shell inset, two summary columns and actual aligned list/table columns for sequence, date, amount and status (not padded text). Put timestamp and reference under the settled state when needed. Let long strings and lists reflow without horizontal page scrolling. Keep chronological schedule order and preserve the agreement link near the summary. Scope both progress and dates to the selected agreement; no changes to printable accepted terms.
+
+## Verification and QA handoff
+
+Both final Pix renders were visually reviewed with no reported clipping, overflow, collision, alignment or font limitations. The mobile layout read confirmed the schedule group and exact agreement prototype target. Rendered numbers match SP-25’s recorded before/after fixture: four AED 1,100.00 instalments; AED 4,400.00 initially; one settlement leaves AED 3,300.00. The next date in the controlled-date specimen advances from 28 Feb to 31 Mar. See the [SP-25 runtime evidence](/work/SP-25/settlement-runtime.json) and [tested build handoff](/work/SP-25/build.md). This uses prior backend evidence; no new SP-26 application, browser or settlement operation ran in the design stage.
+
+QA owns the Desktop walkthrough: use the controlled local fixture and capture the tested SHA from `/health`; open the same agreement at 390 and 1440 CSS px before and after recording the first synthetic settlement through the approved SP-25 operator path on a disposable SQLite database. Refresh, compare the API and visible date/amount/state/reference, open the same agreement and verify the immutable agreement/print terms remain unchanged, then return and verify focus and selection. Include fully settled, no agreements, due-today, retry and foreign-reference cases as separate evidence. On the tested build verify default and near-miss `frame-ancestors 'none'` and only the exact `SILKPAY_FRAME_ANCESTOR=` opt-in. Distinguish a direct Desktop rehearsal from an observed Center iframe run.

@@ -1,0 +1,39 @@
+{
+  "summary": "Completed the SP-39 designer stage: three pinned editable comparison frames in the existing SilkPay Pix master, with reviewed English desktop, French mobile and recovered Arabic RTL mobile designs for the same demo equipment item. The handoff covers AED terms, keyboard behavior and explicit draft save. No live application, database or walkthrough checks were run.",
+  "files": [
+    {
+      "label": "Design handoff, responsive states and localized copy",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Reviewed English desktop matrix",
+      "name": "compare-en-1440.png"
+    },
+    {
+      "label": "Reviewed French mobile comparison",
+      "name": "compare-fr-390.png"
+    },
+    {
+      "label": "Reviewed Arabic RTL mobile comparison in Chrome",
+      "name": "compare-ar-390-verified.png"
+    },
+    {
+      "label": "Arabic font and Chromium recovery record",
+      "name": "pix-recovery.md"
+    }
+  ],
+  "links": [
+    {
+      "label": "Pinned English desktop design",
+      "url": "ref-b91f5cba"
+    },
+    {
+      "label": "Pinned French mobile design",
+      "url": "ref-0955c2cc"
+    },
+    {
+      "label": "Pinned and visually reviewed Arabic RTL mobile design",
+      "url": "ref-00645a49"
+    }
+  ]
+}

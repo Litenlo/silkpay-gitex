@@ -1,0 +1,14 @@
+{
+  "summary": "Defined the possession gate, immutable firm-offer terms, exact-version acceptance and printing, owner isolation, replay and stale-version behavior, and seven acceptance scenarios. Included exact AED and calendar test vectors. Product checks were not run during analysis.",
+  "files": [
+    {
+      "label": "SP-11 requirements and acceptance scenarios",
+      "name": "requirements.md"
+    },
+    {
+      "label": "Offer calculation and schedule test vectors",
+      "name": "offer-test-vectors.json"
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,25 @@
+{
+  "testedCommit": "cfc1ecbf488e5a1f1a06904a4a9f4e8bc712350a",
+  "fixture": "Disposable SQLite database with two synthetic posted transfers; no payment was initiated",
+  "health": {
+    "sha": "cfc1ecbf488e5a1f1a06904a4a9f4e8bc712350a",
+    "status": "ok"
+  },
+  "authenticatedCustomer": "amina@example.test",
+  "request": "GET /api/accounts/SP-A-CUR?from=2026-12-09&to=2026-12-09&direction=debit",
+  "response": {
+    "id": "SP-A-CUR",
+    "name": "Everyday Current",
+    "currency": "AED",
+    "balanceFils": 712450,
+    "activity": [
+      {
+        "reference": "SP06-OUT",
+        "kind": "transfer",
+        "amountFils": 12550,
+        "occurredAt": "2026-12-09T09:30:00+04:00",
+        "direction": "debit"
+      }
+    ]
+  }
+}

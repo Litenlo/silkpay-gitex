@@ -1,0 +1,22 @@
+{
+  "summary": "Implemented quoted, exactly-once own-account AED transfers and saved receipts on local commit 2d9e32c798aebe5291ad15f841e7f02516cd952c. Verified atomic SQLite posting, concurrent replay, rollback, invalid inputs, and Amina's browser review and receipt flow. No push performed.",
+  "files": [
+    {
+      "label": "SP-07 build report and tested commit",
+      "name": "build.md"
+    },
+    {
+      "label": "Go integration and regression test output",
+      "name": "go-tests.md"
+    },
+    {
+      "label": "Browser evidence: posted transfer receipt",
+      "name": "sp07-transfer-receipt.png"
+    },
+    {
+      "label": "SQLite evidence: one posted transfer and both ledger legs",
+      "name": "sqlite-evidence.json"
+    }
+  ],
+  "links": []
+}

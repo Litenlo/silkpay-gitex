@@ -1,0 +1,194 @@
+{
+  "sha": "6c8eba3fd8282772ef5fc68dde912faad8bef41b",
+  "origin": "",
+  "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "browser": "Chrome/158.0.8127.108",
+  "checks": [
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "subject": "welcome",
+      "crop": "mobile",
+      "failedRequest": false,
+      "slotStable": true,
+      "controlStable": true,
+      "keyboardFocusRetained": true,
+      "src": "/assets/welcome-mobile-480.jpg",
+      "alt": "",
+      "natural": [
+        342,
+        179
+      ],
+      "slot": [
+        24,
+        560.0625,
+        342,
+        179.90625
+      ],
+      "control": [
+        40,
+        472.0625,
+        310,
+        48
+      ],
+      "focus": true,
+      "overflow": false
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "subject": "welcome",
+      "crop": "desktop",
+      "failedRequest": false,
+      "slotStable": true,
+      "controlStable": true,
+      "keyboardFocusRetained": true,
+      "src": "/assets/welcome-desktop-720.jpg",
+      "alt": "",
+      "natural": [
+        629,
+        419
+      ],
+      "slot": [
+        104,
+        392.078125,
+        621.265625,
+        414.171875
+      ],
+      "control": [
+        820.9375,
+        484.0625,
+        483.390625,
+        48
+      ],
+      "focus": true,
+      "overflow": false
+    },
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "subject": "welcome",
+      "crop": "mobile",
+      "failedRequest": true,
+      "slotStable": true,
+      "controlStable": true,
+      "keyboardFocusRetained": true,
+      "src": "/assets/welcome-mobile-480.jpg",
+      "alt": "",
+      "natural": [
+        0,
+        0
+      ],
+      "slot": [
+        24,
+        560.0625,
+        342,
+        179.90625
+      ],
+      "control": [
+        40,
+        472.0625,
+        310,
+        48
+      ],
+      "focus": true,
+      "overflow": false
+    },
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "subject": "catalogue",
+      "crop": "mobile",
+      "failedRequest": false,
+      "slotStable": true,
+      "controlStable": true,
+      "keyboardFocusRetained": true,
+      "src": "/assets/catalogue-mobile-480.jpg",
+      "alt": "Open graphite laptop with a power adapter and coiled USB-C cable.",
+      "natural": [
+        310,
+        173
+      ],
+      "slot": [
+        40,
+        582.859375,
+        295,
+        165.546875
+      ],
+      "control": [
+        40,
+        842.40625,
+        188.5,
+        48
+      ],
+      "focus": true,
+      "overflow": false
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "subject": "catalogue",
+      "crop": "desktop",
+      "failedRequest": false,
+      "slotStable": true,
+      "controlStable": true,
+      "keyboardFocusRetained": true,
+      "src": "/assets/catalogue-desktop-720.jpg",
+      "alt": "Open graphite laptop with a power adapter and coiled USB-C cable.",
+      "natural": [
+        660,
+        439
+      ],
+      "slot": [
+        135.671875,
+        482.265625,
+        660,
+        440
+      ],
+      "control": [
+        840.65625,
+        726.265625,
+        188.5,
+        48
+      ],
+      "focus": true,
+      "overflow": false
+    },
+    {
+      "viewport": 390,
+      "dpr": 2,
+      "subject": "catalogue",
+      "crop": "mobile",
+      "failedRequest": true,
+      "slotStable": true,
+      "controlStable": true,
+      "keyboardFocusRetained": true,
+      "src": "/assets/catalogue-mobile-768.jpg",
+      "alt": "Open graphite laptop with a power adapter and coiled USB-C cable.",
+      "natural": [
+        0,
+        0
+      ],
+      "slot": [
+        40,
+        582.859375,
+        295,
+        165.546875
+      ],
+      "control": [
+        40,
+        842.40625,
+        188.5,
+        48
+      ],
+      "focus": true,
+      "overflow": false
+    }
+  ],
+  "localizedAlt": [
+    "en",
+    "fr",
+    "ar"
+  ],
+  "draftAfterImageFailure": true
+}

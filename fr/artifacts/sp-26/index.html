@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-base="/silkpay-gitex" data-page="task" data-runtime="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>SP-26 · Afficher les échéances à venir et les versements effectués · SilkPay</title>
+  <meta name="description" content="Le client distingue la prochaine échéance des versements déjà réglés et consulte l’échéancier de chaque contrat.">
+  <link rel="canonical" href="https://litenlo.github.io/silkpay-gitex/fr/artifacts/sp-26/">
+  <link rel="alternate" hreflang="en" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-26/">
+  <link rel="alternate" hreflang="ar" href="https://litenlo.github.io/silkpay-gitex/ar/artifacts/sp-26/">
+  <link rel="alternate" hreflang="fr" href="https://litenlo.github.io/silkpay-gitex/fr/artifacts/sp-26/">
+  <link rel="alternate" hreflang="x-default" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-26/">
+  <meta property="og:url" content="https://litenlo.github.io/silkpay-gitex/fr/artifacts/sp-26/">
+  <meta property="og:title" content="SP-26 · Afficher les échéances à venir et les versements effectués · SilkPay">
+  <meta property="og:description" content="Le client distingue la prochaine échéance des versements déjà réglés et consulte l’échéancier de chaque contrat.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://litenlo.github.io/silkpay-gitex/report/library/images/bc89e66ceb69bf686064.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/silkpay-gitex/report/gryphon.svg">
+  <link rel="preload" as="font" type="font/ttf" href="/silkpay-gitex/report/fonts/plus-jakarta-600.ttf" crossorigin>
+  <link rel="stylesheet" href="/silkpay-gitex/report/site.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/library.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/records.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/pages.css">
+  <script type="module" src="/silkpay-gitex/report/site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.2 2.7-1.4l13 8c1.2.7 1.2 2 0 2.8l-13 8C6.4 22.2 5 21.6 5 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M21 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M8 11l4 4L22 4"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="glyph" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5-10 13zM2 8h20m-10 13L8 8l4-5 4 5-4 13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  </svg>
+  <header id="overview">
+    <div class="wrap top">
+      <a href="/silkpay-gitex/fr/" class="brand"><img src="/silkpay-gitex/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
+      <nav id="links" aria-label="Rapport">
+        <a href="/silkpay-gitex/fr/" >Aperçu</a>
+        <a href="/silkpay-gitex/fr/demo/" >Démo</a>
+        <a href="/silkpay-gitex/fr/build/" >Déroulement</a>
+        <a href="/silkpay-gitex/fr/artifacts/" class="current">Livrables</a>
+        <a href="/silkpay-gitex/fr/#results">Résultats</a>
+      </nav>
+      <select id="site-language" dir="ltr" aria-label="Langue du site"><option value="en" lang="en" >EN</option><option value="ar" lang="ar" >العربية</option><option value="fr" lang="fr" selected>FR</option></select>
+      <button class="btn subtle" aria-label="Code source" data-source><svg><use href="#code"/></svg>Code source</button>
+      <button class="icon hamburger" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+<article class="story">
+  <div class="crumbs"><a href="/silkpay-gitex/fr/">SilkPay</a> / <a href="/silkpay-gitex/fr/artifacts/">Livrables</a> / <bdi>SP-26</bdi></div>
+  <div class="story-head with-art">
+    <div><div class="kicker"><bdi>SP-26</bdi> · Terminée</div>
+      <h1>Afficher les échéances à venir et les versements effectués</h1>
+      <p>Le client distingue la prochaine échéance des versements déjà réglés et consulte l’échéancier de chaque contrat.</p>
+      <div class="actions">
+        <a class="btn primary" href="#evidence">Fichiers de la tâche ↓</a>
+        <a class="btn" href="/silkpay-gitex/fr/demo/">Démo ↗</a>
+      </div>
+    </div>
+    
+      <a class="story-art" href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-upcoming-1440.png"><img src="/silkpay-gitex/report/library/images/bc89e66ceb69bf686064.png" alt="Afficher les échéances à venir et les versements effectués" width="1440" height="900"></a>
+    
+  </div>
+  <div class="story-columns">
+    <div>
+      <h2>Historique de la tâche</h2>
+      <details class="original"><summary>Cahier des charges original · EN</summary><p dir="ltr" lang="en">Add a financing payments view backed by the tested schedule and settlement API. Show the next due date, the remaining AED total and completed instalments. Open the matching agreement and verify updated status and responsive states using the synthetic fixture.</p></details>
+      <ol class="handoffs">
+        
+        <li>
+          <strong>Designer Pix</strong> <span class="outcome submitted">Livré</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">Two editable Pix frames show desktop upcoming instalments and mobile settlement progress, with remaining AED, next due date, status and a link to the matching saved agreement. Both renders were visually reviewed and the amounts match SP-25&#39;s recorded synthetic fixture. The handoff maps the tested API and defines runtime QA; no SP-26 live checks or settlement writes ran during design.</p></details>
+        </li>
+        
+        <li>
+          <strong>Développeur 1</strong> <span class="outcome submitted">Livré</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">Implemented the read-only financing payments view on local commit 2898b51a4e9a880ca51981a2b69db5b0e1511eeb. Chromium verified the next due date, AED 4,400.00 to AED 3,300.00 after the first synthetic settlement, fully settled and unavailable states, and navigation to and from the matching agreement at 1440 px and 390 px. Go tests, vet, JavaScript syntax, and default/exact framing header checks passed. A fresh local preview is ready for the QA-owned walkthrough.</p></details>
+        </li>
+        
+        <li>
+          <strong>Testeur 1</strong> <span class="outcome rework">Renvoyée pour correction</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">QA failed: opening Printable agreement from Financing payments and selecting Back to agreement drops the payments origin. The return-to-payments link disappears at 1440 px and 390 px, preventing restoration of the selected agreement and focus.</p></details>
+        </li>
+        
+        <li>
+          <strong>Développeur 1</strong> <span class="outcome submitted">Livré</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">Verified SP-26 on 174bfd0505a14c28b5cd4b3f113b09e634b599c8. The current source already preserves the payments origin; the updated Chromium regression clicks the full print round trip at 1440 and 390 CSS px and confirms the matching agreement, remaining AED, and payment-link focus are restored. Go and JavaScript checks passed on the local build. QA owns the Center walkthrough.</p></details>
+        </li>
+        
+        <li>
+          <strong>Testeur 2</strong> <span class="outcome submitted">Livré</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">SP-26 QA passed on 174bfd0505a14c28b5cd4b3f113b09e634b599c8. Go checks and both live frame policies passed. The 34-step clean Chromium replay reached AED 4,400.00; one synthetic settlement updated the matching agreement and schedule to AED 3,300.00, with print round-trip and focus verified at 1440 and 390 CSS px.</p></details>
+        </li>
+        
+      </ol>
+      <h3>Prérequis</h3>
+      <a class="inline task-ref" href="/silkpay-gitex/fr/artifacts/sp-12/"><bdi>SP-12</bdi> · Livrer le parcours de financement d’équipement</a><a class="inline task-ref" href="/silkpay-gitex/fr/artifacts/sp-25/"><bdi>SP-25</bdi> · Enregistrer les échéances à venir et réglées</a>
+    </div>
+    <div id="evidence">
+      <h2>Fichiers de la tâche</h2>
+      <p>Les fichiers originaux conservent leur langue de rédaction.</p>
+      
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Maquettes Pix <span>4</span></summary>
+          <div><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/design-handoff.md"><bdi dir="ltr">SP-26/design-handoff.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/payments-settled-390.png"><bdi dir="ltr">SP-26/payments-settled-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/payments-upcoming-1440.png"><bdi dir="ltr">SP-26/payments-upcoming-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/result-designer.json"><bdi dir="ltr">SP-26/result-designer.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Développement <span>7</span></summary>
+          <div><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/build.md"><bdi dir="ltr">SP-26/build.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/developer-browser.js"><bdi dir="ltr">SP-26/developer-browser.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/developer-preview.json"><bdi dir="ltr">SP-26/developer-preview.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/developer-runtime.json"><bdi dir="ltr">SP-26/developer-runtime.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/developer-settled-390.png"><bdi dir="ltr">SP-26/developer-settled-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/developer-upcoming-1440.png"><bdi dir="ltr">SP-26/developer-upcoming-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/result-developer.json"><bdi dir="ltr">SP-26/result-developer.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Tests <span>35</span></summary>
+          <div><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-b/chromium-fully-settled-390.png"><bdi dir="ltr">SP-26/qa-b/chromium-fully-settled-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-b/chromium-settled-390.png"><bdi dir="ltr">SP-26/qa-b/chromium-settled-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-b/chromium-upcoming-1440.png"><bdi dir="ltr">SP-26/qa-b/chromium-upcoming-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-b/desktop-settled-390.png"><bdi dir="ltr">SP-26/qa-b/desktop-settled-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-b/desktop-upcoming-1440.png"><bdi dir="ltr">SP-26/qa-b/desktop-upcoming-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-b/qa-browser.js"><bdi dir="ltr">SP-26/qa-b/qa-browser.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-b/qa-chromium.json"><bdi dir="ltr">SP-26/qa-b/qa-chromium.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-b/qa-frames.json"><bdi dir="ltr">SP-26/qa-b/qa-frames.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-b/qa-go.md"><bdi dir="ltr">SP-26/qa-b/qa-go.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-b/qa-report.json"><bdi dir="ltr">SP-26/qa-b/qa-report.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-b/result-qa.json"><bdi dir="ltr">SP-26/qa-b/result-qa.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-b/walkthrough.json"><bdi dir="ltr">SP-26/qa-b/walkthrough.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-chromium-failure.json"><bdi dir="ltr">SP-26/qa-chromium-failure.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-empty.png"><bdi dir="ltr">SP-26/qa-empty.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-frames.json"><bdi dir="ltr">SP-26/qa-frames.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-fully-settled-390.png"><bdi dir="ltr">SP-26/qa-fully-settled-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-go.md"><bdi dir="ltr">SP-26/qa-go.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-regression.js"><bdi dir="ltr">SP-26/qa-regression.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-report.json"><bdi dir="ltr">SP-26/qa-report.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-return-after-print-settled-390.png"><bdi dir="ltr">SP-26/qa-return-after-print-settled-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-return-after-print-upcoming-1440.png"><bdi dir="ltr">SP-26/qa-return-after-print-upcoming-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-settled-390.png"><bdi dir="ltr">SP-26/qa-settled-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/qa-upcoming-1440.png"><bdi dir="ltr">SP-26/qa-upcoming-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/result-qa.json"><bdi dir="ltr">SP-26/result-qa.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/rework-1-qa-chromium-failure.json"><bdi dir="ltr">SP-26/rework-1-qa-chromium-failure.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/rework-1-qa-frames.json"><bdi dir="ltr">SP-26/rework-1-qa-frames.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/rework-1-qa-fully-settled-390.png"><bdi dir="ltr">SP-26/rework-1-qa-fully-settled-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/rework-1-qa-go.md"><bdi dir="ltr">SP-26/rework-1-qa-go.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/rework-1-qa-report.json"><bdi dir="ltr">SP-26/rework-1-qa-report.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/rework-1-qa-return-after-print-settled-390.png"><bdi dir="ltr">SP-26/rework-1-qa-return-after-print-settled-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/rework-1-qa-return-after-print-upcoming-1440.png"><bdi dir="ltr">SP-26/rework-1-qa-return-after-print-upcoming-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/rework-1-qa-settled-390.png"><bdi dir="ltr">SP-26/rework-1-qa-settled-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/rework-1-qa-upcoming-1440.png"><bdi dir="ltr">SP-26/rework-1-qa-upcoming-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/rework-1-walkthrough.json"><bdi dir="ltr">SP-26/rework-1-walkthrough.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-26/walkthrough.json"><bdi dir="ltr">SP-26/walkthrough.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+      <a class="inline" href="/silkpay-gitex/fr/artifacts/">Tous les livrables ↗</a>
+    </div>
+  </div>
+  <div class="turn-page">
+    <a href="/silkpay-gitex/fr/artifacts/sp-25/">Tâche précédente · <bdi>SP-25</bdi></a>
+    <a href="/silkpay-gitex/fr/artifacts/sp-27/">Tâche suivante · <bdi>SP-27</bdi></a>
+  </div>
+</article>
+
+      <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>Lancez l’application.</h2></div>
+        <button class="btn primary" data-source><svg><use href="#code"/></svg>Explorer le code</button></div>
+      <div class="language-links"><a href="/silkpay-gitex/en/artifacts/sp-26/" lang="en" hreflang="en">English</a><a href="/silkpay-gitex/ar/artifacts/sp-26/" lang="ar" hreflang="ar">العربية</a><a href="/silkpay-gitex/fr/artifacts/sp-26/" lang="fr" hreflang="fr">Français</a></div>
+      <footer><a class="brand" href="https://codegryphon.ai/"><img src="/silkpay-gitex/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>GITEX GLOBAL 2026 · SilkPay utilise uniquement des données fictives.</span><a href="https://github.com/Litenlo/silkpay-gitex">GitHub ↗</a><a href="#overview">Haut de page ↑</a></footer>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="panel-title"><div class="panel-top"><span id="panel-title"></span><button aria-label="Fermer" class="icon" data-close><svg><use href="#x"/></svg></button></div><div id="panel"></div></dialog>
+  <noscript>Activez JavaScript pour le replay et la présentation interactive.</noscript>
+</body>
+</html>

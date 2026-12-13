@@ -1,0 +1,226 @@
+import { execFileSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-39';
+const { origin, sha } = JSON.parse(readFileSync(`${run}/runtime.json`, 'utf8'));
+const debug = Number(process.env.SP39_CHROMIUM_PORT);
+const { email, password } = JSON.parse(readFileSync(`${run}/credentials.json`, 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp39-qa-[a-f0-9]{8}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.innerText`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+const lang = (code, dir) => wait(`JSON.stringify([document.documentElement.lang,document.documentElement.dir]) === '${JSON.stringify([code,dir])}'`, code);
+async function select(code) {
+  await shown('language-select');
+  await evaluate(`(() => { const select = ${el('language-select')}; select.focus(); select.value = '${code}'; select.dispatchEvent(new Event('change', {bubbles:true})); })()`);
+  await lang(({en:'en-AE', ar:'ar-AE', fr:'fr'})[code], code === 'ar' ? 'rtl' : 'ltr');
+  assert.equal(await evaluate(`document.activeElement === ${el('language-select')}`), true);
+}
+async function fill(id, value) {
+  await shown(id);
+  await evaluate(`(() => {const input=${el(id)}; input.focus(); input.value='';})()`);
+  if (value) await send('Input.insertText', {text:value});
+}
+async function go(hash) { await evaluate(`location.hash=${JSON.stringify(hash)}; void 0`); }
+const api = path => evaluate(`fetch(${JSON.stringify(path)}).then(r=>r.json())`);
+const database = `${run}/regression.sqlite`;
+const sql = (source) => execFileSync('python', ['-c', source, database], { encoding: 'utf8' }).trim();
+const snapshot = () => sql('import hashlib, sqlite3, sys; db=sqlite3.connect(sys.argv[1]); print(hashlib.sha256(chr(10).join(db.iterdump()).encode()).hexdigest())');
+const getDrafts = async () => (await api('/api/murabaha/drafts')).drafts;
+const posts = [];
+socket.addEventListener('message', ({data}) => {
+  const e = JSON.parse(data);
+  if (e.method === 'Network.requestWillBeSent' && e.params.request.method === 'POST') posts.push(new URL(e.params.request.url).pathname);
+});
+const selected = () => evaluate("document.querySelector('input[name=equipment-plan]:checked')?.value ?? null");
+const radio = id => `document.querySelector('input[data-plan-id="${id}"]')`;
+const press = async (key, code, virtual) => {
+  for (const type of ['rawKeyDown','keyUp']) await send('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:virtual});
+};
+const disabled = () => evaluate(`${el('equipment-plan-save')}.disabled`);
+const evidence = {sha, origin, csp, browser:(await send('Browser.getVersion')).product, captures:[]};
+try {
+  await send('Page.enable');
+  await send('Network.enable');
+  await send('Page.navigate',{url:origin});
+  await width(1440,1000);
+  await shown('sign-in-email');
+  await fill('sign-in-email',email);
+  await fill('sign-in-password',password);
+  await click('sign-in-submit');
+  await shown('home-balance');
+  await select('en');
+  const baseline = snapshot();
+  const accounts = await api('/api/accounts');
+  posts.length = 0;
+  await go('equipment');
+  await click('equipment-compare-plans');
+  await shown('equipment-plan-matrix');
+  assert.equal(await selected(),null);
+  assert(await disabled());
+  const options = await api('/api/equipment/SP-E-LAPTOP/plans');
+  assert.equal(options.itemId,'SP-E-LAPTOP');
+  assert.deepEqual(options.plans.map(p=>p.installmentsFils),[[110000,110000,110000,110000],[73334,73334,73333,73333,73333,73333]]);
+  await has('equipment-plan-matrix','AED 733.34');
+  await has('equipment-plan-matrix','AED 733.33');
+  await evaluate(`${radio('standard')}.focus()`);
+  await press(' ','Space',32);
+  assert.equal(await selected(),'standard');
+  await press('ArrowRight','ArrowRight',39);
+  assert.equal(await selected(),'extended');
+  assert(await evaluate(`document.activeElement === ${radio('extended')}`));
+  await press('Tab','Tab',9);
+  assert(await evaluate(`document.activeElement === ${el('equipment-plan-save')}`));
+  for (const viewport of [[1440,1000],[390,844]]) {
+    await width(...viewport);
+    if (viewport[0] === 390) {
+      await evaluate(`${radio('extended')}.focus()`);
+      await press('ArrowLeft','ArrowLeft',37);
+      assert.equal(await selected(),'standard');
+      await press('ArrowRight','ArrowRight',39);
+      assert.equal(await selected(),'extended');
+      await press('Tab','Tab',9);
+      assert(await evaluate(`document.activeElement === ${el('equipment-plan-save')}`));
+    }
+    for (const locale of ['en','fr','ar']) {
+      await select(locale);
+      assert.equal(await selected(),'extended');
+      const terms = viewport[0] === 1440 ? el('equipment-plan-matrix') : 'document.querySelector(".plan-cards")';
+      assert(await evaluate(`!!${terms}.getClientRects().length`));
+      if (locale === 'fr') {
+        assert.match(await evaluate(`${terms}.innerText`),/4\u202f400,00\u00a0AED/);
+        await has('equipment-plan-save','6 \u00e9ch\u00e9ances');
+      }
+      if (locale === 'ar') {
+        assert(await evaluate(`[...${terms}.querySelectorAll('bdi')].every(e=>e.dir==='ltr')`));
+        assert.match(await evaluate(`${terms}.innerText`),/AED 4,400.00/);
+      }
+      const name = `qa-${locale}-${viewport[0]}`;
+      await screenshot(name);
+      evidence.captures.push({locale,viewport,dpr:1,name:`${name}.png`});
+      if (viewport[0] === 390) {
+        await evaluate(`${el('equipment-plan-save')}.scrollIntoView({block:'center',behavior:'instant'}); void 0`);
+        await wait(`(()=>{const r=${el('equipment-plan-save')}.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight;})()`, 'mobile save fully in view');
+        const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+        writeFileSync(`${art}/${name}-save.png`, data, 'base64');
+        evidence.captures.push({locale,viewport,dpr:1,name:`${name}-save.png`});
+      }
+    }
+  }
+  await click('equipment-plan-back');
+  await shown('equipment-compare-plans');
+  assert(await evaluate(`document.activeElement === ${el('equipment-compare-plans')}`));
+  await evaluate(`window.sp39Fetch=window.fetch; let fail=true; window.fetch=async (url,...rest)=>{if (fail && String(url).endsWith('/plans')) { fail=false; throw new Error('test read failure'); } return window.sp39Fetch(url,...rest);}; true`);
+  await click('equipment-compare-plans');
+  await click('equipment-plan-retry');
+  await shown('equipment-plan-choices');
+  await send('Page.reload');
+  await shown('equipment-plan-choices');
+  assert.deepEqual(await getDrafts(),[]);
+  assert.deepEqual(posts,[]);
+  assert.equal(snapshot(),baseline);
+  evidence.readOnly = {noPosts:true,unchangedLogicalSQLiteDump:true,readRetry:true,backFocus:true,keyboardRadioAndTab:true};
+
+  await select('fr');
+  await evaluate(`${radio('extended')}.focus()`);
+  await press(' ','Space',32);
+  sql(`import sqlite3, sys; db=sqlite3.connect(sys.argv[1]); db.execute("UPDATE equipment_plans SET profit_fils=42000 WHERE equipment_id='SP-E-LAPTOP' AND id='extended'"); db.commit()`);
+  await click('equipment-plan-save');
+  await has('equipment-plan-notice','Les conditions ont chang');
+  assert.equal(await selected(),null);
+  assert(await disabled());
+  assert(await evaluate(`document.activeElement === ${el('equipment-plan-notice')}`));
+  assert.deepEqual(await getDrafts(),[]);
+  const current = await api('/api/equipment/SP-E-LAPTOP/plans');
+  assert.equal(current.plans[1].profitFils,42000);
+  await evaluate(`${radio('extended')}.focus()`);
+  await press(' ','Space',32);
+  // Simulate a lost response only after the real local service committed the draft.
+  await evaluate(`window.sp39Fetch=window.fetch; window.fetch=async (url,options)=>{const res=await window.sp39Fetch(url,options); if (String(url).endsWith('/murabaha/drafts') && options?.method==='POST' && res.ok) throw new Error('test lost response'); return res;}; true`);
+  const beforeSavePosts = posts.length;
+  await evaluate(`${el('equipment-plan-save')}.click(); ${el('equipment-plan-save')}.click(); true`);
+  await shown('equipment-plan-check-save');
+  assert.equal(posts.length,beforeSavePosts+1);
+  assert(await disabled());
+  await send('Page.reload');
+  await shown('equipment-plan-check-save');
+  await click('equipment-plan-check-save');
+  await has('equipment-draft-plan','6 \u00e9ch\u00e9ances');
+  assert(await evaluate(`document.activeElement === ${el('equipment-draft-detail')}`));
+  const drafts = await getDrafts();
+  assert.equal(drafts.length,1);
+  const draft = await api(`/api/murabaha/drafts/${drafts[0].reference}`);
+  assert.equal(draft.planId,'extended');
+  assert.equal(draft.status,'draft');
+  assert.equal(draft.totalFils,442000);
+  assert.deepEqual(draft.installmentsFils,current.plans[1].installmentsFils);
+  assert.deepEqual(draft.events.map(e=>e.kind),['created']);
+  assert.deepEqual(await api('/api/accounts'),accounts);
+  assert.equal(posts.length,beforeSavePosts+1);
+  await send('Page.reload');
+  await has('equipment-draft-plan','6 \u00e9ch\u00e9ances');
+  await width(1440,1000);
+  await screenshot('qa-saved-draft');
+  evidence.save = {staleConflictAndFocus:true,lostResponseRecoveredAfterReload:true,oneSavePost:true,oneCreatedEvent:true,unchangedAccounts:true,reference:draft.reference,plan:draft.planId,totalFils:draft.totalFils,installmentsFils:draft.installmentsFils};
+  writeFileSync(`${art}/qa-browser.json`,JSON.stringify(evidence,null,2)+'\n');
+  console.log(JSON.stringify(evidence,null,2));
+} finally { socket.close(); }

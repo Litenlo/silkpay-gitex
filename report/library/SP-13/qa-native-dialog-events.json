@@ -1,0 +1,15 @@
+{
+  "sha": "65d3c9e72672338464cf03dcbcdcd8a1f83af1e8",
+  "native": {
+    "lifecycle": [
+      "click",
+      "beforeprint"
+    ],
+    "probe": {
+      "code": 0,
+      "result": "visible print and cancel controls not located",
+      "detail": ""
+    },
+    "returnedFocus": null
+  }
+}

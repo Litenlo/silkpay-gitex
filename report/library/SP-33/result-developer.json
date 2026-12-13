@@ -1,0 +1,47 @@
+{
+  "summary": "Implemented the accepted SP-28 icon and hierarchy refinements on 6eb9c5d0838c0ece8edc6934e3fcbc5cb7b6e77a. Chromium verified the Go/SQLite screens at 390 and 1440 CSS pixels, loading/error/retry and real empty Activity, valid synthetic transfer and receipt, current/focus states, and mobile Arabic directional glyphs. QA owns the Center walkthrough.",
+  "links": [
+    {
+      "url": "/",
+      "label": "Fresh synthetic preview"
+    },
+    {
+      "url": "/work/SP-28/design-handoff.md",
+      "label": "Accepted Pix handoff"
+    }
+  ],
+  "files": [
+    {
+      "name": "build.md",
+      "label": "build.md"
+    },
+    {
+      "name": "developer-runtime.json",
+      "label": "developer-runtime.json"
+    },
+    {
+      "name": "developer-preview.json",
+      "label": "developer-preview.json"
+    },
+    {
+      "name": "developer-browser.js",
+      "label": "developer-browser.js"
+    },
+    {
+      "name": "activity-empty-390.png",
+      "label": "activity-empty-390.png"
+    },
+    {
+      "name": "activity-empty-1440.png",
+      "label": "activity-empty-1440.png"
+    },
+    {
+      "name": "transfer-review-1440.png",
+      "label": "transfer-review-1440.png"
+    },
+    {
+      "name": "receipt-rtl-390.png",
+      "label": "receipt-rtl-390.png"
+    }
+  ]
+}

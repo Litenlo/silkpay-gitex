@@ -1,0 +1,22 @@
+{
+  "summary": "QA passed on a413a9939f8e8d7477c98a67c3cc462683c2f812. Go checks and 34 live API checks passed. The synthetic browser walkthrough confirmed ordered customer submission, simulated bank verification, supplier purchase, and possession with distinct actor labels and persisted history. Out-of-order and duplicate actions were rejected; balances and posted activity did not change.",
+  "files": [
+    {
+      "label": "QA report: commands, outcomes, and tested commit",
+      "name": "qa-report.md"
+    },
+    {
+      "label": "Go checks and build output",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "34 live API checks",
+      "name": "qa-api.json"
+    },
+    {
+      "label": "Browser evidence: possession and actor-labeled history",
+      "name": "qa-possession-history.png"
+    }
+  ],
+  "links": []
+}

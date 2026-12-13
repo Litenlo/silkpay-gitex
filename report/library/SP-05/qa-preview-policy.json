@@ -1,0 +1,32 @@
+{
+  "sha": "03711f6c7a994586ade9b48fd9ef378bcebf1309",
+  "checks": [
+    {
+      "configuration": "unset",
+      "setting": null,
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "health": {
+        "sha": "03711f6c7a994586ade9b48fd9ef378bcebf1309",
+        "status": "ok"
+      }
+    },
+    {
+      "configuration": "wrong",
+      "setting": "",
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "health": {
+        "sha": "03711f6c7a994586ade9b48fd9ef378bcebf1309",
+        "status": "ok"
+      }
+    },
+    {
+      "configuration": "exact",
+      "setting": "",
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+      "health": {
+        "sha": "03711f6c7a994586ade9b48fd9ef378bcebf1309",
+        "status": "ok"
+      }
+    }
+  ]
+}

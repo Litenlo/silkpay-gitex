@@ -1,0 +1,281 @@
+{
+  "ok": true,
+  "sha": "6c8eba3fd8282772ef5fc68dde912faad8bef41b",
+  "origin": "",
+  "summary": "SP-34 passed QA on archived commit 6c8eba3fd8282772ef5fc68dde912faad8bef41b. Go checks, responsive crops and fallbacks, localized alt text, live framing headers, and the Desktop sign-in-to-catalogue walkthrough passed on a fresh synthetic SQLite instance.",
+  "goChecks": {
+    "test": "passed",
+    "vet": "passed",
+    "modVerify": "passed",
+    "build": "passed",
+    "evidence": "qa-go.md"
+  },
+  "browserChecks": [
+    {
+      "name": "welcome at 390 CSS px / DPR 1: delayed image then decode",
+      "status": "passed",
+      "viewport": 390,
+      "dpr": 1,
+      "subject": "welcome",
+      "crop": "mobile",
+      "failedRequest": false,
+      "slotStable": true,
+      "controlStable": true,
+      "keyboardFocusRetained": true,
+      "src": "/assets/welcome-mobile-480.jpg",
+      "alt": "",
+      "natural": [
+        342,
+        179
+      ],
+      "slot": [
+        24,
+        560.0625,
+        342,
+        179.90625
+      ],
+      "control": [
+        40,
+        472.0625,
+        310,
+        48
+      ],
+      "focus": true,
+      "overflow": false,
+      "evidence": "qa-welcome-390.png"
+    },
+    {
+      "name": "welcome at 1440 CSS px / DPR 1: delayed image then decode",
+      "status": "passed",
+      "viewport": 1440,
+      "dpr": 1,
+      "subject": "welcome",
+      "crop": "desktop",
+      "failedRequest": false,
+      "slotStable": true,
+      "controlStable": true,
+      "keyboardFocusRetained": true,
+      "src": "/assets/welcome-desktop-720.jpg",
+      "alt": "",
+      "natural": [
+        629,
+        419
+      ],
+      "slot": [
+        104,
+        392.078125,
+        621.265625,
+        414.171875
+      ],
+      "control": [
+        820.9375,
+        484.0625,
+        483.390625,
+        48
+      ],
+      "focus": true,
+      "overflow": false,
+      "evidence": "qa-welcome-1440.png"
+    },
+    {
+      "name": "welcome at 390 CSS px / DPR 1: failed image",
+      "status": "passed",
+      "viewport": 390,
+      "dpr": 1,
+      "subject": "welcome",
+      "crop": "mobile",
+      "failedRequest": true,
+      "slotStable": true,
+      "controlStable": true,
+      "keyboardFocusRetained": true,
+      "src": "/assets/welcome-mobile-480.jpg",
+      "alt": "",
+      "natural": [
+        0,
+        0
+      ],
+      "slot": [
+        24,
+        560.0625,
+        342,
+        179.90625
+      ],
+      "control": [
+        40,
+        472.0625,
+        310,
+        48
+      ],
+      "focus": true,
+      "overflow": false,
+      "evidence": "qa-welcome-image-failed.png"
+    },
+    {
+      "name": "catalogue at 390 CSS px / DPR 1: delayed image then decode",
+      "status": "passed",
+      "viewport": 390,
+      "dpr": 1,
+      "subject": "catalogue",
+      "crop": "mobile",
+      "failedRequest": false,
+      "slotStable": true,
+      "controlStable": true,
+      "keyboardFocusRetained": true,
+      "src": "/assets/catalogue-mobile-480.jpg",
+      "alt": "Open graphite laptop with a power adapter and coiled USB-C cable.",
+      "natural": [
+        310,
+        173
+      ],
+      "slot": [
+        40,
+        582.859375,
+        295,
+        165.546875
+      ],
+      "control": [
+        40,
+        842.40625,
+        188.5,
+        48
+      ],
+      "focus": true,
+      "overflow": false,
+      "evidence": "qa-catalogue-390.png"
+    },
+    {
+      "name": "catalogue at 1440 CSS px / DPR 1: delayed image then decode",
+      "status": "passed",
+      "viewport": 1440,
+      "dpr": 1,
+      "subject": "catalogue",
+      "crop": "desktop",
+      "failedRequest": false,
+      "slotStable": true,
+      "controlStable": true,
+      "keyboardFocusRetained": true,
+      "src": "/assets/catalogue-desktop-720.jpg",
+      "alt": "Open graphite laptop with a power adapter and coiled USB-C cable.",
+      "natural": [
+        660,
+        439
+      ],
+      "slot": [
+        135.671875,
+        482.265625,
+        660,
+        440
+      ],
+      "control": [
+        840.65625,
+        726.265625,
+        188.5,
+        48
+      ],
+      "focus": true,
+      "overflow": false,
+      "evidence": "qa-catalogue-1440.png"
+    },
+    {
+      "name": "catalogue at 390 CSS px / DPR 2: failed image",
+      "status": "passed",
+      "viewport": 390,
+      "dpr": 2,
+      "subject": "catalogue",
+      "crop": "mobile",
+      "failedRequest": true,
+      "slotStable": true,
+      "controlStable": true,
+      "keyboardFocusRetained": true,
+      "src": "/assets/catalogue-mobile-768.jpg",
+      "alt": "Open graphite laptop with a power adapter and coiled USB-C cable.",
+      "natural": [
+        0,
+        0
+      ],
+      "slot": [
+        40,
+        582.859375,
+        295,
+        165.546875
+      ],
+      "control": [
+        40,
+        842.40625,
+        188.5,
+        48
+      ],
+      "focus": true,
+      "overflow": false,
+      "evidence": "qa-draft-after-image-failure.png"
+    },
+    {
+      "name": "Visual crop and legibility review in Desktop",
+      "status": "passed",
+      "details": "The courtyard arch and pool reflection remain visible below/beside the form. All three kit objects are intact at both widths; labels and controls do not overlay artwork.",
+      "evidence": [
+        "qa-desktop-welcome-390.png",
+        "qa-desktop-welcome-1440.png",
+        "qa-desktop-walkthrough-390.png",
+        "qa-desktop-catalogue-1440.png"
+      ]
+    },
+    {
+      "name": "Localized informative alt and decorative welcome alt",
+      "status": "passed",
+      "details": "Catalogue alt describes the laptop, adapter and cable in EN, FR and AR. Arabic switches document direction to RTL. Welcome has an empty alt.",
+      "evidence": "qa-runtime.json"
+    },
+    {
+      "name": "Synthetic user actions with failed image requests",
+      "status": "passed",
+      "details": "Sign-in still reached Home after a failed welcome request; draft creation still opened its detail after a failed catalogue request.",
+      "evidence": "qa-draft-after-image-failure.png"
+    },
+    {
+      "name": "Desktop sign-in to illustrated catalogue at 390 CSS px",
+      "status": "passed",
+      "details": "Signed in with the synthetic fixture, followed Explore equipment financing, and asserted Work Laptop Kit. The resulting catalogue photograph, price and draft button are visible in the full-page capture.",
+      "evidence": "qa-desktop-walkthrough-390.png"
+    }
+  ],
+  "servedAssets": {
+    "count": 8,
+    "evidence": "qa-assets.json"
+  },
+  "framePolicy": [
+    {
+      "ok": true,
+      "status": 200,
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "mode": "default",
+      "sha": "6c8eba3fd8282772ef5fc68dde912faad8bef41b"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "mode": "non-exact",
+      "sha": "6c8eba3fd8282772ef5fc68dde912faad8bef41b"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+      "mode": "center",
+      "sha": "6c8eba3fd8282772ef5fc68dde912faad8bef41b"
+    }
+  ],
+  "walkthrough": {
+    "file": "walkthrough.json",
+    "steps": 11,
+    "result": "Work Laptop Kit",
+    "desktop": "passed"
+  },
+  "notes": [
+    "The initial Desktop Home assertion used the wrong case and was replaced with the exact link text; sign-in and the subsequent catalogue assertion passed on the 390 px replay.",
+    "An ancillary scaled Desktop pointer sign-out did not send a sign-out request. Keyboard activation returned the visible Signed out state. Sign-out is not in the walkthrough.",
+    "The first Chromium welcome failure assertion incorrectly expected the catalogue-only hide handler. The corrected check observed the failed decode, stable controls and successful sign-in.",
+    "Verified live response headers and direct Desktop walkthrough; Center owns iframe playback after submission."
+  ]
+}

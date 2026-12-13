@@ -1,0 +1,72 @@
+{
+  "october": {
+    "month": "2026-10",
+    "currency": "AED",
+    "timeZone": "Asia/Dubai",
+    "fromDate": "2026-10-01",
+    "throughDate": "2026-10-31",
+    "incomeFils": 0,
+    "outgoingsFils": 0,
+    "netFils": 0,
+    "includedMovementCount": 0
+  },
+  "testedCommit": "a99f38287bdee6af11a3803c9f4e2a6c8d8744d2",
+  "fixture": "Synthetic movements seeded into disposable SQLite; no external posting rail",
+  "november": {
+    "month": "2026-11",
+    "currency": "AED",
+    "timeZone": "Asia/Dubai",
+    "fromDate": "2026-11-01",
+    "throughDate": "2026-11-30",
+    "incomeFils": 7525,
+    "outgoingsFils": 12550,
+    "netFils": -5025,
+    "includedMovementCount": 2
+  },
+  "statementLegs": [
+    {
+      "account": "SP-A-CUR",
+      "reference": "SP22-T3",
+      "direction": "credit",
+      "amountFils": 7525
+    },
+    {
+      "account": "SP-A-CUR",
+      "reference": "SP22-T2",
+      "direction": "debit",
+      "amountFils": 12550
+    },
+    {
+      "account": "SP-A-CUR",
+      "reference": "SP22-T1",
+      "direction": "debit",
+      "amountFils": 25000
+    },
+    {
+      "account": "SP-A-SAV",
+      "reference": "SP22-T1",
+      "direction": "credit",
+      "amountFils": 25000
+    }
+  ],
+  "headers": [
+    {
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+      "health": {
+        "sha": "a99f38287bdee6af11a3803c9f4e2a6c8d8744d2",
+        "status": "ok"
+      },
+      "origin": "",
+      "xFrameOptions": null
+    },
+    {
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "health": {
+        "sha": "a99f38287bdee6af11a3803c9f4e2a6c8d8744d2",
+        "status": "ok"
+      },
+      "origin": "",
+      "xFrameOptions": null
+    }
+  ]
+}

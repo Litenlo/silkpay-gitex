@@ -1,0 +1,44 @@
+{
+  "run": ".local/sp08-fixed-qa-6edc2eec",
+  "debug": 51109,
+  "sha": "fcd69d882f32c79bac519026a9b05cff57ca4c01",
+  "browser": "Chrome/158.0.8127.108",
+  "stands": {
+    "wrong": {
+      "port": 51107,
+      "pid": 25684,
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "origin": "",
+      "sha": "fcd69d882f32c79bac519026a9b05cff57ca4c01"
+    },
+    "desktop": {
+      "port": 51099,
+      "pid": 5844,
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+      "origin": "",
+      "sha": "fcd69d882f32c79bac519026a9b05cff57ca4c01"
+    },
+    "default": {
+      "port": 51105,
+      "pid": 30048,
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "origin": "",
+      "sha": "fcd69d882f32c79bac519026a9b05cff57ca4c01"
+    },
+    "wide": {
+      "port": 51103,
+      "pid": 2640,
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+      "origin": "",
+      "sha": "fcd69d882f32c79bac519026a9b05cff57ca4c01"
+    },
+    "mobile": {
+      "port": 51101,
+      "pid": 16908,
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+      "origin": "",
+      "sha": "fcd69d882f32c79bac519026a9b05cff57ca4c01"
+    }
+  },
+  "chromePid": 30696
+}

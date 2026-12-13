@@ -1,0 +1,23 @@
+{
+  "summary": "Designed and visually reviewed the editable equipment journey in the SilkPay Pix master: illustrated catalogue, resumable draft, separate simulated bank checkpoints, itemized version-bound offer, recovery and accepted agreement handoff. The handoff maps the real Go/SQLite API integration; live API, browser, print and Center framing checks were not run in this designer stage.",
+  "files": [
+    {
+      "label": "Design handoff and pinned revision index",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Verified mobile firm-offer Pix render",
+      "name": "firm-offer-390.png"
+    },
+    {
+      "label": "Verified desktop firm-offer Pix render",
+      "name": "firm-offer-1440.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "SP-12 pinned Pix revision index and implementation handoff",
+      "url": "/work/SP-12/design-handoff.md"
+    }
+  ]
+}

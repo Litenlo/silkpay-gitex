@@ -1,0 +1,208 @@
+{
+  "ok": true,
+  "sha": "a413a9939f8e8d7477c98a67c3cc462683c2f812",
+  "checks": [
+    {
+      "label": "Pinned health",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Synthetic login",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Initial balances",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Initial activity",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Catalogue",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Create draft",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "label": "Anonymous submit denied",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "label": "Unknown action denied",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "label": "Cannot record verified before submitted",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "label": "Cannot record supplier_purchased before submitted",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "label": "Cannot record possession_recorded before submitted",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "label": "Rejected actions left history unchanged before submitted",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Concurrent submission records once",
+      "expected": [
+        200,
+        409
+      ],
+      "actual": [
+        200,
+        409
+      ]
+    },
+    {
+      "label": "Duplicate submitted rejected",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "label": "Reopen after submitted",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Cannot record supplier_purchased before verified",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "label": "Cannot record possession_recorded before verified",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "label": "Rejected actions left history unchanged before verified",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Record verified",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Duplicate verified rejected",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "label": "Reopen after verified",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Cannot record possession_recorded before supplier_purchased",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "label": "Rejected actions left history unchanged before supplier_purchased",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Record supplier_purchased",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Duplicate supplier_purchased rejected",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "label": "Reopen after supplier_purchased",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Rejected actions left history unchanged before possession_recorded",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Record possession_recorded",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Duplicate possession_recorded rejected",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "label": "Reopen after possession_recorded",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Cannot restart workflow after possession",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "label": "Final detail and history stable",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Balances unchanged",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "label": "Posted activity unchanged",
+      "expected": 200,
+      "actual": 200
+    }
+  ],
+  "reference": "MD-2011b8e23a668f0a1b79fba0b6495a1d",
+  "status": "possession_recorded",
+  "events": [
+    {
+      "kind": "created",
+      "occurredAt": "2026-12-09T09:52:54+04:00"
+    },
+    {
+      "kind": "submitted",
+      "occurredAt": "2026-12-09T09:52:54+04:00"
+    },
+    {
+      "kind": "verified",
+      "occurredAt": "2026-12-09T09:52:55+04:00"
+    },
+    {
+      "kind": "supplier_purchased",
+      "occurredAt": "2026-12-09T09:52:55+04:00"
+    },
+    {
+      "kind": "possession_recorded",
+      "occurredAt": "2026-12-09T09:52:55+04:00"
+    }
+  ],
+  "balancesUnchanged": true,
+  "postedActivityUnchanged": true
+}

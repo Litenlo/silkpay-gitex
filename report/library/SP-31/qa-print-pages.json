@@ -1,0 +1,26 @@
+[
+  {
+    "height": 1122.56005859375,
+    "document": "receipt-ar",
+    "width": 793.2799682617188,
+    "pageCount": 1
+  },
+  {
+    "height": 1122.56005859375,
+    "document": "receipt-en",
+    "width": 793.2799682617188,
+    "pageCount": 1
+  },
+  {
+    "height": 1122.56005859375,
+    "document": "agreement-ar",
+    "width": 793.2799682617188,
+    "pageCount": 1
+  },
+  {
+    "height": 1122.56005859375,
+    "document": "agreement-en",
+    "width": 793.2799682617188,
+    "pageCount": 1
+  }
+]

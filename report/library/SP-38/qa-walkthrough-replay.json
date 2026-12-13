@@ -1,0 +1,20 @@
+{
+  "sha": "4d6f549c6f3e656b16e255e810d840c7e14cc334",
+  "origin": "",
+  "browser": "Chrome/158.0.8127.108",
+  "mode": "headed Desktop Chromium",
+  "completed": 29,
+  "total": 29,
+  "viewport": [
+    390,
+    844,
+    1.0000000447034836
+  ],
+  "reference": "SR-GOHRBU57MZM66AL6CMHZBDF4UZ",
+  "route": "#agreements/MA-da00934f6c7e173986a9ddd6e2b57fe1/servicing?request=SR-GOHRBU57MZM66AL6CMHZBDF4UZ",
+  "responses": [
+    201
+  ],
+  "requiredTopicFocus": true,
+  "reloadPreservedReference": true
+}

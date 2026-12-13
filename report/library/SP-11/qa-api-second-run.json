@@ -1,0 +1,295 @@
+{
+  "sha": "d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5",
+  "checks": [
+    {
+      "name": "qa-api launch SHA",
+      "passed": true,
+      "actual": "d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5",
+      "expected": "d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5"
+    },
+    {
+      "name": "Synthetic fixture sign-in",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Synthetic fixture sign-in",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Initial accounts",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Initial activity",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Initial activity empty",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Create laptop draft",
+      "passed": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "submitted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "verified",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "supplier_purchased",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Pre-possession read",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "No usable offer after supplier purchase",
+      "passed": true,
+      "actual": {
+        "state": "awaiting_possession"
+      },
+      "expected": {
+        "state": "awaiting_possession"
+      }
+    },
+    {
+      "name": "Pre-possession accept",
+      "passed": true,
+      "actual": 409,
+      "expected": 409
+    },
+    {
+      "name": "Pre-possession rejection reason",
+      "passed": true,
+      "actual": "awaiting_possession",
+      "expected": "awaiting_possession"
+    },
+    {
+      "name": "Record possession",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Review v1",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Reopen v1",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Review is stable",
+      "passed": true,
+      "actual": {
+        "offerVersion": 1,
+        "assetId": "SP-E-LAPTOP",
+        "assetName": "Work Laptop Kit",
+        "possessionAt": "2026-12-09T13:12:05+04:00",
+        "currency": "AED",
+        "costFils": 400000,
+        "permittedExpenseFils": 0,
+        "markupFils": 40000,
+        "totalFils": 440000,
+        "upfrontFils": 0,
+        "startDate": "2026-12-09",
+        "installments": [
+          {
+            "sequence": 1,
+            "dueDate": "2027-01-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 2,
+            "dueDate": "2027-02-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 3,
+            "dueDate": "2027-03-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 4,
+            "dueDate": "2027-04-09",
+            "amountFils": 110000
+          }
+        ],
+        "issuedAt": "2026-12-09T13:12:05+04:00",
+        "expiresAt": "2026-12-10T13:12:05+04:00"
+      },
+      "expected": {
+        "offerVersion": 1,
+        "assetId": "SP-E-LAPTOP",
+        "assetName": "Work Laptop Kit",
+        "possessionAt": "2026-12-09T13:12:05+04:00",
+        "currency": "AED",
+        "costFils": 400000,
+        "permittedExpenseFils": 0,
+        "markupFils": 40000,
+        "totalFils": 440000,
+        "upfrontFils": 0,
+        "startDate": "2026-12-09",
+        "installments": [
+          {
+            "sequence": 1,
+            "dueDate": "2027-01-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 2,
+            "dueDate": "2027-02-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 3,
+            "dueDate": "2027-03-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 4,
+            "dueDate": "2027-04-09",
+            "amountFils": 110000
+          }
+        ],
+        "issuedAt": "2026-12-09T13:12:05+04:00",
+        "expiresAt": "2026-12-10T13:12:05+04:00"
+      }
+    },
+    {
+      "name": "Exact cost, expense, markup, total and upfront in fils",
+      "passed": true,
+      "actual": [
+        400000,
+        0,
+        40000,
+        440000,
+        0
+      ],
+      "expected": [
+        400000,
+        0,
+        40000,
+        440000,
+        0
+      ]
+    },
+    {
+      "name": "Four equal installment amounts",
+      "passed": true,
+      "actual": [
+        110000,
+        110000,
+        110000,
+        110000
+      ],
+      "expected": [
+        110000,
+        110000,
+        110000,
+        110000
+      ]
+    },
+    {
+      "name": "Activity after review",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Review creates no activity",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Anonymous acceptance denied",
+      "passed": true,
+      "actual": 401,
+      "expected": 401
+    },
+    {
+      "name": "Foreign offer read denied",
+      "passed": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Foreign acceptance denied",
+      "passed": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Client cannot set markup",
+      "passed": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Withdrawn acceptance",
+      "passed": true,
+      "actual": 409,
+      "expected": 409
+    },
+    {
+      "name": "Withdrawn conflict reason",
+      "passed": true,
+      "actual": "withdrawn",
+      "expected": "withdrawn"
+    },
+    {
+      "name": "Issue replacement v2",
+      "passed": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "Replacement version",
+      "passed": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "Stale acceptance",
+      "passed": true,
+      "actual": 409,
+      "expected": 409
+    },
+    {
+      "name": "Retired v1 cannot be accepted",
+      "passed": false,
+      "actual": "withdrawn",
+      "expected": "superseded"
+    }
+  ]
+}

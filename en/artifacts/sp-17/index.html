@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-base="/silkpay-gitex" data-page="task" data-runtime="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>SP-17 · Export the filtered account statement to CSV · SilkPay</title>
+  <meta name="description" content="Customers can export the current statement selection as a CSV file. The export follows the date and movement filters on screen.">
+  <link rel="canonical" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-17/">
+  <link rel="alternate" hreflang="en" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-17/">
+  <link rel="alternate" hreflang="ar" href="https://litenlo.github.io/silkpay-gitex/ar/artifacts/sp-17/">
+  <link rel="alternate" hreflang="fr" href="https://litenlo.github.io/silkpay-gitex/fr/artifacts/sp-17/">
+  <link rel="alternate" hreflang="x-default" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-17/">
+  <meta property="og:url" content="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-17/">
+  <meta property="og:title" content="SP-17 · Export the filtered account statement to CSV · SilkPay">
+  <meta property="og:description" content="Customers can export the current statement selection as a CSV file. The export follows the date and movement filters on screen.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://litenlo.github.io/silkpay-gitex/report/silkpay.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/silkpay-gitex/report/gryphon.svg">
+  <link rel="preload" as="font" type="font/ttf" href="/silkpay-gitex/report/fonts/plus-jakarta-600.ttf" crossorigin>
+  <link rel="stylesheet" href="/silkpay-gitex/report/site.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/library.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/records.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/pages.css">
+  <script type="module" src="/silkpay-gitex/report/site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.2 2.7-1.4l13 8c1.2.7 1.2 2 0 2.8l-13 8C6.4 22.2 5 21.6 5 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M21 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M8 11l4 4L22 4"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="glyph" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5-10 13zM2 8h20m-10 13L8 8l4-5 4 5-4 13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  </svg>
+  <header id="overview">
+    <div class="wrap top">
+      <a href="/silkpay-gitex/en/" class="brand"><img src="/silkpay-gitex/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
+      <nav id="links" aria-label="Report">
+        <a href="/silkpay-gitex/en/" >Overview</a>
+        <a href="/silkpay-gitex/en/demo/" >Demo</a>
+        <a href="/silkpay-gitex/en/build/" >Build replay</a>
+        <a href="/silkpay-gitex/en/artifacts/" class="current">Artifacts</a>
+        <a href="/silkpay-gitex/en/#results">Results</a>
+      </nav>
+      <select id="site-language" dir="ltr" aria-label="Site language"><option value="en" lang="en" selected>EN</option><option value="ar" lang="ar" >العربية</option><option value="fr" lang="fr" >FR</option></select>
+      <button class="btn subtle" aria-label="Source code" data-source><svg><use href="#code"/></svg>Source code</button>
+      <button class="icon hamburger" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+<article class="story">
+  <div class="crumbs"><a href="/silkpay-gitex/en/">SilkPay</a> / <a href="/silkpay-gitex/en/artifacts/">Artifacts</a> / <bdi>SP-17</bdi></div>
+  <div class="story-head ">
+    <div><div class="kicker"><bdi>SP-17</bdi> · Completed</div>
+      <h1>Export the filtered account statement to CSV</h1>
+      <p>Customers can export the current statement selection as a CSV file. The export follows the date and movement filters on screen.</p>
+      <div class="actions">
+        <a class="btn primary" href="#evidence">Task files ↓</a>
+        <a class="btn" href="/silkpay-gitex/en/demo/">Demo ↗</a>
+      </div>
+    </div>
+    
+  </div>
+  <div class="story-columns">
+    <div>
+      <h2>Task history</h2>
+      <details class="original"><summary>Original brief · EN</summary><p dir="ltr" lang="en">Add a download action to the existing statement screen that exports the full filtered result for the selected account. Keep UAE date boundaries and signed AED amounts. Verify date and direction filters, quoted CSV fields, safe spreadsheet text, and empty results.</p></details>
+      <ol class="handoffs">
+        
+        <li>
+          <strong>Developer 1</strong> <span class="outcome submitted">Submitted</span>
+          <details><summary>Original records · EN</summary><p dir="ltr" lang="en">Implemented filtered account statement CSV in local commit 2082f86adf496c7bc19312a25262bf8382d6f9eb. Verified UAE date bounds, debit and credit, text search, complete matching rows, signed AED, CSV quoting, formula-safe text, and header-only empty output using Go tests and actual Desktop browser downloads. Both frame-policy configurations returned the tested SHA and expected header.</p></details>
+        </li>
+        
+        <li>
+          <strong>QA engineer 1</strong> <span class="outcome submitted">Submitted</span>
+          <details><summary>Original records · EN</summary><p dir="ltr" lang="en">QA passed on 2082f86adf496c7bc19312a25262bf8382d6f9eb. Go checks and live frame policies passed. Desktop downloads verified UAE date and direction filters, signed AED, quoted and formula-safe text, all 250 matching rows, and header-only output for empty results. The synthetic sign-in walkthrough ends on a visible filtered result.</p></details>
+        </li>
+        
+      </ol>
+      <h3>Prerequisites</h3>
+      <a class="inline task-ref" href="/silkpay-gitex/en/artifacts/sp-08/"><bdi>SP-08</bdi> · Deliver statements and the transfer journey</a>
+    </div>
+    <div id="evidence">
+      <h2>Task files</h2>
+      <p>Original files are shown in their recorded languages.</p>
+      
+        
+      
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Development <span>9</span></summary>
+          <div><a href="/silkpay-gitex/en/artifacts/#file/SP-17/browser-checks.json"><bdi dir="ltr">SP-17/browser-checks.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/build.md"><bdi dir="ltr">SP-17/build.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/empty.csv"><bdi dir="ltr">SP-17/empty.csv</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/incoming.csv"><bdi dir="ltr">SP-17/incoming.csv</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/outgoing.csv"><bdi dir="ltr">SP-17/outgoing.csv</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/preview-policy.json"><bdi dir="ltr">SP-17/preview-policy.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/result-developer.json"><bdi dir="ltr">SP-17/result-developer.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/statement-csv.test.js"><bdi dir="ltr">SP-17/statement-csv.test.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/statement-outgoing-390.png"><bdi dir="ltr">SP-17/statement-outgoing-390.png</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Testing <span>9</span></summary>
+          <div><a href="/silkpay-gitex/en/artifacts/#file/SP-17/qa-csv-evidence.json"><bdi dir="ltr">SP-17/qa-csv-evidence.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/qa-empty-390.png"><bdi dir="ltr">SP-17/qa-empty-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/qa-go.md"><bdi dir="ltr">SP-17/qa-go.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/qa-outgoing-390.png"><bdi dir="ltr">SP-17/qa-outgoing-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/qa-preview-policy.json"><bdi dir="ltr">SP-17/qa-preview-policy.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/qa-report.json"><bdi dir="ltr">SP-17/qa-report.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/qa-walkthrough-result.png"><bdi dir="ltr">SP-17/qa-walkthrough-result.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/result-qa.json"><bdi dir="ltr">SP-17/result-qa.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-17/walkthrough.json"><bdi dir="ltr">SP-17/walkthrough.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+      <a class="inline" href="/silkpay-gitex/en/artifacts/">All project artifacts ↗</a>
+    </div>
+  </div>
+  <div class="turn-page">
+    <a href="/silkpay-gitex/en/artifacts/sp-16/">Previous task · <bdi>SP-16</bdi></a>
+    <a href="/silkpay-gitex/en/artifacts/sp-18/">Next task · <bdi>SP-18</bdi></a>
+  </div>
+</article>
+
+      <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>Run it yourself.</h2></div>
+        <button class="btn primary" data-source><svg><use href="#code"/></svg>Explore the source</button></div>
+      <div class="language-links"><a href="/silkpay-gitex/en/artifacts/sp-17/" lang="en" hreflang="en">English</a><a href="/silkpay-gitex/ar/artifacts/sp-17/" lang="ar" hreflang="ar">العربية</a><a href="/silkpay-gitex/fr/artifacts/sp-17/" lang="fr" hreflang="fr">Français</a></div>
+      <footer><a class="brand" href="https://codegryphon.ai/"><img src="/silkpay-gitex/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>GITEX GLOBAL 2026 · SilkPay uses fictional data only.</span><a href="https://github.com/Litenlo/silkpay-gitex">GitHub ↗</a><a href="#overview">Back to top ↑</a></footer>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="panel-title"><div class="panel-top"><span id="panel-title"></span><button aria-label="Close" class="icon" data-close><svg><use href="#x"/></svg></button></div><div id="panel"></div></dialog>
+  <noscript>Enable JavaScript for the replay and the interactive presentation.</noscript>
+</body>
+</html>

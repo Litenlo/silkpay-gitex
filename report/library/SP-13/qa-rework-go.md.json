@@ -1,0 +1,1 @@
+{"body": "<h1>SP-13 QA Go checks</h1>\n<p>Commit: 65d3c9e72672338464cf03dcbcdcd8a1f83af1e8</p>\n<h2>go test -count=1 ./... (exit 0)</h2>\n<p>ok  \tsilkpay-personal\t9.210s</p>\n<h2>go vet ./... (exit 0)</h2>\n<h2>go mod verify (exit 0)</h2>\n<p>all modules verified</p>\n<h2>go build -buildvcs=false -o ../silkpay.exe . (exit 0)</h2>\n<h2>transfer_views.js syntax (exit 0)</h2>\n"}

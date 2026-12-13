@@ -1,0 +1,47 @@
+{
+  "summary": "QA passed for 7e69f663fcbccc54c85788dbf204bd6a3eb635ab: Go checks, live frame policy, Desktop and Chromium financing walkthroughs, and Center validation of all 29 steps. The journey ends on the accepted printable agreement.",
+  "links": [
+    {
+      "url": "/",
+      "label": "Fresh synthetic loopback preview"
+    }
+  ],
+  "files": [
+    {
+      "name": "qa-report.json",
+      "label": "QA report and exact tested commit"
+    },
+    {
+      "name": "walkthrough.json",
+      "label": "Center-validated 29-step walkthrough"
+    },
+    {
+      "name": "qa-go.md",
+      "label": "Go verification log"
+    },
+    {
+      "name": "qa-frame-policy.json",
+      "label": "Live frame policy evidence"
+    },
+    {
+      "name": "qa-final-chromium.json",
+      "label": "Independent Chromium assertions"
+    },
+    {
+      "name": "qa-final-catalogue-390.png",
+      "label": "Desktop 390 px illustrated catalogue"
+    },
+    {
+      "name": "qa-final-printable-agreement-390.png",
+      "label": "Desktop 390 px printable agreement"
+    },
+    {
+      "name": "qa-final-awaiting-possession-1440.png",
+      "label": "Chromium 1440 px awaiting simulated possession"
+    },
+    {
+      "name": "qa-final-firm-offer-1440.png",
+      "label": "Chromium 1440 px itemized firm offer"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "summary": "Four editable, visually reviewed Pix frames show populated and empty monthly insights at 390 and 1440 px. The handoff documents keyboard and month states, statement reconciliation, and the need for a consolidated Go/SQLite summary: SP-21's tested endpoint is per account and counts its internal transfer leg. No SP-22 live API, statement, browser, or framing checks ran in the design stage.",
+  "files": [
+    {
+      "label": "Monthly insights design handoff",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Pinned Pix revision index",
+      "name": "pix-revisions.md"
+    },
+    {
+      "label": "Empty month at 390 px — Pix render",
+      "name": "insights-empty-390.png"
+    },
+    {
+      "label": "Empty month at 1440 px — Pix render",
+      "name": "insights-empty-1440.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Four pinned editable Pix revisions",
+      "url": "/work/SP-22/pix-revisions.md"
+    }
+  ]
+}

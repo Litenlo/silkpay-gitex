@@ -1,0 +1,155 @@
+[
+  {
+    "action": "wait",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-email",
+    "value": "amina@example.test"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-password",
+    "value": "demo-only"
+  },
+  {
+    "action": "click",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "wait",
+    "id": "home-balance",
+    "text": "AED 9,500.00"
+  },
+  {
+    "action": "click",
+    "id": "nav-transfers"
+  },
+  {
+    "action": "fill",
+    "id": "transfer-amount",
+    "value": "250.00"
+  },
+  {
+    "action": "click",
+    "id": "transfer-review"
+  },
+  {
+    "action": "click",
+    "id": "transfer-confirm"
+  },
+  {
+    "action": "wait",
+    "id": "transfer-receipt",
+    "text": "Transfer posted"
+  },
+  {
+    "action": "click",
+    "id": "nav-transfers"
+  },
+  {
+    "action": "fill",
+    "id": "transfer-destinationid",
+    "value": "DEMO-OMAR"
+  },
+  {
+    "action": "fill",
+    "id": "transfer-amount",
+    "value": "125.50"
+  },
+  {
+    "action": "click",
+    "id": "transfer-review"
+  },
+  {
+    "action": "click",
+    "id": "transfer-confirm"
+  },
+  {
+    "action": "wait",
+    "id": "transfer-receipt",
+    "text": "Transfer posted"
+  },
+  {
+    "action": "click",
+    "id": "nav-home"
+  },
+  {
+    "action": "click",
+    "id": "nav-equipment"
+  },
+  {
+    "action": "click",
+    "id": "equipment-create-draft"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-submitted"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-verified"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-supplier-purchased"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-possession-recorded"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-review-offer"
+  },
+  {
+    "action": "wait",
+    "id": "firm-offer-total",
+    "text": "AED 4,400.00"
+  },
+  {
+    "action": "click",
+    "id": "accept-offer"
+  },
+  {
+    "action": "wait",
+    "id": "agreement-heading",
+    "text": "Murabaha agreement"
+  },
+  {
+    "action": "click",
+    "id": "nav-activity"
+  },
+  {
+    "action": "fill",
+    "id": "activity-search",
+    "value": "Murabaha agreement"
+  },
+  {
+    "action": "click",
+    "id": "activity-search-apply"
+  },
+  {
+    "action": "wait",
+    "id": "activity-results",
+    "text": "1 posted event."
+  },
+  {
+    "action": "click",
+    "id": "activity-row"
+  },
+  {
+    "action": "click",
+    "id": "agreement-print-view"
+  },
+  {
+    "action": "wait",
+    "id": "agreement-heading",
+    "text": "Financing agreement"
+  },
+  {
+    "action": "hold",
+    "ms": 1800
+  }
+]

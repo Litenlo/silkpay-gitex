@@ -1,0 +1,30 @@
+{
+  "summary": "Fixed the missing transfer rejection in Gryphon Desktop. Inline feedback and keyboard focus passed at 390 and 1440 px on the fixed commit, along with receipt and statement regression checks.",
+  "files": [
+    {
+      "label": "Build report and tested SHA",
+      "name": "build.md"
+    },
+    {
+      "label": "Desktop 390 px visible rejection",
+      "name": "rework-dev-fixed-390.png"
+    },
+    {
+      "label": "Desktop 1440 px visible rejection",
+      "name": "rework-dev-fixed-1440.png"
+    },
+    {
+      "label": "Desktop 1440 px posted receipt",
+      "name": "rework-dev-receipt-1440.png"
+    },
+    {
+      "label": "Chromium regression results",
+      "name": "rework-dev-browser-checks.json"
+    },
+    {
+      "label": "Live frame policy checks",
+      "name": "rework-dev-preview-policy.json"
+    }
+  ],
+  "links": []
+}

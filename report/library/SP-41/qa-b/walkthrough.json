@@ -1,0 +1,60 @@
+[
+  {
+    "id": "sign-in-submit",
+    "action": "wait",
+    "text": "Sign in"
+  },
+  {
+    "value": "amina@example.test",
+    "id": "sign-in-email",
+    "action": "fill"
+  },
+  {
+    "value": "demo-only",
+    "id": "sign-in-password",
+    "action": "fill"
+  },
+  {
+    "id": "sign-in-submit",
+    "action": "click"
+  },
+  {
+    "id": "home-new-transfer",
+    "action": "wait"
+  },
+  {
+    "id": "home-new-transfer",
+    "action": "click"
+  },
+  {
+    "id": "transfer-amount",
+    "action": "wait"
+  },
+  {
+    "value": "125.50",
+    "id": "transfer-amount",
+    "action": "fill"
+  },
+  {
+    "id": "transfer-review",
+    "action": "click"
+  },
+  {
+    "id": "transfer-summary-amount",
+    "action": "wait",
+    "text": "125.50"
+  },
+  {
+    "id": "transfer-confirm",
+    "action": "click"
+  },
+  {
+    "id": "transfer-receipt",
+    "action": "wait",
+    "text": "Transfer posted"
+  },
+  {
+    "ms": 3500,
+    "action": "hold"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "summary": "SP-03 QA passed on e47d60ac4da8bf0ca7f9b482956ad9eceef7d6e1: fresh Go tests, dependency verification, vet, build, real loopback health before and after restart, and desktop browser Ready state. This was bootstrap QA only; no banking walkthrough or push.",
+  "files": [
+    {
+      "label": "QA report: tested commit, commands and outcomes",
+      "name": "qa-report.md"
+    },
+    {
+      "label": "Automated command output",
+      "name": "qa-commands.md"
+    },
+    {
+      "label": "Live loopback API results",
+      "name": "qa-api.json"
+    },
+    {
+      "label": "Desktop browser Ready state",
+      "name": "qa-bootstrap-ready.png"
+    }
+  ],
+  "links": []
+}

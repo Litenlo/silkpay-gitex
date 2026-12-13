@@ -1,0 +1,65 @@
+{
+  "ok": false,
+  "sha": "2df8d262fa902b3d800067efd743241d19ed1463",
+  "testedCommit": "2df8d262fa902b3d800067efd743241d19ed1463",
+  "blocker": "SP-08 QA failed in the required 390 px Gryphon Desktop browser: Review transfer sent AED 0 and received HTTP 400 with corrective text, but no inline message was visible after a 12-second wait or a separate settled capture. Clean Chrome 158 displayed the message and passed at both widths. The browser-specific discrepancy remains unresolved.",
+  "scope": "Exact archived candidate, fresh synthetic SQLite databases and a clean signed-out Desktop origin plus an isolated Chrome profile.",
+  "automatedChecks": [
+    {
+      "status": "passed",
+      "file": "qa-commands.md",
+      "check": "13 Go tests, vet, module verification and build reused from the same archived executable"
+    },
+    {
+      "status": "passed",
+      "file": "qa-rerun-preview-policy.json",
+      "check": "Fresh default and exact-origin CSP response headers and matching health SHA"
+    }
+  ],
+  "browserChecks": [
+    {
+      "width": 390,
+      "height": 844,
+      "statusCode": 400,
+      "actual": "The field showed an invalid border and focus, but the explanatory text was absent after waiting with no further input.",
+      "requestId": "15384.31",
+      "serverError": "Enter a positive AED amount with at most two decimal places within the demo limit.",
+      "browser": "Gryphon Desktop Chromium 134",
+      "screenshot": "qa-desktop-rerun-rejection-390.png",
+      "status": "failed",
+      "check": "Visible corrective message after zero-amount mobile button activation",
+      "request": "POST /api/transfers/quote"
+    },
+    {
+      "check": "Native mobile tap returns 400 and renders visible corrective text; other invalid amounts, focus, edit/cancel, statements, search, and posted receipt passed",
+      "width": 390,
+      "browser": "Chrome/158.0.8127.108",
+      "matrix": "qa-chromium-checks.json",
+      "screenshot": "qa-chromium-zero-390.png",
+      "status": "passed",
+      "height": 844
+    },
+    {
+      "check": "Rejections and keyboard focus, edit/cancel, account details, searchable activity and posted receipt passed",
+      "width": 1440,
+      "browser": "Chrome/158.0.8127.108",
+      "matrix": "qa-chromium-checks.json",
+      "screenshot": "qa-chromium-review-1440.png",
+      "status": "passed",
+      "height": 900
+    },
+    {
+      "reference": "TR-68902daea1852d30501333dbdfe90977",
+      "check": "Walkthrough path from clean sign-in to posted AED 6.25 receipt manually exercised; the rejection was a separate diagnostic step before valid review",
+      "width": 390,
+      "browser": "Gryphon Desktop",
+      "screenshot": "qa-desktop-rerun-walkthrough-390.png",
+      "status": "passed",
+      "height": 844
+    },
+    {
+      "status": "not_run",
+      "check": "Actual Center iframe replay; available only after successful submission"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "summary": "Implemented the responsive SilkPay shell, live Go/SQLite Home, account and activity navigation, and exact-origin Center preview policy. Verified local commit 03711f6c7a994586ade9b48fd9ef378bcebf1309 in Go tests and desktop/mobile Chromium, including recovery from a real backend outage. Center iframe interaction remains for QA.",
+  "files": [
+    {
+      "label": "SP-05 build report and tested SHA",
+      "name": "build.md"
+    },
+    {
+      "label": "Desktop sign-in error",
+      "name": "sign-in-desktop.png"
+    },
+    {
+      "label": "Live Home at 1440 px",
+      "name": "home-desktop.png"
+    },
+    {
+      "label": "Live Home at 390 px",
+      "name": "home-mobile.png"
+    },
+    {
+      "label": "Home during a real backend outage",
+      "name": "home-unavailable.png"
+    },
+    {
+      "label": "Work Laptop Kit artwork on mobile",
+      "name": "equipment-mobile.png"
+    }
+  ],
+  "links": []
+}

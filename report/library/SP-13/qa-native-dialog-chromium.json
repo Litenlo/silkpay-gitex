@@ -1,0 +1,191 @@
+{
+  "sha": "65d3c9e72672338464cf03dcbcdcd8a1f83af1e8",
+  "native": {
+    "lifecycle": [
+      "click",
+      "beforeprint"
+    ],
+    "probe": {
+      "code": 0,
+      "result": "visible print and cancel controls not located",
+      "detail": ""
+    },
+    "returnedFocus": null
+  },
+  "completed": [
+    {
+      "step": 1,
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "step": 2,
+      "action": "fill",
+      "id": "sign-in-email"
+    },
+    {
+      "step": 3,
+      "action": "fill",
+      "id": "sign-in-password"
+    },
+    {
+      "step": 4,
+      "action": "click",
+      "id": "sign-in-submit"
+    },
+    {
+      "step": 5,
+      "action": "wait",
+      "id": "home-balance"
+    },
+    {
+      "step": 6,
+      "action": "click",
+      "id": "nav-transfers"
+    },
+    {
+      "step": 7,
+      "action": "fill",
+      "id": "transfer-amount"
+    },
+    {
+      "step": 8,
+      "action": "click",
+      "id": "transfer-review"
+    },
+    {
+      "step": 9,
+      "action": "click",
+      "id": "transfer-confirm"
+    },
+    {
+      "step": 10,
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "step": 11,
+      "action": "click",
+      "id": "nav-transfers"
+    },
+    {
+      "step": 12,
+      "action": "fill",
+      "id": "transfer-destinationid"
+    },
+    {
+      "step": 13,
+      "action": "fill",
+      "id": "transfer-amount"
+    },
+    {
+      "step": 14,
+      "action": "click",
+      "id": "transfer-review"
+    },
+    {
+      "step": 15,
+      "action": "click",
+      "id": "transfer-confirm"
+    },
+    {
+      "step": 16,
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "step": 17,
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "step": 18,
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "step": 19,
+      "action": "click",
+      "id": "equipment-create-draft"
+    },
+    {
+      "step": 20,
+      "action": "click",
+      "id": "murabaha-submitted"
+    },
+    {
+      "step": 21,
+      "action": "click",
+      "id": "murabaha-verified"
+    },
+    {
+      "step": 22,
+      "action": "click",
+      "id": "murabaha-supplier-purchased"
+    },
+    {
+      "step": 23,
+      "action": "click",
+      "id": "murabaha-possession-recorded"
+    },
+    {
+      "step": 24,
+      "action": "click",
+      "id": "murabaha-review-offer"
+    },
+    {
+      "step": 25,
+      "action": "wait",
+      "id": "firm-offer-total"
+    },
+    {
+      "step": 26,
+      "action": "click",
+      "id": "accept-offer"
+    },
+    {
+      "step": 27,
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "step": 28,
+      "action": "click",
+      "id": "nav-activity"
+    },
+    {
+      "step": 29,
+      "action": "fill",
+      "id": "activity-search"
+    },
+    {
+      "step": 30,
+      "action": "click",
+      "id": "activity-search-apply"
+    },
+    {
+      "step": 31,
+      "action": "wait",
+      "id": "activity-results"
+    },
+    {
+      "step": 32,
+      "action": "click",
+      "id": "activity-row"
+    },
+    {
+      "step": 33,
+      "action": "click",
+      "id": "agreement-print-view"
+    },
+    {
+      "step": 34,
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "step": 35,
+      "action": "hold"
+    }
+  ]
+}

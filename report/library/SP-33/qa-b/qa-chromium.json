@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "sha": "6eb9c5d0838c0ece8edc6934e3fcbc5cb7b6e77a",
+  "completed": [
+    {
+      "index": 1,
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "index": 2,
+      "action": "fill",
+      "id": "sign-in-email"
+    },
+    {
+      "index": 3,
+      "action": "fill",
+      "id": "sign-in-password"
+    },
+    {
+      "index": 4,
+      "action": "click",
+      "id": "sign-in-submit"
+    },
+    {
+      "index": 5,
+      "action": "wait",
+      "id": "home-balance"
+    },
+    {
+      "index": 6,
+      "action": "click",
+      "id": "nav-activity"
+    },
+    {
+      "index": 7,
+      "action": "wait",
+      "id": "activity-empty-accounts"
+    },
+    {
+      "index": 8,
+      "action": "hold"
+    }
+  ],
+  "origin": "",
+  "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "viewportCssPx": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "evidence": [
+    "Walkthrough ends on real empty Activity",
+    "Home at 1440: 12 named buttons/links",
+    "Accounts focus and active marker at 1440",
+    "Accounts at 1440: 9 named buttons/links",
+    "Activity announces loading at 1440",
+    "Activity announces error at 1440",
+    "Empty Activity at 1440: 9 named buttons/links",
+    "Financing at 1440: 12 named buttons/links",
+    "Transfer review moves focus at 1440",
+    "Transfer review at 1440: 10 named buttons/links",
+    "Home at 390: 12 named buttons/links",
+    "Accounts focus and active marker at 390",
+    "Accounts at 390: 9 named buttons/links",
+    "Activity announces loading at 390",
+    "Activity announces error at 390",
+    "Empty Activity at 390: 9 named buttons/links",
+    "Financing at 390: 12 named buttons/links",
+    "Transfer review moves focus at 390",
+    "Transfer review at 390: 10 named buttons/links",
+    "Posted receipt includes reference and timestamp",
+    "Activity return restores saved row focus",
+    "RTL mirrors Back but not Receipt or nav glyphs"
+  ]
+}

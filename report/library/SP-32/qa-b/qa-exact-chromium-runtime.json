@@ -1,0 +1,54 @@
+{
+  "sha": "942e9b433db4f8d44e2e43222ad91e1c7c1afd39",
+  "origin": "",
+  "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "browser": "Chrome/158.0.8127.108",
+  "transfer": {
+    "invalidCases": 7,
+    "amountFils": 12550,
+    "deltas": [
+      -12550,
+      12550
+    ],
+    "reloadedLocale": "fr"
+  },
+  "notifications": {
+    "frenchCount": "1 notification non lue",
+    "frenchNav": "Notifications : 1 notification non lue",
+    "reference": "TR-8421bc1f52fb0fd2ccf749f1ff03420d",
+    "frenchLabels": "Compte courant → Compte d’épargne",
+    "englishLabels": "Everyday Current → Savings",
+    "receiptTerms": "Débité du compte\nCompte courant · SP-A-CUR\nCrédité sur\nCompte d’épargne · SP-A-SAV\nFrais\n0,00 AED\nTotal débité\n125,50 AED",
+    "beforeRead": "NON LU\nCompte courant → Compte d’épargne\n125,50 AED\nTR-8421bc1f52fb0fd2ccf749f1ff03420d\n11 déc. 2026, 12:55 (heure des Émirats)",
+    "reloadedLocale": "fr",
+    "liveLocaleSwitch": true,
+    "notificationMarkedRead": true
+  },
+  "financing": {
+    "version": 1,
+    "totalFils": 440000,
+    "dates": [
+      "2027-01-11",
+      "2027-02-11",
+      "2027-03-11",
+      "2027-04-11"
+    ],
+    "depositBalancesUnchanged": true,
+    "pdfBytes": {
+      "fr": 53651,
+      "en": 52182
+    }
+  },
+  "viewports": [
+    [
+      390,
+      844,
+      1
+    ],
+    [
+      1440,
+      1000,
+      1
+    ]
+  ]
+}

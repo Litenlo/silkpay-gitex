@@ -1,0 +1,90 @@
+{
+  "ok": false,
+  "sha": "5dfb0f4793e4258d4f32c423520253cd052a4b8b",
+  "summary": "SP-32 blocked: French notifications display the English built-in account labels Everyday Current and Savings for a posted transfer, while its French receipt translates the same accounts. Reproduced at 390 and 1440 CSS px and after reload on the pinned handoff.",
+  "environment": {
+    "fixture": "Isolated synthetic Go/SQLite",
+    "browser": "Chrome/158.0.8127.108",
+    "viewports": [
+      [
+        390,
+        844,
+        1
+      ],
+      [
+        1440,
+        1000,
+        1
+      ]
+    ],
+    "portNote": "Port 4210 occupied; used isolated loopback ports without stopping the existing listener."
+  },
+  "goChecks": [
+    {
+      "check": "Uncached Go tests",
+      "status": "passed",
+      "outcome": "Exit 0; see qa-go.md."
+    },
+    {
+      "check": "Go vet",
+      "status": "passed",
+      "outcome": "Exit 0; see qa-go.md."
+    },
+    {
+      "check": "Module verification",
+      "status": "passed",
+      "outcome": "Exit 0; see qa-go.md."
+    },
+    {
+      "check": "Clean archive build",
+      "status": "passed",
+      "outcome": "Exit 0; see qa-go.md."
+    }
+  ],
+  "catalogue": "381 unique nonempty French entries; literal keys and placeholders verified",
+  "framePolicy": "Live CSP allowed only the exact Center origin; unset and trailing-slash value denied. No conflicting X-Frame-Options in exact mode.",
+  "browserChecks": [
+    {
+      "check": "F04–F05 French own-account transfer",
+      "status": "passed",
+      "outcome": "Seven invalid amounts rejected in French; comma and period entries both reviewed as 125.50 AED; posted once, reconciled -12550/+12550 fils, and reloaded in French."
+    },
+    {
+      "check": "F06/F09 Agreement print sample",
+      "status": "passed",
+      "outcome": "Accepted version 1 at AED 4,400.00; four canonical due dates matched in French and English; both PDFs generated; deposit balances unchanged."
+    },
+    {
+      "check": "F02 French notification account labels",
+      "status": "failed",
+      "outcome": "Everyday Current → Savings in the French inbox at both viewport widths and after reload."
+    },
+    {
+      "check": "Notification read state",
+      "status": "passed",
+      "outcome": "Opened the synthetic receipt from its French notification and returned to 0 unread."
+    },
+    {
+      "check": "Center TV walkthrough",
+      "status": "not_run",
+      "outcome": "Localized receipt was exercised in headed Chrome, but the Center-format walkthrough was not finalized or replayed on the blocked candidate."
+    },
+    {
+      "check": "Remaining acceptance matrix",
+      "status": "not_run",
+      "outcome": "Full matrix, including approved-recipient posting, session recovery, storage-failure cases and multipage print inspection, was not completed after the confirmed defect."
+    }
+  ],
+  "reproduction": {
+    "scenario": "F02 / FR-1",
+    "steps": [
+      "Start on fresh synthetic data and sign in.",
+      "Open Transfers, switch to French, review and post an internal 125,50 AED transfer.",
+      "Compare the French receipt labels to the Notifications row for the same reference.",
+      "Check at 390 and 1440 CSS px, then reload in French."
+    ],
+    "expected": "The notification uses the same translated bank-authored labels as the receipt; user-defined nicknames and recipient names remain unchanged.",
+    "actual": "Everyday Current → Savings in the French inbox at both viewport widths and after reload.",
+    "implementationPointer": "notification_views.js: renderNotificationInbox builds direction from raw sourceName and destinationName; compare transfer receipt use of stable account IDs and live locale bindings."
+  }
+}

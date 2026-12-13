@@ -1,0 +1,26 @@
+{
+  "summary": "SP-07 passed QA on 2d9e32c798aebe5291ad15f841e7f02516cd952c. Eleven Go tests and 25 live HTTP checks verified quote validation, atomic debit and credit, exactly-once concurrent confirmation, and saved receipts against disposable SQLite. The Desktop browser completed a separate synthetic transfer and displayed its posted receipt.",
+  "files": [
+    {
+      "label": "QA report: tested commit, commands, and outcomes",
+      "name": "qa-report.md"
+    },
+    {
+      "label": "Go test, vet, module, and build output",
+      "name": "qa-commands.md"
+    },
+    {
+      "label": "Sanitized live transfer API results",
+      "name": "qa-api.json"
+    },
+    {
+      "label": "SQLite evidence: integer fils, balances, and debit/credit legs",
+      "name": "qa-sqlite.json"
+    },
+    {
+      "label": "Desktop browser: posted synthetic transfer receipt",
+      "name": "qa-receipt.png"
+    }
+  ],
+  "links": []
+}

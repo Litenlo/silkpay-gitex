@@ -1,0 +1,31 @@
+{
+  "summary": "Added original courtyard and Work Laptop Kit photography to four editable welcome and financing variants in the existing SilkPay Personal Pix master. Visually checked the 390 px and 1440 px renders and verified the mobile raster export dimensions. The handoff includes pinned revisions, crop specs, and alt-text guidance. Pix reported font substitution; no application runtime QA was performed.",
+  "files": [
+    {
+      "label": "SP-29 design handoff and pinned Pix revisions",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Welcome photograph · desktop",
+      "name": "welcome-desktop.png"
+    },
+    {
+      "label": "Welcome photograph · mobile crop",
+      "name": "welcome-mobile.png"
+    },
+    {
+      "label": "Work Laptop Kit photograph · desktop",
+      "name": "catalogue-desktop.png"
+    },
+    {
+      "label": "Work Laptop Kit photograph · mobile crop",
+      "name": "catalogue-mobile.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "SP-29 handoff with pinned Pix revisions",
+      "url": "/work/SP-29/design-handoff.md"
+    }
+  ]
+}

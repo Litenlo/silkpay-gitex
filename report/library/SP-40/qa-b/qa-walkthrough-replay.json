@@ -1,0 +1,20 @@
+{
+  "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+  "origin": "",
+  "browser": "Chrome/158.0.8127.108",
+  "mode": "headed Desktop Chromium",
+  "completed": 29,
+  "total": 29,
+  "viewport": [
+    390,
+    844,
+    1
+  ],
+  "reference": "SR-VQB2WKC2PKVRLR2ROO6POS6PZR",
+  "route": "#agreements/MA-67a5b90253573d92d2ff4a4e3a25e218/servicing?request=SR-VQB2WKC2PKVRLR2ROO6POS6PZR",
+  "responses": [
+    201
+  ],
+  "requiredTopicFocus": true,
+  "reloadPreservedReference": true
+}

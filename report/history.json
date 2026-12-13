@@ -1,0 +1,1805 @@
+{
+  "finishedAt": 1796999685366,
+  "glyphs": 18536.580049,
+  "agents": [
+    {
+      "id": "analyst",
+      "title": "Business analyst"
+    },
+    {
+      "id": "designer",
+      "title": "Pix designer"
+    },
+    {
+      "id": "developer-a",
+      "title": "Developer 1"
+    },
+    {
+      "id": "developer-b",
+      "title": "Developer 2"
+    },
+    {
+      "id": "qa",
+      "title": "QA engineer 1"
+    },
+    {
+      "id": "qa-b",
+      "title": "QA engineer 2"
+    }
+  ],
+  "tickets": [
+    {
+      "key": "SP-01",
+      "title": "Map the UAE retail banking journeys",
+      "brief": "Define the actual customer journeys, the AED fixture and Islamic financing terms. Map sign-in, accounts, transfers, equipment murabaha, agreements and activity. Save requirements and testable acceptance criteria.",
+      "dependsOn": [],
+      "created": 1796746526339,
+      "finished": 1796748482523,
+      "work": [
+        {
+          "role": "analyst",
+          "start": 1796746768653,
+          "end": 1796747389256,
+          "result": "released"
+        },
+        {
+          "role": "analyst",
+          "start": 1796748482514,
+          "end": 1796748482523,
+          "result": "submitted",
+          "summary": "The Gryphon Analyst saved and checked the requirements, synthetic AED fixture and nine acceptance criteria. This deliverable records analysis. Application checks are pending implementation."
+        }
+      ]
+    },
+    {
+      "key": "SP-02",
+      "title": "Design the SilkPay master file in Pix",
+      "brief": "Create one original dark SilkPay Personal Pix file with editable 390 and 1440 px frames, shared components and generated product art. Attach the collection, pinned revisions and generated raster assets.",
+      "dependsOn": [
+        "SP-01"
+      ],
+      "created": 1796746526344,
+      "finished": 1796752882740,
+      "work": [
+        {
+          "role": "designer",
+          "start": 1796749017558,
+          "end": 1796749617976,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796752882733,
+          "end": 1796752882740,
+          "result": "submitted",
+          "summary": "SilkPay Personal design handoff: 21 editable Pix frames in one file, including visually checked 390 and 1440 px Home, transfer review, receipt and financing references. The original Work Laptop Kit PNG appears in both financing layouts. The Components page contains reusable editable specimens; Go/SQLite implementation and live walkthrough checks are downstream."
+        }
+      ]
+    },
+    {
+      "key": "SP-03",
+      "title": "Set up the Go service and synthetic SQLite data",
+      "brief": "Initialize the blank repository as a Go 1.27 web application with net/http, SQLite via modernc.org/sqlite v1.64.0 and a loopback health check. Seed one synthetic customer, two AED accounts and equipment. Store money as integer fils. Add Go tests.",
+      "dependsOn": [
+        "SP-01"
+      ],
+      "created": 1796746526349,
+      "finished": 1796754493035,
+      "work": [
+        {
+          "role": "developer-b",
+          "start": 1796748642237,
+          "end": 1796749242697,
+          "result": "released"
+        },
+        {
+          "role": "developer-b",
+          "start": 1796750439836,
+          "end": 1796752512853,
+          "result": "submitted",
+          "summary": "Implemented the Go 1.27 / SQLite synthetic bootstrap at local commit e47d60ac4da8bf0ca7f9b482956ad9eceef7d6e1. Go integration tests, vet, build, and real loopback smoke passed; /health returned the exact SHA before and after restart. No push or banking walkthrough."
+        },
+        {
+          "role": "qa",
+          "start": 1796752790212,
+          "end": 1796754493035,
+          "result": "submitted",
+          "summary": "SP-03 QA passed on e47d60ac4da8bf0ca7f9b482956ad9eceef7d6e1: fresh Go tests, dependency verification, vet, build, real loopback health before and after restart, and desktop browser Ready state. This was bootstrap QA only; no banking walkthrough or push."
+        }
+      ]
+    },
+    {
+      "key": "SP-04",
+      "title": "Implement sessions and the customer dashboard API",
+      "brief": "Implement sign-in and sign-out, owner-scoped accounts, balances and activity. Test authentication, privacy and consistent AED data against SQLite.",
+      "dependsOn": [
+        "SP-03"
+      ],
+      "created": 1796746526355,
+      "finished": 1796766870148,
+      "work": [
+        {
+          "role": "developer-b",
+          "start": 1796754575531,
+          "end": 1796756980051,
+          "result": "released"
+        },
+        {
+          "role": "developer-b",
+          "start": 1796758116131,
+          "end": 1796758116136,
+          "result": "submitted",
+          "summary": "Implemented SQLite-backed sign-in, session revocation, and owner-scoped accounts, AED balances, and activity at local commit 5c23b1f324a4f6bddc38ea9a10574307cfa030e4. Go integration tests, vet, build, loopback health and browser smoke passed. No push or full QA walkthrough."
+        },
+        {
+          "role": "qa",
+          "start": 1796765124214,
+          "end": 1796766870148,
+          "result": "submitted",
+          "summary": "QA passed on local commit 5c23b1f324a4f6bddc38ea9a10574307cfa030e4. Six Go tests, vet, dependency verification, build, 29 live HTTP responses, and the two-customer desktop walkthrough confirmed session revocation, owner-scoped accounts and activity, and consistent AED balances against synthetic SQLite. Transfer posting and murabaha were outside this stage."
+        }
+      ]
+    },
+    {
+      "key": "SP-05",
+      "title": "Build the SilkPay shell and live Home",
+      "brief": "Implement the Pix system in the actual web app. Deliver sign-in, responsive navigation, account overview and activity against the running Go backend. Include initial, empty and unavailable states.",
+      "dependsOn": [
+        "SP-02",
+        "SP-04"
+      ],
+      "created": 1796746526360,
+      "finished": 1796772724721,
+      "work": [
+        {
+          "role": "developer-a",
+          "start": 1796767106898,
+          "end": 1796769507379,
+          "result": "released"
+        },
+        {
+          "role": "developer-a",
+          "start": 1796770843038,
+          "end": 1796770843044,
+          "result": "submitted",
+          "summary": "Implemented the responsive SilkPay shell, live Go/SQLite Home, account and activity navigation, and exact-origin Center preview policy. Verified local commit 03711f6c7a994586ade9b48fd9ef378bcebf1309 in Go tests and desktop/mobile Chromium, including recovery from a real backend outage. Center iframe interaction remains for QA."
+        },
+        {
+          "role": "qa",
+          "start": 1796771186870,
+          "end": 1796772724721,
+          "result": "submitted",
+          "summary": "SP-05 QA passed on 03711f6c7a994586ade9b48fd9ef378bcebf1309. Nine Go tests and live frame-policy checks passed. The Desktop browser verified synthetic sign-in, real AED balances, responsive Accounts and empty Activity, and retry after a real backend outage. The walkthrough ends on the visible empty Activity state; Center iframe playback follows submission."
+        }
+      ]
+    },
+    {
+      "key": "SP-06",
+      "title": "Build account detail, statements and the ledger",
+      "brief": "Serve owner-scoped account detail and real posted movements. Support date and direction filters and preserve transaction details and integer fils in SQLite.",
+      "dependsOn": [
+        "SP-04"
+      ],
+      "created": 1796746526365,
+      "finished": 1796774387899,
+      "work": [
+        {
+          "role": "developer-b",
+          "start": 1796767041372,
+          "end": 1796769441680,
+          "result": "released"
+        },
+        {
+          "role": "developer-b",
+          "start": 1796771451667,
+          "end": 1796771451673,
+          "result": "submitted",
+          "summary": "Implemented owner-scoped SQLite account statements with inclusive UAE date and debit/credit filters and persisted movement details. Verified exact integer fils, account isolation, restart persistence, and the statement browser flow on local commit d34a4cc7de854bd65eec47da7c2dbb199e46708a. No push performed."
+        },
+        {
+          "role": "qa",
+          "start": 1796773066717,
+          "end": 1796774387899,
+          "result": "submitted",
+          "summary": "SP-06 passed QA on d34a4cc7de854bd65eec47da7c2dbb199e46708a. Nine Go tests, 14 live endpoint responses plus two sign-ins, and the Desktop statement walkthrough verified owner scoping, inclusive UAE dates, debit and credit filters, exact integer fils, and persisted movement details against disposable SQLite."
+        }
+      ]
+    },
+    {
+      "key": "SP-07",
+      "title": "Implement quoted and confirmed AED transfers",
+      "brief": "Quote transfers between the owner’s accounts, check available funds, confirm each quote exactly once and publish the saved receipt. Test atomic debit and credit, duplicate confirmation and invalid amounts.",
+      "dependsOn": [
+        "SP-06"
+      ],
+      "created": 1796746526371,
+      "finished": 1796778088181,
+      "work": [
+        {
+          "role": "developer-b",
+          "start": 1796774486846,
+          "end": 1796776567083,
+          "result": "submitted",
+          "summary": "Implemented quoted, exactly-once own-account AED transfers and saved receipts on local commit 2d9e32c798aebe5291ad15f841e7f02516cd952c. Verified atomic SQLite posting, concurrent replay, rollback, invalid inputs, and Amina's browser review and receipt flow. No push performed."
+        },
+        {
+          "role": "qa",
+          "start": 1796776724666,
+          "end": 1796778088181,
+          "result": "submitted",
+          "summary": "SP-07 passed QA on 2d9e32c798aebe5291ad15f841e7f02516cd952c. Eleven Go tests and 25 live HTTP checks verified quote validation, atomic debit and credit, exactly-once concurrent confirmation, and saved receipts against disposable SQLite. The Desktop browser completed a separate synthetic transfer and displayed its posted receipt."
+        }
+      ]
+    },
+    {
+      "key": "SP-08",
+      "title": "Deliver statements and the transfer journey",
+      "brief": "Implement account details, searchable activity, transfer review and actual receipt. Verify at 390 and 1440 px with success, rejected amounts and keyboard focus.",
+      "dependsOn": [
+        "SP-05",
+        "SP-07"
+      ],
+      "created": 1796746526377,
+      "finished": 1796794239772,
+      "work": [
+        {
+          "role": "developer-a",
+          "start": 1796778762320,
+          "end": 1796781162446,
+          "result": "released"
+        },
+        {
+          "role": "developer-a",
+          "start": 1796782507080,
+          "end": 1796782507087,
+          "result": "submitted",
+          "summary": "Delivered searchable statements and accessible transfer review and receipts. Verified at 390 and 1440 px on the committed Go and SQLite build. The Center walkthrough remains with QA."
+        },
+        {
+          "role": "qa",
+          "start": 1796783044770,
+          "end": 1796785445574,
+          "result": "released"
+        },
+        {
+          "role": "qa",
+          "start": 1796785541014,
+          "end": 1796787309175,
+          "result": "released"
+        },
+        {
+          "role": "qa",
+          "start": 1796787622393,
+          "end": 1796789387756,
+          "result": "rework",
+          "summary": "SP-08 QA failed in the required 390 px Gryphon Desktop browser: Review transfer sent AED 0 and received HTTP 400 with corrective text, but no inline message was visible after a 12-second wait or a separate settled capture. Clean Chrome 158 displayed the message and passed at both widths. The browser-specific discrepancy remains unresolved."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796789599208,
+          "end": 1796791999379,
+          "result": "released"
+        },
+        {
+          "role": "developer-a",
+          "start": 1796792624271,
+          "end": 1796792624279,
+          "result": "submitted",
+          "summary": "Fixed the missing transfer rejection in Gryphon Desktop. Inline feedback and keyboard focus passed at 390 and 1440 px on the fixed commit, along with receipt and statement regression checks."
+        },
+        {
+          "role": "qa",
+          "start": 1796792842808,
+          "end": 1796794239772,
+          "result": "submitted",
+          "summary": "SP-08 passed QA on fcd69d882f32c79bac519026a9b05cff57ca4c01. The 390 px Desktop zero-amount error is now visible; the 1440 px keyboard rejection, independent two-width regression, exact-origin CSP and synthetic receipt walkthrough passed."
+        }
+      ]
+    },
+    {
+      "key": "SP-09",
+      "title": "Create the equipment catalogue and murabaha draft",
+      "brief": "Expose the equipment catalogue, create and reopen real application drafts, calculate the itemized synthetic estimate in AED and record each draft event.",
+      "dependsOn": [
+        "SP-07"
+      ],
+      "created": 1796746526383,
+      "finished": 1796791209476,
+      "work": [
+        {
+          "role": "developer-b",
+          "start": 1796778245276,
+          "end": 1796781528751,
+          "result": "released"
+        },
+        {
+          "role": "developer-b",
+          "start": 1796782630829,
+          "end": 1796782630836,
+          "result": "submitted",
+          "summary": "Implemented and verified the authenticated equipment catalogue and owner-scoped SQLite murabaha drafts at 2df8d262fa902b3d800067efd743241d19ed1463. The synthetic AED estimate is itemized, the creation event is stored atomically, and no funds are moved. Browser creation and reopening passed."
+        },
+        {
+          "role": "qa",
+          "start": 1796789663807,
+          "end": 1796791209476,
+          "result": "submitted",
+          "summary": "SP-09 passed on 2df8d262fa902b3d800067efd743241d19ed1463. Go verification and 25 live API checks passed; Desktop created and reopened the same itemized AED estimate. Each draft retained one creation event, owner isolation held, and no funds moved."
+        }
+      ]
+    },
+    {
+      "key": "SP-10",
+      "title": "Record the simulated bank decision and possession",
+      "brief": "Track application submission, verification, supplier purchase and possession in order. Keep customer and simulated bank actions visibly distinct. Verify wrong order and duplicate actions.",
+      "dependsOn": [
+        "SP-09"
+      ],
+      "created": 1796746526388,
+      "finished": 1796804804480,
+      "work": [
+        {
+          "role": "developer-b",
+          "start": 1796791316893,
+          "end": 1796793235609,
+          "result": "submitted",
+          "summary": "Implemented and verified ordered customer submission, simulated bank verification, supplier purchase, and possession at local commit a413a9939f8e8d7477c98a67c3cc462683c2f812. Customer and simulated bank actions are visibly distinct. Out-of-order and duplicate requests were rejected, and the completed browser workflow persisted without charges or agreement creation."
+        },
+        {
+          "role": "qa",
+          "start": 1796794919004,
+          "end": 1796803414222,
+          "result": "released"
+        },
+        {
+          "role": "qa",
+          "start": 1796804756865,
+          "end": 1796804804480,
+          "result": "submitted",
+          "summary": "QA passed on a413a9939f8e8d7477c98a67c3cc462683c2f812. Go checks and 34 live API checks passed. The synthetic browser walkthrough confirmed ordered customer submission, simulated bank verification, supplier purchase, and possession with distinct actor labels and persisted history. Out-of-order and duplicate actions were rejected; balances and posted activity did not change."
+        }
+      ]
+    },
+    {
+      "key": "SP-11",
+      "title": "Implement the versioned offer and agreement",
+      "brief": "Make a firm offer available after possession. Persist cost, permitted expense, markup, total and instalments. Bind acceptance and the printable agreement to the exact version. Verify stale, wrong-owner and repeated acceptance.",
+      "dependsOn": [
+        "SP-10"
+      ],
+      "created": 1796793536941,
+      "finished": 1796808186438,
+      "work": [
+        {
+          "role": "analyst",
+          "start": 1796793635075,
+          "end": 1796794504309,
+          "result": "submitted",
+          "summary": "Defined the possession gate, immutable firm-offer terms, exact-version acceptance and printing, owner isolation, replay and stale-version behavior, and seven acceptance scenarios. Included exact AED and calendar test vectors. Product checks were not run during analysis."
+        },
+        {
+          "role": "developer-b",
+          "start": 1796805677830,
+          "end": 1796806663762,
+          "result": "submitted",
+          "summary": "Implemented SP-11 in tested local commit d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5. SQLite preserves possession-gated offers and exact-version active agreements. Verified stale and foreign rejection, concurrent and late replay, rollback, restart persistence, and no debit; Amina accepted v1 and reopened its printable view. Native print pagination was not verified. No push."
+        },
+        {
+          "role": "qa",
+          "start": 1796807136110,
+          "end": 1796808186438,
+          "result": "submitted",
+          "summary": "SP-11 automated QA passed on d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5. Go checks and 59 live and fixture assertions passed. The Desktop walkthrough verified possession gating, acceptance of the reviewed version and matching terms in the printable view. Native paper pagination was not verified."
+        }
+      ]
+    },
+    {
+      "key": "SP-12",
+      "title": "Deliver the full equipment financing journey",
+      "brief": "Use the generated equipment imagery. Connect catalogue, draft, status, itemized offer, acceptance and the agreement to the real API. Show only the customer’s valid next action, and distinguish simulated bank steps.",
+      "dependsOn": [
+        "SP-08",
+        "SP-11"
+      ],
+      "created": 1796793536947,
+      "finished": 1796816491467,
+      "work": [
+        {
+          "role": "analyst",
+          "start": 1796795048986,
+          "end": 1796795746483,
+          "result": "submitted",
+          "summary": "Defined the real-API equipment journey from illustrated catalogue through the printable version-bound agreement, including customer and simulator actions, seven acceptance scenarios, and exact-origin Center preview requirements. The Desktop walkthrough and live header checks are specified, not executed."
+        },
+        {
+          "role": "designer",
+          "start": 1796804169460,
+          "end": 1796805238395,
+          "result": "submitted",
+          "summary": "Designed and visually reviewed the editable equipment journey in the SilkPay Pix master: illustrated catalogue, resumable draft, separate simulated bank checkpoints, itemized version-bound offer, recovery and accepted agreement handoff. The handoff maps the real Go/SQLite API integration; live API, browser, print and Center framing checks were not run in this designer stage."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796809538334,
+          "end": 1796811141078,
+          "result": "submitted",
+          "summary": "Implemented the complete equipment financing journey against the local Go/SQLite API. Verified commit 77ff15210d9e79bf008fc2fb0d028d3fdf1874aa with Go checks, Desktop browser acceptance to printable agreement, SQLite readback, and exact-origin framing headers. QA owns the Center iframe and formal walkthrough."
+        },
+        {
+          "role": "qa",
+          "start": 1796812113293,
+          "end": 1796814075002,
+          "result": "rework",
+          "summary": "Go, SQLite and browser checks passed on 77ff15210d9e79bf008fc2fb0d028d3fdf1874aa. Center rejected the walkthrough because two simulated bank actions used underscores in their test IDs. Use hyphens in the next revision and preserve the API and status values."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796814715555,
+          "end": 1796815558922,
+          "result": "submitted",
+          "summary": "Fixed both Center-incompatible simulator selectors in commit 7e69f663fcbccc54c85788dbf204bd6a3eb635ab without changing API actions or statuses. The Desktop browser verified both controls and the transition to firm-offer readiness against the synthetic Go/SQLite build. Go checks and live frame-policy checks passed. The formal Center walkthrough remains QA-owned."
+        },
+        {
+          "role": "qa",
+          "start": 1796815569339,
+          "end": 1796816491467,
+          "result": "submitted",
+          "summary": "QA passed for 7e69f663fcbccc54c85788dbf204bd6a3eb635ab: Go checks, live frame policy, Desktop and Chromium financing walkthroughs, and Center validation of all 29 steps. The journey ends on the accepted printable agreement."
+        }
+      ]
+    },
+    {
+      "key": "SP-13",
+      "title": "Finish activity, receipts and print layout",
+      "brief": "Complete activity, saved receipts, keyboard and mobile states, and the clean printable agreement. Use the Pix system, the pinned print design from SP-16 and existing product data across screens.",
+      "dependsOn": [
+        "SP-12",
+        "SP-16"
+      ],
+      "created": 1796793536953,
+      "finished": 1796894377141,
+      "work": [
+        {
+          "role": "analyst",
+          "start": 1796796126215,
+          "end": 1796803414228,
+          "result": "released"
+        },
+        {
+          "role": "analyst",
+          "start": 1796804415426,
+          "end": 1796804724882,
+          "result": "submitted",
+          "summary": "Defined SP-13 requirements for Activity, persisted transfer receipts, keyboard and mobile states, and printing the saved agreement against the pinned SP-16 design. Attached the expected service contract, open integration decisions, and QA scenarios for persistence, privacy, print and exact Center framing. No application QA was run in this stage."
+        },
+        {
+          "role": "designer",
+          "start": 1796805499214,
+          "end": 1796806257224,
+          "result": "submitted",
+          "summary": "Designed and visually reviewed editable Activity, filtered keyboard-return, and sent, received and own-account receipt states in the existing SilkPay Pix master. The mobile accepted agreement links to the unchanged SP-16 A4 specimen. The handoff specifies real API reads and print behavior; browser, API and native printing checks were not run in the designer stage."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796817019482,
+          "end": 1796818182154,
+          "result": "released"
+        },
+        {
+          "role": "developer-a",
+          "start": 1796818405050,
+          "end": 1796819124483,
+          "result": "submitted",
+          "summary": "Implemented approved synthetic recipient transfers, persisted directional receipts, Activity return focus, and the saved A4 agreement view. Verified commit 16514cf4b40d22f74b9ee06d758a7b346e6485dc with Go/SQLite tests and Desktop smoke checks; full walkthrough and native print verification remain for QA."
+        },
+        {
+          "role": "qa",
+          "start": 1796819135474,
+          "end": 1796819918486,
+          "result": "rework",
+          "summary": "SP-13 QA is blocked on commit 16514cf4b40d22f74b9ee06d758a7b346e6485dc. The required Omar selection uses the live data-testid transfer-destinationId, which Center rejects at walkthrough step 8 because it contains an uppercase letter. A lowercase variant is not present in the rendered DOM. Reproduced in Desktop and independent Chromium. Go, frame policy, the saved sender receipt and keyboard return at 390 px, and one-page A4 output with four installments passed. Full walkthrough and native dialog checks were not completed."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796820014522,
+          "end": 1796891295619,
+          "result": "released"
+        },
+        {
+          "role": "developer-a",
+          "start": 1796891556475,
+          "end": 1796891642988,
+          "result": "submitted",
+          "summary": "Fixed the lowercase transfer picker hooks blocking SP-13 QA. Verified the live destination selector, Amina-to-Omar quote, and posted synthetic receipt on 65d3c9e72672338464cf03dcbcdcd8a1f83af1e8. Formal walkthrough and native print still belong to QA."
+        },
+        {
+          "role": "qa",
+          "start": 1796892476495,
+          "end": 1796894377141,
+          "result": "submitted",
+          "summary": "SP-13 QA passed on 65d3c9e72672338464cf03dcbcdcd8a1f83af1e8. The corrected selector passed the 35-step walkthrough validation and fresh Chromium rehearsals. Both saved receipts survived reload with keyboard focus restored on return. Native Chrome print preview opened and cancelled, restoring focus. Verified the four-installment A4 output, a three-page long schedule, and exact-only Center framing. Center iframe playback was not run before submission."
+        }
+      ]
+    },
+    {
+      "key": "SP-14",
+      "title": "Run independent browser and Go regression",
+      "brief": "On the same committed build, verify sign-in, dates and statements, AED transfer, application, purchase and possession, offer and agreement. Exercise invalid cases and SQLite restart. Record tested SHA, screens and the tester-authored showcase.",
+      "dependsOn": [
+        "SP-13"
+      ],
+      "created": 1796746526413,
+      "finished": 1796895162557,
+      "work": [
+        {
+          "role": "qa",
+          "start": 1796894599036,
+          "end": 1796895162557,
+          "result": "submitted",
+          "summary": "SP-14 passed independent QA on 2898b51a4e9a880ca51981a2b69db5b0e1511eeb. Uncached Go checks and exact-origin framing passed. Verified valid and invalid sign-in, AED transfer and rejection, UAE date filtering, the equipment application through the accepted agreement, and unchanged records after a real SQLite restart. The 27-step tester-authored showcase completed in fresh headed Chrome; Center iframe playback was not run before submission."
+        }
+      ]
+    },
+    {
+      "key": "SP-15",
+      "title": "Rehearse the stand release from a clean checkout",
+      "brief": "Build the tested revision in a clean local checkout and rehearse the complete exhibition. Save a QA report, the exact revision and the final TV walkthrough.",
+      "dependsOn": [
+        "SP-14"
+      ],
+      "created": 1796746526418,
+      "finished": 1796896088489,
+      "work": [
+        {
+          "role": "qa",
+          "start": 1796895619407,
+          "end": 1796896088489,
+          "result": "submitted",
+          "summary": "SP-15 passed QA on 2898b51a4e9a880ca51981a2b69db5b0e1511eeb. Built from a clean detached checkout and verified Go checks, exact-origin frame headers, and all 27 TV walkthrough steps in fresh headed Chromium with synthetic SQLite, from sign-in to an accepted Murabaha agreement. Center iframe playback was not run before submission."
+        }
+      ]
+    },
+    {
+      "key": "SP-16",
+      "title": "Design the printable financing agreement in Pix",
+      "brief": "Extend the shared SilkPay master file with an editable A4 agreement page. Include the AED cost breakdown, version, acceptance date, instalments and print states. Attach the pinned Pix revision for SP-13.",
+      "dependsOn": [
+        "SP-01",
+        "SP-02"
+      ],
+      "created": 1796793536959,
+      "finished": 1796806867595,
+      "work": [
+        {
+          "role": "designer",
+          "start": 1796794281635,
+          "end": 1796796400845,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796806677521,
+          "end": 1796806867595,
+          "result": "submitted",
+          "summary": "Completed the editable A4 financing agreement and 390 px print states in the shared SilkPay Pix master. The visually reviewed agreement includes the AED cost breakdown, accepted version and timestamp, and all four dated instalments. The handoff attaches the exact SP-13 Activity, saved receipt, and accepted agreement Pix revisions. Native print and PDF pagination were not tested."
+        }
+      ]
+    },
+    {
+      "key": "SP-17",
+      "title": "Export the filtered account statement to CSV",
+      "brief": "Add a download action to the existing statement screen that exports the full filtered result for the selected account. Keep UAE date boundaries and signed AED amounts. Verify date and direction filters, quoted CSV fields, safe spreadsheet text, and empty results.",
+      "dependsOn": [
+        "SP-08"
+      ],
+      "created": 1796803673072,
+      "finished": 1796805920086,
+      "work": [
+        {
+          "role": "developer-a",
+          "start": 1796803722099,
+          "end": 1796804634762,
+          "result": "submitted",
+          "summary": "Implemented filtered account statement CSV in local commit 2082f86adf496c7bc19312a25262bf8382d6f9eb. Verified UAE date bounds, debit and credit, text search, complete matching rows, signed AED, CSV quoting, formula-safe text, and header-only empty output using Go tests and actual Desktop browser downloads. Both frame-policy configurations returned the tested SHA and expected header."
+        },
+        {
+          "role": "qa",
+          "start": 1796805198710,
+          "end": 1796805920086,
+          "result": "submitted",
+          "summary": "QA passed on 2082f86adf496c7bc19312a25262bf8382d6f9eb. Go checks and live frame policies passed. Desktop downloads verified UAE date and direction filters, signed AED, quoted and formula-safe text, all 250 matching rows, and header-only output for empty results. The synthetic sign-in walkthrough ends on a visible filtered result."
+        }
+      ]
+    },
+    {
+      "key": "SP-18",
+      "title": "Persist the customer’s saved recipients",
+      "brief": "Add a SQLite-backed directory of the signed-in customer’s synthetic recipients. Support list, add, rename and archive, with stable IDs and input validation. Verify persistence, isolation between fixture customers, and that directory edits never create ledger entries.",
+      "dependsOn": [
+        "SP-04",
+        "SP-07"
+      ],
+      "created": 1796803673080,
+      "finished": 1796806917060,
+      "work": [
+        {
+          "role": "developer-b",
+          "start": 1796803723143,
+          "end": 1796804370436,
+          "result": "submitted",
+          "summary": "Implemented and verified SP-18 in local commit 2e745e237c8afcc6f76631f3a3af9129ad52805d. Signed-in customers can list, add, rename and archive synthetic SQLite recipients with stable IDs. Tests verified restart persistence, Amina/Omar isolation, input validation, and unchanged ledger and balances. The Amina browser smoke test and live SHA check passed. No push."
+        },
+        {
+          "role": "qa",
+          "start": 1796806231937,
+          "end": 1796806917060,
+          "result": "submitted",
+          "summary": "SP-18 passed QA on commit 2e745e237c8afcc6f76631f3a3af9129ad52805d. Go checks, 53 live API assertions, and the Desktop recipient walkthrough passed. Recipient IDs stayed stable, changes persisted across restarts, customers remained isolated, and no ledger entries or balance changes resulted."
+        }
+      ]
+    },
+    {
+      "key": "SP-19",
+      "title": "Show account notifications with read state",
+      "brief": "Create an inbox fed by posted synthetic transfer events. Use stable event references to prevent duplicate alerts, persist the read state for the signed-in customer and open the linked receipt. Verify empty and unread states, reload, and mobile navigation.",
+      "dependsOn": [
+        "SP-08"
+      ],
+      "created": 1796803673087,
+      "finished": 1796811856282,
+      "work": [
+        {
+          "role": "analyst",
+          "start": 1796804937601,
+          "end": 1796805119170,
+          "result": "submitted",
+          "summary": "Defined SP-19 requirements for an inbox backed by posted synthetic transfers, one alert per customer and transfer reference, persistent read state, and authorized receipt navigation. Attached service contracts, open integration decisions, and QA scenarios for duplicate prevention, reload and restart, mobile access, privacy, and exact Center framing. No application QA ran in this analyst stage."
+        },
+        {
+          "role": "designer",
+          "start": 1796807108880,
+          "end": 1796807975589,
+          "result": "submitted",
+          "summary": "Designed and visually reviewed the editable SP-19 Notifications inbox in the SilkPay Pix master, including mobile and desktop navigation, unread and empty states, persisted receipt handoff, read-state return focus, and recovery. The handoff specifies owner-scoped Go/SQLite read state. Live reload, persistence, browser navigation, and framing checks were not run in this designer stage."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796808109169,
+          "end": 1796809298903,
+          "result": "submitted",
+          "summary": "Implemented and verified the own-account transfer inbox on local commit 5baf5aae4ffea02749693876731cd9594737be1a. One alert per posted reference, customer-scoped persistent read state, and authorized receipt navigation passed real Go/SQLite and 390/1440 px browser checks. The saved-recipient alert branch remains blocked because the upstream posting and incoming-receipt service is unavailable in this checkout. QA owns the Center walkthrough."
+        },
+        {
+          "role": "qa",
+          "start": 1796810103699,
+          "end": 1796811856282,
+          "result": "submitted",
+          "summary": "SP-19 passed QA for posted own-account notifications at 5baf5aae4ffea02749693876731cd9594737be1a. Real Go and SQLite checks, mobile and desktop browser checks, and exact frame policy passed. The walkthrough ends on the read alert. Saved-recipient alert coverage is blocked by the upstream posting and incoming-receipt dependency; Center iframe playback was not run before submission."
+        }
+      ]
+    },
+    {
+      "key": "SP-20",
+      "title": "Manage saved recipients in SilkPay",
+      "brief": "Connect the recipients screen to the tested directory API. Show add, edit and archive flows with confirmation, keyboard focus and real persistence after reload. Demonstrate directory management with synthetic data. Keep transfers on the existing own-account flow.",
+      "dependsOn": [
+        "SP-05",
+        "SP-18"
+      ],
+      "created": 1796803673094,
+      "finished": 1796892381154,
+      "work": [
+        {
+          "role": "designer",
+          "start": 1796808248811,
+          "end": 1796809602146,
+          "result": "submitted",
+          "summary": "SP-20 design: ten editable frames in the SilkPay Personal Pix master cover adding, renaming, and archiving synthetic recipients, with validation, confirmation, and mobile/desktop layouts. The handoff maps the UI to the SP-18 API and specifies keyboard focus, reload behavior, and QA checks. Pix renders were visually reviewed; live UI, persistence, and preview headers were not tested in this design stage."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796811735078,
+          "end": 1796814451797,
+          "result": "submitted",
+          "summary": "Delivered persistent add, rename and archive for synthetic saved recipients against the live Go/SQLite directory API. Verified final commit 85083e7f1027ec79d558c5943c682cd5ba3f1850 with Go checks, browser archive and reload, SQLite readback and live framing headers. Own-account transfers remain unchanged; QA owns the formal walkthrough."
+        },
+        {
+          "role": "qa",
+          "start": 1796816718063,
+          "end": 1796817263850,
+          "result": "rework",
+          "summary": "SP-20 cannot pass QA: the full Center walkthrough stops at step 15 on a fresh run. Edit and Archive test IDs embed a newly generated recipient ID, so the literal selectors captured in Desktop do not locate the same synthetic recipient in fresh Chromium. Go, framing, and interactive recipient checks passed. Return for stable walkthrough targeting without changing database IDs."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796819345859,
+          "end": 1796819788839,
+          "result": "submitted",
+          "summary": "Fixed the SP-20 walkthrough regression: Edit and Archive now use stable synthetic-reference selectors without changing SQLite IDs. Two fresh Chromium runs generated different IDs and successfully used the same literal hooks through edit, reload, and archive. Tested scoped SHA f2a29169cb8e143d574c548ef093b81cb67c86ba preserves own-account-only transfers. Formal Center walkthrough remains with QA."
+        },
+        {
+          "role": "qa",
+          "start": 1796820143707,
+          "end": 1796891295623,
+          "result": "released"
+        },
+        {
+          "role": "qa",
+          "start": 1796891517588,
+          "end": 1796892381154,
+          "result": "submitted",
+          "summary": "SP-20 QA passed on f2a29169cb8e143d574c548ef093b81cb67c86ba. Desktop and clean Chromium verified synthetic add, rename, confirmed archive, keyboard focus and reload persistence. Transfers stayed own-account-only; Go and frame policy passed. The saved 24-step walkthrough replayed to the archived empty state."
+        }
+      ]
+    },
+    {
+      "key": "SP-21",
+      "title": "Calculate monthly account insights from posted movements",
+      "brief": "Add a signed-in monthly account summary from SQLite ledger data. Return incoming, outgoing and net AED totals in integer fils, using UAE calendar months. Verify month boundaries, transfers between owned accounts, empty months and customer isolation.",
+      "dependsOn": [
+        "SP-06"
+      ],
+      "created": 1796803673100,
+      "finished": 1796809865288,
+      "work": [
+        {
+          "role": "developer-b",
+          "start": 1796804793938,
+          "end": 1796805455304,
+          "result": "submitted",
+          "summary": "Implemented and verified monthly per-account AED insights in local commit 3e63d8e5394b174eaa7fd1b764d590c1af4f22d0. Go integration tests verified UAE boundaries, both sides of own-account transfers, empty months, and customer isolation. Live HTTP and Amina’s browser confirmed the signed totals and empty state. No push."
+        },
+        {
+          "role": "qa",
+          "start": 1796809207226,
+          "end": 1796809865288,
+          "result": "submitted",
+          "summary": "SP-21 passed QA on commit 3e63d8e5394b174eaa7fd1b764d590c1af4f22d0. Go checks, 57 live and fixture assertions, and the Desktop walkthrough passed. Exact UAE month boundaries, both owned transfer legs, empty months, and cross-customer isolation were verified against synthetic SQLite data."
+        }
+      ]
+    },
+    {
+      "key": "SP-22",
+      "title": "Show monthly account insights",
+      "brief": "Add a month selector and show income, outgoings and net movement from the real summary API. Explain how transfers between the customer’s own accounts are counted. Verify the totals against the statement and exercise an empty month at 390 and 1440 px.",
+      "dependsOn": [
+        "SP-05",
+        "SP-21"
+      ],
+      "created": 1796803673107,
+      "finished": 1796818493356,
+      "work": [
+        {
+          "role": "analyst",
+          "start": 1796805338170,
+          "end": 1796805532914,
+          "result": "submitted",
+          "summary": "Defined monthly Income, Outgoings and Net movement across owned deposit accounts, including exact integer-fils calculation, UAE month boundaries and exclusion of both own-account transfer legs. Attached the proposed summary API contract, open decisions, statement reconciliation fixture, and QA scenarios for empty months at 390 and 1440 CSS pixels and exact Center framing. No application QA was run in this analyst stage."
+        },
+        {
+          "role": "designer",
+          "start": 1796810041909,
+          "end": 1796811009127,
+          "result": "submitted",
+          "summary": "Four editable, visually reviewed Pix frames show populated and empty monthly insights at 390 and 1440 px. The handoff documents keyboard and month states, statement reconciliation, and the need for a consolidated Go/SQLite summary: SP-21's tested endpoint is per account and counts its internal transfer leg. No SP-22 live API, statement, browser, or framing checks ran in the design stage."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796815799946,
+          "end": 1796816798939,
+          "result": "submitted",
+          "summary": "Delivered monthly account insights on local commit a99f38287bdee6af11a3803c9f4e2a6c8d8744d2. November reconciled to both synthetic Go/SQLite statements: AED 75.25 income, AED 125.50 outgoings, and −AED 50.25 net, excluding both own-account legs. The October empty state was verified in Desktop at 390 and 1440 CSS px. Exact-SHA framing headers were verified; QA owns the Center iframe and formal walkthrough."
+        },
+        {
+          "role": "qa",
+          "start": 1796817493883,
+          "end": 1796818493356,
+          "result": "submitted",
+          "summary": "QA passed on a99f38287bdee6af11a3803c9f4e2a6c8d8744d2 using the archived Go build and synthetic SQLite data. November reconciled to both statements: AED 75.25 income, AED 125.50 outgoings, and −AED 50.25 net, excluding both AED 250 own-account transfer legs. October showed three zero totals at 390 and 1440 CSS px. The synthetic Desktop walkthrough and exact opt-in framing headers passed; Center opens its iframe after submission."
+        }
+      ]
+    },
+    {
+      "key": "SP-23",
+      "title": "Let customers give their accounts nicknames",
+      "brief": "Add a customer-owned nickname editor with a reset to the original account label. Persist the preference in Go and SQLite, keep the account identifier visible, and reflect edits on Home and the account detail. Verify length, whitespace, reload and mobile keyboard focus.",
+      "dependsOn": [
+        "SP-05",
+        "SP-06"
+      ],
+      "created": 1796803673111,
+      "finished": 1796897444092,
+      "work": [
+        {
+          "role": "analyst",
+          "start": 1796805969690,
+          "end": 1796806153523,
+          "result": "submitted",
+          "summary": "Defined SP-23 requirements for owner-only account nicknames, explicit reset, SQLite persistence, stable account IDs, and updates on Home and account detail. Attached the proposed API contract and QA scenarios for Unicode length and whitespace, reload, privacy, mobile keyboard focus, and exact Center framing. No application QA ran during analysis."
+        },
+        {
+          "role": "designer",
+          "start": 1796811294272,
+          "end": 1796812124195,
+          "result": "submitted",
+          "summary": "Seven editable Pix frames in the SilkPay Personal master show nickname editing, validation, explicit reset, and updates to Home and account detail with the same visible account ID. Final renders were visually reviewed at 390 and 1440 px. The handoff specifies the proposed Go/SQLite contract, Unicode validation, and keyboard behavior; no live application or persistence checks ran during design."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796891860002,
+          "end": 1796893057087,
+          "result": "submitted",
+          "summary": "Implemented owner-only account nicknames and explicit reset. Verified SQLite persistence, Unicode validation, Home/Accounts/detail updates, reload, and mobile-width keyboard focus on abbf89a99aa6e3cb94f78905b05c8ccd304b63d2."
+        },
+        {
+          "role": "qa",
+          "start": 1796896733102,
+          "end": 1796897444092,
+          "result": "submitted",
+          "summary": "SP-23 passed QA on abbf89a99aa6e3cb94f78905b05c8ccd304b63d2. Verified owner-scoped Go/SQLite nickname validation and persistence, stable account IDs, Home/Accounts/detail updates, explicit reset, keyboard focus at both widths, and retry after a real service outage. The 25-step walkthrough ran in fresh headed Chrome with synthetic SQLite. The exact Center frame policy passed; the Center iframe itself was not run before submission."
+        }
+      ]
+    },
+    {
+      "key": "SP-24",
+      "title": "Reopen accepted financing agreements from an archive",
+      "brief": "List the signed-in customer’s accepted synthetic agreements with version and acceptance date. Reopen the exact saved version and use the existing print layout. Show an empty state and verify that a later offer never changes an older accepted agreement.",
+      "dependsOn": [
+        "SP-13"
+      ],
+      "created": 1796803673119,
+      "finished": 1796898101488,
+      "work": [
+        {
+          "role": "designer",
+          "start": 1796812387131,
+          "end": 1796813951681,
+          "result": "submitted",
+          "summary": "Four editable Pix frames show the populated and empty agreement archive at mobile and desktop widths and the reopened saved agreement. The reopened specimen links to the unchanged SP-16 A4 print design. All four final Pix renders were visually reviewed. The handoff documents exact-version reads and the later-offer regression. The Go check could not run because Go was unavailable in the checked locations; no browser or print checks ran during design."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796894519667,
+          "end": 1796895098968,
+          "result": "submitted",
+          "summary": "Implemented the accepted financing agreement archive on local commit 55b29d7ca65ef3349d8c34333410f6533036ab59. Chromium verified the empty archive, saved version and UAE acceptance date, exact agreement reopening, keyboard focus return, and A4 output at the tested mobile and desktop layouts. A later unaccepted offer stayed out of the archive and did not change the first agreement response or printable text. Go tests and live framing checks passed. The formal walkthrough remains with QA."
+        },
+        {
+          "role": "qa",
+          "start": 1796897720241,
+          "end": 1796898101488,
+          "result": "submitted",
+          "summary": "SP-24 passed QA on 55b29d7ca65ef3349d8c34333410f6533036ab59. Verified owner scoping, the empty archive, exact saved reference/version/UAE acceptance date, the existing A4 print layout, and that a later unaccepted offer and service restart leave the older agreement unchanged. The 28-step walkthrough finished on the printable agreement in fresh headed Chrome."
+        }
+      ]
+    },
+    {
+      "key": "SP-25",
+      "title": "Record upcoming and settled financing instalments",
+      "brief": "Keep the agreed AED schedule intact and persist a separate settlement record for each instalment. Use synthetic settlement events on the local stand. Verify remaining amounts, duplicate settlement handling, customer scoping and restart persistence.",
+      "dependsOn": [
+        "SP-11"
+      ],
+      "created": 1796803673125,
+      "finished": 1796815314603,
+      "work": [
+        {
+          "role": "analyst",
+          "start": 1796806376633,
+          "end": 1796806595280,
+          "result": "submitted",
+          "summary": "Defined SP-25 requirements for synthetic full-instalment settlements stored separately from immutable AED agreement terms, with exact remaining totals, duplicate-event handling, customer-scoped reads and restart persistence. Attached the proposed service contract, open decisions and QA reconciliation scenarios. No application QA or settlement events were run during analysis."
+        },
+        {
+          "role": "developer-b",
+          "start": 1796808203834,
+          "end": 1796809116219,
+          "result": "submitted",
+          "summary": "Implemented synthetic full-instalment settlements in SQLite without changing the accepted AED schedule. Verified exact remaining amounts, duplicate and conflicting events, customer isolation, and service restart persistence on local commit f3f20ad0222f0443d53ecbafb9209c94ee0c2c2a. The clean Go suite and Desktop smoke passed; formal walkthrough remains QA-owned."
+        },
+        {
+          "role": "qa",
+          "start": 1796814173396,
+          "end": 1796815314603,
+          "result": "submitted",
+          "summary": "SP-25 passed QA on f3f20ad0222f0443d53ecbafb9209c94ee0c2c2a. The accepted AED schedule stayed intact, synthetic settlement records reconciled the remaining amount to AED 0.00, exact replay preserved the original timestamp, conflicts did not add rows, and customer scoping and restart persistence passed. Desktop screenshots show AED 4,400.00 before and AED 3,300.00 after the first settlement and restart."
+        }
+      ]
+    },
+    {
+      "key": "SP-26",
+      "title": "Show upcoming payments and settled instalments",
+      "brief": "Add a financing payments view backed by the tested schedule and settlement API. Show the next due date, the remaining AED total and completed instalments. Open the matching agreement and verify updated status and responsive states using the synthetic fixture.",
+      "dependsOn": [
+        "SP-12",
+        "SP-25"
+      ],
+      "created": 1796803673134,
+      "finished": 1796903853507,
+      "work": [
+        {
+          "role": "designer",
+          "start": 1796814226323,
+          "end": 1796814702913,
+          "result": "submitted",
+          "summary": "Two editable Pix frames show desktop upcoming instalments and mobile settlement progress, with remaining AED, next due date, status and a link to the matching saved agreement. Both renders were visually reviewed and the amounts match SP-25's recorded synthetic fixture. The handoff maps the tested API and defines runtime QA; no SP-26 live checks or settlement writes ran during design."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796893102533,
+          "end": 1796894099402,
+          "result": "submitted",
+          "summary": "Implemented the read-only financing payments view on local commit 2898b51a4e9a880ca51981a2b69db5b0e1511eeb. Chromium verified the next due date, AED 4,400.00 to AED 3,300.00 after the first synthetic settlement, fully settled and unavailable states, and navigation to and from the matching agreement at 1440 px and 390 px. Go tests, vet, JavaScript syntax, and default/exact framing header checks passed. A fresh local preview is ready for the QA-owned walkthrough."
+        },
+        {
+          "role": "qa",
+          "start": 1796898352509,
+          "end": 1796899647207,
+          "result": "rework",
+          "summary": "QA failed: opening Printable agreement from Financing payments and selecting Back to agreement drops the payments origin. The return-to-payments link disappears at 1440 px and 390 px, preventing restoration of the selected agreement and focus."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796899793459,
+          "end": 1796900763933,
+          "result": "submitted",
+          "summary": "Verified SP-26 on 174bfd0505a14c28b5cd4b3f113b09e634b599c8. The current source already preserves the payments origin; the updated Chromium regression clicks the full print round trip at 1440 and 390 CSS px and confirms the matching agreement, remaining AED, and payment-link focus are restored. Go and JavaScript checks passed on the local build. QA owns the Center walkthrough."
+        },
+        {
+          "role": "qa-b",
+          "start": 1796901491706,
+          "end": 1796903853507,
+          "result": "submitted",
+          "summary": "SP-26 QA passed on 174bfd0505a14c28b5cd4b3f113b09e634b599c8. Go checks and both live frame policies passed. The 34-step clean Chromium replay reached AED 4,400.00; one synthetic settlement updated the matching agreement and schedule to AED 3,300.00, with print round-trip and focus verified at 1440 and 390 CSS px."
+        }
+      ]
+    },
+    {
+      "key": "SP-27",
+      "title": "Rehearse the extended exhibition release",
+      "brief": "Build a clean local checkout containing the accepted changes. Verify the original banking and financing journeys together with statement export, notifications, recipients, insights, nicknames, agreements and instalments. Save the tested Git SHA, browser and Go evidence, and a TV walkthrough that ends on a visible result.",
+      "dependsOn": [
+        "SP-15",
+        "SP-17",
+        "SP-19",
+        "SP-20",
+        "SP-22",
+        "SP-23",
+        "SP-24",
+        "SP-26"
+      ],
+      "created": 1796803673141,
+      "finished": 1796905002761,
+      "work": [
+        {
+          "role": "qa",
+          "start": 1796903882716,
+          "end": 1796905002761,
+          "result": "submitted",
+          "summary": "SP-27 passed clean-release QA: banking, Murabaha and the extended features, plus a 35-step Desktop Chrome TV walkthrough ending on upcoming instalments."
+        }
+      ]
+    },
+    {
+      "key": "SP-28",
+      "title": "Refine the SilkPay icon system and visual hierarchy in Pix",
+      "brief": "Extend the existing SilkPay Pix master with reusable, consistently weighted icons for navigation, accounts, transfers, receipts and financing. Refine typography, spacing, active states, focus and empty screens at 390 and 1440 px. Separate icons that mirror in RTL from universal symbols. Attach pinned components and representative page revisions.",
+      "dependsOn": [
+        "SP-02",
+        "SP-05"
+      ],
+      "created": 1796895972530,
+      "finished": 1796896690406,
+      "work": [
+        {
+          "role": "designer",
+          "start": 1796896025865,
+          "end": 1796896690406,
+          "result": "submitted",
+          "summary": "Extended the existing SilkPay Personal Pix master with an editable icon library and Activity empty-state and posted receipt references at 390 and 1440 px. Visually checked all five saved revisions. Pix reported font substitution; no runtime QA was performed."
+        }
+      ]
+    },
+    {
+      "key": "SP-29",
+      "title": "Create original SilkPay imagery in the Pix master",
+      "brief": "Generate original photographic assets for the SilkPay welcome screen and equipment catalogue in a coherent art direction. Create useful desktop and mobile crops and pair them with existing account and financing layouts in the same Pix file. Attach pinned revisions, raster exports and alt-text guidance. Keep names, rates and balances as live text.",
+      "dependsOn": [
+        "SP-02",
+        "SP-09"
+      ],
+      "created": 1796895972536,
+      "finished": 1796897637264,
+      "work": [
+        {
+          "role": "designer",
+          "start": 1796896916633,
+          "end": 1796897637264,
+          "result": "submitted",
+          "summary": "Added original courtyard and Work Laptop Kit photography to four editable welcome and financing variants in the existing SilkPay Personal Pix master. Visually checked the 390 px and 1440 px renders and verified the mobile raster export dimensions. The handoff includes pinned revisions, crop specs, and alt-text guidance. Pix reported font substitution; no application runtime QA was performed."
+        }
+      ]
+    },
+    {
+      "key": "SP-30",
+      "title": "Add language switching and a shared translation catalogue",
+      "brief": "Create a shared SilkPay translation catalogue with English as the source and fallback. Add an accessible EN / العربية / Français switch on sign-in and within the application, and persist the selection. Set document language and direction and centralize AED amount and Dubai date formatting. Keep routes, stable test selectors, API values and customer-entered text intact. Verify reload, direct navigation and switching back to English.",
+      "dependsOn": [
+        "SP-05",
+        "SP-13"
+      ],
+      "created": 1796895972543,
+      "finished": 1796902622539,
+      "work": [
+        {
+          "role": "developer-a",
+          "start": 1796896450508,
+          "end": 1796897302415,
+          "result": "submitted",
+          "summary": "Implemented persistent EN / العربية / Français language switching in the existing Go and SQLite application with document RTL for Arabic, a shared English-fallback catalogue, and exact AED and Dubai timestamp formatting. Verified reload, direct navigation, English restoration, preserved transfer form values, and in-place financing updates on commit 43bdd292d0245a8874946f1df3587a7fa148d528. Go and browser checks passed; QA owns the Center walkthrough."
+        },
+        {
+          "role": "qa",
+          "start": 1796900063605,
+          "end": 1796902622539,
+          "result": "submitted",
+          "summary": "QA passed on 43bdd292d0245a8874946f1df3587a7fa148d528. Verified Go checks, EN/Arabic/French switching and persistence, Arabic RTL, unchanged transfer inputs and routes, exact AED/Dubai formatting, and the live Center framing policy. The synthetic sign-in walkthrough reached Accounts in Chromium and Desktop."
+        }
+      ]
+    },
+    {
+      "key": "SP-31",
+      "title": "Localize SilkPay banking and financing in Arabic with RTL",
+      "brief": "Translate visible labels, help, validation, empty states and notifications into Arabic across accounts, transfers, financing, agreements and instalments. Use RTL layout, bidirectional isolation for references and AED values, and logical CSS properties. Verify mobile and desktop, keyboard order, field errors, and receipt and agreement printing. Start a QA walkthrough in English, switch to Arabic and finish on a visible localized result.",
+      "dependsOn": [
+        "SP-30",
+        "SP-20",
+        "SP-22",
+        "SP-23",
+        "SP-24",
+        "SP-26"
+      ],
+      "created": 1796895972549,
+      "finished": 1796981483695,
+      "work": [
+        {
+          "role": "analyst",
+          "start": 1796896126699,
+          "end": 1796896418336,
+          "result": "submitted",
+          "summary": "Defined Arabic and RTL requirements for SilkPay banking and financing, including the locale and error contract, bidirectional AED formatting, accessible desktop and mobile flows, print output, exact-origin Center framing, and a QA-owned English-to-Arabic walkthrough. Application and browser checks were not run in this analyst stage."
+        },
+        {
+          "role": "designer",
+          "start": 1796897886001,
+          "end": 1796898350998,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796898635928,
+          "end": 1796898840084,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796899106799,
+          "end": 1796899280335,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796899578662,
+          "end": 1796900619666,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796900902723,
+          "end": 1796900975280,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796901469671,
+          "end": 1796901509767,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796901878746,
+          "end": 1796901903540,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796902113832,
+          "end": 1796902219317,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796902449244,
+          "end": 1796902575220,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796904030382,
+          "end": 1796904161721,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796904863611,
+          "end": 1796904887349,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796905108004,
+          "end": 1796905128123,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796905348094,
+          "end": 1796905378922,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796905592601,
+          "end": 1796905617754,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796905841959,
+          "end": 1796905871023,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796906099935,
+          "end": 1796906123711,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796906453015,
+          "end": 1796906482080,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796906704224,
+          "end": 1796906737624,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796906957545,
+          "end": 1796906979388,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796907457938,
+          "end": 1796907498194,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796907708775,
+          "end": 1796907730161,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796907937437,
+          "end": 1796907962160,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796908177768,
+          "end": 1796908209946,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796908430556,
+          "end": 1796908449811,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796908662423,
+          "end": 1796908685819,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796973750459,
+          "end": 1796975645298,
+          "result": "submitted",
+          "summary": "Completed the SP-31 Arabic RTL design handoff in the existing SilkPay Personal Pix master: six new and two recovered editable frames. Chromium verified the six new pinned exports with their embedded Arabic font at design size, with no horizontal or bottom range overflow on the checked text boxes. Hosted Pix review PNG shaping remains limited. Live application, keyboard, browser print, framing and walkthrough checks were not run in the designer stage."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796976309977,
+          "end": 1796977843256,
+          "result": "submitted",
+          "summary": "Implemented Arabic RTL for SilkPay banking and financing at 16a60bc3eea9bc246e9ef35747e82772259154e4. Verified the English-to-Arabic synthetic transfer, accessible amount validation, canonical references and exact AED values, notifications, agreement and instalments, and actual Chromium printing. QA owns the independent Center walkthrough."
+        },
+        {
+          "role": "qa",
+          "start": 1796977953384,
+          "end": 1796979644304,
+          "result": "rework",
+          "summary": "QA failed on 16a60bc3eea9bc246e9ef35747e82772259154e4: when the Accounts read fails, Arabic Home displays “تعذّر التحميل: accounts.” Retry reaches the real service and restores the balance. Go, framing, the Desktop walkthrough and its 23-step Chromium replay passed. Full QA and the Center TV iframe are not verified. Return to development for the untranslated retry message."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796979775183,
+          "end": 1796980646309,
+          "result": "submitted",
+          "summary": "Fixed the SP-31 Arabic Accounts outage message and shared loading labels at de0fa1ba40f37ba7ca57f930eafabb755bec749b. Reproduced the original issue, verified Arabic mobile and desktop failure states and successful real-service retry, and reran the English-to-Arabic banking, printing, and live framing checks."
+        },
+        {
+          "role": "qa-b",
+          "start": 1796980817632,
+          "end": 1796981483695,
+          "result": "submitted",
+          "summary": "SP-31 Arabic Accounts outage copy and retry passed at 390 and 1440 CSS px. Go, live framing, Arabic transfer validation, financing and receipt/agreement print checks passed. Desktop reached the Arabic receipt and clean Chromium replayed all 23 saved steps."
+        }
+      ]
+    },
+    {
+      "key": "SP-32",
+      "title": "Localize SilkPay banking and financing in French",
+      "brief": "Translate the customer journeys, errors, empty states, receipts and printable agreements into French using the shared English catalogue. Keep underlying AED amounts and agreement terms intact. Check banking and financing terminology, punctuation, date and amount formatting, and long labels at both mobile and desktop sizes. QA should demonstrate switching to French and completing a localized journey.",
+      "dependsOn": [
+        "SP-30",
+        "SP-20",
+        "SP-22",
+        "SP-23",
+        "SP-24",
+        "SP-26"
+      ],
+      "created": 1796895972555,
+      "finished": 1796979789714,
+      "work": [
+        {
+          "role": "analyst",
+          "start": 1796896746293,
+          "end": 1796897729103,
+          "result": "submitted",
+          "summary": "Defined French localization requirements for SilkPay banking and financing using the shared English catalogue, preserving canonical AED values and agreement terms. Specified locale switching, French input and formatting, responsive layouts, print output, Center framing, and a QA-owned French transfer walkthrough. Runtime checks were not run at the analyst stage."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796904320367,
+          "end": 1796906462766,
+          "result": "submitted",
+          "summary": "Implemented French banking and murabaha localization using the shared catalogue and real Go/SQLite application. Verified transfer validation, exact 12,550-fils posting and reload, and versioned agreement print in French and English at commit 5dfb0f4793e4258d4f32c423520253cd052a4b8b. QA owns the Desktop walkthrough and complete framing matrix."
+        },
+        {
+          "role": "qa",
+          "start": 1796906588487,
+          "end": 1796907441760,
+          "result": "rework",
+          "summary": "SP-32 blocked: French notifications display the English built-in account labels Everyday Current and Savings for a posted transfer, while its French receipt translates the same accounts. Reproduced at 390 and 1440 CSS px and after reload on the pinned handoff."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796908189349,
+          "end": 1796909057283,
+          "result": "submitted",
+          "summary": "Fixed French account labels in posted internal-transfer notifications. Verified that inbox and receipt match at 390 and 1440 CSS px, after language switching and reload, and that read state and exact AED amounts are preserved. Tested commit d595a73a0b956e2eeb1d3935fdbcaad21e78a9f1. QA owns the Center walkthrough. No push."
+        },
+        {
+          "role": "qa-b",
+          "start": 1796909173614,
+          "end": 1796912738119,
+          "result": "released"
+        },
+        {
+          "role": "qa",
+          "start": 1796912816689,
+          "end": 1796973587362,
+          "result": "released"
+        },
+        {
+          "role": "qa",
+          "start": 1796973753693,
+          "end": 1796975356460,
+          "result": "rework",
+          "summary": "QA failed on d595a73a0b956e2eeb1d3935fdbcaad21e78a9f1: With exactly one unread notification, the French inbox and navigation accessible name say ‘1 non lues’. Expected singular wording, such as ‘1 notification non lue’. The original account-name defect is fixed."
+        },
+        {
+          "role": "developer-b",
+          "start": 1796977747317,
+          "end": 1796978679302,
+          "result": "submitted",
+          "summary": "Fixed the French singular unread notification in the inbox and the navigation accessible name. Chromium verified both at 390 and 1440 CSS px, including language switching, reload, and opening the matching AED receipt. Tested commit 942e9b433db4f8d44e2e43222ad91e1c7c1afd39. Go and framing checks passed. QA owns the Center walkthrough. No push."
+        },
+        {
+          "role": "qa-b",
+          "start": 1796978765368,
+          "end": 1796979789714,
+          "result": "submitted",
+          "summary": "Verified SP-32 French singular unread wording and accessible navigation at 390 and 1440 CSS px on 942e9b433db4f8d44e2e43222ad91e1c7c1afd39. Go, live CSP, AED transfer reconciliation, and French/English agreement parity passed in the tested scope. Desktop reached the French receipt after reauthentication; all 26 saved steps passed in clean Chromium without that interruption. Partial scenarios and the initial Desktop 401 are documented."
+        }
+      ]
+    },
+    {
+      "key": "SP-33",
+      "title": "Apply the refined icon system and visual hierarchy",
+      "brief": "Implement the accepted Pix icons and component refinements across the actual home, accounts, transfer review, financing and activity screens. Keep accessible names on icon-only controls, preserve keyboard focus and use directional glyphs correctly in RTL. Verify the live app at 390 and 1440 px with real data, loading, empty and error states.",
+      "dependsOn": [
+        "SP-28",
+        "SP-13",
+        "SP-30"
+      ],
+      "created": 1796895972561,
+      "finished": 1796904808852,
+      "work": [
+        {
+          "role": "developer-a",
+          "start": 1796902750428,
+          "end": 1796903930762,
+          "result": "submitted",
+          "summary": "Implemented the accepted SP-28 icon and hierarchy refinements on 6eb9c5d0838c0ece8edc6934e3fcbc5cb7b6e77a. Chromium verified the Go/SQLite screens at 390 and 1440 CSS pixels, loading/error/retry and real empty Activity, valid synthetic transfer and receipt, current/focus states, and mobile Arabic directional glyphs. QA owns the Center walkthrough."
+        },
+        {
+          "role": "qa-b",
+          "start": 1796904141580,
+          "end": 1796904808852,
+          "result": "submitted",
+          "summary": "SP-33 QA passed on 6eb9c5d0838c0ece8edc6934e3fcbc5cb7b6e77a. Verified Go and frame policies, eight-step Desktop walkthrough ending on empty Activity, responsive and accessibility checks at 390 and 1440 CSS px, a real synthetic posted receipt, keyboard focus, and Arabic RTL."
+        }
+      ]
+    },
+    {
+      "key": "SP-34",
+      "title": "Integrate the generated imagery into the live SilkPay app",
+      "brief": "Ship optimized responsive versions of the accepted raster artwork on sign-in and in the equipment catalogue. Use meaningful localized alternative text for informative visuals, prevent layout shifts and keep key content and controls legible before images load. Verify the actual assets and crops at 390 and 1440 px.",
+      "dependsOn": [
+        "SP-29",
+        "SP-12",
+        "SP-30"
+      ],
+      "created": 1796895972567,
+      "finished": 1796908937056,
+      "work": [
+        {
+          "role": "developer-a",
+          "start": 1796906705625,
+          "end": 1796907949521,
+          "result": "submitted",
+          "summary": "Integrated the approved responsive SilkPay artwork on the local Go/SQLite app. Verified sign-in and catalogue crops at 390 and 1440 CSS px, localized catalogue alt text, stable layout and controls under delayed or failed image loads, and the live build SHA 6c8eba3fd8282772ef5fc68dde912faad8bef41b. QA owns the Center walkthrough. No push."
+        },
+        {
+          "role": "qa-b",
+          "start": 1796907996609,
+          "end": 1796908937056,
+          "result": "submitted",
+          "summary": "SP-34 passed QA on archived commit 6c8eba3fd8282772ef5fc68dde912faad8bef41b. Go checks, responsive crops and fallbacks, localized alt text, live framing headers, and the Desktop sign-in-to-catalogue walkthrough passed on a fresh synthetic SQLite instance."
+        }
+      ]
+    },
+    {
+      "key": "SP-35",
+      "title": "Calculate a read-only early-settlement estimate for murabaha",
+      "brief": "Expose a read-only estimate for the signed-in customer’s accepted agreement. Itemize previously settled and outstanding amounts from the saved schedule and settlement records in integer AED fils. Account for partial settlement and an already settled agreement. The demo estimate creates no entries, accepts no payment and applies no unrecorded fee or rebate. Test version and customer scoping and exact totals.",
+      "dependsOn": [
+        "SP-11",
+        "SP-25"
+      ],
+      "created": 1796895972573,
+      "finished": 1796903832294,
+      "work": [
+        {
+          "role": "developer-b",
+          "start": 1796896022524,
+          "end": 1796896702978,
+          "result": "submitted",
+          "summary": "Implemented the read-only early-settlement estimate; verified exact accepted-version totals, customer isolation and no financial writes. Local commit 22fb2066090842c161f6f937ee78b9a028fc81f0. Go tests, live API and browser smoke checks passed."
+        },
+        {
+          "role": "qa",
+          "start": 1796902855313,
+          "end": 1796903832293,
+          "result": "submitted",
+          "summary": "QA passed on 22fb2066090842c161f6f937ee78b9a028fc81f0. Uncached Go checks and seven independent live API/SQLite check groups passed. Verified accepted-version and customer scoping, exact integer-fils totals for unpaid, partial and fully settled agreements, and no financial writes from estimate reads. Desktop confirmed AED 0.00 outstanding and the read-only notice."
+        }
+      ]
+    },
+    {
+      "key": "SP-36",
+      "title": "Show an early-settlement estimate beside the payment schedule",
+      "brief": "Connect an early-settlement estimate screen to the real murabaha API. Show the accepted agreement, paid amount, outstanding balance and calculation date. Label the display as a synthetic estimate and use the shared English, Arabic and French catalogues. Verify paid, partially settled and fully settled states, and demonstrate opening the estimate from the payment schedule.",
+      "dependsOn": [
+        "SP-30",
+        "SP-35",
+        "SP-26"
+      ],
+      "created": 1796895972580,
+      "finished": 1796976691474,
+      "work": [
+        {
+          "role": "designer",
+          "start": 1796908900571,
+          "end": 1796909359956,
+          "result": "submitted",
+          "summary": "Four editable Pix frames in the SilkPay master show the payment schedule entry and unpaid, partially settled, and fully settled estimates. The desktop prototype links the schedule and estimate in both directions. The English renders were reviewed and the displayed totals were reconciled with SP-35's synthetic API evidence. The handoff specifies shared English, Arabic, and French copy, the real API integration, and QA coverage. No SP-36 runtime or localized rendering checks were performed in this design stage."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796912778475,
+          "end": 1796973587357,
+          "result": "released"
+        },
+        {
+          "role": "developer-a",
+          "start": 1796974781594,
+          "end": 1796976020396,
+          "result": "submitted",
+          "summary": "Implemented and locally committed SP-36 at 5fdf2d01164758dcad1642899bccce941190022b. Financing payments opens a read-only synthetic early-settlement estimate backed by the real Go/SQLite agreement API. Verified unpaid, partially settled and fully settled values, server calculation date, English/Arabic/French, keyboard entry and return focus, and live frame policy. QA owns the visible Center walkthrough."
+        },
+        {
+          "role": "qa",
+          "start": 1796976077939,
+          "end": 1796976691474,
+          "result": "submitted",
+          "summary": "SP-36 passed QA on 5fdf2d01164758dcad1642899bccce941190022b: all three settlement states matched the live Go/SQLite API; English, Arabic RTL and French passed; the Desktop journey and all 25 saved Chromium walkthrough steps reached the estimate from Financing payments. Go and exact-origin framing passed."
+        }
+      ]
+    },
+    {
+      "key": "SP-37",
+      "title": "Persist servicing requests for accepted financing agreements",
+      "brief": "Add a private SQLite-backed request history for help with a financing statement, payment schedule or accepted agreement. Associate each request with the correct accepted version and record customer-visible timestamps and status changes. Use synthetic replies in the demo. Test ownership, duplicate submission handling, invalid agreement versions and persistence across restart.",
+      "dependsOn": [
+        "SP-11",
+        "SP-25"
+      ],
+      "created": 1796895972587,
+      "finished": 1796905641964,
+      "work": [
+        {
+          "role": "developer-b",
+          "start": 1796897354955,
+          "end": 1796898034176,
+          "result": "submitted",
+          "summary": "Implemented private, accepted-version servicing requests. Verified owner isolation, duplicate handling, version conflicts, restart persistence, and browser submission. Local commit 5b8b2b51047497dda70a8edbd2cf7698014832e2."
+        },
+        {
+          "role": "qa-b",
+          "start": 1796905050506,
+          "end": 1796905641964,
+          "result": "submitted",
+          "summary": "SP-37 QA passed on 5b8b2b51047497dda70a8edbd2cf7698014832e2. The Go suite and 37 live HTTP requests verified owner isolation, version validation, duplicate handling, three synthetic replies, and identical SQLite history and replay after an executable restart. Desktop confirmed the persisted history."
+        }
+      ]
+    },
+    {
+      "key": "SP-38",
+      "title": "Let customers request help from their financing agreement",
+      "brief": "Add a servicing form and status history from the accepted agreement and payments screens. Let the signed-in customer choose a request topic, send it and reopen the saved reference after reload. Include synthetic replies, validation, mobile keyboard focus and English, Arabic and French interface strings.",
+      "dependsOn": [
+        "SP-30",
+        "SP-37",
+        "SP-24",
+        "SP-26"
+      ],
+      "created": 1796895972593,
+      "finished": 1796983368596,
+      "work": [
+        {
+          "role": "designer",
+          "start": 1796912772958,
+          "end": 1796914574931,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796980092265,
+          "end": 1796980514708,
+          "result": "submitted",
+          "summary": "Designed financing help in the existing SilkPay Pix master: both entry points, topic selection, mobile validation and focus, and saved request history with a synthetic reply. Includes English, Arabic and French strings and mobile Pix evidence. Optional Arabic frame has a glyph-rendering limitation; live application and walkthrough checks were not run in the design stage."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796981069342,
+          "end": 1796982644472,
+          "result": "submitted",
+          "summary": "Implemented financing help from accepted agreements and payments with localized validation, idempotent retry, synthetic replies and reloadable history. Go and Chromium passed against synthetic local SQLite on 4d6f549c6f3e656b16e255e810d840c7e14cc334. The formal walkthrough and iframe check remain with QA."
+        },
+        {
+          "role": "qa",
+          "start": 1796982692792,
+          "end": 1796983368596,
+          "result": "submitted",
+          "summary": "QA passed on 4d6f549c6f3e656b16e255e810d840c7e14cc334. Verified both servicing entry points, English/Arabic/French UI, mobile validation and focus, one persisted synthetic reply through retry and reload, and exact-origin live framing. All 29 saved steps replayed in headed Desktop Chromium."
+        }
+      ]
+    },
+    {
+      "key": "SP-39",
+      "title": "Compare available equipment financing plans before applying",
+      "brief": "Show eligible synthetic equipment plans side by side using the Go catalogue and its existing itemized calculation. Compare upfront amount, markup, total and instalments in AED. Comparing plans leaves the database unchanged until a customer chooses to save a draft. Verify same-item comparisons, keyboard use, mobile wrapping, Arabic RTL and French copy.",
+      "dependsOn": [
+        "SP-12",
+        "SP-30"
+      ],
+      "created": 1796895972599,
+      "finished": 1796983993728,
+      "work": [
+        {
+          "role": "analyst",
+          "start": 1796898112048,
+          "end": 1796898364547,
+          "result": "submitted",
+          "summary": "Defined requirements for same-item equipment financing comparisons using server-calculated AED estimates, with no database writes until explicit draft save. Specified plan persistence, stale-term recovery, keyboard and mobile behavior, Arabic RTL and French localization, and a QA-owned Desktop walkthrough. Runtime checks were not run in this analyst stage."
+        },
+        {
+          "role": "designer",
+          "start": 1796975878007,
+          "end": 1796976569165,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796979411631,
+          "end": 1796979706211,
+          "result": "submitted",
+          "summary": "Completed the SP-39 designer stage: three pinned editable comparison frames in the existing SilkPay Pix master, with reviewed English desktop, French mobile and recovered Arabic RTL mobile designs for the same demo equipment item. The handoff covers AED terms, keyboard behavior and explicit draft save. No live application, database or walkthrough checks were run."
+        },
+        {
+          "role": "developer-b",
+          "start": 1796979731406,
+          "end": 1796981189471,
+          "result": "submitted",
+          "summary": "Implemented same-item equipment plan comparison using the Go catalogue and exact AED estimates. Verified keyboard and localized layouts at 390 and 1440 CSS px, no SQLite changes during comparison, stale review recovery, and one persisted draft after an explicit save with a lost response. Tested commit 884a1342274d1b1689ff58c3cef6315e0f7d4803. QA owns the Desktop walkthrough. No push."
+        },
+        {
+          "role": "qa",
+          "start": 1796981661816,
+          "end": 1796982446611,
+          "result": "rework",
+          "summary": "QA failed on 884a1342274d1b1689ff58c3cef6315e0f7d4803. The French saved draft displays an English heading after reload. Duplicate plan radio test IDs prevent the ID-only Center walkthrough from selecting six instalments. Desktop saved and reopened six by keyboard; the fallback replay only demonstrates four. Go checks, same-item AED comparison, no-write verification, responsive comparison and framing passed. Return to development."
+        },
+        {
+          "role": "developer-b",
+          "start": 1796982515675,
+          "end": 1796983045830,
+          "result": "submitted",
+          "summary": "Fixed the French saved-draft heading and gave the two financing plans unique, stable test IDs. Chromium selected six instalments by ID, saved once, reopened the draft by keyboard, and verified the French heading after reload at 390 and 1440 CSS px. Tested commit aec79cad013ce83caadcfd47b742a02157cdb22f. QA owns the Center walkthrough. No push."
+        },
+        {
+          "role": "qa-b",
+          "start": 1796983144025,
+          "end": 1796983993728,
+          "result": "submitted",
+          "summary": "Verified SP-39 on the archived rework: same-item AED estimates, no database writes before explicit save, keyboard and responsive comparison, Arabic RTL, and the French six-instalment draft. Desktop reopened the saved draft and clean Chromium replayed all 20 saved steps."
+        }
+      ]
+    },
+    {
+      "key": "SP-40",
+      "title": "Rehearse the multilingual SilkPay exhibition release",
+      "brief": "Build the accepted code from a clean checkout and verify the complete customer journey in English, Arabic and French. Check the refreshed design, RTL, localized amounts and print views, responsive icons and imagery, plan comparison, early-settlement estimate and servicing history against synthetic Go and SQLite data. Attach the tested Git SHA, browser and Go evidence, and a TV walkthrough that demonstrates the refreshed app.",
+      "dependsOn": [
+        "SP-27",
+        "SP-31",
+        "SP-32",
+        "SP-33",
+        "SP-34",
+        "SP-36",
+        "SP-38",
+        "SP-39",
+        "SP-41"
+      ],
+      "created": 1796895972605,
+      "finished": 1796999685366,
+      "work": [
+        {
+          "role": "qa-b",
+          "start": 1796993286723,
+          "end": 1796996248226,
+          "result": "released"
+        },
+        {
+          "role": "qa-b",
+          "start": 1796996331310,
+          "end": 1796998731878,
+          "result": "released"
+        },
+        {
+          "role": "qa-b",
+          "start": 1796999685357,
+          "end": 1796999685366,
+          "result": "submitted",
+          "summary": "Release QA passed on accepted revision 381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22. Native Gryphon QA verified the Desktop walkthrough, servicing, estimates, framing and designs. Operator verification completed the three-language narrated finale, responsive comparison and Go checks."
+        }
+      ]
+    },
+    {
+      "key": "SP-41",
+      "title": "Redesign SilkPay Personal as a premium digital bank",
+      "brief": "Bring the live retail banking app to the visual and interaction standard of leading digital banks. Benchmark the clarity, speed and craft of Revolut, Plata and T-Bank, then give SilkPay an original identity. Develop a warm, contemporary dark palette, expressive but readable Latin and Arabic typography, a clear balance and action hierarchy, coherent spacing and icon weights, and restrained motion with reduced-motion support.\n\nRedesign sign-in, home and accounts, the transfer from form through receipt, and the murabaha journey from catalogue through offer and agreement. Include keyboard focus, loading, empty, error and success states. Use original generated raster photography where it tells the product story, with responsive crops and meaningful alt text. Keep functional icons crisp and consistent. Save editable pages and shared components in the existing SilkPay Pix master, plus pinned desktop and mobile versions and a concise handoff.\n\nApply the design to the actual SilkPay application. Preserve the Go API, AED data, English, Arabic RTL and French, and the existing customer journeys. QA must compare before-and-after screenshots of the running app at 390 and 1440 px, exercise keyboard focus and contrast, and verify that long French labels and mixed Arabic/AED values fit without clipping or overlap. Attach the tested commit, browser evidence and a walkthrough that shows a real completed customer action.",
+      "dependsOn": [
+        "SP-31",
+        "SP-32",
+        "SP-33",
+        "SP-34"
+      ],
+      "created": 1796974735691,
+      "finished": 1796993129514,
+      "work": [
+        {
+          "role": "designer",
+          "start": 1796976952792,
+          "end": 1796979128096,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796980768821,
+          "end": 1796980985660,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796981298421,
+          "end": 1796981578927,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796981850868,
+          "end": 1796982095127,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796982333607,
+          "end": 1796982444799,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796982678311,
+          "end": 1796982735223,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796982972853,
+          "end": 1796983186643,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796983477807,
+          "end": 1796983627722,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796983845741,
+          "end": 1796983904598,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796984185080,
+          "end": 1796984241734,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796984466043,
+          "end": 1796984522660,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796984775953,
+          "end": 1796985119450,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796985343502,
+          "end": 1796985767178,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796986014027,
+          "end": 1796986211445,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796986457858,
+          "end": 1796986691593,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796987137806,
+          "end": 1796987353843,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796987592400,
+          "end": 1796988289033,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796988742684,
+          "end": 1796991143065,
+          "result": "released"
+        },
+        {
+          "role": "designer",
+          "start": 1796991197944,
+          "end": 1796991197953,
+          "result": "submitted",
+          "summary": "Completed the SP-41 Designer handoff in the existing SilkPay Personal Pix master. Added 13 editable Arabic variants at 390 and 1440 px, preserving the prior 20 pins and approved French/English layouts. Attached grouped component reuse, shared color variables, native Pix review evidence and locale-specific handoff. Arabic joining and bidi remain for QA in the real application; no runtime checks are claimed."
+        },
+        {
+          "role": "developer-a",
+          "start": 1796991382957,
+          "end": 1796992500491,
+          "result": "submitted",
+          "summary": "Implemented Brass and Limestone in the live Go/SQLite banking app. Go and Chromium checks passed on 381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22; evidence includes matched 390 and 1440 px captures, a posted synthetic transfer and an accepted agreement. Formal Desktop walkthrough and iframe remain with QA."
+        },
+        {
+          "role": "qa-b",
+          "start": 1796992545385,
+          "end": 1796993129514,
+          "result": "submitted",
+          "summary": "SP-41 smoke QA passed on 381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22. Go and clean Chromium passed; Desktop posted an AED 125.50 synthetic transfer. Attached matched 390/1440 captures, locale and contrast checks, exact framing headers and the Center walkthrough. Actual Center iframe playback was not verified."
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+    "checks": [
+      {
+        "check": "Complete TV finale in English, Arabic and French",
+        "status": "passed"
+      },
+      {
+        "check": "Localized comparison cards at 390 px and matrix at 1440 px",
+        "status": "passed"
+      },
+      {
+        "check": "Servicing validation, focus, reload and durable saved history",
+        "status": "passed"
+      },
+      {
+        "check": "Early-settlement estimate uses accepted agreement data and leaves the ledger unchanged",
+        "status": "passed"
+      },
+      {
+        "check": "Original QA Desktop Chromium walkthrough",
+        "status": "passed"
+      }
+    ],
+    "commands": [
+      "go test -count=1 ./...",
+      "go vet ./...",
+      "go mod verify"
+    ]
+  }
+}

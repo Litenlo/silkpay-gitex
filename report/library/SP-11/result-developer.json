@@ -1,0 +1,22 @@
+{
+  "summary": "Implemented SP-11 in tested local commit d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5. SQLite preserves possession-gated offers and exact-version active agreements. Verified stale and foreign rejection, concurrent and late replay, rollback, restart persistence, and no debit; Amina accepted v1 and reopened its printable view. Native print pagination was not verified. No push.",
+  "files": [
+    {
+      "label": "SP-11 build report and tested SHA",
+      "name": "build.md"
+    },
+    {
+      "label": "Go integration and regression output",
+      "name": "go-tests.md"
+    },
+    {
+      "label": "Live API evidence for the accepted version and replay",
+      "name": "agreement-api.json"
+    },
+    {
+      "label": "Desktop browser: printable agreement and saved schedule",
+      "name": "sp11-agreement-view.png"
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,143 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-36';
+const { walk: origin, debug, sha } = JSON.parse(readFileSync(`${run}/fixture.json`, 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp36-[a-f0-9]{12}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.textContent`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+async function readAgreement(reference) {
+  return evaluate(`fetch(${JSON.stringify(`/api/murabaha/agreements/${reference}`)}, {cache:'no-store'}).then(r => r.json())`);
+}
+function settle(reference, sequence) {
+  return JSON.parse(execFileSync(`${run}/silkpay.exe`, ['record-demo-settlement', `DEMO-SP36-${sequence}`, reference, String(sequence)], {
+    env: { ...process.env, SILKPAY_DB: `${run}/demo.sqlite` }, encoding: 'utf8',
+  }));
+}
+async function assertEstimate(reference, paid, outstanding, status, count) {
+  await has('estimate-status', status);
+  await has('estimate-status', `${count} of 4`);
+  await has('estimate-reference', reference);
+  await has('estimate-agreement', 'Work Laptop Kit');
+  await has('estimate-synthetic', 'Synthetic estimate');
+  const data = await readAgreement(reference);
+  const { earlySettlementEstimate: estimate, settlementSummary: summary } = data;
+  assert.equal(estimate.offerVersion, data.offerVersion);
+  await has('estimate-agreement', `Offer version ${estimate.offerVersion}`);
+  assert.deepEqual([estimate.previouslySettledFils, estimate.outstandingFils, summary.settledFils, summary.remainingFils], [paid, outstanding, paid, outstanding]);
+  for (const [id, amount] of [['estimate-paid', paid], ['estimate-outstanding', outstanding]]) {
+    const formatted = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}).format(amount/100);
+    await has(id, `AED ${formatted}`);
+  }
+  const date = await evaluate(`${el('estimate-calculated-at')}.querySelector('time').dateTime`);
+  assert.match(date, /\+04:00$/);
+  assert(Math.abs(Date.parse(date) - Date.parse(estimate.calculatedAt)) <= 5000);
+  const displayed = await evaluate(`dubaiTimestamp(${JSON.stringify(date)})`);
+  await has('estimate-calculated-at', displayed);
+  assert.equal(await evaluate(`${el('estimate-back')}.getBoundingClientRect().height >= 44`), true);
+  assert.equal(await evaluate(`${el('estimate-details')}.querySelectorAll('button, a, input, form').length`), 0);
+  return { paid, outstanding, status, count, date, displayed };
+}
+async function openEstimate() {
+  await shown('payments-open-estimate');
+  assert.equal(await evaluate(`${el('payments-open-estimate')}.getBoundingClientRect().height >= 44`), true);
+  await evaluate(`${el('payments-open-estimate')}.focus()`);
+  await send('Input.dispatchKeyEvent', {type:'rawKeyDown', key:'Enter', code:'Enter', windowsVirtualKeyCode:13});
+  await send('Input.dispatchKeyEvent', {type:'keyUp', key:'Enter', code:'Enter', windowsVirtualKeyCode:13});
+  await wait(`document.activeElement === ${el('estimate-heading')}`, 'heading focused after keyboard entry');
+}
+async function returnToSchedule(reference) {
+  await click('estimate-back');
+  await has('payments-reference', reference);
+  await wait(`document.activeElement === ${el('payments-open-estimate')}`, 'estimate link focus restored');
+  assert.equal(await evaluate('location.hash'), `#equipment/payments/${reference}`);
+}
+const { walkthroughSteps } = await import('../../.local/walkthrough-steps.mjs');
+const steps = walkthroughSteps(JSON.parse(readFileSync(`${art}/walkthrough.json`, 'utf8')));
+let completed = 0;
+try {
+  await send('Page.enable');
+  await send('Page.navigate', { url: origin });
+  await width(1440, 900);
+  for (const step of steps) {
+    if (step.action === 'hold') await delay(step.ms);
+    else if (step.action === 'click') await click(step.id);
+    else if (step.action === 'wait') {
+      await shown(step.id);
+      if (step.text) await has(step.id, step.text);
+    } else {
+      await shown(step.id);
+      await evaluate(`${el(step.id)}.focus()`);
+      await send('Input.insertText', { text: step.value });
+    }
+    completed++;
+  }
+  await screenshot('qa-walkthrough-replay');
+  const result = { sha, origin, browser: (await send('Browser.getVersion')).product, completed, total: steps.length,
+    final: await evaluate(text('estimate-heading')), status: await evaluate(text('estimate-status')) };
+  writeFileSync(`${art}/qa-walkthrough-replay.json`, JSON.stringify(result, null, 2));
+  console.log(JSON.stringify(result));
+} catch (error) {
+  console.error(`Step ${completed + 1}: ${error.message}`);
+  throw error;
+} finally { socket.close(); }

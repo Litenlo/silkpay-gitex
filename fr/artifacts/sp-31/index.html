@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-base="/silkpay-gitex" data-page="task" data-runtime="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>SP-31 · Adapter SilkPay à l’arabe et à la lecture de droite à gauche · SilkPay</title>
+  <meta name="description" content="L’interface arabe se lit de droite à gauche. Les montants, références et numéros de reçu gardent leur ordre dans les phrases en arabe.">
+  <link rel="canonical" href="https://litenlo.github.io/silkpay-gitex/fr/artifacts/sp-31/">
+  <link rel="alternate" hreflang="en" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-31/">
+  <link rel="alternate" hreflang="ar" href="https://litenlo.github.io/silkpay-gitex/ar/artifacts/sp-31/">
+  <link rel="alternate" hreflang="fr" href="https://litenlo.github.io/silkpay-gitex/fr/artifacts/sp-31/">
+  <link rel="alternate" hreflang="x-default" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-31/">
+  <meta property="og:url" content="https://litenlo.github.io/silkpay-gitex/fr/artifacts/sp-31/">
+  <meta property="og:title" content="SP-31 · Adapter SilkPay à l’arabe et à la lecture de droite à gauche · SilkPay">
+  <meta property="og:description" content="L’interface arabe se lit de droite à gauche. Les montants, références et numéros de reçu gardent leur ordre dans les phrases en arabe.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://litenlo.github.io/silkpay-gitex/report/library/images/eeb6d78ce74ba9dc343d.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/silkpay-gitex/report/gryphon.svg">
+  <link rel="preload" as="font" type="font/ttf" href="/silkpay-gitex/report/fonts/plus-jakarta-600.ttf" crossorigin>
+  <link rel="stylesheet" href="/silkpay-gitex/report/site.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/library.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/records.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/pages.css">
+  <script type="module" src="/silkpay-gitex/report/site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.2 2.7-1.4l13 8c1.2.7 1.2 2 0 2.8l-13 8C6.4 22.2 5 21.6 5 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M21 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M8 11l4 4L22 4"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="glyph" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5-10 13zM2 8h20m-10 13L8 8l4-5 4 5-4 13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  </svg>
+  <header id="overview">
+    <div class="wrap top">
+      <a href="/silkpay-gitex/fr/" class="brand"><img src="/silkpay-gitex/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
+      <nav id="links" aria-label="Rapport">
+        <a href="/silkpay-gitex/fr/" >Aperçu</a>
+        <a href="/silkpay-gitex/fr/demo/" >Démo</a>
+        <a href="/silkpay-gitex/fr/build/" >Déroulement</a>
+        <a href="/silkpay-gitex/fr/artifacts/" class="current">Livrables</a>
+        <a href="/silkpay-gitex/fr/#results">Résultats</a>
+      </nav>
+      <select id="site-language" dir="ltr" aria-label="Langue du site"><option value="en" lang="en" >EN</option><option value="ar" lang="ar" >العربية</option><option value="fr" lang="fr" selected>FR</option></select>
+      <button class="btn subtle" aria-label="Code source" data-source><svg><use href="#code"/></svg>Code source</button>
+      <button class="icon hamburger" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+<article class="story">
+  <div class="crumbs"><a href="/silkpay-gitex/fr/">SilkPay</a> / <a href="/silkpay-gitex/fr/artifacts/">Livrables</a> / <bdi>SP-31</bdi></div>
+  <div class="story-head with-art">
+    <div><div class="kicker"><bdi>SP-31</bdi> · Terminée</div>
+      <h1>Adapter SilkPay à l’arabe et à la lecture de droite à gauche</h1>
+      <p>L’interface arabe se lit de droite à gauche. Les montants, références et numéros de reçu gardent leur ordre dans les phrases en arabe.</p>
+      <div class="actions">
+        <a class="btn primary" href="#evidence">Fichiers de la tâche ↓</a>
+        <a class="btn" href="/silkpay-gitex/fr/demo/">Démo ↗</a>
+      </div>
+    </div>
+    
+      <a class="story-art" href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-arabic-accounts-1440.png"><img src="/silkpay-gitex/report/library/images/eeb6d78ce74ba9dc343d.png" alt="Adapter SilkPay à l’arabe et à la lecture de droite à gauche" width="1440" height="900"></a>
+    
+  </div>
+  <div class="story-columns">
+    <div>
+      <h2>Historique de la tâche</h2>
+      <details class="original"><summary>Cahier des charges original · EN</summary><p dir="ltr" lang="en">Translate visible labels, help, validation, empty states and notifications into Arabic across accounts, transfers, financing, agreements and instalments. Use RTL layout, bidirectional isolation for references and AED values, and logical CSS properties. Verify mobile and desktop, keyboard order, field errors, and receipt and agreement printing. Start a QA walkthrough in English, switch to Arabic and finish on a visible localized result.</p></details>
+      <ol class="handoffs">
+        
+        <li>
+          <strong>Analyste métier</strong> <span class="outcome submitted">Livré</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">Defined Arabic and RTL requirements for SilkPay banking and financing, including the locale and error contract, bidirectional AED formatting, accessible desktop and mobile flows, print output, exact-origin Center framing, and a QA-owned English-to-Arabic walkthrough. Application and browser checks were not run in this analyst stage.</p></details>
+        </li>
+        
+        <li>
+          <strong>Designer Pix</strong> <span class="outcome submitted">Livré</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">Completed the SP-31 Arabic RTL design handoff in the existing SilkPay Personal Pix master: six new and two recovered editable frames. Chromium verified the six new pinned exports with their embedded Arabic font at design size, with no horizontal or bottom range overflow on the checked text boxes. Hosted Pix review PNG shaping remains limited. Live application, keyboard, browser print, framing and walkthrough checks were not run in the designer stage.</p></details>
+        </li>
+        
+        <li>
+          <strong>Développeur 1</strong> <span class="outcome submitted">Livré</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">Implemented Arabic RTL for SilkPay banking and financing at 16a60bc3eea9bc246e9ef35747e82772259154e4. Verified the English-to-Arabic synthetic transfer, accessible amount validation, canonical references and exact AED values, notifications, agreement and instalments, and actual Chromium printing. QA owns the independent Center walkthrough.</p></details>
+        </li>
+        
+        <li>
+          <strong>Testeur 1</strong> <span class="outcome rework">Renvoyée pour correction</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">QA failed on 16a60bc3eea9bc246e9ef35747e82772259154e4: when the Accounts read fails, Arabic Home displays “تعذّر التحميل: accounts.” Retry reaches the real service and restores the balance. Go, framing, the Desktop walkthrough and its 23-step Chromium replay passed. Full QA and the Center TV iframe are not verified. Return to development for the untranslated retry message.</p></details>
+        </li>
+        
+        <li>
+          <strong>Développeur 1</strong> <span class="outcome submitted">Livré</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">Fixed the SP-31 Arabic Accounts outage message and shared loading labels at de0fa1ba40f37ba7ca57f930eafabb755bec749b. Reproduced the original issue, verified Arabic mobile and desktop failure states and successful real-service retry, and reran the English-to-Arabic banking, printing, and live framing checks.</p></details>
+        </li>
+        
+        <li>
+          <strong>Testeur 2</strong> <span class="outcome submitted">Livré</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">SP-31 Arabic Accounts outage copy and retry passed at 390 and 1440 CSS px. Go, live framing, Arabic transfer validation, financing and receipt/agreement print checks passed. Desktop reached the Arabic receipt and clean Chromium replayed all 23 saved steps.</p></details>
+        </li>
+        
+      </ol>
+      <h3>Prérequis</h3>
+      <a class="inline task-ref" href="/silkpay-gitex/fr/artifacts/sp-30/"><bdi>SP-30</bdi> · Ajouter un sélecteur de langue et un catalogue de traductions</a><a class="inline task-ref" href="/silkpay-gitex/fr/artifacts/sp-20/"><bdi>SP-20</bdi> · Gérer les bénéficiaires dans SilkPay</a><a class="inline task-ref" href="/silkpay-gitex/fr/artifacts/sp-22/"><bdi>SP-22</bdi> · Afficher les indicateurs mensuels du compte</a><a class="inline task-ref" href="/silkpay-gitex/fr/artifacts/sp-23/"><bdi>SP-23</bdi> · Permettre de renommer ses comptes</a><a class="inline task-ref" href="/silkpay-gitex/fr/artifacts/sp-24/"><bdi>SP-24</bdi> · Rouvrir les contrats de financement acceptés depuis les archives</a><a class="inline task-ref" href="/silkpay-gitex/fr/artifacts/sp-26/"><bdi>SP-26</bdi> · Afficher les échéances à venir et les versements effectués</a>
+    </div>
+    <div id="evidence">
+      <h2>Fichiers de la tâche</h2>
+      <p>Les fichiers originaux conservent leur langue de rédaction.</p>
+      
+        
+        <details class="bundle" open>
+          <summary>Exigences <span>4</span></summary>
+          <div><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/acceptance-scenarios.md"><bdi dir="ltr">SP-31/acceptance-scenarios.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/requirements.md"><bdi dir="ltr">SP-31/requirements.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/result-analyst.json"><bdi dir="ltr">SP-31/result-analyst.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-acceptance-scenarios.md"><bdi dir="ltr">SP-31/rework-1-acceptance-scenarios.md</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Maquettes Pix <span>24</span></summary>
+          <div><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/design-activity-1440.png"><bdi dir="ltr">SP-31/design-activity-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/design-agreement-a4.png"><bdi dir="ltr">SP-31/design-agreement-a4.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/design-handoff.md"><bdi dir="ltr">SP-31/design-handoff.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/design-instalments-390.png"><bdi dir="ltr">SP-31/design-instalments-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/design-notifications-390.png"><bdi dir="ltr">SP-31/design-notifications-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/design-offer-1440.png"><bdi dir="ltr">SP-31/design-offer-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/design-receipt-390.png"><bdi dir="ltr">SP-31/design-receipt-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/design-render-checks.json"><bdi dir="ltr">SP-31/design-render-checks.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/design-review-mobile.png"><bdi dir="ltr">SP-31/design-review-mobile.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/design-review-wide.png"><bdi dir="ltr">SP-31/design-review-wide.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-arabic-editor-1440.png"><bdi dir="ltr">SP-31/pix-arabic-editor-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-arabic-editor-390.png"><bdi dir="ltr">SP-31/pix-arabic-editor-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-arabic-html-1440.png"><bdi dir="ltr">SP-31/pix-arabic-html-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-arabic-html-390.png"><bdi dir="ltr">SP-31/pix-arabic-html-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-arabic-render-blocker-390.png"><bdi dir="ltr">SP-31/pix-arabic-render-blocker-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-arabic-render-blocker.png"><bdi dir="ltr">SP-31/pix-arabic-render-blocker.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-proof-2bf13e12.html"><bdi dir="ltr">SP-31/pix-proof-2bf13e12.html</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-proof-4a189676.html"><bdi dir="ltr">SP-31/pix-proof-4a189676.html</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-proof-57fed51e.html"><bdi dir="ltr">SP-31/pix-proof-57fed51e.html</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-proof-76ac8d5c.html"><bdi dir="ltr">SP-31/pix-proof-76ac8d5c.html</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-proof-cb5a75a2.html"><bdi dir="ltr">SP-31/pix-proof-cb5a75a2.html</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-proof-e2444f56.html"><bdi dir="ltr">SP-31/pix-proof-e2444f56.html</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/pix-recovery.md"><bdi dir="ltr">SP-31/pix-recovery.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/result-designer.json"><bdi dir="ltr">SP-31/result-designer.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Développement <span>28</span></summary>
+          <div><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/build.md"><bdi dir="ltr">SP-31/build.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-arabic-accounts-1440.png"><bdi dir="ltr">SP-31/developer-arabic-accounts-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-arabic-error-390.png"><bdi dir="ltr">SP-31/developer-arabic-error-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-arabic-notifications-390.png"><bdi dir="ltr">SP-31/developer-arabic-notifications-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-arabic-offer-1440.png"><bdi dir="ltr">SP-31/developer-arabic-offer-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-arabic-payments-390.png"><bdi dir="ltr">SP-31/developer-arabic-payments-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-arabic-receipt-390.png"><bdi dir="ltr">SP-31/developer-arabic-receipt-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-browser.js"><bdi dir="ltr">SP-31/developer-browser.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-desktop-arabic-receipt-390.png"><bdi dir="ltr">SP-31/developer-desktop-arabic-receipt-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-print-agreement-ar.png"><bdi dir="ltr">SP-31/developer-print-agreement-ar.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-print-receipt-ar.png"><bdi dir="ltr">SP-31/developer-print-receipt-ar.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-accounts-error-1440.png"><bdi dir="ltr">SP-31/developer-rework-accounts-error-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-accounts-recovered-1440.png"><bdi dir="ltr">SP-31/developer-rework-accounts-recovered-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-arabic-accounts-1440.png"><bdi dir="ltr">SP-31/developer-rework-arabic-accounts-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-arabic-error-390.png"><bdi dir="ltr">SP-31/developer-rework-arabic-error-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-arabic-notifications-390.png"><bdi dir="ltr">SP-31/developer-rework-arabic-notifications-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-arabic-offer-1440.png"><bdi dir="ltr">SP-31/developer-rework-arabic-offer-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-arabic-payments-390.png"><bdi dir="ltr">SP-31/developer-rework-arabic-payments-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-arabic-receipt-390.png"><bdi dir="ltr">SP-31/developer-rework-arabic-receipt-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-baseline-390.png"><bdi dir="ltr">SP-31/developer-rework-baseline-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-baseline.json"><bdi dir="ltr">SP-31/developer-rework-baseline.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-home-error-390.png"><bdi dir="ltr">SP-31/developer-rework-home-error-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-home-recovered-390.png"><bdi dir="ltr">SP-31/developer-rework-home-recovered-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-outage.js"><bdi dir="ltr">SP-31/developer-rework-outage.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-outage.json"><bdi dir="ltr">SP-31/developer-rework-outage.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-rework-runtime.json"><bdi dir="ltr">SP-31/developer-rework-runtime.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/developer-runtime.json"><bdi dir="ltr">SP-31/developer-runtime.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/result-developer.json"><bdi dir="ltr">SP-31/result-developer.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Tests <span>60</span></summary>
+          <div><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-arabic-accounts-1440.png"><bdi dir="ltr">SP-31/qa-arabic-accounts-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-arabic-error-390.png"><bdi dir="ltr">SP-31/qa-arabic-error-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-arabic-notifications-390.png"><bdi dir="ltr">SP-31/qa-arabic-notifications-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-arabic-offer-1440.png"><bdi dir="ltr">SP-31/qa-arabic-offer-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-arabic-outage-390.png"><bdi dir="ltr">SP-31/qa-arabic-outage-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-arabic-outage.json"><bdi dir="ltr">SP-31/qa-arabic-outage.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-arabic-payments-390.png"><bdi dir="ltr">SP-31/qa-arabic-payments-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-arabic-receipt-390.png"><bdi dir="ltr">SP-31/qa-arabic-receipt-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/developer-rework-accounts-error-1440.png"><bdi dir="ltr">SP-31/qa-b/developer-rework-accounts-error-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/developer-rework-accounts-recovered-1440.png"><bdi dir="ltr">SP-31/qa-b/developer-rework-accounts-recovered-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/developer-rework-home-error-390.png"><bdi dir="ltr">SP-31/qa-b/developer-rework-home-error-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/developer-rework-home-recovered-390.png"><bdi dir="ltr">SP-31/qa-b/developer-rework-home-recovered-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/developer-rework-outage.js"><bdi dir="ltr">SP-31/qa-b/developer-rework-outage.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/developer-rework-outage.json"><bdi dir="ltr">SP-31/qa-b/developer-rework-outage.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-arabic-accounts-1440.png"><bdi dir="ltr">SP-31/qa-b/qa-arabic-accounts-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-arabic-error-390.png"><bdi dir="ltr">SP-31/qa-b/qa-arabic-error-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-arabic-notifications-390.png"><bdi dir="ltr">SP-31/qa-b/qa-arabic-notifications-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-arabic-offer-1440.png"><bdi dir="ltr">SP-31/qa-b/qa-arabic-offer-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-arabic-payments-390.png"><bdi dir="ltr">SP-31/qa-b/qa-arabic-payments-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-arabic-receipt-390.png"><bdi dir="ltr">SP-31/qa-b/qa-arabic-receipt-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-browser.js"><bdi dir="ltr">SP-31/qa-b/qa-browser.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-desktop-receipt.png"><bdi dir="ltr">SP-31/qa-b/qa-desktop-receipt.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-frames.json"><bdi dir="ltr">SP-31/qa-b/qa-frames.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-go.md"><bdi dir="ltr">SP-31/qa-b/qa-go.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-report.json"><bdi dir="ltr">SP-31/qa-b/qa-report.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-runtime.json"><bdi dir="ltr">SP-31/qa-b/qa-runtime.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-walkthrough-receipt.png"><bdi dir="ltr">SP-31/qa-b/qa-walkthrough-receipt.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-walkthrough-replay.json"><bdi dir="ltr">SP-31/qa-b/qa-walkthrough-replay.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/qa-walkthrough.js"><bdi dir="ltr">SP-31/qa-b/qa-walkthrough.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/result-qa.json"><bdi dir="ltr">SP-31/qa-b/result-qa.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-b/walkthrough.json"><bdi dir="ltr">SP-31/qa-b/walkthrough.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-browser.js"><bdi dir="ltr">SP-31/qa-browser.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-desktop-receipt.png"><bdi dir="ltr">SP-31/qa-desktop-receipt.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-desktop-session-retry.png"><bdi dir="ltr">SP-31/qa-desktop-session-retry.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-frames.json"><bdi dir="ltr">SP-31/qa-frames.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-go.md"><bdi dir="ltr">SP-31/qa-go.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-outage-browser.js"><bdi dir="ltr">SP-31/qa-outage-browser.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-print-agreement-ar.png"><bdi dir="ltr">SP-31/qa-print-agreement-ar.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-print-pages.json"><bdi dir="ltr">SP-31/qa-print-pages.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-print-receipt-ar.png"><bdi dir="ltr">SP-31/qa-print-receipt-ar.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-report.json"><bdi dir="ltr">SP-31/qa-report.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-runtime.json"><bdi dir="ltr">SP-31/qa-runtime.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-walkthrough-receipt.png"><bdi dir="ltr">SP-31/qa-walkthrough-receipt.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-walkthrough-replay.json"><bdi dir="ltr">SP-31/qa-walkthrough-replay.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/qa-walkthrough.js"><bdi dir="ltr">SP-31/qa-walkthrough.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/result-qa.json"><bdi dir="ltr">SP-31/result-qa.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-qa-arabic-accounts-1440.png"><bdi dir="ltr">SP-31/rework-1-qa-arabic-accounts-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-qa-arabic-outage-390.png"><bdi dir="ltr">SP-31/rework-1-qa-arabic-outage-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-qa-arabic-outage.json"><bdi dir="ltr">SP-31/rework-1-qa-arabic-outage.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-qa-desktop-receipt.png"><bdi dir="ltr">SP-31/rework-1-qa-desktop-receipt.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-qa-frames.json"><bdi dir="ltr">SP-31/rework-1-qa-frames.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-qa-go.md"><bdi dir="ltr">SP-31/rework-1-qa-go.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-qa-outage-browser.js"><bdi dir="ltr">SP-31/rework-1-qa-outage-browser.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-qa-print-agreement-ar.png"><bdi dir="ltr">SP-31/rework-1-qa-print-agreement-ar.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-qa-print-receipt-ar.png"><bdi dir="ltr">SP-31/rework-1-qa-print-receipt-ar.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-qa-report.json"><bdi dir="ltr">SP-31/rework-1-qa-report.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-qa-runtime.json"><bdi dir="ltr">SP-31/rework-1-qa-runtime.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-qa-walkthrough-replay.json"><bdi dir="ltr">SP-31/rework-1-qa-walkthrough-replay.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/rework-1-walkthrough.json"><bdi dir="ltr">SP-31/rework-1-walkthrough.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-31/walkthrough.json"><bdi dir="ltr">SP-31/walkthrough.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+      <a class="inline" href="/silkpay-gitex/fr/artifacts/">Tous les livrables ↗</a>
+    </div>
+  </div>
+  <div class="turn-page">
+    <a href="/silkpay-gitex/fr/artifacts/sp-30/">Tâche précédente · <bdi>SP-30</bdi></a>
+    <a href="/silkpay-gitex/fr/artifacts/sp-32/">Tâche suivante · <bdi>SP-32</bdi></a>
+  </div>
+</article>
+
+      <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>Lancez l’application.</h2></div>
+        <button class="btn primary" data-source><svg><use href="#code"/></svg>Explorer le code</button></div>
+      <div class="language-links"><a href="/silkpay-gitex/en/artifacts/sp-31/" lang="en" hreflang="en">English</a><a href="/silkpay-gitex/ar/artifacts/sp-31/" lang="ar" hreflang="ar">العربية</a><a href="/silkpay-gitex/fr/artifacts/sp-31/" lang="fr" hreflang="fr">Français</a></div>
+      <footer><a class="brand" href="https://codegryphon.ai/"><img src="/silkpay-gitex/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>GITEX GLOBAL 2026 · SilkPay utilise uniquement des données fictives.</span><a href="https://github.com/Litenlo/silkpay-gitex">GitHub ↗</a><a href="#overview">Haut de page ↑</a></footer>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="panel-title"><div class="panel-top"><span id="panel-title"></span><button aria-label="Fermer" class="icon" data-close><svg><use href="#x"/></svg></button></div><div id="panel"></div></dialog>
+  <noscript>Activez JavaScript pour le replay et la présentation interactive.</noscript>
+</body>
+</html>

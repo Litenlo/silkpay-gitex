@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-base="/silkpay-gitex" data-page="build" data-runtime="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>كيف تطوّر سيلك باي · SilkPay</title>
+  <meta name="description" content="شاهد عمل ستة وكلاء من CodeGryphon على 41 مهمة من المتطلبات وتصاميم Pix إلى برمجة Go واختبارات المتصفح.">
+  <link rel="canonical" href="https://litenlo.github.io/silkpay-gitex/ar/build/">
+  <link rel="alternate" hreflang="en" href="https://litenlo.github.io/silkpay-gitex/en/build/">
+  <link rel="alternate" hreflang="ar" href="https://litenlo.github.io/silkpay-gitex/ar/build/">
+  <link rel="alternate" hreflang="fr" href="https://litenlo.github.io/silkpay-gitex/fr/build/">
+  <link rel="alternate" hreflang="x-default" href="https://litenlo.github.io/silkpay-gitex/en/build/">
+  <meta property="og:url" content="https://litenlo.github.io/silkpay-gitex/ar/build/">
+  <meta property="og:title" content="كيف تطوّر سيلك باي · SilkPay">
+  <meta property="og:description" content="شاهد عمل ستة وكلاء من CodeGryphon على 41 مهمة من المتطلبات وتصاميم Pix إلى برمجة Go واختبارات المتصفح.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://litenlo.github.io/silkpay-gitex/report/silkpay.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/silkpay-gitex/report/gryphon.svg">
+  <link rel="preload" as="font" type="font/ttf" href="/silkpay-gitex/report/fonts/plus-jakarta-600.ttf" crossorigin>
+  <link rel="stylesheet" href="/silkpay-gitex/report/site.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/library.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/records.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/pages.css">
+  <script type="module" src="/silkpay-gitex/report/site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.2 2.7-1.4l13 8c1.2.7 1.2 2 0 2.8l-13 8C6.4 22.2 5 21.6 5 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M21 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M8 11l4 4L22 4"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="glyph" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5-10 13zM2 8h20m-10 13L8 8l4-5 4 5-4 13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  </svg>
+  <header id="overview">
+    <div class="wrap top">
+      <a href="/silkpay-gitex/ar/" class="brand"><img src="/silkpay-gitex/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
+      <nav id="links" aria-label="التقرير">
+        <a href="/silkpay-gitex/ar/" >نظرة عامة</a>
+        <a href="/silkpay-gitex/ar/demo/" >العرض</a>
+        <a href="/silkpay-gitex/ar/build/" class="current" aria-current="page">مراحل الإنجاز</a>
+        <a href="/silkpay-gitex/ar/artifacts/" >المخرجات</a>
+        <a href="/silkpay-gitex/ar/#results">النتائج</a>
+      </nav>
+      <select id="site-language" dir="ltr" aria-label="لغة الموقع"><option value="en" lang="en" >EN</option><option value="ar" lang="ar" selected>العربية</option><option value="fr" lang="fr" >FR</option></select>
+      <button class="btn subtle" aria-label="الكود المصدري" data-source><svg><use href="#code"/></svg>الكود المصدري</button>
+      <button class="icon hamburger" aria-label="القائمة" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      
+      
+      
+      <section id="build" class="detail">
+        <div class="kicker">مراحل الإنجاز</div>
+        <div class="section-top"><div><h1>كيف تطوّر سيلك باي</h1>
+          <p>استعرض 41 مهمة من Gryphon Center. يتخطى العداد فترات التوقف ويحسب المراحل المتزامنة مرة واحدة. افتح أي بطاقة للاطلاع على وصف المهمة ونتائج كل مرحلة.</p></div>
+          <button class="btn" id="browse">كل المهام الـ41 <svg><use href="#out"/></svg></button>
+        </div>
+        <div class="replay">
+          <div class="replay-head"><span class="mark"><img src="/silkpay-gitex/report/gryphon.svg" alt="" width="24" height="24">Gryphon Center</span><span id="completed"></span></div>
+          <div class="switches"><div class="toggle"><button id="board-switch" aria-pressed="true">اللوحة</button><button id="time-switch" aria-pressed="false">الخط الزمني</button></div><label><input id="compress" type="checkbox" checked> وتيرة منتظمة</label></div>
+          <div class="transport">
+            <button class="icon" aria-label="العودة إلى البداية" id="rewind"><svg><use href="#again"/></svg></button>
+            <button class="icon primary" aria-label="تشغيل مراحل الإنجاز" id="run"><svg><use href="#play"/></svg></button>
+            <input id="seek" type="range" min="0" max="10000" value="6400" aria-label="الموضع في المشروع">
+            <output id="clock" for="seek"></output>
+            <select id="duration" aria-label="مدة العرض"><option value="120">دقيقتان</option><option value="60">دقيقة</option><option value="30">30 ثانية</option></select>
+          </div>
+          <div id="board"></div>
+          <div id="lanes" hidden></div>
+          <button id="recent"></button>
+        </div>
+      </section>
+      
+<section class="directory" id="tasks">
+  <div class="kicker">Gryphon Center</div>
+  <h2>صفحات المهام</h2>
+  <div class="directory-grid">
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-01/">
+      <bdi>SP-01</bdi><strong>تحديد مسارات الخدمات المصرفية للأفراد في الإمارات</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-02/">
+      <bdi>SP-02</bdi><strong>تصميم ملف سيلك باي الرئيسي في Pix</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-03/">
+      <bdi>SP-03</bdi><strong>إعداد خدمة Go وبيانات SQLite التجريبية</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-04/">
+      <bdi>SP-04</bdi><strong>إنشاء الجلسات وواجهة لوحة العميل البرمجية</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-05/">
+      <bdi>SP-05</bdi><strong>بناء واجهة سيلك باي والصفحة الرئيسية التفاعلية</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-06/">
+      <bdi>SP-06</bdi><strong>إنشاء تفاصيل الحساب والكشوف ودفتر الحسابات</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-07/">
+      <bdi>SP-07</bdi><strong>حساب التحويلات بالدرهم وتأكيدها</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-08/">
+      <bdi>SP-08</bdi><strong>إتاحة كشوف الحساب وخطوات التحويل</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-09/">
+      <bdi>SP-09</bdi><strong>إنشاء كتالوج المعدات ومسودة المرابحة</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-10/">
+      <bdi>SP-10</bdi><strong>تسجيل قرار البنك التجريبي وحيازة السلعة</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-11/">
+      <bdi>SP-11</bdi><strong>إدارة إصدارات العرض والعقد</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-12/">
+      <bdi>SP-12</bdi><strong>إتمام مسار تمويل المعدات</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-13/">
+      <bdi>SP-13</bdi><strong>استكمال سجل النشاط والإيصالات وتنسيق الطباعة</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-14/">
+      <bdi>SP-14</bdi><strong>إجراء اختبارات الانحدار المستقلة للمتصفح وGo</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-15/">
+      <bdi>SP-15</bdi><strong>تجربة عرض الجناح من نسخة نظيفة من المستودع</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-16/">
+      <bdi>SP-16</bdi><strong>تصميم عقد التمويل للطباعة في Pix</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-17/">
+      <bdi>SP-17</bdi><strong>تصدير كشف الحساب المصفّى بصيغة CSV</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-18/">
+      <bdi>SP-18</bdi><strong>حفظ المستفيدين لدى العميل</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-19/">
+      <bdi>SP-19</bdi><strong>عرض الإشعارات وحالة القراءة</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-20/">
+      <bdi>SP-20</bdi><strong>إدارة المستفيدين المحفوظين في سيلك باي</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-21/">
+      <bdi>SP-21</bdi><strong>حساب المؤشرات الشهرية من الحركات المسجلة</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-22/">
+      <bdi>SP-22</bdi><strong>عرض التحليلات الشهرية للحساب</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-23/">
+      <bdi>SP-23</bdi><strong>السماح بتسمية الحسابات</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-24/">
+      <bdi>SP-24</bdi><strong>فتح عقود التمويل المقبولة من الأرشيف</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-25/">
+      <bdi>SP-25</bdi><strong>تسجيل أقساط التمويل المقبلة والمدفوعة</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-26/">
+      <bdi>SP-26</bdi><strong>عرض الدفعات المقبلة والأقساط المسددة</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-27/">
+      <bdi>SP-27</bdi><strong>تجربة نسخة المعرض الموسعة</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-28/">
+      <bdi>SP-28</bdi><strong>تحسين الأيقونات والتسلسل البصري في Pix</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-29/">
+      <bdi>SP-29</bdi><strong>إنشاء صور سيلك باي الأصلية في ملف Pix</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-30/">
+      <bdi>SP-30</bdi><strong>إضافة مبدّل اللغة وفهرس ترجمة مشترك</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-31/">
+      <bdi>SP-31</bdi><strong>تعريب خدمات سيلك باي المصرفية والتمويلية ودعم الكتابة من اليمين</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-32/">
+      <bdi>SP-32</bdi><strong>ترجمة الخدمات المصرفية والتمويلية إلى الفرنسية</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-33/">
+      <bdi>SP-33</bdi><strong>تطبيق الأيقونات والتسلسل البصري المحدّث</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-34/">
+      <bdi>SP-34</bdi><strong>دمج الصور المولّدة في تطبيق سيلك باي</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-35/">
+      <bdi>SP-35</bdi><strong>حساب تقدير السداد المبكر للمرابحة دون تعديل البيانات</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-36/">
+      <bdi>SP-36</bdi><strong>عرض تقدير السداد المبكر بجوار جدول الأقساط</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-37/">
+      <bdi>SP-37</bdi><strong>حفظ طلبات خدمة عقود التمويل المقبولة</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-38/">
+      <bdi>SP-38</bdi><strong>إتاحة طلب المساعدة من عقد التمويل</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-39/">
+      <bdi>SP-39</bdi><strong>مقارنة خطط تمويل المعدات قبل تقديم الطلب</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-40/">
+      <bdi>SP-40</bdi><strong>تجربة نسخة سيلك باي متعددة اللغات للمعرض</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/ar/artifacts/sp-41/">
+      <bdi>SP-41</bdi><strong>إعادة تصميم سيلك باي للأفراد كمصرف رقمي فاخر</strong>
+    </a>
+    
+  </div>
+</section>
+
+      
+      
+      
+      
+      
+      
+      <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>شغّله بنفسك.</h2></div>
+        <button class="btn primary" data-source><svg><use href="#code"/></svg>استعرض الكود</button></div>
+      <div class="language-links"><a href="/silkpay-gitex/en/build/" lang="en" hreflang="en">English</a><a href="/silkpay-gitex/ar/build/" lang="ar" hreflang="ar">العربية</a><a href="/silkpay-gitex/fr/build/" lang="fr" hreflang="fr">Français</a></div>
+      <footer><a class="brand" href="https://codegryphon.ai/"><img src="/silkpay-gitex/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>GITEX GLOBAL 2026 · يستخدم سيلك باي بيانات وهمية فقط.</span><a href="https://github.com/Litenlo/silkpay-gitex">GitHub ↗</a><a href="#overview">العودة إلى الأعلى ↑</a></footer>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="panel-title"><div class="panel-top"><span id="panel-title"></span><button aria-label="إغلاق" class="icon" data-close><svg><use href="#x"/></svg></button></div><div id="panel"></div></dialog>
+  <noscript>فعّل JavaScript لتشغيل عرض المراحل والعرض التفاعلي.</noscript>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "sha": "16514cf4b40d22f74b9ee06d758a7b346e6485dc",
+  "reference": "MA-1fdecc125f320516c094bfb60b83305c",
+  "totalFils": 440000,
+  "print": {
+    "chrome": "none",
+    "controls": "none",
+    "head": "table-header-group",
+    "rows": 4,
+    "notice": true
+  },
+  "accountsAndAgreementUnchanged": true,
+  "nativeDialog": "not run",
+  "longSchedule": "not run"
+}

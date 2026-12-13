@@ -1,0 +1,22 @@
+{
+  "summary": "Implemented owner-scoped SQLite account statements with inclusive UAE date and debit/credit filters and persisted movement details. Verified exact integer fils, account isolation, restart persistence, and the statement browser flow on local commit d34a4cc7de854bd65eec47da7c2dbb199e46708a. No push performed.",
+  "files": [
+    {
+      "label": "SP-06 build report, tested commit, and checks",
+      "name": "build.md"
+    },
+    {
+      "label": "Final commit Go test output",
+      "name": "go-tests.md"
+    },
+    {
+      "label": "Browser evidence: filtered account statement",
+      "name": "sp06-filtered-statement.png"
+    },
+    {
+      "label": "Sanitized live ledger API evidence (backend commit)",
+      "name": "ledger-api.json"
+    }
+  ],
+  "links": []
+}

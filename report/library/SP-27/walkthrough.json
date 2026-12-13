@@ -1,0 +1,156 @@
+[
+  {
+    "id": "sign-in-submit",
+    "action": "wait",
+    "text": "Sign in"
+  },
+  {
+    "value": "amina@example.test",
+    "id": "sign-in-email",
+    "action": "fill"
+  },
+  {
+    "value": "demo-only",
+    "id": "sign-in-password",
+    "action": "fill"
+  },
+  {
+    "id": "sign-in-submit",
+    "action": "click"
+  },
+  {
+    "id": "home-balance",
+    "action": "wait",
+    "text": "AED 9,500.00"
+  },
+  {
+    "id": "nav-transfers",
+    "action": "click"
+  },
+  {
+    "value": "250.00",
+    "id": "transfer-amount",
+    "action": "fill"
+  },
+  {
+    "id": "transfer-review",
+    "action": "click"
+  },
+  {
+    "id": "transfer-review-heading",
+    "action": "wait",
+    "text": "Review transfer"
+  },
+  {
+    "id": "transfer-confirm",
+    "action": "click"
+  },
+  {
+    "id": "transfer-receipt",
+    "action": "wait",
+    "text": "Transfer posted"
+  },
+  {
+    "ms": 1100,
+    "action": "hold"
+  },
+  {
+    "id": "nav-notifications",
+    "action": "click"
+  },
+  {
+    "id": "notifications-unread-count",
+    "action": "wait",
+    "text": "1 unread"
+  },
+  {
+    "id": "notification-row",
+    "action": "click"
+  },
+  {
+    "id": "transfer-receipt",
+    "action": "wait",
+    "text": "Transfer posted"
+  },
+  {
+    "id": "transfer-receipt-back",
+    "action": "click"
+  },
+  {
+    "id": "notifications-unread-count",
+    "action": "wait",
+    "text": "0 unread"
+  },
+  {
+    "id": "nav-home",
+    "action": "click"
+  },
+  {
+    "id": "nav-equipment",
+    "action": "click"
+  },
+  {
+    "id": "equipment-create-draft",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-submitted",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-verified",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-supplier-purchased",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-possession-recorded",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-review-offer",
+    "action": "click"
+  },
+  {
+    "id": "firm-offer-total",
+    "action": "wait",
+    "text": "AED 4,400.00"
+  },
+  {
+    "id": "accept-offer",
+    "action": "click"
+  },
+  {
+    "id": "agreement-heading",
+    "action": "wait",
+    "text": "Murabaha agreement"
+  },
+  {
+    "ms": 1100,
+    "action": "hold"
+  },
+  {
+    "id": "nav-home",
+    "action": "click"
+  },
+  {
+    "id": "nav-equipment",
+    "action": "click"
+  },
+  {
+    "id": "equipment-payments",
+    "action": "click"
+  },
+  {
+    "id": "payments-remaining",
+    "action": "wait",
+    "text": "AED 4,400.00"
+  },
+  {
+    "id": "payment-instalment-1",
+    "action": "wait",
+    "text": "Upcoming"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "file": "catalogue-desktop-1440.jpg",
+    "width": 1440,
+    "height": 960,
+    "bytes": 165643
+  },
+  {
+    "file": "catalogue-desktop-720.jpg",
+    "width": 720,
+    "height": 480,
+    "bytes": 53118
+  },
+  {
+    "file": "catalogue-mobile-480.jpg",
+    "width": 480,
+    "height": 269,
+    "bytes": 22821
+  },
+  {
+    "file": "catalogue-mobile-768.jpg",
+    "width": 768,
+    "height": 431,
+    "bytes": 51072
+  },
+  {
+    "file": "welcome-desktop-1440.jpg",
+    "width": 1440,
+    "height": 960,
+    "bytes": 275173
+  },
+  {
+    "file": "welcome-desktop-720.jpg",
+    "width": 720,
+    "height": 480,
+    "bytes": 82689
+  },
+  {
+    "file": "welcome-mobile-480.jpg",
+    "width": 480,
+    "height": 252,
+    "bytes": 31895
+  },
+  {
+    "file": "welcome-mobile-768.jpg",
+    "width": 768,
+    "height": 404,
+    "bytes": 75497
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "summary": "Fixed the French singular unread notification in the inbox and the navigation accessible name. Chromium verified both at 390 and 1440 CSS px, including language switching, reload, and opening the matching AED receipt. Tested commit 942e9b433db4f8d44e2e43222ad91e1c7c1afd39. Go and framing checks passed. QA owns the Center walkthrough. No push.",
+  "files": [
+    {
+      "label": "Development build and tested commit",
+      "name": "build.md"
+    },
+    {
+      "label": "Exact-build Chromium assertions",
+      "name": "singular-developer-runtime.json"
+    },
+    {
+      "label": "Live framing headers",
+      "name": "singular-developer-frames.json"
+    },
+    {
+      "label": "French inbox at 390 px",
+      "name": "singular-developer-inbox-390.png"
+    },
+    {
+      "label": "French inbox at 1440 px",
+      "name": "singular-developer-inbox-1440.png"
+    },
+    {
+      "label": "French receipt at 390 px",
+      "name": "singular-developer-receipt-390.png"
+    },
+    {
+      "label": "Printable agreement at 1440 px",
+      "name": "singular-developer-agreement-1440.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh synthetic QA preview",
+      "url": "/"
+    }
+  ]
+}

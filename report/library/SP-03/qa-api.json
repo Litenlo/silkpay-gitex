@@ -1,0 +1,46 @@
+{
+  "commit": "e47d60ac4da8bf0ca7f9b482956ad9eceef7d6e1",
+  "origin": "",
+  "freshHealth": {
+    "httpStatus": 200,
+    "body": {
+      "status": "ok",
+      "sha": "e47d60ac4da8bf0ca7f9b482956ad9eceef7d6e1"
+    },
+    "cacheControl": "no-store",
+    "contentType": "application/json; charset=utf-8"
+  },
+  "sqliteSignature": "SQLite format 3 (read after shutdown)",
+  "staticRoutes": [
+    {
+      "path": "/",
+      "observed": "200 text/html; charset=utf-8"
+    },
+    {
+      "path": "/style.css",
+      "observed": "200 text/css; charset=utf-8"
+    },
+    {
+      "path": "/ui.js",
+      "observed": "200 text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assets/work-laptop-kit.png",
+      "observed": "200 image/png"
+    },
+    {
+      "path": "/silkpay.sqlite",
+      "observed": "404 text/plain; charset=utf-8"
+    }
+  ],
+  "imageMatchesTrackedBytes": true,
+  "restartHealth": {
+    "httpStatus": 200,
+    "body": {
+      "status": "ok",
+      "sha": "e47d60ac4da8bf0ca7f9b482956ad9eceef7d6e1"
+    },
+    "cacheControl": "no-store",
+    "contentType": "application/json; charset=utf-8"
+  }
+}

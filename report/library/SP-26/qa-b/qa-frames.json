@@ -1,0 +1,6 @@
+{
+  "default": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+  "optIn": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "origin": "",
+  "sha": "174bfd0505a14c28b5cd4b3f113b09e634b599c8"
+}

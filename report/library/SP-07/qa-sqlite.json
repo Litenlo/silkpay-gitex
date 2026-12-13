@@ -1,0 +1,47 @@
+{
+  "sha": "2d9e32c798aebe5291ad15f841e7f02516cd952c",
+  "events": [
+    {
+      "reference": "TR-18e3f5faeb3e599846b965b5ba3ae136",
+      "amountFils": 1025,
+      "storage": "integer"
+    },
+    {
+      "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+      "amountFils": 12345,
+      "storage": "integer"
+    }
+  ],
+  "legs": [
+    {
+      "reference": "TR-18e3f5faeb3e599846b965b5ba3ae136",
+      "accountId": "SP-A-CUR",
+      "direction": "debit"
+    },
+    {
+      "reference": "TR-18e3f5faeb3e599846b965b5ba3ae136",
+      "accountId": "SP-A-SAV",
+      "direction": "credit"
+    },
+    {
+      "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+      "accountId": "SP-A-CUR",
+      "direction": "debit"
+    },
+    {
+      "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+      "accountId": "SP-A-SAV",
+      "direction": "credit"
+    }
+  ],
+  "balances": [
+    {
+      "id": "SP-A-CUR",
+      "balanceFils": 736630
+    },
+    {
+      "id": "SP-A-SAV",
+      "balanceFils": 213370
+    }
+  ]
+}

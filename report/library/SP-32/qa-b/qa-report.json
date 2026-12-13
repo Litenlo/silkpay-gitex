@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "sha": "942e9b433db4f8d44e2e43222ad91e1c7c1afd39",
+  "goChecks": {
+    "status": "passed",
+    "evidence": "qa-exact-go.md"
+  },
+  "browserChecks": [
+    {
+      "id": "F01",
+      "status": "partial",
+      "observed": "Desktop started in English; switching to French kept the draft amount and Chromium reload kept French/LTR. Unsupported preferences, disabled storage, sign-out and Arabic RTL were not rerun."
+    },
+    {
+      "id": "F02",
+      "status": "partial",
+      "observed": "The targeted regression passed: visible inbox and navigation accessible name used correct singular wording at 390 and 1440 CSS px, through locale changes and reload. Opening the matching receipt set unread to zero. Desktop also showed a localized empty activity state. The full catalogue and state matrix was not rerun.",
+      "evidence": [
+        "qa-exact-chromium-inbox-390.png",
+        "qa-exact-chromium-inbox-1440.png",
+        "qa-exact-chromium-runtime.json"
+      ]
+    },
+    {
+      "id": "F03",
+      "status": "partial",
+      "observed": "Observed comma decimals, narrow nonbreaking grouping, AED suffix, French UAE posting date and identical date-only agreement schedule. Monthly and timezone-boundary coverage was not run."
+    },
+    {
+      "id": "F04",
+      "status": "partial",
+      "observed": "French switch kept the draft; seven invalid amounts showed French validation and restored focus. Both decimal forms reviewed as 125,50 AED. Pending-read and quote-expiry comparisons not run.",
+      "evidence": "qa-exact-chromium-transfer-error-390.png"
+    },
+    {
+      "id": "F05",
+      "status": "partial",
+      "observed": "An own-account transfer posted once per isolated fixture; amount 12,550 fils, balance deltas -12,550/+12,550, fee zero and matching reopened receipt. External beneficiary, cancellation and browser idempotency checks were not run."
+    },
+    {
+      "id": "F06",
+      "status": "partial",
+      "observed": "Ran draft, firm offer, acceptance and printable agreement. Version 1, 440,000 fils total and four due dates matched in French and English; deposit balances were unchanged. Stale offer and servicing states were not run."
+    },
+    {
+      "id": "F07",
+      "status": "partial",
+      "observed": "Chromium showed the French sign-in rejection. Desktop also showed a French session-expired message after a quote POST returned 401. Other recovery states were not run."
+    },
+    {
+      "id": "F08",
+      "status": "partial",
+      "observed": "Chromium captures passed document overflow checks at 390x844 and 1440x1000 CSS px, DPR 1. Keyboard order and full announcement matrix were not run."
+    },
+    {
+      "id": "F09",
+      "status": "partial",
+      "observed": "Generated French and English agreement PDFs in Chromium and compared printable DOM total, version and due dates. PDF pagination, PDF text extraction, receipt print and cancellation focus were not checked.",
+      "evidence": "qa-exact-chromium-agreement-1440.png"
+    },
+    {
+      "id": "F10",
+      "status": "passed",
+      "observed": "Live exact-build CSP denied framing by default and for a trailing-slash near miss. Only the exact opt-in allowed . No conflicting X-Frame-Options header.",
+      "evidence": "qa-exact-frames.json"
+    },
+    {
+      "id": "desktop-first-attempt",
+      "status": "failed",
+      "observed": "After English sign-in, Accounts, an in-place French switch and the French field error, POST /api/transfers/quote returned 401 for the corrected amount. No transfer had posted. Cause not established; clean Chromium did not reproduce the interruption.",
+      "evidence": "qa-exact-desktop-expired.png"
+    },
+    {
+      "id": "desktop-recovery",
+      "status": "passed",
+      "observed": "After signing in again, the corrected quote and one confirmation produced the visible French receipt for 125,50 AED, zero fees, and the correct singular notification navigation name.",
+      "evidence": "qa-exact-desktop-receipt.png"
+    },
+    {
+      "id": "walkthrough-clean-chromium",
+      "status": "passed",
+      "observed": "Executed all 26 saved steps on an untouched database. The final receipt was reopened from the inbox. The first readback used the notification route as an API path; readback was corrected to the canonical transfer endpoint and verified the same posting without a second transfer.",
+      "evidence": [
+        "qa-exact-walkthrough-replay.json",
+        "qa-exact-walkthrough-390.png"
+      ]
+    }
+  ],
+  "limitations": "The reported singular regression and required fallback walkthrough passed. The earlier Desktop 401 is retained as a failed attempt with unknown cause; the broader analyst scenarios listed as partial were not fully covered. Center iframe playback was not exercised before submission."
+}

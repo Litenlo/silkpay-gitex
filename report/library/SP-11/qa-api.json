@@ -1,0 +1,741 @@
+{
+  "sha": "d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5",
+  "checks": [
+    {
+      "name": "qa-api launch SHA",
+      "passed": true,
+      "actual": "d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5",
+      "expected": "d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5"
+    },
+    {
+      "name": "Synthetic fixture sign-in",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Synthetic fixture sign-in",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Initial accounts",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Initial activity",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Initial activity empty",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Create laptop draft",
+      "passed": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "submitted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "verified",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "supplier_purchased",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Pre-possession read",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "No usable offer after supplier purchase",
+      "passed": true,
+      "actual": {
+        "state": "awaiting_possession"
+      },
+      "expected": {
+        "state": "awaiting_possession"
+      }
+    },
+    {
+      "name": "Pre-possession accept",
+      "passed": true,
+      "actual": 409,
+      "expected": 409
+    },
+    {
+      "name": "Pre-possession rejection reason",
+      "passed": true,
+      "actual": "awaiting_possession",
+      "expected": "awaiting_possession"
+    },
+    {
+      "name": "Record possession",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Review v1",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Reopen v1",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Review is stable",
+      "passed": true,
+      "actual": {
+        "offerVersion": 1,
+        "assetId": "SP-E-LAPTOP",
+        "assetName": "Work Laptop Kit",
+        "possessionAt": "2026-12-09T13:15:47+04:00",
+        "currency": "AED",
+        "costFils": 400000,
+        "permittedExpenseFils": 0,
+        "markupFils": 40000,
+        "totalFils": 440000,
+        "upfrontFils": 0,
+        "startDate": "2026-12-09",
+        "installments": [
+          {
+            "sequence": 1,
+            "dueDate": "2027-01-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 2,
+            "dueDate": "2027-02-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 3,
+            "dueDate": "2027-03-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 4,
+            "dueDate": "2027-04-09",
+            "amountFils": 110000
+          }
+        ],
+        "issuedAt": "2026-12-09T13:15:47+04:00",
+        "expiresAt": "2026-12-10T13:15:47+04:00"
+      },
+      "expected": {
+        "offerVersion": 1,
+        "assetId": "SP-E-LAPTOP",
+        "assetName": "Work Laptop Kit",
+        "possessionAt": "2026-12-09T13:15:47+04:00",
+        "currency": "AED",
+        "costFils": 400000,
+        "permittedExpenseFils": 0,
+        "markupFils": 40000,
+        "totalFils": 440000,
+        "upfrontFils": 0,
+        "startDate": "2026-12-09",
+        "installments": [
+          {
+            "sequence": 1,
+            "dueDate": "2027-01-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 2,
+            "dueDate": "2027-02-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 3,
+            "dueDate": "2027-03-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 4,
+            "dueDate": "2027-04-09",
+            "amountFils": 110000
+          }
+        ],
+        "issuedAt": "2026-12-09T13:15:47+04:00",
+        "expiresAt": "2026-12-10T13:15:47+04:00"
+      }
+    },
+    {
+      "name": "Exact cost, expense, markup, total and upfront in fils",
+      "passed": true,
+      "actual": [
+        400000,
+        0,
+        40000,
+        440000,
+        0
+      ],
+      "expected": [
+        400000,
+        0,
+        40000,
+        440000,
+        0
+      ]
+    },
+    {
+      "name": "Four equal installment amounts",
+      "passed": true,
+      "actual": [
+        110000,
+        110000,
+        110000,
+        110000
+      ],
+      "expected": [
+        110000,
+        110000,
+        110000,
+        110000
+      ]
+    },
+    {
+      "name": "Activity after review",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Review creates no activity",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Anonymous acceptance denied",
+      "passed": true,
+      "actual": 401,
+      "expected": 401
+    },
+    {
+      "name": "Foreign offer read denied",
+      "passed": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Foreign acceptance denied",
+      "passed": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Client cannot set markup",
+      "passed": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Withdrawn acceptance",
+      "passed": true,
+      "actual": 409,
+      "expected": 409
+    },
+    {
+      "name": "Withdrawn conflict reason",
+      "passed": true,
+      "actual": "withdrawn",
+      "expected": "withdrawn"
+    },
+    {
+      "name": "Issue replacement v2",
+      "passed": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "Replacement version",
+      "passed": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "Stale acceptance",
+      "passed": true,
+      "actual": 409,
+      "expected": 409
+    },
+    {
+      "name": "Explicit withdrawal remains after replacement",
+      "passed": true,
+      "actual": "withdrawn",
+      "expected": "withdrawn"
+    },
+    {
+      "name": "Activity after stale attempt",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Stale attempt created no activity",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Accept exact v2",
+      "passed": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "Agreement binds exact reviewed snapshot",
+      "passed": true,
+      "actual": {
+        "offerVersion": 2,
+        "assetId": "SP-E-LAPTOP",
+        "assetName": "Work Laptop Kit",
+        "possessionAt": "2026-12-09T13:15:47+04:00",
+        "currency": "AED",
+        "costFils": 400000,
+        "permittedExpenseFils": 0,
+        "markupFils": 40000,
+        "totalFils": 440000,
+        "upfrontFils": 0,
+        "startDate": "2026-12-09",
+        "installments": [
+          {
+            "sequence": 1,
+            "dueDate": "2027-01-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 2,
+            "dueDate": "2027-02-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 3,
+            "dueDate": "2027-03-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 4,
+            "dueDate": "2027-04-09",
+            "amountFils": 110000
+          }
+        ],
+        "issuedAt": "2026-12-09T13:16:06+04:00",
+        "expiresAt": "2026-12-10T13:16:06+04:00"
+      },
+      "expected": {
+        "offerVersion": 2,
+        "assetId": "SP-E-LAPTOP",
+        "assetName": "Work Laptop Kit",
+        "possessionAt": "2026-12-09T13:15:47+04:00",
+        "currency": "AED",
+        "costFils": 400000,
+        "permittedExpenseFils": 0,
+        "markupFils": 40000,
+        "totalFils": 440000,
+        "upfrontFils": 0,
+        "startDate": "2026-12-09",
+        "installments": [
+          {
+            "sequence": 1,
+            "dueDate": "2027-01-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 2,
+            "dueDate": "2027-02-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 3,
+            "dueDate": "2027-03-09",
+            "amountFils": 110000
+          },
+          {
+            "sequence": 4,
+            "dueDate": "2027-04-09",
+            "amountFils": 110000
+          }
+        ],
+        "issuedAt": "2026-12-09T13:16:06+04:00",
+        "expiresAt": "2026-12-10T13:16:06+04:00"
+      }
+    },
+    {
+      "name": "Agreement is active on v2",
+      "passed": true,
+      "actual": [
+        "active",
+        2
+      ],
+      "expected": [
+        "active",
+        2
+      ]
+    },
+    {
+      "name": "Replay v2",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Replay returns the identical agreement",
+      "passed": true,
+      "actual": {
+        "reference": "MA-9de491546885a6e0594af5ed7ef12009",
+        "draftReference": "MD-0fc1d3352c849702be8620de0c1c631f",
+        "status": "active",
+        "acceptedAt": "2026-12-09T13:16:12+04:00",
+        "offerVersion": 2,
+        "offer": {
+          "offerVersion": 2,
+          "assetId": "SP-E-LAPTOP",
+          "assetName": "Work Laptop Kit",
+          "possessionAt": "2026-12-09T13:15:47+04:00",
+          "currency": "AED",
+          "costFils": 400000,
+          "permittedExpenseFils": 0,
+          "markupFils": 40000,
+          "totalFils": 440000,
+          "upfrontFils": 0,
+          "startDate": "2026-12-09",
+          "installments": [
+            {
+              "sequence": 1,
+              "dueDate": "2027-01-09",
+              "amountFils": 110000
+            },
+            {
+              "sequence": 2,
+              "dueDate": "2027-02-09",
+              "amountFils": 110000
+            },
+            {
+              "sequence": 3,
+              "dueDate": "2027-03-09",
+              "amountFils": 110000
+            },
+            {
+              "sequence": 4,
+              "dueDate": "2027-04-09",
+              "amountFils": 110000
+            }
+          ],
+          "issuedAt": "2026-12-09T13:16:06+04:00",
+          "expiresAt": "2026-12-10T13:16:06+04:00"
+        }
+      },
+      "expected": {
+        "reference": "MA-9de491546885a6e0594af5ed7ef12009",
+        "draftReference": "MD-0fc1d3352c849702be8620de0c1c631f",
+        "status": "active",
+        "acceptedAt": "2026-12-09T13:16:12+04:00",
+        "offerVersion": 2,
+        "offer": {
+          "offerVersion": 2,
+          "assetId": "SP-E-LAPTOP",
+          "assetName": "Work Laptop Kit",
+          "possessionAt": "2026-12-09T13:15:47+04:00",
+          "currency": "AED",
+          "costFils": 400000,
+          "permittedExpenseFils": 0,
+          "markupFils": 40000,
+          "totalFils": 440000,
+          "upfrontFils": 0,
+          "startDate": "2026-12-09",
+          "installments": [
+            {
+              "sequence": 1,
+              "dueDate": "2027-01-09",
+              "amountFils": 110000
+            },
+            {
+              "sequence": 2,
+              "dueDate": "2027-02-09",
+              "amountFils": 110000
+            },
+            {
+              "sequence": 3,
+              "dueDate": "2027-03-09",
+              "amountFils": 110000
+            },
+            {
+              "sequence": 4,
+              "dueDate": "2027-04-09",
+              "amountFils": 110000
+            }
+          ],
+          "issuedAt": "2026-12-09T13:16:06+04:00",
+          "expiresAt": "2026-12-10T13:16:06+04:00"
+        }
+      }
+    },
+    {
+      "name": "Foreign replay denied",
+      "passed": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Foreign agreement detail denied",
+      "passed": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Foreign agreement list",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Foreign agreement list empty",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Posted activity",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Exactly one activity item",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "Final account read",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Accounts unchanged",
+      "passed": true,
+      "actual": {
+        "currency": "AED",
+        "totalFils": 950000,
+        "accounts": [
+          {
+            "id": "SP-A-CUR",
+            "name": "Everyday Current",
+            "currency": "AED",
+            "balanceFils": 750000
+          },
+          {
+            "id": "SP-A-SAV",
+            "name": "Savings",
+            "currency": "AED",
+            "balanceFils": 200000
+          }
+        ]
+      },
+      "expected": {
+        "currency": "AED",
+        "totalFils": 950000,
+        "accounts": [
+          {
+            "id": "SP-A-CUR",
+            "name": "Everyday Current",
+            "currency": "AED",
+            "balanceFils": 750000
+          },
+          {
+            "id": "SP-A-SAV",
+            "name": "Savings",
+            "currency": "AED",
+            "balanceFils": 200000
+          }
+        ]
+      }
+    },
+    {
+      "name": "One stored agreement",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "Zero account ledger entries",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "qa-api launch SHA",
+      "passed": true,
+      "actual": "d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5",
+      "expected": "d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5"
+    },
+    {
+      "name": "Synthetic fixture sign-in",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Reopen agreement after restart",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Restart and catalog price change preserve accepted snapshot",
+      "passed": true,
+      "actual": {
+        "reference": "MA-9de491546885a6e0594af5ed7ef12009",
+        "draftReference": "MD-0fc1d3352c849702be8620de0c1c631f",
+        "status": "active",
+        "acceptedAt": "2026-12-09T13:16:12+04:00",
+        "offerVersion": 2,
+        "offer": {
+          "offerVersion": 2,
+          "assetId": "SP-E-LAPTOP",
+          "assetName": "Work Laptop Kit",
+          "possessionAt": "2026-12-09T13:15:47+04:00",
+          "currency": "AED",
+          "costFils": 400000,
+          "permittedExpenseFils": 0,
+          "markupFils": 40000,
+          "totalFils": 440000,
+          "upfrontFils": 0,
+          "startDate": "2026-12-09",
+          "installments": [
+            {
+              "sequence": 1,
+              "dueDate": "2027-01-09",
+              "amountFils": 110000
+            },
+            {
+              "sequence": 2,
+              "dueDate": "2027-02-09",
+              "amountFils": 110000
+            },
+            {
+              "sequence": 3,
+              "dueDate": "2027-03-09",
+              "amountFils": 110000
+            },
+            {
+              "sequence": 4,
+              "dueDate": "2027-04-09",
+              "amountFils": 110000
+            }
+          ],
+          "issuedAt": "2026-12-09T13:16:06+04:00",
+          "expiresAt": "2026-12-10T13:16:06+04:00"
+        }
+      },
+      "expected": {
+        "reference": "MA-9de491546885a6e0594af5ed7ef12009",
+        "draftReference": "MD-0fc1d3352c849702be8620de0c1c631f",
+        "status": "active",
+        "acceptedAt": "2026-12-09T13:16:12+04:00",
+        "offerVersion": 2,
+        "offer": {
+          "offerVersion": 2,
+          "assetId": "SP-E-LAPTOP",
+          "assetName": "Work Laptop Kit",
+          "possessionAt": "2026-12-09T13:15:47+04:00",
+          "currency": "AED",
+          "costFils": 400000,
+          "permittedExpenseFils": 0,
+          "markupFils": 40000,
+          "totalFils": 440000,
+          "upfrontFils": 0,
+          "startDate": "2026-12-09",
+          "installments": [
+            {
+              "sequence": 1,
+              "dueDate": "2027-01-09",
+              "amountFils": 110000
+            },
+            {
+              "sequence": 2,
+              "dueDate": "2027-02-09",
+              "amountFils": 110000
+            },
+            {
+              "sequence": 3,
+              "dueDate": "2027-03-09",
+              "amountFils": 110000
+            },
+            {
+              "sequence": 4,
+              "dueDate": "2027-04-09",
+              "amountFils": 110000
+            }
+          ],
+          "issuedAt": "2026-12-09T13:16:06+04:00",
+          "expiresAt": "2026-12-10T13:16:06+04:00"
+        }
+      }
+    },
+    {
+      "name": "qa-browser launch SHA",
+      "passed": true,
+      "actual": "d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5",
+      "expected": "d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5"
+    },
+    {
+      "name": "Synthetic fixture sign-in",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Create laptop draft",
+      "passed": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "submitted",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "verified",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "supplier_purchased",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "action": "wait",
+    "id": "sign-in-email"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-email",
+    "value": "amina@example.test"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-password",
+    "value": "demo-only"
+  },
+  {
+    "action": "click",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "wait",
+    "id": "nav-monthly-insights",
+    "text": "Monthly insights"
+  },
+  {
+    "action": "click",
+    "id": "nav-monthly-insights"
+  },
+  {
+    "action": "wait",
+    "id": "monthly-insights-net",
+    "text": "AED 0.00"
+  },
+  {
+    "action": "wait",
+    "id": "monthly-insights-empty",
+    "text": "No money moved in or out of your SilkPay accounts this month."
+  },
+  {
+    "action": "wait",
+    "id": "monthly-insights-internal-note",
+    "text": "do not count as income or outgoings here."
+  },
+  {
+    "action": "hold",
+    "ms": 3000
+  }
+]

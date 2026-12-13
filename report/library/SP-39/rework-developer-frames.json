@@ -1,0 +1,26 @@
+{
+  "browser": {
+    "xFrameOptions": null,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "origin": "",
+    "sha": "aec79cad013ce83caadcfd47b742a02157cdb22f"
+  },
+  "preview": {
+    "xFrameOptions": null,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "origin": "",
+    "sha": "aec79cad013ce83caadcfd47b742a02157cdb22f"
+  },
+  "near": {
+    "xFrameOptions": null,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "origin": "",
+    "sha": "aec79cad013ce83caadcfd47b742a02157cdb22f"
+  },
+  "default": {
+    "xFrameOptions": null,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "origin": "",
+    "sha": "aec79cad013ce83caadcfd47b742a02157cdb22f"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "testedCommit": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+  "mode": "en",
+  "framing": [
+    {
+      "name": "default",
+      "health": {
+        "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+        "status": "ok"
+      },
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "xfo": null
+    },
+    {
+      "name": "near-miss",
+      "health": {
+        "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+        "status": "ok"
+      },
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "xfo": null
+    },
+    {
+      "name": "exact",
+      "health": {
+        "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+        "status": "ok"
+      },
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+      "xfo": null
+    }
+  ],
+  "checks": [
+    "Browser sign-in, accounts, localized transfer and receipt reload, plan comparison, accepted financing, print view at 390/1440, servicing validation and saved history reload"
+  ],
+  "passed": true,
+  "locale": "en-AE",
+  "direction": "ltr",
+  "transferRoute": "#transfers/TR-8b072a5d916cd19ed1bd5495e005d8c4",
+  "agreementRoute": "#agreements/MA-96a717aca207547a78b6ecfdf6bc1d9e",
+  "requestRoute": "#agreements/MA-96a717aca207547a78b6ecfdf6bc1d9e/servicing?request=SR-OSHSTXL2ZAB4CE64QCH3IRMWZX"
+}

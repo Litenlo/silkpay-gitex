@@ -1,0 +1,42 @@
+[
+  {
+    "pid": 70936,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "url": "",
+    "health": {
+      "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+      "status": "ok"
+    },
+    "xfo": null
+  },
+  {
+    "pid": 64384,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "url": "",
+    "health": {
+      "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+      "status": "ok"
+    },
+    "xfo": null
+  },
+  {
+    "pid": 23396,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "url": "",
+    "health": {
+      "sha": "aec79cad013ce83caadcfd47b742a02157cdb22f",
+      "status": "ok"
+    },
+    "xfo": null
+  },
+  {
+    "pid": 13984,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "url": "",
+    "health": {
+      "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+      "status": "ok"
+    },
+    "xfo": null
+  }
+]

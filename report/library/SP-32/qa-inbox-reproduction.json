@@ -1,0 +1,30 @@
+{
+  "sha": "5dfb0f4793e4258d4f32c423520253cd052a4b8b",
+  "origin": "",
+  "findings": [
+    {
+      "scenario": "F02 / FR-1",
+      "expected": "Localized bank labels as shown on the French receipt.",
+      "actual": "Everyday Current → Savings in the French inbox at both viewport widths and after reload."
+    }
+  ],
+  "observed": {
+    "receipt": "Débité du compte\nCompte courant · SP-A-CUR\nCrédité sur\nCompte d’épargne · SP-A-SAV\nFrais\n0,00 AED\nTotal débité\n125,50 AED",
+    "receiptRoute": "#transfers/TR-2325564e03070608fef9cf4b73b296e8",
+    "first": "NON LU\nEveryday Current → Savings\n125,50 AED\nTR-2325564e03070608fef9cf4b73b296e8\n10 déc. 2026, 16:51 (heure des Émirats)",
+    "wide": "NON LU\nEveryday Current → Savings\n125,50 AED\nTR-2325564e03070608fef9cf4b73b296e8\n10 déc. 2026, 16:51 (heure des Émirats)",
+    "reloaded": "NON LU\nEveryday Current → Savings\n125,50 AED\nTR-2325564e03070608fef9cf4b73b296e8\n10 déc. 2026, 16:51 (heure des Émirats)",
+    "locale": "fr",
+    "viewports": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        1000
+      ]
+    ],
+    "notificationMarkedRead": true
+  }
+}

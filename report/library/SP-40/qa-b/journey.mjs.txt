@@ -1,0 +1,211 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { spawn } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { createServer } from 'node:net';
+import { once } from 'node:events';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const [root, sha, chrome, mode] = process.argv.slice(2);
+assert.ok(root);
+assert.ok(['en', 'ar', 'fr'].includes(mode));
+assert.match(sha, /^[a-f0-9]{40}$/);
+const run = resolve(root, randomUUID());
+mkdirSync(run);
+const artifacts = 'center-jobs/SP-40/qa-b';
+const password = randomUUID(); // Disposable synthetic fixture only.
+const children = [];
+const evidence = { testedCommit: sha, mode, framing: [], checks: [], passed: false };
+const output = (name, body) => writeFileSync(`${artifacts}/${name}.json`, JSON.stringify(body, null, 2));
+
+async function poll(read, label) {
+  for (let i = 0; i < 120; i++) {
+    const value = await read();
+    if (value) return value;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+async function service(name, ancestor) {
+  const probe = createServer().listen(0, 'demo-host');
+  await once(probe, 'listening');
+  const port = probe.address().port;
+  await new Promise((ok, fail) => probe.close(error => error ? fail(error) : ok()));
+  const proc = spawn(resolve(root, 'silkpay.exe'), [], { cwd: resolve(root, 'source'), windowsHide: true,
+    env: { ...process.env, PORT: String(port), SILKPAY_DB: resolve(run, `${name}.sqlite`), SILKPAY_SHA: sha, SILKPAY_DEMO_PASSWORD: password, SILKPAY_FRAME_ANCESTOR: ancestor } });
+  children.push(proc);
+  let log = '';
+  proc.stderr.on('data', chunk => { log += chunk; });
+  const origin = await poll(() => {
+    if (proc.exitCode !== null) throw new Error(`${name} service exited (${proc.exitCode}): ${log.trim()}`);
+    return log.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
+  }, `${name} listening`);
+  const page = await fetch(origin);
+  const health = await fetch(`${origin}/health`).then(r => r.json());
+  assert.deepEqual(health, { status: 'ok', sha });
+  const csp = page.headers.get('content-security-policy');
+  const xfo = page.headers.get('x-frame-options');
+  const allowed = ancestor === '';
+  assert.ok(csp.includes(`frame-ancestors ${allowed ? ancestor : "'none'"};`));
+  assert.equal(xfo, null);
+  evidence.framing.push({ name, health, csp, xfo });
+  if (!allowed) proc.kill();
+  return origin;
+}
+
+let socket;
+try {
+  await service('default', '');
+  await service('near-miss', '/');
+  const origin = await service('exact', '');
+  let cookie;
+  async function api(path, status, data) {
+    const res = await fetch(`${origin}/api/${path}`, { method: data ? 'POST' : 'GET',
+      headers: { 'Content-Type': 'application/json', ...(cookie ? { Cookie: cookie } : {}) }, body: data ? JSON.stringify(data) : undefined });
+    assert.equal(res.status, status, path);
+    if (path === 'sign-in') cookie = res.headers.getSetCookie()[0].split(';')[0];
+    return res.json();
+  }
+  const proc = spawn(chrome, ['--headless=new', '--disable-background-networking', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${resolve(run, 'chrome')}`, 'about:blank'], { windowsHide: true });
+  children.push(proc);
+  let log = '';
+  proc.stderr.on('data', chunk => { log += chunk; });
+  const debuggerOrigin = await poll(() => log.match(/DevTools listening on ws:\/\/(127\.0\.0\.1:\d+)/)?.[1], 'Chromium debugger');
+  const tab = await fetch(`http://${debuggerOrigin}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+  socket = new WebSocket(tab.webSocketDebuggerUrl);
+  await new Promise((ok, fail) => { socket.addEventListener('open', ok, { once: true }); socket.addEventListener('error', fail, { once: true }); });
+  let serial = 0;
+  const pending = new Map();
+  socket.addEventListener('message', ({ data }) => {
+    const msg = JSON.parse(data);
+    const pair = pending.get(msg.id);
+    if (!pair) return;
+    pending.delete(msg.id);
+    if (msg.error) pair.reject(new Error(msg.error.message)); else pair.resolve(msg.result);
+  });
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    const id = ++serial;
+    pending.set(id, { resolve, reject });
+    socket.send(JSON.stringify({ id, method, params }));
+  });
+  const evaluate = async expression => {
+    const reply = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    if (reply.exceptionDetails) throw new Error(`Evaluation failed: ${reply.exceptionDetails.exception?.description ?? reply.exceptionDetails.text}`);
+    return reply.result.value;
+  };
+  const el = id => `document.querySelector('[data-testid="${id}"]')`;
+  const wait = (expression, label) => poll(() => evaluate(expression), label);
+  const visible = id => wait(`Boolean(${el(id)}?.getClientRects().length)`, id);
+  const text = (id, value) => wait(`${el(id)}?.textContent.includes(${JSON.stringify(value)})`, id);
+  const focus = id => wait(`document.activeElement === ${el(id)}`, `${id} focus`);
+  const click = async id => {
+    await visible(id);
+    const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'center',behavior:'instant'}); const r = e.getBoundingClientRect(); const x=r.x+r.width/2,y=r.y+r.height/2; return {x,y,hit:e.contains(document.elementFromPoint(x,y))}; })()`);
+    assert(point.hit, `Click target obscured: ${id}`);
+    const {x,y}=point;
+    for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+  };
+  const choose = (selector, value) => evaluate(`(() => {const control = ${selector}; control.value = ${JSON.stringify(value)}; control.dispatchEvent(new Event('change', {bubbles:true}));})()`);
+  const viewport = async (width, height) => {
+    await send('Emulation.setDeviceMetricsOverride', { width, height, mobile: false, deviceScaleFactor: 1 });
+    assert.deepEqual(await evaluate('[innerWidth, innerHeight, devicePixelRatio]'), [width, height, 1]);
+  };
+  const capture = async (name, fromTop = true) => {
+    assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+    if (fromTop) await evaluate('scrollTo(0,0)');
+    const { data } = await send('Page.captureScreenshot', { format: 'png' });
+    writeFileSync(`${artifacts}/${name}.png`, data, 'base64');
+  };
+  const lang = 'document.getElementById("language-select")';
+  const select = async (code) => {
+    await choose(lang, code);
+    assert.equal(await evaluate('document.documentElement.dir'), code === 'ar' ? 'rtl' : 'ltr');
+  };
+  const go = (hash) => evaluate(`void (location.hash = ${JSON.stringify(hash)})`);
+  const key = async (key, code, windowsVirtualKeyCode) => {
+    for (const type of ['rawKeyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode });
+  };
+  const fill = async (id, value) => {
+    await visible(id);
+    await evaluate(`(() => { const field = ${el(id)}; field.focus(); field.select(); })()`);
+    await send('Input.insertText', { text: value });
+  };
+  const pair = async (state, id) => {
+    for (const width of [390, 1440]) {
+      await viewport(width, width === 390 ? 844 : 900);
+      await visible(id);
+      await capture(`${mode}-${state}-${width}`);
+    }
+  };
+  const art = (id, prefix) => wait(`${el(id)}${id === 'welcome-art' ? '.querySelector("img")' : ''}.naturalWidth > 0 ? ${el(id)}${id === 'welcome-art' ? '.querySelector("img")' : ''}.currentSrc.includes(${JSON.stringify(prefix)}) : false`, `${id} loaded ${prefix}`);
+  await send('Page.enable');
+  await viewport(390, 844);
+  await send('Page.navigate', { url: origin });
+  await visible('sign-in-email');
+  await select(mode);
+  const locale = { en: 'en-AE', ar: 'ar-AE', fr: 'fr' }[mode];
+  const direction = mode === 'ar' ? 'rtl' : 'ltr';
+  const verifyLocale = () => assert.deepEqual(evaluateLocale, [locale, direction]);
+  let evaluateLocale = await evaluate('[document.documentElement.lang,document.documentElement.dir]');
+  verifyLocale();
+  await art('welcome-art', 'welcome-mobile');
+  await fill('sign-in-email', 'amina@example.test');
+  await fill('sign-in-password', password);
+  await click('sign-in-submit');
+  await visible('home-balance');
+  await click('nav-accounts');
+  await visible('account-row');
+  await click('nav-transfers');
+  await fill('transfer-amount', '125.50');
+  await click('transfer-review');
+  await text('transfer-summary-amount', mode === 'fr' ? '125,50' : '125.50');
+  await click('transfer-confirm');
+  await visible('transfer-receipt');
+  const transferRoute = await evaluate('location.hash');
+  await send('Page.reload');
+  await visible('transfer-receipt');
+  assert.equal(await evaluate('location.hash'), transferRoute);
+  await click('nav-home');
+  await go('equipment');
+  await visible('equipment-art');
+  await art('equipment-art', 'catalogue-mobile');
+  await click('equipment-compare-plans');
+  await visible('equipment-plan-choices');
+  await visible('equipment-plan-card');
+  await viewport(1440, 1000);
+  await visible('equipment-plan-matrix');
+  await viewport(390, 844);
+  await click('equipment-plan-back');
+  for (const id of ['equipment-create-draft','murabaha-submitted','murabaha-verified','murabaha-supplier-purchased','murabaha-possession-recorded','murabaha-review-offer','accept-offer']) await click(id);
+  await visible('agreement-heading');
+  const agreementRoute = await evaluate('location.hash');
+  await click('agreement-print-view');
+  await visible('print-agreement');
+  await pair('print', 'print-agreement');
+  await viewport(390, 844);
+  await go(agreementRoute.slice(1));
+  await click('agreement-servicing');
+  await visible('servicing-empty');
+  await click('servicing-send');
+  await visible('servicing-topic-error');
+  await focus('servicing-topic');
+  await evaluate(`(() => { const s = ${el('servicing-topic')}; s.selectedIndex = 1; s.dispatchEvent(new Event('input',{bubbles:true})); s.dispatchEvent(new Event('change',{bubbles:true})); })()`);
+  await click('servicing-send');
+  await visible('servicing-selected');
+  const requestRoute = await evaluate('location.hash');
+  await send('Page.reload');
+  await visible('servicing-selected');
+  assert.equal(await evaluate('location.hash'), requestRoute);
+  evaluateLocale = await evaluate('[document.documentElement.lang,document.documentElement.dir]');
+  verifyLocale();
+  evidence.checks.push('Browser sign-in, accounts, localized transfer and receipt reload, plan comparison, accepted financing, print view at 390/1440, servicing validation and saved history reload');
+  Object.assign(evidence,{locale,direction,transferRoute,agreementRoute,requestRoute,passed:true});
+} catch (error) {
+  evidence.error = error.message;
+  throw error;
+} finally {
+  output(`qa-journey-${mode}`, evidence);
+  socket?.close();
+  for (const child of children.reverse()) if (child.exitCode === null) child.kill();
+}

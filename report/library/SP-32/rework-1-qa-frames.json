@@ -1,0 +1,47 @@
+[
+  {
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "sha": "5dfb0f4793e4258d4f32c423520253cd052a4b8b",
+    "profile": "default",
+    "pid": 47084,
+    "xFrameOptions": "",
+    "url": "",
+    "status": 200
+  },
+  {
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "sha": "5dfb0f4793e4258d4f32c423520253cd052a4b8b",
+    "profile": "near",
+    "pid": 20736,
+    "xFrameOptions": "",
+    "url": "",
+    "status": 200
+  },
+  {
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "sha": "5dfb0f4793e4258d4f32c423520253cd052a4b8b",
+    "profile": "desktop",
+    "pid": 33132,
+    "xFrameOptions": "",
+    "url": "",
+    "status": 200
+  },
+  {
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "sha": "5dfb0f4793e4258d4f32c423520253cd052a4b8b",
+    "profile": "replay",
+    "pid": 5716,
+    "xFrameOptions": "",
+    "url": "",
+    "status": 200
+  },
+  {
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "sha": "5dfb0f4793e4258d4f32c423520253cd052a4b8b",
+    "profile": "tv",
+    "pid": 16776,
+    "xFrameOptions": "",
+    "url": "",
+    "status": 200
+  }
+]

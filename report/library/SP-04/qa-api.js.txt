@@ -1,0 +1,88 @@
+// Runs only against the synthetic IPv4 loopback stand. Never prints credentials or cookies.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const [origin, fixturePath] = process.argv.slice(2);
+const commit = '5c23b1f324a4f6bddc38ea9a10574307cfa030e4';
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+const fixture = JSON.parse(readFileSync(fixturePath, 'utf8'));
+const evidence = [];
+
+async function call(label, path, status, { body, cookie, method = 'GET' } = {}) {
+  const headers = {};
+  if (body) headers['Content-Type'] = 'application/json';
+  if (cookie) headers.Cookie = cookie;
+  const res = await fetch(origin + path, {
+    method, headers, body: body && JSON.stringify(body), redirect: 'error',
+    signal: AbortSignal.timeout(8000),
+  });
+  assert.equal(res.status, status, label);
+  if (path.startsWith('/api/')) assert.equal(res.headers.get('cache-control'), 'no-store', label);
+  const data = res.status === 204 ? null : await res.json();
+  evidence.push({ label, method, path, status: res.status, data });
+  return { data, cookieHeader: res.headers.get('set-cookie') };
+}
+
+async function signIn(label, credentials, id) {
+  const { data, cookieHeader } = await call(label, '/api/sign-in', 200, { method: 'POST', body: credentials });
+  assert.equal(data.id, id);
+  assert.deepEqual(Object.keys(data).sort(), ['email', 'id', 'name']);
+  assert.ok(cookieHeader?.startsWith('silkpay_session=') && /; HttpOnly/i.test(cookieHeader)
+    && /; SameSite=Strict/i.test(cookieHeader) && /; Max-Age=28800/i.test(cookieHeader)
+    && /; Path=\//i.test(cookieHeader) && !/; Domain=/i.test(cookieHeader), 'session cookie policy');
+  evidence.at(-1).cookiePolicy = 'Host-only, HttpOnly, SameSite=Strict, Path=/, Max-Age=28800';
+  return cookieHeader.split(';', 1)[0];
+}
+
+async function verify() {
+  const { data: health } = await call('Built stand and SQLite ready', '/health', 200);
+  assert.deepEqual(health, { status: 'ok', sha: commit });
+  for (const path of ['/api/session', '/api/accounts', '/api/accounts/SP-A-CUR', '/api/activity', '/api/activity/QA-missing']) {
+    await call('Anonymous request denied', path, 401);
+  }
+  const bad = (email) => call('Invalid credentials rejected', '/api/sign-in', 401, {
+    method: 'POST', body: { email, password: 'known-invalid-qa-placeholder' },
+  });
+  assert.deepEqual((await bad(fixture.amina.email)).data, (await bad('unknown@example.test')).data);
+
+  const amina = await signIn('Amina signs in', fixture.amina, 'SP-A');
+  const omar = await signIn('Omar signs in', fixture.omar, 'SP-B');
+  for (const [id, cookie, want, total, foreign] of [
+    ['SP-A', amina, { 'SP-A-CUR': 750000, 'SP-A-SAV': 200000 }, 950000, 'SP-B-CUR'],
+    ['SP-B', omar, { 'SP-B-CUR': 100000 }, 100000, 'SP-A-CUR'],
+  ]) {
+    const { data: profile } = await call(`${id} session profile`, '/api/session', 200, { cookie });
+    assert.equal(profile.id, id);
+    const { data: list } = await call(`${id} owner-scoped balances`, '/api/accounts', 200, { cookie });
+    assert.equal(list.currency, 'AED');
+    assert.equal(list.totalFils, total);
+    assert.equal(list.accounts.reduce((sum, row) => sum + row.balanceFils, 0), total);
+    assert.deepEqual(Object.fromEntries(list.accounts.map(row => [row.id, row.balanceFils])), want);
+    assert.equal(list.accounts.length, Object.keys(want).length);
+    for (const row of list.accounts) {
+      assert.equal(row.currency, 'AED');
+      assert.ok(Number.isSafeInteger(row.balanceFils));
+      const { data: detail } = await call(`${id} account detail agrees with list`, `/api/accounts/${row.id}`, 200, { cookie });
+      assert.deepEqual(detail, { ...row, activity: [] });
+    }
+    const privateDetail = await call(`${id} foreign account denied`, `/api/accounts/${foreign}`, 404, { cookie });
+    const missingDetail = await call(`${id} missing account denied`, '/api/accounts/QA-missing', 404, { cookie });
+    assert.deepEqual(privateDetail.data, missingDetail.data);
+    const { data: activity } = await call(`${id} empty fresh activity`, '/api/activity', 200, { cookie });
+    assert.deepEqual(activity, []);
+    await call(`${id} missing activity denied`, '/api/activity/QA-missing', 404, { cookie });
+  }
+  for (const [id, cookie] of [['SP-A', amina], ['SP-B', omar]]) {
+    const logout = await call(`${id} signs out`, '/api/sign-out', 204, { method: 'POST', cookie });
+    assert.ok(/; Max-Age=0/i.test(logout.cookieHeader ?? ''), 'sign-out clears cookie');
+    evidence.at(-1).cookiePolicy = 'Max-Age=0';
+    await call(`${id} previous session denied after sign-out`, '/api/session', 401, { cookie });
+  }
+  console.log(JSON.stringify({ commit, origin, result: 'passed', requests: evidence }, null, 2));
+}
+
+verify().catch(error => {
+  // Error details can contain request data from unexpected responses, so keep them out of artifacts.
+  console.error(`Live API check failed after ${evidence.length} recorded responses (${error.code ?? error.name}).`);
+  process.exitCode = 1;
+});

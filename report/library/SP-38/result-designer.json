@@ -1,0 +1,43 @@
+{
+  "summary": "Designed financing help in the existing SilkPay Pix master: both entry points, topic selection, mobile validation and focus, and saved request history with a synthetic reply. Includes English, Arabic and French strings and mobile Pix evidence. Optional Arabic frame has a glyph-rendering limitation; live application and walkthrough checks were not run in the design stage.",
+  "files": [
+    {
+      "label": "Design handoff and pinned revision index",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "English, Arabic and French servicing strings",
+      "name": "servicing-strings.md"
+    },
+    {
+      "label": "Mobile required field and focus — Pix render",
+      "name": "validation-focus-390.png"
+    },
+    {
+      "label": "French saved request history — Pix render",
+      "name": "history-fr-390.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Accepted agreement entry — editable Pix",
+      "url": "ref-bdf9ecb1"
+    },
+    {
+      "label": "Financing payments entry — editable Pix",
+      "url": "ref-9a87548f"
+    },
+    {
+      "label": "Desktop topic selector — editable Pix",
+      "url": "ref-3486250c"
+    },
+    {
+      "label": "Mobile validation and focus — editable Pix",
+      "url": "ref-142c4ce9"
+    },
+    {
+      "label": "French saved history — editable Pix",
+      "url": "ref-4292d124"
+    }
+  ]
+}

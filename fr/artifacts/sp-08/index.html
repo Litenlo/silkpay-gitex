@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-base="/silkpay-gitex" data-page="task" data-runtime="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>SP-08 · Livrer les relevés et le parcours de virement · SilkPay</title>
+  <meta name="description" content="Le parcours mène du choix du compte à la vérification puis au reçu. Le relevé actualisé affiche le montant comptabilisé.">
+  <link rel="canonical" href="https://litenlo.github.io/silkpay-gitex/fr/artifacts/sp-08/">
+  <link rel="alternate" hreflang="en" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-08/">
+  <link rel="alternate" hreflang="ar" href="https://litenlo.github.io/silkpay-gitex/ar/artifacts/sp-08/">
+  <link rel="alternate" hreflang="fr" href="https://litenlo.github.io/silkpay-gitex/fr/artifacts/sp-08/">
+  <link rel="alternate" hreflang="x-default" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-08/">
+  <meta property="og:url" content="https://litenlo.github.io/silkpay-gitex/fr/artifacts/sp-08/">
+  <meta property="og:title" content="SP-08 · Livrer les relevés et le parcours de virement · SilkPay">
+  <meta property="og:description" content="Le parcours mène du choix du compte à la vérification puis au reçu. Le relevé actualisé affiche le montant comptabilisé.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://litenlo.github.io/silkpay-gitex/report/library/images/53207ef907b38a487a17.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/silkpay-gitex/report/gryphon.svg">
+  <link rel="preload" as="font" type="font/ttf" href="/silkpay-gitex/report/fonts/plus-jakarta-600.ttf" crossorigin>
+  <link rel="stylesheet" href="/silkpay-gitex/report/site.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/library.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/records.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/pages.css">
+  <script type="module" src="/silkpay-gitex/report/site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.2 2.7-1.4l13 8c1.2.7 1.2 2 0 2.8l-13 8C6.4 22.2 5 21.6 5 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M21 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M8 11l4 4L22 4"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="glyph" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5-10 13zM2 8h20m-10 13L8 8l4-5 4 5-4 13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  </svg>
+  <header id="overview">
+    <div class="wrap top">
+      <a href="/silkpay-gitex/fr/" class="brand"><img src="/silkpay-gitex/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
+      <nav id="links" aria-label="Rapport">
+        <a href="/silkpay-gitex/fr/" >Aperçu</a>
+        <a href="/silkpay-gitex/fr/demo/" >Démo</a>
+        <a href="/silkpay-gitex/fr/build/" >Déroulement</a>
+        <a href="/silkpay-gitex/fr/artifacts/" class="current">Livrables</a>
+        <a href="/silkpay-gitex/fr/#results">Résultats</a>
+      </nav>
+      <select id="site-language" dir="ltr" aria-label="Langue du site"><option value="en" lang="en" >EN</option><option value="ar" lang="ar" >العربية</option><option value="fr" lang="fr" selected>FR</option></select>
+      <button class="btn subtle" aria-label="Code source" data-source><svg><use href="#code"/></svg>Code source</button>
+      <button class="icon hamburger" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+<article class="story">
+  <div class="crumbs"><a href="/silkpay-gitex/fr/">SilkPay</a> / <a href="/silkpay-gitex/fr/artifacts/">Livrables</a> / <bdi>SP-08</bdi></div>
+  <div class="story-head with-art">
+    <div><div class="kicker"><bdi>SP-08</bdi> · Terminée</div>
+      <h1>Livrer les relevés et le parcours de virement</h1>
+      <p>Le parcours mène du choix du compte à la vérification puis au reçu. Le relevé actualisé affiche le montant comptabilisé.</p>
+      <div class="actions">
+        <a class="btn primary" href="#evidence">Fichiers de la tâche ↓</a>
+        <a class="btn" href="/silkpay-gitex/fr/demo/">Démo ↗</a>
+      </div>
+    </div>
+    
+      <a class="story-art" href="/silkpay-gitex/fr/artifacts/#file/SP-08/statement-1440.png"><img src="/silkpay-gitex/report/library/images/53207ef907b38a487a17.png" alt="Livrer les relevés et le parcours de virement" width="1440" height="900"></a>
+    
+  </div>
+  <div class="story-columns">
+    <div>
+      <h2>Historique de la tâche</h2>
+      <details class="original"><summary>Cahier des charges original · EN</summary><p dir="ltr" lang="en">Implement account details, searchable activity, transfer review and actual receipt. Verify at 390 and 1440 px with success, rejected amounts and keyboard focus.</p></details>
+      <ol class="handoffs">
+        
+        <li>
+          <strong>Développeur 1</strong> <span class="outcome submitted">Livré</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">Delivered searchable statements and accessible transfer review and receipts. Verified at 390 and 1440 px on the committed Go and SQLite build. The Center walkthrough remains with QA.</p></details>
+        </li>
+        
+        <li>
+          <strong>Testeur 1</strong> <span class="outcome rework">Renvoyée pour correction</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">SP-08 QA failed in the required 390 px Gryphon Desktop browser: Review transfer sent AED 0 and received HTTP 400 with corrective text, but no inline message was visible after a 12-second wait or a separate settled capture. Clean Chrome 158 displayed the message and passed at both widths. The browser-specific discrepancy remains unresolved.</p></details>
+        </li>
+        
+        <li>
+          <strong>Développeur 1</strong> <span class="outcome submitted">Livré</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">Fixed the missing transfer rejection in Gryphon Desktop. Inline feedback and keyboard focus passed at 390 and 1440 px on the fixed commit, along with receipt and statement regression checks.</p></details>
+        </li>
+        
+        <li>
+          <strong>Testeur 1</strong> <span class="outcome submitted">Livré</span>
+          <details><summary>Documents d’origine · EN</summary><p dir="ltr" lang="en">SP-08 passed QA on fcd69d882f32c79bac519026a9b05cff57ca4c01. The 390 px Desktop zero-amount error is now visible; the 1440 px keyboard rejection, independent two-width regression, exact-origin CSP and synthetic receipt walkthrough passed.</p></details>
+        </li>
+        
+      </ol>
+      <h3>Prérequis</h3>
+      <a class="inline task-ref" href="/silkpay-gitex/fr/artifacts/sp-05/"><bdi>SP-05</bdi> · Construire l’interface et l’accueil dynamique de SilkPay</a><a class="inline task-ref" href="/silkpay-gitex/fr/artifacts/sp-07/"><bdi>SP-07</bdi> · Calculer et confirmer les virements en AED</a>
+    </div>
+    <div id="evidence">
+      <h2>Fichiers de la tâche</h2>
+      <p>Les fichiers originaux conservent leur langue de rédaction.</p>
+      
+        
+      
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Développement <span>14</span></summary>
+          <div><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/browser-check.js"><bdi dir="ltr">SP-08/browser-check.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/browser-checks.json"><bdi dir="ltr">SP-08/browser-checks.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/build.md"><bdi dir="ltr">SP-08/build.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/checks.md"><bdi dir="ltr">SP-08/checks.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/preview-policy.json"><bdi dir="ltr">SP-08/preview-policy.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/receipt-1440.png"><bdi dir="ltr">SP-08/receipt-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/receipt-390.png"><bdi dir="ltr">SP-08/receipt-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rejected-1440.png"><bdi dir="ltr">SP-08/rejected-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rejected-390.png"><bdi dir="ltr">SP-08/rejected-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/result-developer.json"><bdi dir="ltr">SP-08/result-developer.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/review-1440.png"><bdi dir="ltr">SP-08/review-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/review-390.png"><bdi dir="ltr">SP-08/review-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/statement-1440.png"><bdi dir="ltr">SP-08/statement-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/statement-390.png"><bdi dir="ltr">SP-08/statement-390.png</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Tests <span>60</span></summary>
+          <div><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-chromium-checks.json"><bdi dir="ltr">SP-08/qa-chromium-checks.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-chromium-receipt-1440.png"><bdi dir="ltr">SP-08/qa-chromium-receipt-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-chromium-receipt-390.png"><bdi dir="ltr">SP-08/qa-chromium-receipt-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-chromium-rejected-1440.png"><bdi dir="ltr">SP-08/qa-chromium-rejected-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-chromium-rejected-390.png"><bdi dir="ltr">SP-08/qa-chromium-rejected-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-chromium-review-1440.png"><bdi dir="ltr">SP-08/qa-chromium-review-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-chromium-review-390.png"><bdi dir="ltr">SP-08/qa-chromium-review-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-chromium-statement-1440.png"><bdi dir="ltr">SP-08/qa-chromium-statement-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-chromium-statement-390.png"><bdi dir="ltr">SP-08/qa-chromium-statement-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-chromium-zero-1440.png"><bdi dir="ltr">SP-08/qa-chromium-zero-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-chromium-zero-390.png"><bdi dir="ltr">SP-08/qa-chromium-zero-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-commands.md"><bdi dir="ltr">SP-08/qa-commands.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-desktop-rerun-rejection-390.png"><bdi dir="ltr">SP-08/qa-desktop-rerun-rejection-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-desktop-rerun-walkthrough-390.png"><bdi dir="ltr">SP-08/qa-desktop-rerun-walkthrough-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-chromium-checks.json"><bdi dir="ltr">SP-08/qa-fixed-chromium-checks.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-chromium-receipt-1440.png"><bdi dir="ltr">SP-08/qa-fixed-chromium-receipt-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-chromium-receipt-390.png"><bdi dir="ltr">SP-08/qa-fixed-chromium-receipt-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-chromium-rejected-1440.png"><bdi dir="ltr">SP-08/qa-fixed-chromium-rejected-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-chromium-rejected-390.png"><bdi dir="ltr">SP-08/qa-fixed-chromium-rejected-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-chromium-review-1440.png"><bdi dir="ltr">SP-08/qa-fixed-chromium-review-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-chromium-review-390.png"><bdi dir="ltr">SP-08/qa-fixed-chromium-review-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-chromium-statement-1440.png"><bdi dir="ltr">SP-08/qa-fixed-chromium-statement-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-chromium-statement-390.png"><bdi dir="ltr">SP-08/qa-fixed-chromium-statement-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-chromium-zero-1440.png"><bdi dir="ltr">SP-08/qa-fixed-chromium-zero-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-chromium-zero-390.png"><bdi dir="ltr">SP-08/qa-fixed-chromium-zero-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-commands.md"><bdi dir="ltr">SP-08/qa-fixed-commands.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-desktop-receipt-390.png"><bdi dir="ltr">SP-08/qa-fixed-desktop-receipt-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-desktop-rejection-1440.png"><bdi dir="ltr">SP-08/qa-fixed-desktop-rejection-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-desktop-rejection-390.png"><bdi dir="ltr">SP-08/qa-fixed-desktop-rejection-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-fixed-preview-policy.json"><bdi dir="ltr">SP-08/qa-fixed-preview-policy.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-keyboard-1440.png"><bdi dir="ltr">SP-08/qa-keyboard-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-preview-policy.json"><bdi dir="ltr">SP-08/qa-preview-policy.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-receipt-1440.png"><bdi dir="ltr">SP-08/qa-receipt-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-receipt-390.png"><bdi dir="ltr">SP-08/qa-receipt-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-rejection-1440.png"><bdi dir="ltr">SP-08/qa-rejection-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-rejection-390.png"><bdi dir="ltr">SP-08/qa-rejection-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-report.json"><bdi dir="ltr">SP-08/qa-report.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-rerun-preview-policy.json"><bdi dir="ltr">SP-08/qa-rerun-preview-policy.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/qa-walkthrough-receipt.png"><bdi dir="ltr">SP-08/qa-walkthrough-receipt.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/result-qa.json"><bdi dir="ltr">SP-08/result-qa.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-qa-chromium-checks.json"><bdi dir="ltr">SP-08/rework-1-qa-chromium-checks.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-qa-chromium-receipt-1440.png"><bdi dir="ltr">SP-08/rework-1-qa-chromium-receipt-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-qa-chromium-receipt-390.png"><bdi dir="ltr">SP-08/rework-1-qa-chromium-receipt-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-qa-chromium-review-1440.png"><bdi dir="ltr">SP-08/rework-1-qa-chromium-review-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-qa-chromium-statement-1440.png"><bdi dir="ltr">SP-08/rework-1-qa-chromium-statement-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-qa-chromium-statement-390.png"><bdi dir="ltr">SP-08/rework-1-qa-chromium-statement-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-qa-chromium-zero-390.png"><bdi dir="ltr">SP-08/rework-1-qa-chromium-zero-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-qa-commands.md"><bdi dir="ltr">SP-08/rework-1-qa-commands.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-qa-desktop-rerun-rejection-390.png"><bdi dir="ltr">SP-08/rework-1-qa-desktop-rerun-rejection-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-qa-desktop-rerun-walkthrough-390.png"><bdi dir="ltr">SP-08/rework-1-qa-desktop-rerun-walkthrough-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-qa-report.json"><bdi dir="ltr">SP-08/rework-1-qa-report.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-qa-rerun-preview-policy.json"><bdi dir="ltr">SP-08/rework-1-qa-rerun-preview-policy.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-1-walkthrough.json"><bdi dir="ltr">SP-08/rework-1-walkthrough.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-dev-before-390.png"><bdi dir="ltr">SP-08/rework-dev-before-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-dev-browser-checks.json"><bdi dir="ltr">SP-08/rework-dev-browser-checks.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-dev-fixed-1440.png"><bdi dir="ltr">SP-08/rework-dev-fixed-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-dev-fixed-390.png"><bdi dir="ltr">SP-08/rework-dev-fixed-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-dev-preview-policy.json"><bdi dir="ltr">SP-08/rework-dev-preview-policy.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/rework-dev-receipt-1440.png"><bdi dir="ltr">SP-08/rework-dev-receipt-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/fr/artifacts/#file/SP-08/walkthrough.json"><bdi dir="ltr">SP-08/walkthrough.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+      <a class="inline" href="/silkpay-gitex/fr/artifacts/">Tous les livrables ↗</a>
+    </div>
+  </div>
+  <div class="turn-page">
+    <a href="/silkpay-gitex/fr/artifacts/sp-07/">Tâche précédente · <bdi>SP-07</bdi></a>
+    <a href="/silkpay-gitex/fr/artifacts/sp-09/">Tâche suivante · <bdi>SP-09</bdi></a>
+  </div>
+</article>
+
+      <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>Lancez l’application.</h2></div>
+        <button class="btn primary" data-source><svg><use href="#code"/></svg>Explorer le code</button></div>
+      <div class="language-links"><a href="/silkpay-gitex/en/artifacts/sp-08/" lang="en" hreflang="en">English</a><a href="/silkpay-gitex/ar/artifacts/sp-08/" lang="ar" hreflang="ar">العربية</a><a href="/silkpay-gitex/fr/artifacts/sp-08/" lang="fr" hreflang="fr">Français</a></div>
+      <footer><a class="brand" href="https://codegryphon.ai/"><img src="/silkpay-gitex/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>GITEX GLOBAL 2026 · SilkPay utilise uniquement des données fictives.</span><a href="https://github.com/Litenlo/silkpay-gitex">GitHub ↗</a><a href="#overview">Haut de page ↑</a></footer>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="panel-title"><div class="panel-top"><span id="panel-title"></span><button aria-label="Fermer" class="icon" data-close><svg><use href="#x"/></svg></button></div><div id="panel"></div></dialog>
+  <noscript>Activez JavaScript pour le replay et la présentation interactive.</noscript>
+</body>
+</html>

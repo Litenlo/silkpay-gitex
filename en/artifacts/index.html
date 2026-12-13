@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-base="/silkpay-gitex" data-page="artifacts" data-runtime="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>Project artifacts · SilkPay</title>
+  <meta name="description" content="Browse 1,279 files from 41 tasks, including requirements, Pix screens, implementation notes, QA reports and evidence of retests.">
+  <link rel="canonical" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/">
+  <link rel="alternate" hreflang="en" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/">
+  <link rel="alternate" hreflang="ar" href="https://litenlo.github.io/silkpay-gitex/ar/artifacts/">
+  <link rel="alternate" hreflang="fr" href="https://litenlo.github.io/silkpay-gitex/fr/artifacts/">
+  <link rel="alternate" hreflang="x-default" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/">
+  <meta property="og:url" content="https://litenlo.github.io/silkpay-gitex/en/artifacts/">
+  <meta property="og:title" content="Project artifacts · SilkPay">
+  <meta property="og:description" content="Browse 1,279 files from 41 tasks, including requirements, Pix screens, implementation notes, QA reports and evidence of retests.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://litenlo.github.io/silkpay-gitex/report/silkpay.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/silkpay-gitex/report/gryphon.svg">
+  <link rel="preload" as="font" type="font/ttf" href="/silkpay-gitex/report/fonts/plus-jakarta-600.ttf" crossorigin>
+  <link rel="stylesheet" href="/silkpay-gitex/report/site.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/library.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/records.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/pages.css">
+  <script type="module" src="/silkpay-gitex/report/site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.2 2.7-1.4l13 8c1.2.7 1.2 2 0 2.8l-13 8C6.4 22.2 5 21.6 5 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M21 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M8 11l4 4L22 4"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="glyph" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5-10 13zM2 8h20m-10 13L8 8l4-5 4 5-4 13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  </svg>
+  <header id="overview">
+    <div class="wrap top">
+      <a href="/silkpay-gitex/en/" class="brand"><img src="/silkpay-gitex/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
+      <nav id="links" aria-label="Report">
+        <a href="/silkpay-gitex/en/" >Overview</a>
+        <a href="/silkpay-gitex/en/demo/" >Demo</a>
+        <a href="/silkpay-gitex/en/build/" >Build replay</a>
+        <a href="/silkpay-gitex/en/artifacts/" class="current">Artifacts</a>
+        <a href="/silkpay-gitex/en/#results">Results</a>
+      </nav>
+      <select id="site-language" dir="ltr" aria-label="Site language"><option value="en" lang="en" selected>EN</option><option value="ar" lang="ar" >العربية</option><option value="fr" lang="fr" >FR</option></select>
+      <button class="btn subtle" aria-label="Source code" data-source><svg><use href="#code"/></svg>Source code</button>
+      <button class="icon hamburger" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      
+      
+      
+      
+      
+      
+      
+      <section id="artifacts" class="detail">
+        <div class="kicker">05 / Artifacts</div>
+        <div class="section-top">
+          <div><h1>Project artifacts</h1>
+            <p>Explore requirements, Pix designs, development notes and test reports from all 41 tasks. Files are in their original languages. Private links and local details have been removed.</p>
+          </div>
+          <a class="btn" href="/silkpay-gitex/documents.zip" download><svg><use href="#down"/></svg>Download all files</a>
+        </div>
+        <a class="inline" href="#tasks">Task pages ↓</a>
+        <div id="categories" role="group" aria-label="Project artifacts"></div>
+        <div id="qa-reports" hidden>
+          <div class="report-heading">
+            <h3>Test reports</h3>
+            <a class="inline" href="#testing-files">Browse all testing files →</a>
+          </div>
+          <p>Explore the final QA reports for 36 tasks and nine earlier reviews that sent work back to development. Each report keeps the findings from that run.</p>
+          <a class="release-card" href="#file/SP-40/qa-b/qa-report.json">
+            <div class="release-copy">
+              <div class="release-tag"><svg><use href="#check"/></svg><bdi>SP-40</bdi><span>Release rehearsal</span></div>
+              <h3>One journey, three languages</h3>
+              <p>Follow the last rehearsal from sign-in to a financing agreement. Compare mobile and desktop layouts in English, Arabic and French.</p>
+              <span class="btn">Read release report <svg><use href="#out"/></svg></span>
+            </div>
+            <div id="release-shots" aria-hidden="true"></div>
+          </a>
+          <div id="reviews">
+            <div class="review-tools">
+              <div id="review-filter"></div>
+              <input id="report-search" type="search" aria-label="Search reports" placeholder="Search reports…">
+            </div>
+            <div id="report-list"></div>
+            <div class="pagination"><button class="btn subtle" id="older-back">Previous</button><output id="report-count"></output><button class="btn subtle" id="older-next">Next</button></div>
+          </div>
+        </div>
+        <div id="artifact-files">
+          <a class="inline" href="#testing" hidden>← Back to test reports</a>
+          <div class="filters">
+            <input type="search" id="file-search" aria-label="Search files" placeholder="Search by task, title or filename…">
+            <select id="format" aria-label="File format">
+              <option value="">All formats</option><option value="md">Documents</option><option value="png">Images</option>
+              <option value="html">Pix exports</option><option value="json">JSON</option><option value="csv">CSV</option><option value="js">Test scripts</option>
+            </select>
+          </div>
+          <div id="files"></div>
+          <div class="pagination"><button class="btn subtle" id="prev">Previous</button><output id="count"></output><button class="btn subtle" id="next">Next</button></div>
+        </div>
+      </section>
+      
+<section class="directory" id="tasks">
+  <div class="kicker">Gryphon Center</div>
+  <h2>Task pages</h2>
+  <div class="directory-grid">
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-01/">
+      <bdi>SP-01</bdi><strong>Map the UAE retail banking journeys</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-02/">
+      <bdi>SP-02</bdi><strong>Design the SilkPay master file in Pix</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-03/">
+      <bdi>SP-03</bdi><strong>Set up the Go service and synthetic SQLite data</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-04/">
+      <bdi>SP-04</bdi><strong>Implement sessions and the customer dashboard API</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-05/">
+      <bdi>SP-05</bdi><strong>Build the SilkPay shell and live Home</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-06/">
+      <bdi>SP-06</bdi><strong>Build account detail, statements and the ledger</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-07/">
+      <bdi>SP-07</bdi><strong>Implement quoted and confirmed AED transfers</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-08/">
+      <bdi>SP-08</bdi><strong>Deliver statements and the transfer journey</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-09/">
+      <bdi>SP-09</bdi><strong>Create the equipment catalogue and murabaha draft</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-10/">
+      <bdi>SP-10</bdi><strong>Record the simulated bank decision and possession</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-11/">
+      <bdi>SP-11</bdi><strong>Implement the versioned offer and agreement</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-12/">
+      <bdi>SP-12</bdi><strong>Deliver the full equipment financing journey</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-13/">
+      <bdi>SP-13</bdi><strong>Finish activity, receipts and print layout</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-14/">
+      <bdi>SP-14</bdi><strong>Run independent browser and Go regression</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-15/">
+      <bdi>SP-15</bdi><strong>Rehearse the stand release from a clean checkout</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-16/">
+      <bdi>SP-16</bdi><strong>Design the printable financing agreement in Pix</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-17/">
+      <bdi>SP-17</bdi><strong>Export the filtered account statement to CSV</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-18/">
+      <bdi>SP-18</bdi><strong>Persist the customer’s saved recipients</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-19/">
+      <bdi>SP-19</bdi><strong>Show account notifications with read state</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-20/">
+      <bdi>SP-20</bdi><strong>Manage saved recipients in SilkPay</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-21/">
+      <bdi>SP-21</bdi><strong>Calculate monthly account insights from posted movements</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-22/">
+      <bdi>SP-22</bdi><strong>Show monthly account insights</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-23/">
+      <bdi>SP-23</bdi><strong>Let customers give their accounts nicknames</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-24/">
+      <bdi>SP-24</bdi><strong>Reopen accepted financing agreements from an archive</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-25/">
+      <bdi>SP-25</bdi><strong>Record upcoming and settled financing instalments</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-26/">
+      <bdi>SP-26</bdi><strong>Show upcoming payments and settled instalments</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-27/">
+      <bdi>SP-27</bdi><strong>Rehearse the extended exhibition release</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-28/">
+      <bdi>SP-28</bdi><strong>Refine the SilkPay icon system and visual hierarchy in Pix</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-29/">
+      <bdi>SP-29</bdi><strong>Create original SilkPay imagery in the Pix master</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-30/">
+      <bdi>SP-30</bdi><strong>Add language switching and a shared translation catalogue</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-31/">
+      <bdi>SP-31</bdi><strong>Localize SilkPay banking and financing in Arabic with RTL</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-32/">
+      <bdi>SP-32</bdi><strong>Localize SilkPay banking and financing in French</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-33/">
+      <bdi>SP-33</bdi><strong>Apply the refined icon system and visual hierarchy</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-34/">
+      <bdi>SP-34</bdi><strong>Integrate the generated imagery into the live SilkPay app</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-35/">
+      <bdi>SP-35</bdi><strong>Calculate a read-only early-settlement estimate for murabaha</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-36/">
+      <bdi>SP-36</bdi><strong>Show an early-settlement estimate beside the payment schedule</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-37/">
+      <bdi>SP-37</bdi><strong>Persist servicing requests for accepted financing agreements</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-38/">
+      <bdi>SP-38</bdi><strong>Let customers request help from their financing agreement</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-39/">
+      <bdi>SP-39</bdi><strong>Compare available equipment financing plans before applying</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-40/">
+      <bdi>SP-40</bdi><strong>Rehearse the multilingual SilkPay exhibition release</strong>
+    </a>
+    
+    <a class="story-card" href="/silkpay-gitex/en/artifacts/sp-41/">
+      <bdi>SP-41</bdi><strong>Redesign SilkPay Personal as a premium digital bank</strong>
+    </a>
+    
+  </div>
+</section>
+
+      
+      
+      <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>Run it yourself.</h2></div>
+        <button class="btn primary" data-source><svg><use href="#code"/></svg>Explore the source</button></div>
+      <div class="language-links"><a href="/silkpay-gitex/en/artifacts/" lang="en" hreflang="en">English</a><a href="/silkpay-gitex/ar/artifacts/" lang="ar" hreflang="ar">العربية</a><a href="/silkpay-gitex/fr/artifacts/" lang="fr" hreflang="fr">Français</a></div>
+      <footer><a class="brand" href="https://codegryphon.ai/"><img src="/silkpay-gitex/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>GITEX GLOBAL 2026 · SilkPay uses fictional data only.</span><a href="https://github.com/Litenlo/silkpay-gitex">GitHub ↗</a><a href="#overview">Back to top ↑</a></footer>
+    </div>
+  </main>
+  <dialog id="reader" aria-labelledby="file-title">
+    <div class="panel-top">
+      <button id="reader-back" hidden aria-label="Back to document">←</button>
+      <div><button id="file-task" class="inline"></button><span id="file-title" dir="auto"></span></div>
+      <button id="print-file" class="btn subtle" aria-label="Print"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/></svg>Print</button>
+      <a class="btn subtle" download id="download" aria-label="Download"><svg><use href="#down"/></svg>Download</a>
+      <button class="icon" data-close aria-label="Close"><svg><use href="#x"/></svg></button>
+    </div>
+    <div id="preview"></div>
+  </dialog>
+  <dialog id="drawer" aria-labelledby="panel-title"><div class="panel-top"><span id="panel-title"></span><button aria-label="Close" class="icon" data-close><svg><use href="#x"/></svg></button></div><div id="panel"></div></dialog>
+  <noscript>Enable JavaScript for the replay and the interactive presentation.</noscript>
+</body>
+</html>

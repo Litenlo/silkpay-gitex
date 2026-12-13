@@ -1,0 +1,21 @@
+{
+  "sha": "2e745e237c8afcc6f76631f3a3af9129ad52805d",
+  "archivedRecipients": [
+    {
+      "owner": "SP-A",
+      "name": "Demo Office Supplies",
+      "reference": "DEMO-1042",
+      "archived": true
+    }
+  ],
+  "tableCounts": {
+    "activity": 0,
+    "account_activity": 0,
+    "transfer_quotes": 0
+  },
+  "balancesFils": {
+    "SP-A-CUR": 750000,
+    "SP-A-SAV": 200000,
+    "SP-B-CUR": 100000
+  }
+}

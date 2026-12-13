@@ -1,0 +1,27 @@
+{
+  "summary": "QA passed on 22fb2066090842c161f6f937ee78b9a028fc81f0. Uncached Go checks and seven independent live API/SQLite check groups passed. Verified accepted-version and customer scoping, exact integer-fils totals for unpaid, partial and fully settled agreements, and no financial writes from estimate reads. Desktop confirmed AED 0.00 outstanding and the read-only notice.",
+  "files": [
+    {
+      "label": "QA report: commands, outcomes, and tested commit",
+      "name": "qa-report.md"
+    },
+    {
+      "label": "Uncached Go checks and exact archive build",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Live API totals, scoping, and SQLite evidence",
+      "name": "qa-api.json"
+    },
+    {
+      "label": "Desktop: fully settled read-only estimate",
+      "name": "qa-desktop-estimate.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Running synthetic QA preview",
+      "url": "/"
+    }
+  ]
+}

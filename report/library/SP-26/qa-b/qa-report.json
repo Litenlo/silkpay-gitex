@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "sha": "174bfd0505a14c28b5cd4b3f113b09e634b599c8",
+  "summary": "The archived candidate passed the required checks. The full print round trip restores the same financing agreement, amount, and Open saved agreement focus at 1440 and 390 CSS px.",
+  "environment": "Git archive; real Go app and isolated synthetic SQLite databases; loopback port 4211; Desktop Chromium and a clean Chrome 158 profile.",
+  "goChecks": [
+    "go test -count=1 ./...",
+    "go vet ./...",
+    "go mod verify",
+    "go build -buildvcs=false"
+  ],
+  "browserChecks": [
+    {
+      "check": "Fresh Desktop sign-in and empty payments",
+      "status": "passed",
+      "outcome": "Home loaded, then Equipment → Financing payments showed No accepted agreements yet."
+    },
+    {
+      "check": "Desktop 1440 × 900 upcoming schedule and printed agreement return",
+      "status": "passed",
+      "outcome": "After synthetic offer acceptance, the schedule showed AED 4,400.00, next due 2027-01-10, and 0 of 4 settled. Open saved agreement → Printable agreement → Back to agreement → Back to financing payments restored the same reference and amount.",
+      "evidence": "desktop-upcoming-1440.png"
+    },
+    {
+      "check": "Desktop 390 × 844 recorded settlement and matching agreement",
+      "status": "passed",
+      "outcome": "After the synthetic settlement and Refresh, AED 3,300.00 remained, 1 of 4 was settled and next due advanced to 2027-02-10. The matching agreement showed AED 1,100.00 settled, AED 3,300.00 remaining, and the same settlement reference.",
+      "evidence": "desktop-settled-390.png"
+    },
+    {
+      "check": "Clean Chromium replay of the saved Center walkthrough",
+      "status": "passed",
+      "outcome": "Executed all 34 steps from fresh synthetic sign-in, through the empty state and full printable-agreement return, to the visible AED 4,400.00 result.",
+      "evidence": "qa-chromium.json"
+    },
+    {
+      "check": "Clean Chromium layout, API reconciliation, and repeat of the print return at both widths",
+      "status": "passed",
+      "outcome": "Desktop columns and stacked mobile rows had no horizontal overflow. The print and agreement routes retained via=payments at both sizes; both returns restored the reference, amount and link focus. Accepted terms and deposit balances were unchanged, fully settled showed AED 0.00, and missing-reference Retry kept the same reference.",
+      "evidence": "qa-chromium.json"
+    },
+    {
+      "check": "Live framing response headers",
+      "status": "passed",
+      "outcome": "Default frame-ancestors 'none'; preview opt-in frame-ancestors  only.",
+      "evidence": "qa-frames.json"
+    }
+  ],
+  "interruptedAttempts": [
+    {
+      "check": "First Desktop sign-in assertion",
+      "status": "failed",
+      "outcome": "The test matched uppercase Equipment, but the dashboard uses lowercase equipment in its link. Authentication had succeeded; the signed-in state was inspected and later confirmed with a Sign out assertion."
+    },
+    {
+      "check": "First Desktop offer acceptance",
+      "status": "failed",
+      "outcome": "The POST reached the server and returned HTTP 401; the app displayed Your session ended. Signed in again, accepted the same offer, and then completed the Desktop print-return flow. The uninterrupted clean Chromium replay also passed."
+    },
+    {
+      "check": "Desktop mobile return after the independent server swap",
+      "status": "interrupted",
+      "outcome": "The app displayed Your session ended. This extra Desktop click is not counted as a pass. The clean Chromium mobile print return passed independently with a fresh profile and database."
+    },
+    {
+      "check": "Initial independent Chrome setup",
+      "status": "failed",
+      "outcome": "The debug-port value was serialized as an object; no browser checks ran in that attempt. Verified a numeric port and Chrome endpoint before running the successful fresh replay."
+    }
+  ],
+  "limitations": [
+    "The Center-managed iframe is opened by Center after submission; this report verifies the live headers and rehearses the flow independently."
+  ]
+}

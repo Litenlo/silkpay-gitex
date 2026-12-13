@@ -1,0 +1,1706 @@
+{
+  "labels": {
+    "Overview": {
+      "fr": "Aperçu",
+      "ar": "نظرة عامة"
+    },
+    "Build replay": {
+      "fr": "Déroulement",
+      "ar": "مراحل الإنجاز"
+    },
+    "AI team": {
+      "fr": "Équipe IA",
+      "ar": "فريق الذكاء الاصطناعي"
+    },
+    "The app": {
+      "fr": "Application",
+      "ar": "التطبيق"
+    },
+    "Results": {
+      "fr": "Résultats",
+      "ar": "النتائج"
+    },
+    "Source code": {
+      "fr": "Code source",
+      "ar": "الكود المصدري"
+    },
+    "Artifacts": {
+      "fr": "Livrables",
+      "ar": "المخرجات"
+    },
+    "Report": {
+      "fr": "Rapport",
+      "ar": "التقرير"
+    },
+    "Menu": {
+      "fr": "Menu",
+      "ar": "القائمة"
+    },
+    "Site language": {
+      "fr": "Langue du site",
+      "ar": "لغة الموقع"
+    },
+    "Project report": {
+      "fr": "Rapport du projet",
+      "ar": "تقرير المشروع"
+    },
+    "Six AI agents.": {
+      "fr": "Six agents IA.",
+      "ar": "ستة وكلاء ذكاء اصطناعي."
+    },
+    "One banking app.": {
+      "fr": "Une appli bancaire.",
+      "ar": "تطبيق مصرفي واحد."
+    },
+    "Meet SilkPay, an Islamic banking prototype built from scratch by CodeGryphon agents for the UAE.": {
+      "fr": "Découvrez SilkPay, un prototype de banque islamique conçu de A à Z par les agents de CodeGryphon pour les Émirats arabes unis.",
+      "ar": "اكتشف سيلك باي، نموذجاً أولياً لتطبيق مصرفي إسلامي أنشأه وكلاء CodeGryphon من الصفر لدولة الإمارات."
+    },
+    "Watch presentation": {
+      "fr": "Voir la présentation",
+      "ar": "شاهد العرض"
+    },
+    "Try SilkPay": {
+      "fr": "Essayer SilkPay",
+      "ar": "جرّب سيلك باي"
+    },
+    "AI agents": {
+      "fr": "Agents IA",
+      "ar": "وكلاء الذكاء الاصطناعي"
+    },
+    "Tasks completed": {
+      "fr": "Tâches terminées",
+      "ar": "المهام المنجزة"
+    },
+    "Stage time": {
+      "fr": "Durée des étapes",
+      "ar": "زمن المراحل"
+    },
+    "Glyphs used": {
+      "fr": "Glyphes utilisés",
+      "ar": "الغليفات المستخدمة"
+    },
+    "Languages": {
+      "fr": "Langues",
+      "ar": "اللغات"
+    },
+    "Build totals": {
+      "fr": "Chiffres clés",
+      "ar": "حصيلة المشروع"
+    },
+    "01 / Build replay": {
+      "fr": "01 / Déroulement",
+      "ar": "01 / مراحل الإنجاز"
+    },
+    "How SilkPay came together": {
+      "fr": "Comment SilkPay a pris forme",
+      "ar": "كيف تطوّر سيلك باي"
+    },
+    "Replay 41 tasks from Gryphon Center. The clock skips breaks and counts parallel stages once. Open a card to read the brief and see each handoff.": {
+      "fr": "Revivez 41 tâches dans Gryphon Center. Le compteur exclut les pauses et ne compte les étapes simultanées qu’une fois. Ouvrez une fiche pour consulter le cahier des charges et les livrables.",
+      "ar": "استعرض 41 مهمة من Gryphon Center. يتخطى العداد فترات التوقف ويحسب المراحل المتزامنة مرة واحدة. افتح أي بطاقة للاطلاع على وصف المهمة ونتائج كل مرحلة."
+    },
+    "All 41 tasks": {
+      "fr": "Les 41 tâches",
+      "ar": "كل المهام الـ41"
+    },
+    "Board": {
+      "fr": "Tableau",
+      "ar": "اللوحة"
+    },
+    "Timeline": {
+      "fr": "Chronologie",
+      "ar": "الخط الزمني"
+    },
+    "Even pacing": {
+      "fr": "Rythme régulier",
+      "ar": "وتيرة منتظمة"
+    },
+    "Reset replay": {
+      "fr": "Revenir au début",
+      "ar": "العودة إلى البداية"
+    },
+    "Play build replay": {
+      "fr": "Lancer la relecture",
+      "ar": "تشغيل مراحل الإنجاز"
+    },
+    "Pause build replay": {
+      "fr": "Mettre en pause",
+      "ar": "إيقاف مؤقت"
+    },
+    "Build position": {
+      "fr": "Position dans le projet",
+      "ar": "الموضع في المشروع"
+    },
+    "Replay duration": {
+      "fr": "Durée de lecture",
+      "ar": "مدة العرض"
+    },
+    "2 min": {
+      "fr": "2 min",
+      "ar": "دقيقتان"
+    },
+    "1 min": {
+      "fr": "1 min",
+      "ar": "دقيقة"
+    },
+    "30 sec": {
+      "fr": "30 s",
+      "ar": "30 ثانية"
+    },
+    "complete": {
+      "fr": "terminées",
+      "ar": "مكتملة"
+    },
+    "Backlog": {
+      "fr": "En attente",
+      "ar": "المهام المنتظرة"
+    },
+    "Analysis": {
+      "fr": "Analyse",
+      "ar": "التحليل"
+    },
+    "Pix design": {
+      "fr": "Conception Pix",
+      "ar": "التصميم في Pix"
+    },
+    "Development": {
+      "fr": "Développement",
+      "ar": "التطوير"
+    },
+    "QA": {
+      "fr": "Tests",
+      "ar": "الاختبار"
+    },
+    "Done": {
+      "fr": "Terminé",
+      "ar": "المنجزة"
+    },
+    "Completed": {
+      "fr": "Terminée",
+      "ar": "مكتملة"
+    },
+    "Assigned": {
+      "fr": "Attribuée",
+      "ar": "مسندة"
+    },
+    "Rework": {
+      "fr": "À revoir",
+      "ar": "تحتاج إلى مراجعة"
+    },
+    "Queued": {
+      "fr": "En file",
+      "ar": "في قائمة الانتظار"
+    },
+    "more": {
+      "fr": "autres",
+      "ar": "أخرى"
+    },
+    "Submitted": {
+      "fr": "Livré",
+      "ar": "تم التسليم"
+    },
+    "Released": {
+      "fr": "Libérée",
+      "ar": "أُلغي الإسناد"
+    },
+    "Returned for rework": {
+      "fr": "Renvoyée pour correction",
+      "ar": "أُعيدت للتعديل"
+    },
+    "Excluded": {
+      "fr": "Hors décompte",
+      "ar": "غير محسوبة"
+    },
+    "< 1 min": {
+      "fr": "< 1 min",
+      "ar": "أقل من دقيقة"
+    },
+    "Search tasks": {
+      "fr": "Rechercher une tâche",
+      "ar": "بحث في المهام"
+    },
+    "Search by number or title…": {
+      "fr": "Numéro ou intitulé…",
+      "ar": "رقم المهمة أو عنوانها…"
+    },
+    "No matching tasks.": {
+      "fr": "Aucune tâche trouvée.",
+      "ar": "لا توجد مهام مطابقة."
+    },
+    "Home before the redesign": {
+      "fr": "Accueil avant la refonte",
+      "ar": "الرئيسية قبل إعادة التصميم"
+    },
+    "Final build": {
+      "fr": "Version finale",
+      "ar": "الإصدار النهائي"
+    },
+    "After the redesign": {
+      "fr": "Après la refonte",
+      "ar": "بعد إعادة التصميم"
+    },
+    "Tested exhibition build": {
+      "fr": "Version testée au salon",
+      "ar": "نسخة المعرض المختبرة"
+    },
+    "An operator verified the recorded evidence and submitted the final result alongside the agents’ work.": {
+      "fr": "Un opérateur a vérifié les preuves et transmis le résultat final avec les livrables des agents.",
+      "ar": "تحقق المشغّل من الأدلة وسلّم النتيجة النهائية مع عمل الوكلاء."
+    },
+    "Assignment history": {
+      "fr": "Historique des étapes",
+      "ar": "سجل الإسناد"
+    },
+    "Prerequisites": {
+      "fr": "Prérequis",
+      "ar": "المتطلبات السابقة"
+    },
+    "← All tasks": {
+      "fr": "← Toutes les tâches",
+      "ar": "كل المهام ←"
+    },
+    "Original brief": {
+      "fr": "Cahier des charges original",
+      "ar": "الوصف الأصلي"
+    },
+    "02 / AI team": {
+      "fr": "02 / Équipe IA",
+      "ar": "02 / فريق الذكاء الاصطناعي"
+    },
+    "Six agents, four roles": {
+      "fr": "Six agents, quatre rôles",
+      "ar": "ستة وكلاء وأربعة أدوار"
+    },
+    "Every three minutes, each agent checked Center for work it could start. The next agent received the previous stage’s files alongside the task.": {
+      "fr": "Toutes les trois minutes, chaque agent cherchait dans Center une tâche disponible. L’agent suivant recevait la tâche et les fichiers de l’étape précédente.",
+      "ar": "كل ثلاث دقائق، كان كل وكيل يبحث في Center عن مهمة متاحة. وتصل ملفات المرحلة السابقة مع المهمة إلى الوكيل التالي."
+    },
+    "Business analyst": {
+      "fr": "Analyste métier",
+      "ar": "محلل الأعمال"
+    },
+    "Pix designer": {
+      "fr": "Designer Pix",
+      "ar": "مصمم Pix"
+    },
+    "Developer 1": {
+      "fr": "Développeur 1",
+      "ar": "المطور الأول"
+    },
+    "Developer 2": {
+      "fr": "Développeur 2",
+      "ar": "المطور الثاني"
+    },
+    "QA engineer 1": {
+      "fr": "Testeur 1",
+      "ar": "مهندس الاختبار الأول"
+    },
+    "QA engineer 2": {
+      "fr": "Testeur 2",
+      "ar": "مهندس الاختبار الثاني"
+    },
+    "tasks": {
+      "fr": "tâches",
+      "ar": "مهمة"
+    },
+    "stage time": {
+      "fr": "par étapes",
+      "ar": "للمراحل"
+    },
+    "Mapped customer journeys, pricing rules and acceptance criteria for AED accounts and financing.": {
+      "fr": "A défini les parcours, les règles tarifaires et les critères de validation des comptes et financements en AED.",
+      "ar": "حدّد مسارات العملاء وقواعد التسعير ومعايير القبول للحسابات والتمويل بالدرهم."
+    },
+    "Built a shared Pix file with editable screens, imagery, print layouts and right-to-left variations.": {
+      "fr": "A réuni les écrans modifiables, les images, les pages à imprimer et les variantes de droite à gauche dans Pix.",
+      "ar": "جمع في ملف Pix واحد الشاشات القابلة للتحرير والصور وصفحات الطباعة والنسخ العربية."
+    },
+    "Built customer journeys in the browser, including statements, transfers and the final visual redesign.": {
+      "fr": "A développé les relevés, les virements et la refonte graphique de l’application web.",
+      "ar": "طوّر مسارات الويب، بما فيها كشوف الحساب والتحويلات والتصميم النهائي."
+    },
+    "Worked on the Go APIs, SQLite transactions, French localization and plan comparison.": {
+      "fr": "A travaillé sur les API Go, les transactions SQLite, la traduction française et la comparaison des offres.",
+      "ar": "طوّر واجهات Go ومعاملات SQLite والنسخة الفرنسية ومقارنة الخطط."
+    },
+    "Checked builds against the acceptance criteria and prepared interactive walkthroughs.": {
+      "fr": "A vérifié les versions selon les critères d’acceptation et préparé les démonstrations interactives.",
+      "ar": "طابق الإصدارات مع معايير القبول وأعدّ العروض التفاعلية."
+    },
+    "Tested journeys on desktop and mobile, verified the redesign and rehearsed the multilingual release.": {
+      "fr": "A testé les parcours sur ordinateur et mobile, vérifié la refonte et répété la présentation multilingue.",
+      "ar": "اختبر المسارات على الحاسوب والهاتف وراجع التصميم الجديد وجرّب العرض متعدد اللغات."
+    },
+    "03 / The app": {
+      "fr": "03 / Application",
+      "ar": "03 / التطبيق"
+    },
+    "Inside SilkPay": {
+      "fr": "Découvrir SilkPay",
+      "ar": "داخل سيلك باي"
+    },
+    "Follow Amina from her first transfer to a murabaha agreement. Try the same flows yourself with a private set of fictional accounts in UAE dirhams.": {
+      "fr": "Suivez Amina de son premier virement à son contrat de mourabaha. Essayez ces parcours avec vos propres comptes fictifs en dirhams.",
+      "ar": "رافق أمينة من أول تحويل إلى عقد المرابحة. جرّب الخطوات بنفسك من حسابات تجريبية خاصة بك بالدرهم الإماراتي."
+    },
+    "Screens": {
+      "fr": "Écrans",
+      "ar": "الشاشات"
+    },
+    "Accounts": {
+      "fr": "Comptes",
+      "ar": "الحسابات"
+    },
+    "Transfers · العربية": {
+      "fr": "Virements · العربية",
+      "ar": "التحويلات · العربية"
+    },
+    "Equipment": {
+      "fr": "Équipement",
+      "ar": "المعدات"
+    },
+    "Agreement · Français": {
+      "fr": "Contrat · Français",
+      "ar": "الاتفاقية · الفرنسية"
+    },
+    "See the available balance, then move money or open a statement. The redesigned home puts common actions next to the current account.": {
+      "fr": "Consultez le solde, effectuez un virement ou ouvrez un relevé depuis l’accueil, à côté du compte courant.",
+      "ar": "تحقق من الرصيد المتاح ثم حوّل الأموال أو افتح كشفاً. تظهر الإجراءات الشائعة بجوار الحساب الجاري."
+    },
+    "The receipt uses right-to-left Arabic text while keeping the AED amount and reference legible.": {
+      "fr": "Le reçu en arabe se lit de droite à gauche, avec le montant en AED et la référence bien distincts.",
+      "ar": "يعرض الإيصال النص العربي من اليمين إلى اليسار مع إبقاء المبلغ بالدرهم والرقم المرجعي واضحين."
+    },
+    "Compare the markup, upfront cost and instalments for the same laptop before saving a plan.": {
+      "fr": "Comparez la marge, l’apport et les échéances pour le même ordinateur avant d’enregistrer un plan.",
+      "ar": "قارن هامش الربح والدفعة المقدمة والأقساط للحاسوب نفسه قبل حفظ الخطة."
+    },
+    "The agreement records the offer Amina accepted, its fixed total and the payment schedule.": {
+      "fr": "Le contrat reprend l’offre acceptée par Amina, le prix fixe et l’échéancier.",
+      "ar": "يوثّق العقد العرض الذي قبلته أمينة والسعر الإجمالي الثابت وجدول الأقساط."
+    },
+    "View task": {
+      "fr": "Voir la tâche",
+      "ar": "عرض المهمة"
+    },
+    "1-minute highlights": {
+      "fr": "Résumé en une minute",
+      "ar": "ملخص في دقيقة"
+    },
+    "04 / Results": {
+      "fr": "04 / Résultats",
+      "ar": "04 / النتائج"
+    },
+    "What the numbers mean": {
+      "fr": "Comprendre les chiffres",
+      "ar": "ماذا تعني الأرقام؟"
+    },
+    "of recorded stages": {
+      "fr": "d’étapes enregistrées",
+      "ar": "من المراحل المسجلة"
+    },
+    "We count the time between assignment and a submission or return for rework. Overlaps count once. Breaks and 67 attempts released without a result are excluded.": {
+      "fr": "Nous comptons le temps entre l’attribution et la remise ou le retour pour correction. Les chevauchements ne comptent qu’une fois. Les pauses et les 67 tentatives sans résultat sont exclues.",
+      "ar": "نحسب الوقت من الإسناد حتى التسليم أو الإعادة للتعديل، مع احتساب التداخل مرة واحدة واستبعاد فترات التوقف و67 محاولة انتهت دون نتيجة."
+    },
+    "Across individual agents the same stages total": {
+      "fr": "Pour l’ensemble des agents, ces étapes cumulent",
+      "ar": "عند جمع مدد المراحل لكل وكيل يصبح الإجمالي"
+    },
+    ". These records measure handoffs and can include waiting within a stage.": {
+      "fr": ". Les durées peuvent inclure des attentes pendant une étape.",
+      "ar": ". وقد تشمل المدة بعض الانتظار داخل المرحلة."
+    },
+    "{count} glyphs": {
+      "fr": "{count} glyphes",
+      "ar": "{count} غليف"
+    },
+    "Estimated value of usage across the six chats at the Pro rate of USD {price} per {count} glyphs on December 13, 2026. Actual charges depend on the packages purchased.": {
+      "fr": "Estimation de la consommation des six conversations au tarif Pro du 13 décembre 2026, soit {price} $ US pour {count} glyphes. Le montant facturé dépend des forfaits achetés.",
+      "ar": "تقدير لقيمة استهلاك المحادثات الست وفق سعر باقة Pro في 13 ديسمبر 2026، وهو {price} دولارًا أمريكيًا لكل {count} غليف. تعتمد التكلفة الفعلية على الباقات المشتراة."
+    },
+    "9 returns for rework": {
+      "fr": "9 retours pour correction",
+      "ar": "9 مرات للإعادة للتعديل"
+    },
+    "Some tasks went back for another pass. A human operator also helped recover the stand, checked the final build and submitted the last QA result.": {
+      "fr": "Des tâches ont nécessité des corrections. Un opérateur a aussi relancé le stand, vérifié la version finale et transmis le dernier rapport de test.",
+      "ar": "أُعيدت بعض المهام للمراجعة. وساعد مشغّل بشري في استعادة عمل المنصة وفحص الإصدار النهائي وتسليم نتيجة الاختبار الأخيرة."
+    },
+    "Final QA checks": {
+      "fr": "Tests finaux",
+      "ar": "الاختبارات النهائية"
+    },
+    "View release task ↗": {
+      "fr": "Voir la tâche de livraison ↗",
+      "ar": "عرض مهمة الإصدار ↗"
+    },
+    "Complete TV finale in English, Arabic and French": {
+      "fr": "Présentation TV en anglais, arabe et français",
+      "ar": "العرض التلفزيوني الكامل بالإنجليزية والعربية والفرنسية"
+    },
+    "Localized comparison cards at 390 px and matrix at 1440 px": {
+      "fr": "Comparaison traduite sur 390 et 1440 px",
+      "ar": "بطاقات المقارنة المترجمة بعرض 390 و1440 بكسل"
+    },
+    "Servicing validation, focus, reload and durable saved history": {
+      "fr": "Validation des demandes, focus et historique après rechargement",
+      "ar": "التحقق من الطلبات والتركيز وسجل الطلبات بعد إعادة التحميل"
+    },
+    "Early-settlement estimate uses accepted agreement data and leaves the ledger unchanged": {
+      "fr": "Estimation du remboursement anticipé sans modification du grand livre",
+      "ar": "تقدير السداد المبكر من العقد المقبول دون تغيير السجل"
+    },
+    "Original QA Desktop Chromium walkthrough": {
+      "fr": "Parcours Chromium testé dans Desktop",
+      "ar": "مسار الاختبار الأصلي على Chromium"
+    },
+    "Run it yourself.": {
+      "fr": "Lancez l’application.",
+      "ar": "شغّله بنفسك."
+    },
+    "Explore the source": {
+      "fr": "Explorer le code",
+      "ar": "استعرض الكود"
+    },
+    "GITEX GLOBAL 2026 · SilkPay uses fictional data only.": {
+      "fr": "GITEX GLOBAL 2026 · SilkPay utilise uniquement des données fictives.",
+      "ar": "GITEX GLOBAL 2026 · يستخدم سيلك باي بيانات وهمية فقط."
+    },
+    "Back to top ↑": {
+      "fr": "Haut de page ↑",
+      "ar": "العودة إلى الأعلى ↑"
+    },
+    "Close": {
+      "fr": "Fermer",
+      "ar": "إغلاق"
+    },
+    "SilkPay concept card with an eight-point star pattern over folds of purple silk": {
+      "fr": "Carte SilkPay ornée d’une étoile à huit branches sur de la soie violette",
+      "ar": "بطاقة سيلك باي بنجمة ثمانية فوق حرير بنفسجي"
+    },
+    "Previous home layout": {
+      "fr": "Ancien accueil",
+      "ar": "التصميم السابق للصفحة الرئيسية"
+    },
+    "SilkPay home": {
+      "fr": "Accueil SilkPay",
+      "ar": "الصفحة الرئيسية لسيلك باي"
+    },
+    "Run SilkPay locally": {
+      "fr": "Exécuter SilkPay en local",
+      "ar": "تشغيل سيلك باي محلياً"
+    },
+    "The Go service, SQLite fixtures, web client, automated tests and narrated presentation run together. The report includes a snapshot of the task history.": {
+      "fr": "Le service Go, les données SQLite, l’interface web, les tests et la présentation commentée sont réunis. Le rapport contient l’historique des tâches.",
+      "ar": "تعمل خدمة Go وبيانات SQLite وواجهة الويب والاختبارات الآلية والعرض الصوتي معاً. يشمل التقرير سجلاً للمهام."
+    },
+    "Download source ZIP": {
+      "fr": "Télécharger le code ZIP",
+      "ar": "تنزيل الكود بصيغة ZIP"
+    },
+    "Running from the standalone source tree. No release ZIP is attached.": {
+      "fr": "Version lancée depuis le dépôt, sans archive ZIP jointe.",
+      "ar": "يعمل التطبيق من ملفات المصدر دون أرشيف ZIP مرفق."
+    },
+    "With Go 1.27": {
+      "fr": "Avec Go 1.27",
+      "ar": "باستخدام Go 1.27"
+    },
+    "Unzip the archive and open its silkpay folder.": {
+      "fr": "Décompressez l’archive et ouvrez le dossier silkpay.",
+      "ar": "فك ضغط الأرشيف وافتح مجلد silkpay."
+    },
+    "From the repository root, run the following commands.": {
+      "fr": "Exécutez les commandes suivantes à la racine du dépôt.",
+      "ar": "شغّل الأوامر التالية من المجلد الرئيسي للمستودع."
+    },
+    "Open": {
+      "fr": "Ouvrez",
+      "ar": "افتح"
+    },
+    "in a browser. The visitor demo uses fictional money and expires after 30 minutes of inactivity.": {
+      "fr": "dans le navigateur. Les fonds sont fictifs et la session expire après 30 minutes d’inactivité.",
+      "ar": "في المتصفح. يستخدم العرض أموالاً وهمية وتنتهي الجلسة بعد 30 دقيقة من عدم النشاط."
+    },
+    "Download the 41 task records ↓": {
+      "fr": "Télécharger l’historique des 41 tâches ↓",
+      "ar": "تنزيل سجلات المهام الـ41 ↓"
+    },
+    "SilkPay guided presentation": {
+      "fr": "Présentation guidée de SilkPay",
+      "ar": "عرض سيلك باي التفاعلي"
+    },
+    "Presentation mode": {
+      "fr": "Mode de présentation",
+      "ar": "وضع العرض"
+    },
+    "All languages": {
+      "fr": "Toutes les langues",
+      "ar": "كل اللغات"
+    },
+    "Highlights": {
+      "fr": "Résumé",
+      "ar": "ملخص"
+    },
+    "Pause": {
+      "fr": "Pause",
+      "ar": "إيقاف مؤقت"
+    },
+    "Restart": {
+      "fr": "Recommencer",
+      "ar": "إعادة البدء"
+    },
+    "Mute": {
+      "fr": "Couper le son",
+      "ar": "كتم الصوت"
+    },
+    "Full screen": {
+      "fr": "Plein écran",
+      "ar": "ملء الشاشة"
+    },
+    "Exit full screen": {
+      "fr": "Quitter le plein écran",
+      "ar": "مغادرة وضع ملء الشاشة"
+    },
+    "Close presentation": {
+      "fr": "Fermer la présentation",
+      "ar": "إغلاق العرض"
+    },
+    "Presentation progress": {
+      "fr": "Progression de la présentation",
+      "ar": "تقدّم العرض"
+    },
+    "of": {
+      "fr": "sur",
+      "ar": "من"
+    },
+    "Tap sound to enable narration": {
+      "fr": "Activez le son pour écouter",
+      "ar": "اضغط على الصوت لتشغيل التعليق"
+    },
+    "Enable narration": {
+      "fr": "Activer la narration",
+      "ar": "تشغيل التعليق الصوتي"
+    },
+    "Replay": {
+      "fr": "Revoir",
+      "ar": "إعادة العرض"
+    },
+    "Presentation complete": {
+      "fr": "Présentation terminée",
+      "ar": "انتهى العرض"
+    },
+    "Six agents. 41 tasks delivered.": {
+      "fr": "Six agents. 41 tâches terminées.",
+      "ar": "ستة وكلاء أنجزوا 41 مهمة."
+    },
+    "Requirements in Center, editable designs in Pix, a Go and SQLite application, then browser and API checks. An operator verified the final build and submitted the release result.": {
+      "fr": "Spécifications dans Center, maquettes modifiables dans Pix, application Go et SQLite, puis tests du navigateur et des API. Un opérateur a vérifié la version finale et envoyé le résultat.",
+      "ar": "وُضعت المتطلبات في Center والتصاميم القابلة للتعديل في Pix، ثم بُني التطبيق باستخدام Go وSQLite واختُبر في المتصفح وعبر واجهات البرمجة. راجع المشغّل النسخة النهائية وسجّل النتيجة."
+    },
+    "Try SilkPay ↗": {
+      "fr": "Essayer SilkPay ↗",
+      "ar": "جرّب سيلك باي ↗"
+    },
+    "See all 41 tasks": {
+      "fr": "Voir les 41 tâches",
+      "ar": "عرض المهام الـ41"
+    },
+    "Watch again": {
+      "fr": "Revoir",
+      "ar": "مشاهدة مجدداً"
+    },
+    "Analysis → Pix → Development → QA": {
+      "fr": "Analyse → Pix → Développement → Tests",
+      "ar": "التحليل ← Pix ← التطوير ← الاختبار"
+    },
+    "The interactive session stopped. Restart to open a fresh demo.": {
+      "fr": "La session s’est arrêtée. Relancez la démo pour recommencer.",
+      "ar": "توقفت الجلسة التفاعلية. أعد التشغيل لبدء عرض جديد."
+    },
+    "Presentation interrupted": {
+      "fr": "Présentation interrompue",
+      "ar": "توقف العرض"
+    },
+    "Restart presentation": {
+      "fr": "Relancer la présentation",
+      "ar": "إعادة تشغيل العرض"
+    },
+    "Resume": {
+      "fr": "Reprendre",
+      "ar": "متابعة"
+    },
+    "Opening a fresh demo…": {
+      "fr": "Ouverture d’une nouvelle démo…",
+      "ar": "جارٍ فتح عرض جديد…"
+    },
+    "SilkPay live demo": {
+      "fr": "Démo interactive de SilkPay",
+      "ar": "عرض سيلك باي المباشر"
+    },
+    "05 / Artifacts": {
+      "fr": "05 / Livrables",
+      "ar": "05 / المخرجات"
+    },
+    "Browse all testing files →": {
+      "fr": "Voir tous les fichiers de test →",
+      "ar": "تصفّح جميع ملفات الاختبار ←"
+    },
+    "← Back to test reports": {
+      "fr": "← Retour aux rapports de test",
+      "ar": "→ العودة إلى تقارير الاختبار"
+    },
+    "Test reports": {
+      "fr": "Rapports de test",
+      "ar": "تقارير الاختبار"
+    },
+    "Test report": {
+      "fr": "Rapport de test",
+      "ar": "تقرير الاختبار"
+    },
+    "Explore the final QA reports for 36 tasks and nine earlier reviews that sent work back to development. Each report keeps the findings from that run.": {
+      "fr": "Consultez les rapports finaux de 36 tâches et les neuf contrôles ayant entraîné un retour en développement. Chaque rapport conserve les observations du test concerné.",
+      "ar": "استعرض تقارير الاختبار النهائية لـ36 مهمة وتسع مراجعات سابقة أُعيدت بعدها المهام للتطوير. يحتفظ كل تقرير بنتائج اختباره."
+    },
+    "Release rehearsal": {
+      "fr": "Répétition finale",
+      "ar": "التجربة النهائية"
+    },
+    "One journey, three languages": {
+      "fr": "Un parcours en trois langues",
+      "ar": "رحلة واحدة بثلاث لغات"
+    },
+    "Follow the last rehearsal from sign-in to a financing agreement. Compare mobile and desktop layouts in English, Arabic and French.": {
+      "fr": "Suivez la répétition finale de la connexion au contrat de financement. Comparez les écrans sur mobile et ordinateur en anglais, arabe et français.",
+      "ar": "تابع التجربة الأخيرة من تسجيل الدخول إلى عقد التمويل. قارن شاشات الهاتف والحاسوب بالإنجليزية والعربية والفرنسية."
+    },
+    "Read release report": {
+      "fr": "Lire le rapport final",
+      "ar": "قراءة التقرير النهائي"
+    },
+    "Read release report ↗": {
+      "fr": "Lire le rapport final ↗",
+      "ar": "قراءة التقرير النهائي ↗"
+    },
+    "Final reports": {
+      "fr": "Rapports finaux",
+      "ar": "التقارير النهائية"
+    },
+    "Sent back": {
+      "fr": "Renvois",
+      "ar": "أُعيدت للتعديل"
+    },
+    "All runs": {
+      "fr": "Tous les tests",
+      "ar": "جميع الجولات"
+    },
+    "Search reports": {
+      "fr": "Rechercher un rapport",
+      "ar": "البحث في التقارير"
+    },
+    "Search reports…": {
+      "fr": "Rechercher un rapport…",
+      "ar": "البحث في التقارير…"
+    },
+    "No matching reports.": {
+      "fr": "Aucun rapport trouvé.",
+      "ar": "لا توجد تقارير مطابقة."
+    },
+    "reports": {
+      "fr": "rapports",
+      "ar": "تقرير"
+    },
+    "Final report": {
+      "fr": "Rapport final",
+      "ar": "التقرير النهائي"
+    },
+    "Back to document": {
+      "fr": "Retour au document",
+      "ar": "العودة إلى المستند"
+    },
+    "Tested build": {
+      "fr": "Version testée",
+      "ar": "النسخة المختبرة"
+    },
+    "Recorded on": {
+      "fr": "Date du test",
+      "ar": "تاريخ الاختبار"
+    },
+    "Reviewed by": {
+      "fr": "Testé par",
+      "ar": "المختبر"
+    },
+    "QA and exhibition operator": {
+      "fr": "Équipe de test et opérateur",
+      "ar": "فريق الاختبار ومشغّل المعرض"
+    },
+    "Browser checks": {
+      "fr": "Tests du navigateur",
+      "ar": "اختبارات المتصفح"
+    },
+    "Browser results": {
+      "fr": "Résultats du navigateur",
+      "ar": "نتائج المتصفح"
+    },
+    "Passed": {
+      "fr": "Réussi",
+      "ar": "نجح"
+    },
+    "Failed": {
+      "fr": "Échec",
+      "ar": "فشل"
+    },
+    "Partial": {
+      "fr": "Partiel",
+      "ar": "جزئي"
+    },
+    "Incomplete": {
+      "fr": "Incomplet",
+      "ar": "غير مكتمل"
+    },
+    "Not run": {
+      "fr": "Non exécuté",
+      "ar": "لم يُنفذ"
+    },
+    "Blocked": {
+      "fr": "Bloqué",
+      "ar": "متعذر"
+    },
+    "Recorded": {
+      "fr": "Enregistré",
+      "ar": "مسجّل"
+    },
+    "Coverage notes": {
+      "fr": "Limites des tests",
+      "ar": "حدود الاختبار"
+    },
+    "Test evidence": {
+      "fr": "Preuves de test",
+      "ar": "أدلة الاختبار"
+    },
+    "Related reports": {
+      "fr": "Rapports associés",
+      "ar": "تقارير ذات صلة"
+    },
+    "View report": {
+      "fr": "Lire le rapport",
+      "ar": "عرض التقرير"
+    },
+    "Build and automated tests": {
+      "fr": "Compilation et tests automatisés",
+      "ar": "البناء والاختبارات الآلية"
+    },
+    "Other findings": {
+      "fr": "Autres observations",
+      "ar": "نتائج أخرى"
+    },
+    "Screenshots": {
+      "fr": "Captures d’écran",
+      "ar": "لقطات الشاشة"
+    },
+    "Language checks": {
+      "fr": "Tests linguistiques",
+      "ar": "اختبارات اللغات"
+    },
+    "Plan comparison": {
+      "fr": "Comparaison des offres",
+      "ar": "مقارنة الخطط"
+    },
+    "Language": {
+      "fr": "Langue",
+      "ar": "اللغة"
+    },
+    "Direction": {
+      "fr": "Sens de lecture",
+      "ar": "الاتجاه"
+    },
+    "Mobile cards": {
+      "fr": "Cartes sur mobile",
+      "ar": "بطاقات الهاتف"
+    },
+    "Desktop matrix": {
+      "fr": "Tableau sur ordinateur",
+      "ar": "جدول الحاسوب"
+    },
+    "Yes": {
+      "fr": "Oui",
+      "ar": "نعم"
+    },
+    "No": {
+      "fr": "Non",
+      "ar": "لا"
+    },
+    "Recorded By": {
+      "fr": "Vérification par",
+      "ar": "سجّله"
+    },
+    "Limitations": {
+      "fr": "Limites",
+      "ar": "القيود"
+    },
+    "Outcome": {
+      "fr": "Résultat",
+      "ar": "النتيجة"
+    },
+    "Viewport": {
+      "fr": "Taille de la fenêtre",
+      "ar": "أبعاد العرض"
+    },
+    "Fixture": {
+      "fr": "Jeu de données",
+      "ar": "بيانات الاختبار"
+    },
+    "Environment": {
+      "fr": "Environnement",
+      "ar": "البيئة"
+    },
+    "Detail": {
+      "fr": "Détail",
+      "ar": "التفاصيل"
+    },
+    "Browser": {
+      "fr": "Navigateur",
+      "ar": "المتصفح"
+    },
+    "Not Run": {
+      "fr": "Non exécuté",
+      "ar": "لم يُنفذ"
+    },
+    "Source data": {
+      "fr": "Données sources",
+      "ar": "البيانات المصدرية"
+    },
+    "Test steps": {
+      "fr": "Étapes du test",
+      "ar": "خطوات الاختبار"
+    },
+    "Developer notes": {
+      "fr": "Notes de développement",
+      "ar": "ملاحظات التطوير"
+    },
+    "Project record": {
+      "fr": "Fiche du projet",
+      "ar": "سجل المشروع"
+    },
+    "File details": {
+      "fr": "Détails du fichier",
+      "ar": "تفاصيل الملف"
+    },
+    "Task summary": {
+      "fr": "Synthèse de la tâche",
+      "ar": "ملخص المهمة"
+    },
+    "Attachments": {
+      "fr": "Pièces jointes",
+      "ar": "المرفقات"
+    },
+    "No entries": {
+      "fr": "Aucune entrée",
+      "ar": "لا توجد بيانات"
+    },
+    "More details": {
+      "fr": "Plus de détails",
+      "ar": "المزيد من التفاصيل"
+    },
+    "Observed": {
+      "fr": "Observé",
+      "ar": "الملاحظة"
+    },
+    "Expected": {
+      "fr": "Attendu",
+      "ar": "المتوقع"
+    },
+    "Actual": {
+      "fr": "Résultat",
+      "ar": "النتيجة"
+    },
+    "Evidence": {
+      "fr": "Preuves",
+      "ar": "الأدلة"
+    },
+    "Screenshot": {
+      "fr": "Capture",
+      "ar": "لقطة شاشة"
+    },
+    "Checks": {
+      "fr": "Contrôles",
+      "ar": "الفحوصات"
+    },
+    "Commands": {
+      "fr": "Commandes",
+      "ar": "الأوامر"
+    },
+    "Notes": {
+      "fr": "Remarques",
+      "ar": "ملاحظات"
+    },
+    "Steps": {
+      "fr": "Étapes",
+      "ar": "الخطوات"
+    },
+    "Results by language": {
+      "fr": "Résultats par langue",
+      "ar": "النتائج حسب اللغة"
+    },
+    "Script": {
+      "fr": "Script",
+      "ar": "برنامج نصي"
+    },
+    "Data table": {
+      "fr": "Tableau de données",
+      "ar": "جدول البيانات"
+    },
+    "Status": {
+      "fr": "Statut",
+      "ar": "الحالة"
+    },
+    "Scope": {
+      "fr": "Périmètre",
+      "ar": "النطاق"
+    },
+    "Details": {
+      "fr": "Détails",
+      "ar": "التفاصيل"
+    },
+    "Included files": {
+      "fr": "Fichiers inclus",
+      "ar": "الملفات المرفقة"
+    },
+    "Open in library": {
+      "fr": "Ouvrir dans la bibliothèque",
+      "ar": "فتح في المكتبة"
+    },
+    "View comparison": {
+      "fr": "Voir la comparaison",
+      "ar": "عرض المقارنة"
+    },
+    "Back to reports": {
+      "fr": "Retour aux rapports",
+      "ar": "العودة إلى التقارير"
+    },
+    "Report submitted with partial, failed or unexecuted checks. See individual results below.": {
+      "fr": "Ce rapport contient des tests partiels, échoués ou non exécutés. Consultez les résultats détaillés ci-dessous.",
+      "ar": "يتضمن التقرير اختبارات جزئية أو فاشلة أو غير منفّذة. راجع النتائج الفردية أدناه."
+    },
+    "Project artifacts": {
+      "fr": "Livrables du projet",
+      "ar": "مخرجات المشروع"
+    },
+    "Explore requirements, Pix designs, development notes and test reports from all 41 tasks. Files are in their original languages. Private links and local details have been removed.": {
+      "fr": "Retrouvez les exigences, les maquettes Pix, les notes de développement et les rapports de test des 41 tâches. Les fichiers sont dans leur langue d’origine. Les liens privés et les détails locaux ont été retirés.",
+      "ar": "تصفّح المتطلبات وتصاميم Pix وملاحظات التطوير وتقارير الاختبار للمهام الـ41. الملفات بلغاتها الأصلية، وقد أُزيلت الروابط الخاصة والتفاصيل المحلية."
+    },
+    "All files": {
+      "fr": "Tous les fichiers",
+      "ar": "كل الملفات"
+    },
+    "Requirements": {
+      "fr": "Exigences",
+      "ar": "المتطلبات"
+    },
+    "Pix designs": {
+      "fr": "Maquettes Pix",
+      "ar": "تصاميم Pix"
+    },
+    "Testing": {
+      "fr": "Tests",
+      "ar": "الاختبارات"
+    },
+    "Search files": {
+      "fr": "Rechercher des fichiers",
+      "ar": "البحث في الملفات"
+    },
+    "Search by task, title or filename…": {
+      "fr": "Tâche, titre ou nom de fichier…",
+      "ar": "المهمة أو العنوان أو اسم الملف…"
+    },
+    "File format": {
+      "fr": "Format de fichier",
+      "ar": "نوع الملف"
+    },
+    "All formats": {
+      "fr": "Tous les formats",
+      "ar": "كل الأنواع"
+    },
+    "Documents": {
+      "fr": "Documents",
+      "ar": "المستندات"
+    },
+    "Images": {
+      "fr": "Images",
+      "ar": "الصور"
+    },
+    "Pix exports": {
+      "fr": "Exports Pix",
+      "ar": "تصديرات Pix"
+    },
+    "Test scripts": {
+      "fr": "Scripts de test",
+      "ar": "برامج الاختبار"
+    },
+    "Download all files": {
+      "fr": "Tout télécharger",
+      "ar": "تنزيل كل الملفات"
+    },
+    "Download": {
+      "fr": "Télécharger",
+      "ar": "تنزيل"
+    },
+    "Open original size": {
+      "fr": "Voir en taille réelle",
+      "ar": "عرض بالحجم الأصلي"
+    },
+    "files": {
+      "fr": "fichiers",
+      "ar": "ملف"
+    },
+    "File unavailable": {
+      "fr": "Fichier indisponible",
+      "ar": "الملف غير متاح"
+    },
+    "No matching files.": {
+      "fr": "Aucun fichier trouvé.",
+      "ar": "لا توجد ملفات مطابقة."
+    },
+    "Previous": {
+      "fr": "Précédent",
+      "ar": "السابق"
+    },
+    "Next": {
+      "fr": "Suivant",
+      "ar": "التالي"
+    },
+    "Browse files": {
+      "fr": "Parcourir les fichiers",
+      "ar": "تصفح الملفات"
+    },
+    "All task files": {
+      "fr": "Tous les fichiers de la tâche",
+      "ar": "كل ملفات المهمة"
+    },
+    "Reset filters": {
+      "fr": "Effacer les filtres",
+      "ar": "مسح عوامل التصفية"
+    },
+    "Original file": {
+      "fr": "Fichier d’origine",
+      "ar": "الملف الأصلي"
+    },
+    "Pix export": {
+      "fr": "Export Pix",
+      "ar": "تصدير Pix"
+    },
+    "Read-only Pix export. Editing requires access to the original project.": {
+      "fr": "Export Pix en lecture seule. La modification nécessite l’accès au projet d’origine.",
+      "ar": "تصدير Pix للقراءة فقط. يتطلب التعديل الوصول إلى المشروع الأصلي."
+    },
+    "Project library": {
+      "fr": "Bibliothèque du projet",
+      "ar": "مكتبة المشروع"
+    },
+    "Contents": {
+      "fr": "Sommaire",
+      "ar": "المحتويات"
+    },
+    "View Pix export": {
+      "fr": "Ouvrir l’export Pix",
+      "ar": "فتح تصدير Pix"
+    },
+    "View screenshot": {
+      "fr": "Voir la capture",
+      "ar": "عرض لقطة الشاشة"
+    },
+    "Print": {
+      "fr": "Imprimer",
+      "ar": "طباعة"
+    },
+    "The archived screenshot preserves the project font.": {
+      "fr": "La capture d’origine conserve la police du projet.",
+      "ar": "تحتفظ لقطة الشاشة الأصلية بخط المشروع."
+    },
+    "Demo": {
+      "fr": "Démo",
+      "ar": "العرض"
+    },
+    "SilkPay · An Islamic banking app built at GITEX GLOBAL 2026": {
+      "fr": "SilkPay · Une application bancaire islamique créée au GITEX GLOBAL 2026",
+      "ar": "سيلك باي · تطبيق مصرفي إسلامي طُوّر في جيتكس جلوبال 2026"
+    },
+    "Six CodeGryphon agents delivered 41 tasks for a UAE banking prototype. Explore the results, play the build and try SilkPay in three languages.": {
+      "fr": "Six agents CodeGryphon ont livré 41 tâches pour un prototype bancaire aux Émirats. Découvrez les résultats, le développement et la démo en trois langues.",
+      "ar": "أنجز ستة وكلاء من CodeGryphon إحدى وأربعين مهمة لبناء نموذج مصرفي للإمارات. استكشف النتائج ومراحل التطوير وجرّب سيلك باي بثلاث لغات."
+    },
+    "Watch SilkPay in action": {
+      "fr": "SilkPay en action",
+      "ar": "شاهد سيلك باي أثناء الاستخدام"
+    },
+    "See how Amina transfers AED, compares equipment financing and reads her murabaha agreement. Follow the narrated tour or explore the demo bank.": {
+      "fr": "Suivez Amina lors d’un virement en AED et de la comparaison des offres de mourabaha. Lancez la visite commentée ou explorez la banque.",
+      "ar": "تابع أمينة وهي تحوّل الدراهم وتقارن خطط تمويل المعدات وتراجع عقد المرابحة. شاهد العرض الصوتي أو استكشف البنك التجريبي."
+    },
+    "Replay the work of six CodeGryphon agents on 41 tasks, from requirements and Pix designs through Go development and browser tests.": {
+      "fr": "Revivez le travail de six agents CodeGryphon sur 41 tâches, des exigences aux tests en passant par les maquettes Pix et le code Go.",
+      "ar": "شاهد عمل ستة وكلاء من CodeGryphon على 41 مهمة من المتطلبات وتصاميم Pix إلى برمجة Go واختبارات المتصفح."
+    },
+    "Browse 1,279 files from 41 tasks, including requirements, Pix screens, implementation notes, QA reports and evidence of retests.": {
+      "fr": "Consultez les 1 279 fichiers des 41 tâches, dont les exigences, les écrans Pix, les notes de développement et les rapports de test.",
+      "ar": "تصفّح 1,279 ملفًا من 41 مهمة تشمل المتطلبات وشاشات Pix وملاحظات التطوير وتقارير الاختبار وإعادة الفحص."
+    },
+    "Presentation transcript": {
+      "fr": "Transcription de la présentation",
+      "ar": "نص العرض"
+    },
+    "Task pages": {
+      "fr": "Pages des tâches",
+      "ar": "صفحات المهام"
+    },
+    "Open task page": {
+      "fr": "Ouvrir la page de la tâche",
+      "ar": "افتح صفحة المهمة"
+    },
+    "Task history": {
+      "fr": "Historique de la tâche",
+      "ar": "سجل المهمة"
+    },
+    "Original records": {
+      "fr": "Documents d’origine",
+      "ar": "المستندات الأصلية"
+    },
+    "Original files are shown in their recorded languages.": {
+      "fr": "Les fichiers originaux conservent leur langue de rédaction.",
+      "ar": "تُعرض الملفات الأصلية بلغاتها التي كُتبت بها."
+    },
+    "Behind the build": {
+      "fr": "Les coulisses du projet",
+      "ar": "كواليس التطوير"
+    },
+    "Browse the work": {
+      "fr": "Explorer le projet",
+      "ar": "استكشف العمل"
+    },
+    "Task files": {
+      "fr": "Fichiers de la tâche",
+      "ar": "ملفات المهمة"
+    },
+    "All project artifacts": {
+      "fr": "Tous les livrables",
+      "ar": "جميع مخرجات المشروع"
+    },
+    "Previous task": {
+      "fr": "Tâche précédente",
+      "ar": "المهمة السابقة"
+    },
+    "Next task": {
+      "fr": "Tâche suivante",
+      "ar": "المهمة التالية"
+    },
+    "Play this language": {
+      "fr": "Voir dans cette langue",
+      "ar": "شاهد بهذه اللغة"
+    },
+    "The demo uses fictional accounts. All actions run in this browser tab.": {
+      "fr": "La démo utilise des comptes fictifs. Toutes les opérations restent dans cet onglet.",
+      "ar": "تستخدم التجربة حسابات وهمية وتتم العمليات داخل علامة التبويب هذه."
+    },
+    "Enable JavaScript for the replay and the interactive presentation.": {
+      "fr": "Activez JavaScript pour le replay et la présentation interactive.",
+      "ar": "فعّل JavaScript لتشغيل عرض المراحل والعرض التفاعلي."
+    }
+  },
+  "tasks": {
+    "SP-01": {
+      "title": {
+        "en": "Map the UAE retail banking journeys",
+        "fr": "Cartographier les parcours bancaires aux Émirats",
+        "ar": "تحديد مسارات الخدمات المصرفية للأفراد في الإمارات"
+      },
+      "summary": {
+        "en": "The first task mapped how a customer would use AED accounts, send money and finance equipment. It defined the acceptance criteria for the rest of the build.",
+        "fr": "La première tâche a défini les parcours des comptes en AED, des virements et du financement de matériel, puis les critères de validation du projet.",
+        "ar": "حددت المهمة الأولى مسارات الحسابات بالدرهم والتحويلات وتمويل المعدات ومعايير قبول العمل في المراحل اللاحقة."
+      }
+    },
+    "SP-02": {
+      "title": {
+        "en": "Design the SilkPay master file in Pix",
+        "fr": "Concevoir le fichier principal de SilkPay dans Pix",
+        "ar": "تصميم ملف سيلك باي الرئيسي في Pix"
+      },
+      "summary": {
+        "en": "One editable Pix file brought the banking screens, component states and mobile layouts together for development.",
+        "fr": "Un fichier Pix modifiable réunit les écrans bancaires, les états des composants et les mises en page mobiles pour les développeurs.",
+        "ar": "جمع ملف Pix واحد قابل للتحرير الشاشات المصرفية وحالات المكونات وتخطيطات الهاتف لتسليمها إلى فريق التطوير."
+      }
+    },
+    "SP-03": {
+      "title": {
+        "en": "Set up the Go service and synthetic SQLite data",
+        "fr": "Configurer le service Go et les données fictives SQLite",
+        "ar": "إعداد خدمة Go وبيانات SQLite التجريبية"
+      },
+      "summary": {
+        "en": "The Go service creates synthetic SQLite records and exposes a health check. The team checked the same build before and after a restart.",
+        "fr": "Le service Go crée les données fictives dans SQLite et expose un contrôle de disponibilité. L’équipe a vérifié la même version avant et après redémarrage.",
+        "ar": "تُنشئ خدمة Go بيانات تجريبية في SQLite وتوفّر فحصًا للجاهزية. اختبر الفريق الإصدار نفسه قبل إعادة التشغيل وبعده."
+      }
+    },
+    "SP-04": {
+      "title": {
+        "en": "Implement sessions and the customer dashboard API",
+        "fr": "Créer les sessions et l’API du tableau de bord",
+        "ar": "إنشاء الجلسات وواجهة لوحة العميل البرمجية"
+      },
+      "summary": {
+        "en": "The dashboard API ties balances and recent activity to the signed-in customer. The work covered session creation, expiry and sign-out.",
+        "fr": "L’API du tableau de bord associe les soldes et l’activité au client connecté. Les tests couvrent la création, l’expiration et la fermeture de session.",
+        "ar": "تربط واجهة لوحة الحسابات الأرصدة والحركات بالعميل المسجّل. وشمل العمل إنشاء الجلسة وانتهاءها وتسجيل الخروج."
+      }
+    },
+    "SP-05": {
+      "title": {
+        "en": "Build the SilkPay shell and live Home",
+        "fr": "Construire l’interface et l’accueil dynamique de SilkPay",
+        "ar": "بناء واجهة سيلك باي والصفحة الرئيسية التفاعلية"
+      },
+      "summary": {
+        "en": "Amina can sign in to a responsive home screen, check her current and savings balances in dirhams and open recent activity.",
+        "fr": "Après connexion, Amina consulte ses soldes en dirhams et ses opérations récentes sur un écran adapté au mobile et au bureau.",
+        "ar": "بعد تسجيل الدخول تستعرض أمينة رصيدي الحساب الجاري والتوفير بالدرهم وأحدث الحركات على الهاتف والحاسوب."
+      }
+    },
+    "SP-06": {
+      "title": {
+        "en": "Build account detail, statements and the ledger",
+        "fr": "Créer les détails du compte, les relevés et le grand livre",
+        "ar": "إنشاء تفاصيل الحساب والكشوف ودفتر الحسابات"
+      },
+      "summary": {
+        "en": "Each account now has a statement built from ledger entries. Customers can filter movements by date and by debit or credit.",
+        "fr": "Chaque compte dispose d’un relevé issu du grand livre. Le client peut filtrer les mouvements par date et par sens.",
+        "ar": "لكل حساب كشف يستند إلى قيود دفتر الحسابات، مع تصفية الحركات بحسب التاريخ ونوع القيد الدائن أو المدين."
+      }
+    },
+    "SP-07": {
+      "title": {
+        "en": "Implement quoted and confirmed AED transfers",
+        "fr": "Calculer et confirmer les virements en AED",
+        "ar": "حساب التحويلات بالدرهم وتأكيدها"
+      },
+      "summary": {
+        "en": "An AED transfer starts with a quote and ends with confirmation. The service records both ledger entries together and handles repeat confirmations.",
+        "fr": "Un virement en AED passe par un récapitulatif puis une confirmation. Le service inscrit les deux mouvements ensemble et gère les confirmations répétées.",
+        "ar": "يبدأ التحويل بالدرهم بمراجعة المبلغ ثم التأكيد. تسجّل الخدمة القيدين معًا وتتعامل مع تكرار التأكيد."
+      }
+    },
+    "SP-08": {
+      "title": {
+        "en": "Deliver statements and the transfer journey",
+        "fr": "Livrer les relevés et le parcours de virement",
+        "ar": "إتاحة كشوف الحساب وخطوات التحويل"
+      },
+      "summary": {
+        "en": "The transfer screen takes the customer from account selection to a review and a receipt. The updated statement shows the posted amount.",
+        "fr": "Le parcours mène du choix du compte à la vérification puis au reçu. Le relevé actualisé affiche le montant comptabilisé.",
+        "ar": "ينتقل العميل من اختيار الحساب إلى مراجعة التحويل واستلام الإيصال، ويظهر المبلغ المسجّل في كشف الحساب."
+      }
+    },
+    "SP-09": {
+      "title": {
+        "en": "Create the equipment catalogue and murabaha draft",
+        "fr": "Créer le catalogue et le brouillon de mourabaha",
+        "ar": "إنشاء كتالوج المعدات ومسودة المرابحة"
+      },
+      "summary": {
+        "en": "The equipment catalogue connects a selected product to a saved murabaha draft. Prices, upfront payments and instalments are expressed in AED.",
+        "fr": "Le catalogue permet de préparer une demande de mourabaha à partir d’un produit. Prix, apport et échéances sont indiqués en AED.",
+        "ar": "يربط الكتالوج المنتج المختار بمسودة طلب مرابحة محفوظة، ويعرض السعر والدفعة المقدمة والأقساط بالدرهم."
+      }
+    },
+    "SP-10": {
+      "title": {
+        "en": "Record the simulated bank decision and possession",
+        "fr": "Enregistrer la décision simulée de la banque et la prise de possession",
+        "ar": "تسجيل قرار البنك التجريبي وحيازة السلعة"
+      },
+      "summary": {
+        "en": "The demo records the simulated bank decision and possession of the equipment before an offer can be issued.",
+        "fr": "La démonstration enregistre la décision simulée de la banque et la prise de possession du matériel avant toute offre.",
+        "ar": "يسجل العرض قرار البنك التجريبي وحيازته للمعدات قبل إتاحة إصدار العرض."
+      }
+    },
+    "SP-11": {
+      "title": {
+        "en": "Implement the versioned offer and agreement",
+        "fr": "Gérer les versions de l’offre et du contrat",
+        "ar": "إدارة إصدارات العرض والعقد"
+      },
+      "summary": {
+        "en": "Each offer has a version, price and expiry. Acceptance keeps the terms that the customer actually reviewed in the agreement.",
+        "fr": "Chaque offre a une version, un prix et une échéance. Le contrat conserve les conditions effectivement acceptées par le client.",
+        "ar": "لكل عرض إصدار وسعر وتاريخ انتهاء، ويحتفظ العقد بالشروط التي راجعها العميل وقَبِلها."
+      }
+    },
+    "SP-12": {
+      "title": {
+        "en": "Deliver the full equipment financing journey",
+        "fr": "Livrer le parcours de financement d’équipement",
+        "ar": "إتمام مسار تمويل المعدات"
+      },
+      "summary": {
+        "en": "The customer can choose equipment, follow an application, review the bank’s offer and open the resulting financing agreement.",
+        "fr": "Le client choisit un équipement, suit sa demande, examine l’offre de la banque et ouvre le contrat de financement.",
+        "ar": "يختار العميل المعدات ويتابع الطلب ويراجع عرض البنك ثم يفتح عقد التمويل."
+      }
+    },
+    "SP-13": {
+      "title": {
+        "en": "Finish activity, receipts and print layout",
+        "fr": "Finaliser l’activité, les reçus et l’impression",
+        "ar": "استكمال سجل النشاط والإيصالات وتنسيق الطباعة"
+      },
+      "summary": {
+        "en": "Activity details connect a movement to its receipt. A separate print layout keeps the financing agreement legible on paper.",
+        "fr": "Le détail d’une opération donne accès au reçu. Une mise en page dédiée facilite l’impression du contrat de financement.",
+        "ar": "تربط تفاصيل الحركة العملية بإيصالها، ويحافظ تنسيق الطباعة على وضوح عقد التمويل على الورق."
+      }
+    },
+    "SP-14": {
+      "title": {
+        "en": "Run independent browser and Go regression",
+        "fr": "Tester les régressions dans le navigateur et en Go",
+        "ar": "إجراء اختبارات الانحدار المستقلة للمتصفح وGo"
+      },
+      "summary": {
+        "en": "An independent QA pass covered the browser journey and Go service. The reports preserve the checks, outcomes and issues found during the run.",
+        "fr": "Une vérification indépendante a porté sur le navigateur et le service Go. Les rapports conservent les contrôles, résultats et problèmes relevés.",
+        "ar": "شمل فحص مستقل رحلة المتصفح وخدمة Go، وتوثّق التقارير الاختبارات والنتائج والمشكلات التي ظهرت."
+      }
+    },
+    "SP-15": {
+      "title": {
+        "en": "Rehearse the stand release from a clean checkout",
+        "fr": "Répéter la démo depuis une copie vierge du dépôt",
+        "ar": "تجربة عرض الجناح من نسخة نظيفة من المستودع"
+      },
+      "summary": {
+        "en": "The team rehearsed starting the exhibition build from a clean checkout and documented the steps and evidence needed to repeat it.",
+        "fr": "L’équipe a répété le lancement depuis une copie propre du dépôt et consigné les étapes et résultats pour reproduire la démonstration.",
+        "ar": "جرّب الفريق تشغيل إصدار المعرض من نسخة نظيفة من المستودع ووثّق الخطوات والنتائج لإعادة العرض."
+      }
+    },
+    "SP-16": {
+      "title": {
+        "en": "Design the printable financing agreement in Pix",
+        "fr": "Concevoir le contrat imprimable dans Pix",
+        "ar": "تصميم عقد التمويل للطباعة في Pix"
+      },
+      "summary": {
+        "en": "The Pix design for printing brings the purchase price, markup and repayment schedule together in one financing document.",
+        "fr": "La maquette Pix pour l’impression rassemble le prix d’achat, la marge et l’échéancier dans un contrat de financement.",
+        "ar": "يجمع تصميم الطباعة في Pix سعر الشراء وهامش الربح وجدول السداد في مستند تمويل واحد."
+      }
+    },
+    "SP-17": {
+      "title": {
+        "en": "Export the filtered account statement to CSV",
+        "fr": "Exporter le relevé filtré au format CSV",
+        "ar": "تصدير كشف الحساب المصفّى بصيغة CSV"
+      },
+      "summary": {
+        "en": "Customers can export the current statement selection as a CSV file. The export follows the date and movement filters on screen.",
+        "fr": "Le client exporte le relevé au format CSV en conservant les filtres de date et de mouvement affichés à l’écran.",
+        "ar": "يستطيع العميل تنزيل كشف الحساب بصيغة CSV مع تطبيق مرشحات التاريخ ونوع الحركة الظاهرة على الشاشة."
+      }
+    },
+    "SP-18": {
+      "title": {
+        "en": "Persist the customer’s saved recipients",
+        "fr": "Conserver les bénéficiaires du client",
+        "ar": "حفظ المستفيدين لدى العميل"
+      },
+      "summary": {
+        "en": "Saved recipients belong to the customer’s account. Their details remain available across sessions in the server edition.",
+        "fr": "Le service associe chaque bénéficiaire au client. Dans la version serveur, les données restent disponibles d’une session à l’autre.",
+        "ar": "تربط الخدمة المستفيدين المحفوظين بحساب العميل، وتبقى بياناتهم متاحة بين الجلسات في إصدار الخادم."
+      }
+    },
+    "SP-19": {
+      "title": {
+        "en": "Show account notifications with read state",
+        "fr": "Afficher les notifications et leur état de lecture",
+        "ar": "عرض الإشعارات وحالة القراءة"
+      },
+      "summary": {
+        "en": "The notification centre shows account events, the number of unread messages and the read state of each notification.",
+        "fr": "Le centre de notifications affiche les événements du compte, le nombre de messages non lus et le statut de chaque avis.",
+        "ar": "يعرض مركز الإشعارات أحداث الحساب وعدد الرسائل غير المقروءة وحالة قراءة كل إشعار."
+      }
+    },
+    "SP-20": {
+      "title": {
+        "en": "Manage saved recipients in SilkPay",
+        "fr": "Gérer les bénéficiaires dans SilkPay",
+        "ar": "إدارة المستفيدين المحفوظين في سيلك باي"
+      },
+      "summary": {
+        "en": "The recipient list lets customers add, edit or archive a recipient and start a transfer from a saved entry.",
+        "fr": "Depuis la liste, le client ajoute, modifie ou archive un bénéficiaire et lance un virement vers une fiche enregistrée.",
+        "ar": "تتيح القائمة للعميل إضافة مستفيد أو تعديله أو أرشفته وبدء تحويل إلى مستفيد محفوظ."
+      }
+    },
+    "SP-21": {
+      "title": {
+        "en": "Calculate monthly account insights from posted movements",
+        "fr": "Calculer les indicateurs mensuels à partir des écritures",
+        "ar": "حساب المؤشرات الشهرية من الحركات المسجلة"
+      },
+      "summary": {
+        "en": "Monthly totals use posted credits and debits for the selected account. The calculation follows the calendar in Dubai.",
+        "fr": "Le calcul mensuel additionne les crédits et débits comptabilisés sur le compte choisi selon le calendrier de Dubaï.",
+        "ar": "تُحسب المجاميع الشهرية من القيود الدائنة والمدينة المسجّلة للحساب المختار وفق توقيت دبي."
+      }
+    },
+    "SP-22": {
+      "title": {
+        "en": "Show monthly account insights",
+        "fr": "Afficher les indicateurs mensuels du compte",
+        "ar": "عرض التحليلات الشهرية للحساب"
+      },
+      "summary": {
+        "en": "A monthly view shows money in, money out and the net change. The customer can compare months without leaving the account.",
+        "fr": "Une vue mensuelle présente les entrées, les sorties et le solde des mouvements. Le client compare les mois depuis son compte.",
+        "ar": "يعرض الملخص الشهري التدفقات الواردة والصادرة وصافي التغيّر، ويمكن للعميل مقارنة الأشهر من داخل الحساب."
+      }
+    },
+    "SP-23": {
+      "title": {
+        "en": "Let customers give their accounts nicknames",
+        "fr": "Permettre de renommer ses comptes",
+        "ar": "السماح بتسمية الحسابات"
+      },
+      "summary": {
+        "en": "Customers can give an account a familiar name, change it or restore its original label without changing its account number.",
+        "fr": "Le client peut nommer un compte, modifier ce nom ou rétablir le libellé initial tout en gardant le même numéro.",
+        "ar": "يمكن للعميل تسمية الحساب وتعديل الاسم أو استعادة الاسم الأصلي مع بقاء رقم الحساب كما هو."
+      }
+    },
+    "SP-24": {
+      "title": {
+        "en": "Reopen accepted financing agreements from an archive",
+        "fr": "Rouvrir les contrats de financement acceptés depuis les archives",
+        "ar": "فتح عقود التمويل المقبولة من الأرشيف"
+      },
+      "summary": {
+        "en": "The archive links accepted agreements to their terms, payment schedule and printable copy so customers can return to them later.",
+        "fr": "Les contrats acceptés restent accessibles dans les archives avec leurs conditions, échéanciers et versions imprimables.",
+        "ar": "يتيح الأرشيف الرجوع إلى العقود المقبولة وشروطها وجداول سدادها ونسخها القابلة للطباعة."
+      }
+    },
+    "SP-25": {
+      "title": {
+        "en": "Record upcoming and settled financing instalments",
+        "fr": "Enregistrer les échéances à venir et réglées",
+        "ar": "تسجيل أقساط التمويل المقبلة والمدفوعة"
+      },
+      "summary": {
+        "en": "The service records upcoming instalments and simulated settlements against the accepted agreement. It preserves the payment history.",
+        "fr": "Le service rattache les échéances à venir et les règlements simulés au contrat accepté et conserve l’historique des paiements.",
+        "ar": "تربط الخدمة الأقساط المقبلة والتسويات التجريبية بالعقد المقبول وتحتفظ بسجل المدفوعات."
+      }
+    },
+    "SP-26": {
+      "title": {
+        "en": "Show upcoming payments and settled instalments",
+        "fr": "Afficher les échéances à venir et les versements effectués",
+        "ar": "عرض الدفعات المقبلة والأقساط المسددة"
+      },
+      "summary": {
+        "en": "Customers can distinguish the next payment from instalments that have already been settled and inspect the schedule for a given agreement.",
+        "fr": "Le client distingue la prochaine échéance des versements déjà réglés et consulte l’échéancier de chaque contrat.",
+        "ar": "يستطيع العميل التمييز بين الدفعة التالية والأقساط المسدّدة والاطلاع على جدول السداد لكل عقد."
+      }
+    },
+    "SP-27": {
+      "title": {
+        "en": "Rehearse the extended exhibition release",
+        "fr": "Répéter la version étendue du salon",
+        "ar": "تجربة نسخة المعرض الموسعة"
+      },
+      "summary": {
+        "en": "The second rehearsal brought the new account and financing features into a single sequence and recorded the release checks.",
+        "fr": "La deuxième répétition a réuni les nouveautés des comptes et du financement dans un parcours unique et consigné les vérifications de livraison.",
+        "ar": "جمعت التجربة الثانية مزايا الحسابات والتمويل الجديدة في مسار واحد ووثّقت فحوص الإصدار."
+      }
+    },
+    "SP-28": {
+      "title": {
+        "en": "Refine the SilkPay icon system and visual hierarchy in Pix",
+        "fr": "Affiner les icônes et la hiérarchie visuelle dans Pix",
+        "ar": "تحسين الأيقونات والتسلسل البصري في Pix"
+      },
+      "summary": {
+        "en": "The Pix work defined a common icon style and a clearer visual hierarchy for balances, navigation and actions.",
+        "fr": "Les maquettes Pix définissent une famille d’icônes et hiérarchisent plus clairement soldes, navigation et actions.",
+        "ar": "حددت تصاميم Pix نمطًا موحدًا للأيقونات وتسلسلًا بصريًا أوضح للأرصدة والتنقل والإجراءات."
+      }
+    },
+    "SP-29": {
+      "title": {
+        "en": "Create original SilkPay imagery in the Pix master",
+        "fr": "Créer les visuels de SilkPay dans le fichier Pix",
+        "ar": "إنشاء صور سيلك باي الأصلية في ملف Pix"
+      },
+      "summary": {
+        "en": "The designer prepared original imagery for the sign-in screen and equipment catalogue in the shared Pix file.",
+        "fr": "Le designer a préparé les visuels de connexion et du catalogue de matériel dans le fichier Pix commun.",
+        "ar": "أعدّ المصمم صورًا أصلية لشاشة الدخول وكتالوج المعدات داخل ملف Pix المشترك."
+      }
+    },
+    "SP-30": {
+      "title": {
+        "en": "Add language switching and a shared translation catalogue",
+        "fr": "Ajouter un sélecteur de langue et un catalogue de traductions",
+        "ar": "إضافة مبدّل اللغة وفهرس ترجمة مشترك"
+      },
+      "summary": {
+        "en": "A shared catalogue supplies the interface text. The language selector changes the active language while preserving the customer journey.",
+        "fr": "Un catalogue commun fournit les textes de l’interface. Le sélecteur permet de changer de langue en cours de parcours.",
+        "ar": "يوفر قاموس مشترك نصوص الواجهة ويتيح مفتاح اللغة تغييرها من دون فقدان مسار العميل."
+      }
+    },
+    "SP-31": {
+      "title": {
+        "en": "Localize SilkPay banking and financing in Arabic with RTL",
+        "fr": "Adapter SilkPay à l’arabe et à la lecture de droite à gauche",
+        "ar": "تعريب خدمات سيلك باي المصرفية والتمويلية ودعم الكتابة من اليمين"
+      },
+      "summary": {
+        "en": "The Arabic interface reads from right to left. Balances, account references and receipt numbers retain their reading order inside Arabic sentences.",
+        "fr": "L’interface arabe se lit de droite à gauche. Les montants, références et numéros de reçu gardent leur ordre dans les phrases en arabe.",
+        "ar": "تُقرأ الواجهة العربية من اليمين إلى اليسار، وتحافظ الأرصدة ومراجع الحسابات وأرقام الإيصالات على ترتيبها داخل النص العربي."
+      }
+    },
+    "SP-32": {
+      "title": {
+        "en": "Localize SilkPay banking and financing in French",
+        "fr": "Traduire les services bancaires et le financement en français",
+        "ar": "ترجمة الخدمات المصرفية والتمويلية إلى الفرنسية"
+      },
+      "summary": {
+        "en": "French labels, guidance and validation messages cover accounts, transfers and financing. The review history records the changes after testing.",
+        "fr": "Les comptes, virements et financements disposent de libellés, d’aide et de messages de validation en français. L’historique détaille les corrections après les tests.",
+        "ar": "تغطي الترجمة الفرنسية الحسابات والتحويلات والتمويل ورسائل المساعدة والتحقق، ويوثّق سجل المراجعة التصحيحات بعد الاختبار."
+      }
+    },
+    "SP-33": {
+      "title": {
+        "en": "Apply the refined icon system and visual hierarchy",
+        "fr": "Appliquer les nouvelles icônes et la hiérarchie visuelle",
+        "ar": "تطبيق الأيقونات والتسلسل البصري المحدّث"
+      },
+      "summary": {
+        "en": "The banking screens use the updated icon family and shared visual rules for primary actions and account information.",
+        "fr": "Les écrans bancaires reprennent les nouvelles icônes et les règles visuelles communes aux actions principales et aux données du compte.",
+        "ar": "تستخدم الشاشات المصرفية الأيقونات المحدّثة وقواعد عرض موحدة للإجراءات الأساسية ومعلومات الحساب."
+      }
+    },
+    "SP-34": {
+      "title": {
+        "en": "Integrate the generated imagery into the live SilkPay app",
+        "fr": "Intégrer les images générées dans SilkPay",
+        "ar": "دمج الصور المولّدة في تطبيق سيلك باي"
+      },
+      "summary": {
+        "en": "Responsive images adapt the sign-in screen and equipment catalogue to mobile and desktop layouts.",
+        "fr": "Les images de connexion et du catalogue de matériel s’adaptent aux écrans mobiles et aux ordinateurs.",
+        "ar": "تتكيف صور شاشة الدخول وكتالوج المعدات مع شاشات الهاتف والحاسوب."
+      }
+    },
+    "SP-35": {
+      "title": {
+        "en": "Calculate a read-only early-settlement estimate for murabaha",
+        "fr": "Calculer le montant indicatif du règlement anticipé de la mourabaha",
+        "ar": "حساب تقدير السداد المبكر للمرابحة دون تعديل البيانات"
+      },
+      "summary": {
+        "en": "The service estimates early settlement using an agreement’s payment history. Reading the estimate leaves the ledger unchanged.",
+        "fr": "Le service estime le règlement anticipé selon l’historique des versements du contrat. La consultation laisse le grand livre intact.",
+        "ar": "تقدّر الخدمة قيمة السداد المبكر بالاستناد إلى سجل دفعات العقد، ولا يغيّر عرض التقدير قيود الحساب."
+      }
+    },
+    "SP-36": {
+      "title": {
+        "en": "Show an early-settlement estimate beside the payment schedule",
+        "fr": "Afficher le montant indicatif à côté de l’échéancier",
+        "ar": "عرض تقدير السداد المبكر بجوار جدول الأقساط"
+      },
+      "summary": {
+        "en": "The payment schedule shows an indicative settlement amount beside upcoming instalments and explains what it represents.",
+        "fr": "L’échéancier affiche une estimation du règlement anticipé à côté des versements à venir et explique sa signification.",
+        "ar": "يعرض جدول السداد قيمة تقديرية للتسوية المبكرة بجوار الأقساط المقبلة مع توضيح معناها."
+      }
+    },
+    "SP-37": {
+      "title": {
+        "en": "Persist servicing requests for accepted financing agreements",
+        "fr": "Enregistrer les demandes liées aux contrats acceptés",
+        "ar": "حفظ طلبات خدمة عقود التمويل المقبولة"
+      },
+      "summary": {
+        "en": "Service requests are stored against the accepted agreement. A repeated submission can return the original request without creating a duplicate.",
+        "fr": "Les demandes d’assistance sont liées au contrat accepté. Un nouvel envoi peut restituer la demande initiale sans créer de doublon.",
+        "ar": "تُحفظ طلبات الخدمة ضمن العقد المقبول، ويمكن لإعادة الإرسال استرجاع الطلب الأصلي دون إنشاء نسخة مكررة."
+      }
+    },
+    "SP-38": {
+      "title": {
+        "en": "Let customers request help from their financing agreement",
+        "fr": "Permettre de demander de l’aide depuis son contrat",
+        "ar": "إتاحة طلب المساعدة من عقد التمويل"
+      },
+      "summary": {
+        "en": "A customer can request help directly from the financing agreement, select a topic and review earlier requests.",
+        "fr": "Le client demande de l’aide depuis son contrat de financement, choisit un sujet et consulte ses demandes précédentes.",
+        "ar": "يمكن للعميل طلب المساعدة من عقد التمويل مباشرة واختيار الموضوع ومراجعة طلباته السابقة."
+      }
+    },
+    "SP-39": {
+      "title": {
+        "en": "Compare available equipment financing plans before applying",
+        "fr": "Comparer les plans de financement avant la demande",
+        "ar": "مقارنة خطط تمويل المعدات قبل تقديم الطلب"
+      },
+      "summary": {
+        "en": "A side-by-side comparison shows the upfront payment, markup and instalments for each available plan before the customer applies.",
+        "fr": "Avant de déposer une demande, le client compare l’apport, la marge et les échéances des formules disponibles.",
+        "ar": "يقارن العميل قبل التقديم بين الدفعة المقدمة وهامش الربح والأقساط لكل خطة متاحة."
+      }
+    },
+    "SP-40": {
+      "title": {
+        "en": "Rehearse the multilingual SilkPay exhibition release",
+        "fr": "Répéter la démo multilingue de SilkPay pour le salon",
+        "ar": "تجربة نسخة سيلك باي متعددة اللغات للمعرض"
+      },
+      "summary": {
+        "en": "The final rehearsal followed the same journey in English, Arabic and French. The evidence includes desktop and mobile layouts and the operator’s verification.",
+        "fr": "La répétition finale suit le même parcours en anglais, en arabe et en français. Elle comprend des captures sur ordinateur et mobile et la vérification de l’opérateur.",
+        "ar": "اتبعت التجربة النهائية المسار نفسه بالإنجليزية والعربية والفرنسية، وشملت لقطات للحاسوب والهاتف وتحقّق المشغّل."
+      }
+    },
+    "SP-41": {
+      "title": {
+        "en": "Redesign SilkPay Personal as a premium digital bank",
+        "fr": "Repenser SilkPay Personal comme une banque numérique haut de gamme",
+        "ar": "إعادة تصميم سيلك باي للأفراد كمصرف رقمي فاخر"
+      },
+      "summary": {
+        "en": "The final visual redesign pairs warm brass accents with limestone surfaces. Compare the updated home, transfer, catalogue and agreement views with the earlier build.",
+        "fr": "La refonte finale marie des accents de laiton et des tons de pierre claire. Comparez l’accueil, les virements, le catalogue et les contrats avec la version antérieure.",
+        "ar": "يجمع التصميم النهائي لمسات نحاسية دافئة ودرجات الحجر الفاتح. قارن شاشات الرئيسية والتحويلات والكتالوج والعقود بالإصدار السابق."
+      }
+    }
+  }
+}

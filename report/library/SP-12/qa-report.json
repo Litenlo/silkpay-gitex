@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "sha": "7e69f663fcbccc54c85788dbf204bd6a3eb635ab",
+  "scope": "Clean Git archive; real loopback Go/SQLite app with fresh synthetic databases.",
+  "goChecks": [
+    "Uncached Go tests passed",
+    "Go vet passed",
+    "Module verification passed",
+    "Archive build passed with VCS stamping disabled"
+  ],
+  "framePolicy": "qa-frame-policy.json",
+  "browserChecks": [
+    {
+      "screenshots": [
+        "qa-final-catalogue-390.png",
+        "qa-final-printable-agreement-390.png"
+      ],
+      "check": "Desktop end-to-end financing journey",
+      "agreement": "MA-bb68c757f3944a9092392ae939507074",
+      "observed": "Synthetic sign-in, illustrated catalogue, submitted draft, separately labeled bank simulation steps, itemized version 1 offer for AED 4,400.00, accepted agreement, and matching printable terms with four dated AED 1,100.00 installments.",
+      "status": "passed",
+      "viewport": "390x844, DPR 1"
+    },
+    {
+      "screenshots": [
+        "qa-final-awaiting-possession-1440.png",
+        "qa-final-firm-offer-1440.png",
+        "qa-final-printable-agreement-1440.png"
+      ],
+      "check": "Independent Chromium walkthrough replay",
+      "agreement": "MA-51bf168f0f6fbb60a433518fefe26689",
+      "evidence": "qa-final-chromium.json",
+      "observed": "29 steps completed; each application state showed one valid action and survived reload. Printable terms matched the offer; PDF generation succeeded. Dashboard balance stayed unchanged and the agreement reopened from Activity and Agreements.",
+      "status": "passed",
+      "viewport": "1440x900, DPR 1"
+    },
+    {
+      "observed": "Center parser accepted all 29 saved steps, including the corrected hyphenated selector IDs; the same IDs were used in Chromium.",
+      "status": "passed",
+      "check": "Center walkthrough validation"
+    }
+  ],
+  "walkthrough": "walkthrough.json",
+  "preview": "/",
+  "notes": [
+    "Archive build initially encountered parent Git VCS stamping; the same archive built with -buildvcs=false.",
+    "A preliminary standalone browser attempt failed at Chromium target creation; a second attempt exposed a harness encoding issue. The fresh UTF-8 replay passed."
+  ],
+  "notRun": [
+    "The actual Center iframe opens after submission; QA checked the live frame policy and exercised the walkthrough in Desktop and Chromium."
+  ]
+}

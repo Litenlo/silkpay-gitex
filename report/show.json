@@ -1,0 +1,1131 @@
+{
+  "steps": [
+    {
+      "action": "fill",
+      "id": "language-select",
+      "value": "en"
+    },
+    {
+      "action": "cue",
+      "id": "en-home",
+      "ms": 8670
+    },
+    {
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "action": "fill",
+      "id": "sign-in-email",
+      "value": "amina@example.test"
+    },
+    {
+      "action": "fill",
+      "id": "sign-in-password",
+      "value": "demo-only"
+    },
+    {
+      "action": "click",
+      "id": "sign-in-submit"
+    },
+    {
+      "action": "wait",
+      "id": "home-balance"
+    },
+    {
+      "action": "hold",
+      "ms": 1100
+    },
+    {
+      "action": "cue",
+      "id": "en-accounts",
+      "ms": 6070
+    },
+    {
+      "action": "click",
+      "id": "nav-accounts"
+    },
+    {
+      "action": "click",
+      "id": "account-row"
+    },
+    {
+      "action": "wait",
+      "id": "statement-results"
+    },
+    {
+      "action": "hold",
+      "ms": 850
+    },
+    {
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "action": "click",
+      "id": "nav-monthly-insights"
+    },
+    {
+      "action": "wait",
+      "id": "monthly-insights-totals"
+    },
+    {
+      "action": "hold",
+      "ms": 1100
+    },
+    {
+      "action": "cue",
+      "id": "en-transfer",
+      "ms": 9692
+    },
+    {
+      "action": "click",
+      "id": "nav-recipients"
+    },
+    {
+      "action": "hold",
+      "ms": 1000
+    },
+    {
+      "action": "click",
+      "id": "nav-transfers"
+    },
+    {
+      "action": "fill",
+      "id": "transfer-amount",
+      "value": "125.50"
+    },
+    {
+      "action": "click",
+      "id": "transfer-review"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-summary-amount"
+    },
+    {
+      "action": "hold",
+      "ms": 1000
+    },
+    {
+      "action": "click",
+      "id": "transfer-confirm"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "action": "cue",
+      "id": "en-receipt",
+      "ms": 8926
+    },
+    {
+      "action": "wait",
+      "id": "transfer-reference"
+    },
+    {
+      "action": "hold",
+      "ms": 1300
+    },
+    {
+      "action": "click",
+      "id": "nav-notifications"
+    },
+    {
+      "action": "click",
+      "id": "notification-row"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "action": "hold",
+      "ms": 1300
+    },
+    {
+      "action": "cue",
+      "id": "en-plans",
+      "ms": 11561
+    },
+    {
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "action": "click",
+      "id": "equipment-compare-plans"
+    },
+    {
+      "action": "wait",
+      "id": "equipment-plan-choices"
+    },
+    {
+      "action": "hold",
+      "ms": 1200
+    },
+    {
+      "action": "click",
+      "id": "equipment-plan-select-extended"
+    },
+    {
+      "action": "click",
+      "id": "equipment-plan-save"
+    },
+    {
+      "action": "wait",
+      "id": "equipment-draft-plan"
+    },
+    {
+      "action": "cue",
+      "id": "en-application",
+      "ms": 10702
+    },
+    {
+      "action": "click",
+      "id": "murabaha-submitted"
+    },
+    {
+      "action": "click",
+      "id": "murabaha-verified"
+    },
+    {
+      "action": "click",
+      "id": "murabaha-supplier-purchased"
+    },
+    {
+      "action": "click",
+      "id": "murabaha-possession-recorded"
+    },
+    {
+      "action": "click",
+      "id": "murabaha-review-offer"
+    },
+    {
+      "action": "wait",
+      "id": "firm-offer-total"
+    },
+    {
+      "action": "hold",
+      "ms": 1200
+    },
+    {
+      "action": "cue",
+      "id": "en-agreement",
+      "ms": 9123
+    },
+    {
+      "action": "click",
+      "id": "accept-offer"
+    },
+    {
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "action": "hold",
+      "ms": 1000
+    },
+    {
+      "action": "click",
+      "id": "agreement-print-view"
+    },
+    {
+      "action": "wait",
+      "id": "print-agreement"
+    },
+    {
+      "action": "hold",
+      "ms": 1100
+    },
+    {
+      "action": "click",
+      "id": "agreement-print-back"
+    },
+    {
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "action": "cue",
+      "id": "en-servicing",
+      "ms": 10377
+    },
+    {
+      "action": "click",
+      "id": "agreement-servicing"
+    },
+    {
+      "action": "fill",
+      "id": "servicing-topic",
+      "value": "schedule"
+    },
+    {
+      "action": "click",
+      "id": "servicing-send"
+    },
+    {
+      "action": "wait",
+      "id": "servicing-selected"
+    },
+    {
+      "action": "wait",
+      "id": "servicing-events"
+    },
+    {
+      "action": "hold",
+      "ms": 1100
+    },
+    {
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "action": "click",
+      "id": "equipment-payments"
+    },
+    {
+      "action": "wait",
+      "id": "payment-instalment-1"
+    },
+    {
+      "action": "click",
+      "id": "payments-open-estimate"
+    },
+    {
+      "action": "wait",
+      "id": "estimate-outstanding"
+    },
+    {
+      "action": "hold",
+      "ms": 1800
+    },
+    {
+      "action": "click",
+      "id": "sign-out"
+    },
+    {
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "action": "fill",
+      "id": "language-select",
+      "value": "ar"
+    },
+    {
+      "action": "cue",
+      "id": "ar-home",
+      "ms": 12188
+    },
+    {
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "action": "fill",
+      "id": "sign-in-email",
+      "value": "amina@example.test"
+    },
+    {
+      "action": "fill",
+      "id": "sign-in-password",
+      "value": "demo-only"
+    },
+    {
+      "action": "click",
+      "id": "sign-in-submit"
+    },
+    {
+      "action": "wait",
+      "id": "home-balance"
+    },
+    {
+      "action": "hold",
+      "ms": 1100
+    },
+    {
+      "action": "cue",
+      "id": "ar-accounts",
+      "ms": 8090
+    },
+    {
+      "action": "click",
+      "id": "nav-accounts"
+    },
+    {
+      "action": "click",
+      "id": "account-row"
+    },
+    {
+      "action": "wait",
+      "id": "statement-results"
+    },
+    {
+      "action": "hold",
+      "ms": 850
+    },
+    {
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "action": "click",
+      "id": "nav-monthly-insights"
+    },
+    {
+      "action": "wait",
+      "id": "monthly-insights-totals"
+    },
+    {
+      "action": "hold",
+      "ms": 1100
+    },
+    {
+      "action": "cue",
+      "id": "ar-transfer",
+      "ms": 13512
+    },
+    {
+      "action": "click",
+      "id": "nav-recipients"
+    },
+    {
+      "action": "hold",
+      "ms": 1000
+    },
+    {
+      "action": "click",
+      "id": "nav-transfers"
+    },
+    {
+      "action": "fill",
+      "id": "transfer-amount",
+      "value": "125.50"
+    },
+    {
+      "action": "click",
+      "id": "transfer-review"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-summary-amount"
+    },
+    {
+      "action": "hold",
+      "ms": 1000
+    },
+    {
+      "action": "click",
+      "id": "transfer-confirm"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "action": "cue",
+      "id": "ar-receipt",
+      "ms": 10958
+    },
+    {
+      "action": "wait",
+      "id": "transfer-reference"
+    },
+    {
+      "action": "hold",
+      "ms": 1300
+    },
+    {
+      "action": "click",
+      "id": "nav-notifications"
+    },
+    {
+      "action": "click",
+      "id": "notification-row"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "action": "hold",
+      "ms": 1300
+    },
+    {
+      "action": "cue",
+      "id": "ar-plans",
+      "ms": 14208
+    },
+    {
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "action": "click",
+      "id": "equipment-compare-plans"
+    },
+    {
+      "action": "wait",
+      "id": "equipment-plan-choices"
+    },
+    {
+      "action": "hold",
+      "ms": 1200
+    },
+    {
+      "action": "click",
+      "id": "equipment-plan-select-extended"
+    },
+    {
+      "action": "click",
+      "id": "equipment-plan-save"
+    },
+    {
+      "action": "wait",
+      "id": "equipment-draft-plan"
+    },
+    {
+      "action": "cue",
+      "id": "ar-application",
+      "ms": 14208
+    },
+    {
+      "action": "click",
+      "id": "murabaha-submitted"
+    },
+    {
+      "action": "click",
+      "id": "murabaha-verified"
+    },
+    {
+      "action": "click",
+      "id": "murabaha-supplier-purchased"
+    },
+    {
+      "action": "click",
+      "id": "murabaha-possession-recorded"
+    },
+    {
+      "action": "click",
+      "id": "murabaha-review-offer"
+    },
+    {
+      "action": "wait",
+      "id": "firm-offer-total"
+    },
+    {
+      "action": "hold",
+      "ms": 1200
+    },
+    {
+      "action": "cue",
+      "id": "ar-agreement",
+      "ms": 11735
+    },
+    {
+      "action": "click",
+      "id": "accept-offer"
+    },
+    {
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "action": "hold",
+      "ms": 1000
+    },
+    {
+      "action": "click",
+      "id": "agreement-print-view"
+    },
+    {
+      "action": "wait",
+      "id": "print-agreement"
+    },
+    {
+      "action": "hold",
+      "ms": 1100
+    },
+    {
+      "action": "click",
+      "id": "agreement-print-back"
+    },
+    {
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "action": "cue",
+      "id": "ar-servicing",
+      "ms": 14777
+    },
+    {
+      "action": "click",
+      "id": "agreement-servicing"
+    },
+    {
+      "action": "fill",
+      "id": "servicing-topic",
+      "value": "schedule"
+    },
+    {
+      "action": "click",
+      "id": "servicing-send"
+    },
+    {
+      "action": "wait",
+      "id": "servicing-selected"
+    },
+    {
+      "action": "wait",
+      "id": "servicing-events"
+    },
+    {
+      "action": "hold",
+      "ms": 1100
+    },
+    {
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "action": "click",
+      "id": "equipment-payments"
+    },
+    {
+      "action": "wait",
+      "id": "payment-instalment-1"
+    },
+    {
+      "action": "click",
+      "id": "payments-open-estimate"
+    },
+    {
+      "action": "wait",
+      "id": "estimate-outstanding"
+    },
+    {
+      "action": "hold",
+      "ms": 1800
+    },
+    {
+      "action": "click",
+      "id": "sign-out"
+    },
+    {
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "action": "fill",
+      "id": "language-select",
+      "value": "fr"
+    },
+    {
+      "action": "cue",
+      "id": "fr-home",
+      "ms": 7660
+    },
+    {
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "action": "fill",
+      "id": "sign-in-email",
+      "value": "amina@example.test"
+    },
+    {
+      "action": "fill",
+      "id": "sign-in-password",
+      "value": "demo-only"
+    },
+    {
+      "action": "click",
+      "id": "sign-in-submit"
+    },
+    {
+      "action": "wait",
+      "id": "home-balance"
+    },
+    {
+      "action": "hold",
+      "ms": 1100
+    },
+    {
+      "action": "cue",
+      "id": "fr-accounts",
+      "ms": 5965
+    },
+    {
+      "action": "click",
+      "id": "nav-accounts"
+    },
+    {
+      "action": "click",
+      "id": "account-row"
+    },
+    {
+      "action": "wait",
+      "id": "statement-results"
+    },
+    {
+      "action": "hold",
+      "ms": 850
+    },
+    {
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "action": "click",
+      "id": "nav-monthly-insights"
+    },
+    {
+      "action": "wait",
+      "id": "monthly-insights-totals"
+    },
+    {
+      "action": "hold",
+      "ms": 1100
+    },
+    {
+      "action": "cue",
+      "id": "fr-transfer",
+      "ms": 9112
+    },
+    {
+      "action": "click",
+      "id": "nav-recipients"
+    },
+    {
+      "action": "hold",
+      "ms": 1000
+    },
+    {
+      "action": "click",
+      "id": "nav-transfers"
+    },
+    {
+      "action": "fill",
+      "id": "transfer-amount",
+      "value": "125.50"
+    },
+    {
+      "action": "click",
+      "id": "transfer-review"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-summary-amount"
+    },
+    {
+      "action": "hold",
+      "ms": 1000
+    },
+    {
+      "action": "click",
+      "id": "transfer-confirm"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "action": "cue",
+      "id": "fr-receipt",
+      "ms": 7892
+    },
+    {
+      "action": "wait",
+      "id": "transfer-reference"
+    },
+    {
+      "action": "hold",
+      "ms": 1300
+    },
+    {
+      "action": "click",
+      "id": "nav-notifications"
+    },
+    {
+      "action": "click",
+      "id": "notification-row"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "action": "hold",
+      "ms": 1300
+    },
+    {
+      "action": "cue",
+      "id": "fr-plans",
+      "ms": 9924
+    },
+    {
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "action": "click",
+      "id": "equipment-compare-plans"
+    },
+    {
+      "action": "wait",
+      "id": "equipment-plan-choices"
+    },
+    {
+      "action": "hold",
+      "ms": 1200
+    },
+    {
+      "action": "click",
+      "id": "equipment-plan-select-extended"
+    },
+    {
+      "action": "click",
+      "id": "equipment-plan-save"
+    },
+    {
+      "action": "wait",
+      "id": "equipment-draft-plan"
+    },
+    {
+      "action": "cue",
+      "id": "fr-application",
+      "ms": 9402
+    },
+    {
+      "action": "click",
+      "id": "murabaha-submitted"
+    },
+    {
+      "action": "click",
+      "id": "murabaha-verified"
+    },
+    {
+      "action": "click",
+      "id": "murabaha-supplier-purchased"
+    },
+    {
+      "action": "click",
+      "id": "murabaha-possession-recorded"
+    },
+    {
+      "action": "click",
+      "id": "murabaha-review-offer"
+    },
+    {
+      "action": "wait",
+      "id": "firm-offer-total"
+    },
+    {
+      "action": "hold",
+      "ms": 1200
+    },
+    {
+      "action": "cue",
+      "id": "fr-agreement",
+      "ms": 7916
+    },
+    {
+      "action": "click",
+      "id": "accept-offer"
+    },
+    {
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "action": "hold",
+      "ms": 1000
+    },
+    {
+      "action": "click",
+      "id": "agreement-print-view"
+    },
+    {
+      "action": "wait",
+      "id": "print-agreement"
+    },
+    {
+      "action": "hold",
+      "ms": 1100
+    },
+    {
+      "action": "click",
+      "id": "agreement-print-back"
+    },
+    {
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "action": "cue",
+      "id": "fr-servicing",
+      "ms": 8845
+    },
+    {
+      "action": "click",
+      "id": "agreement-servicing"
+    },
+    {
+      "action": "fill",
+      "id": "servicing-topic",
+      "value": "schedule"
+    },
+    {
+      "action": "click",
+      "id": "servicing-send"
+    },
+    {
+      "action": "wait",
+      "id": "servicing-selected"
+    },
+    {
+      "action": "wait",
+      "id": "servicing-events"
+    },
+    {
+      "action": "hold",
+      "ms": 1100
+    },
+    {
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "action": "click",
+      "id": "equipment-payments"
+    },
+    {
+      "action": "wait",
+      "id": "payment-instalment-1"
+    },
+    {
+      "action": "click",
+      "id": "payments-open-estimate"
+    },
+    {
+      "action": "wait",
+      "id": "estimate-outstanding"
+    },
+    {
+      "action": "hold",
+      "ms": 1800
+    }
+  ],
+  "cues": {
+    "en-home": {
+      "id": "en-home",
+      "lang": "en",
+      "text": "Welcome to SilkPay Personal. Amina signs in and sees her balances and recent activity in UAE dirhams.",
+      "ms": 8220
+    },
+    "en-accounts": {
+      "id": "en-accounts",
+      "lang": "en",
+      "text": "From her accounts, Amina opens a statement and checks where her money went this month.",
+      "ms": 5620
+    },
+    "en-transfer": {
+      "id": "en-transfer",
+      "lang": "en",
+      "text": "Amina sees her saved recipients, then moves money between her own accounts. She reviews the amount and fee before confirming.",
+      "ms": 9242
+    },
+    "en-receipt": {
+      "id": "en-receipt",
+      "lang": "en",
+      "text": "The bank posts the transfer and issues a receipt with a reference. Amina can find it again from her notifications.",
+      "ms": 8476
+    },
+    "en-plans": {
+      "id": "en-plans",
+      "lang": "en",
+      "text": "For a laptop, Amina compares murabaha plans side by side. She can see the upfront amount, markup, total and instalments before saving her choice.",
+      "ms": 11111
+    },
+    "en-application": {
+      "id": "en-application",
+      "lang": "en",
+      "text": "Amina submits the application. In this simulation, the bank verifies the request, buys the equipment and records possession before issuing an offer.",
+      "ms": 10252
+    },
+    "en-agreement": {
+      "id": "en-agreement",
+      "lang": "en",
+      "text": "Amina accepts the fixed-price offer. SilkPay records the agreement and shows the instalments and the printable document.",
+      "ms": 8673
+    },
+    "en-servicing": {
+      "id": "en-servicing",
+      "lang": "en",
+      "text": "Amina sends a servicing request and sees its history. She then opens her payment schedule and checks a read-only early-settlement estimate.",
+      "ms": 9927
+    },
+    "en-workflow": {
+      "id": "en-workflow",
+      "lang": "en",
+      "text": "Here is how the agents built SilkPay. Gryphon checks Center every three minutes for tickets ready for each role. Analysts write requirements. Designers save editable work in Pix. Developers commit the Go service and web app. Testers verify the running build. Each agent moves the ticket to the next stage and attaches the result.",
+      "ms": 26378
+    },
+    "ar-home": {
+      "id": "ar-home",
+      "lang": "ar",
+      "text": "أهلاً بكم في سيلك باي. تسجّل أمينة الدخول وتطّلع على أرصدتها وآخر معاملاتها بالدرهم الإماراتي.",
+      "ms": 11738
+    },
+    "ar-accounts": {
+      "id": "ar-accounts",
+      "lang": "ar",
+      "text": "تفتح أمينة كشف حسابها، ثم تراجع حركة أموالها خلال الشهر.",
+      "ms": 7640
+    },
+    "ar-transfer": {
+      "id": "ar-transfer",
+      "lang": "ar",
+      "text": "تطّلع أمينة على المستفيدين المحفوظين، ثم تحوّل مبلغاً بين حسابيها. وتراجع المبلغ والرسوم قبل التأكيد.",
+      "ms": 13062
+    },
+    "ar-receipt": {
+      "id": "ar-receipt",
+      "lang": "ar",
+      "text": "يسجّل البنك التحويل ويصدر إيصالاً برقم مرجعي. ويمكن لأمينة الرجوع إلى الإيصال من الإشعارات.",
+      "ms": 10508
+    },
+    "ar-plans": {
+      "id": "ar-plans",
+      "lang": "ar",
+      "text": "تقارن أمينة خيارات المرابحة لشراء حاسوب محمول. وتطّلع على الدفعة الأولى والربح والإجمالي والأقساط قبل حفظ اختيارها.",
+      "ms": 13758
+    },
+    "ar-application": {
+      "id": "ar-application",
+      "lang": "ar",
+      "text": "ترسل أمينة الطلب. وفي هذه المحاكاة، يتحقّق البنك من الطلب، ثم يشتري الجهاز ويسجّل حيازته قبل إصدار العرض.",
+      "ms": 13758
+    },
+    "ar-agreement": {
+      "id": "ar-agreement",
+      "lang": "ar",
+      "text": "تقبل أمينة العرض بالسعر المحدّد. ويحفظ سيلك باي العقد ويعرض الأقساط والنسخة القابلة للطباعة.",
+      "ms": 11285
+    },
+    "ar-servicing": {
+      "id": "ar-servicing",
+      "lang": "ar",
+      "text": "ترسل أمينة طلب مساعدة وتتابع سجله. ثم تفتح جدول الأقساط وتراجع تقديراً للسداد المبكر، من دون إجراء أي دفعة.",
+      "ms": 14327
+    },
+    "ar-workflow": {
+      "id": "ar-workflow",
+      "lang": "ar",
+      "text": "هكذا بنى الوكلاء سيلك باي. يفحص غريفون المهام الجاهزة لكل دور في سنتر كل ثلاث دقائق. يكتب المحلّلون المتطلبات، ويحفظ المصمّمون التصاميم القابلة للتعديل في بيكس. وينفّذ المطوّرون خدمة غو وتطبيق الويب، ثم يختبر فريق الجودة النسخة أثناء تشغيلها. وفي كل مرحلة، يرفق الوكيل النتيجة وينقل المهمة إلى المرحلة التالية.",
+      "ms": 39649
+    },
+    "fr-home": {
+      "id": "fr-home",
+      "lang": "fr",
+      "text": "Bienvenue dans SilkPay Personal. Amina se connecte et consulte ses soldes et ses dernières opérations en dirhams des Émirats.",
+      "ms": 7210
+    },
+    "fr-accounts": {
+      "id": "fr-accounts",
+      "lang": "fr",
+      "text": "Depuis ses comptes, Amina ouvre un relevé, puis examine ses entrées et sorties du mois.",
+      "ms": 5515
+    },
+    "fr-transfer": {
+      "id": "fr-transfer",
+      "lang": "fr",
+      "text": "Amina consulte ses bénéficiaires enregistrés, puis effectue un virement entre ses comptes. Elle vérifie le montant et les frais avant de confirmer.",
+      "ms": 8662
+    },
+    "fr-receipt": {
+      "id": "fr-receipt",
+      "lang": "fr",
+      "text": "La banque enregistre le virement et émet un reçu avec une référence. Amina peut retrouver ce reçu depuis ses notifications.",
+      "ms": 7442
+    },
+    "fr-plans": {
+      "id": "fr-plans",
+      "lang": "fr",
+      "text": "Pour un ordinateur portable, Amina compare les offres de mourabaha. Elle voit l’apport, la marge, le total et les échéances avant d’enregistrer son choix.",
+      "ms": 9474
+    },
+    "fr-application": {
+      "id": "fr-application",
+      "lang": "fr",
+      "text": "Amina dépose sa demande. Dans cette simulation, la banque la vérifie, achète le matériel et enregistre sa prise de possession avant d’émettre une offre.",
+      "ms": 8952
+    },
+    "fr-agreement": {
+      "id": "fr-agreement",
+      "lang": "fr",
+      "text": "Amina accepte l’offre à prix fixe. SilkPay enregistre le contrat et affiche les échéances et la version imprimable.",
+      "ms": 7466
+    },
+    "fr-servicing": {
+      "id": "fr-servicing",
+      "lang": "fr",
+      "text": "Amina envoie une demande d’assistance et en consulte l’historique. Elle ouvre ensuite l’échéancier et consulte une estimation de remboursement anticipé.",
+      "ms": 8395
+    },
+    "fr-workflow": {
+      "id": "fr-workflow",
+      "lang": "fr",
+      "text": "Voici comment les agents ont créé SilkPay. Toutes les trois minutes, Gryphon consulte Center pour trouver les tickets prêts pour chaque rôle. Les analystes rédigent les exigences. Les designers enregistrent les maquettes modifiables dans Pix. Les développeurs livrent le service Go et l’application web. Les testeurs vérifient la version en fonctionnement. Chaque agent joint son résultat et fait avancer le ticket.",
+      "ms": 23058
+    }
+  },
+  "closing": [
+    {
+      "id": "en-workflow",
+      "lang": "en",
+      "text": "Here is how the agents built SilkPay. Gryphon checks Center every three minutes for tickets ready for each role. Analysts write requirements. Designers save editable work in Pix. Developers commit the Go service and web app. Testers verify the running build. Each agent moves the ticket to the next stage and attaches the result.",
+      "ms": 26378
+    },
+    {
+      "id": "ar-workflow",
+      "lang": "ar",
+      "text": "هكذا بنى الوكلاء سيلك باي. يفحص غريفون المهام الجاهزة لكل دور في سنتر كل ثلاث دقائق. يكتب المحلّلون المتطلبات، ويحفظ المصمّمون التصاميم القابلة للتعديل في بيكس. وينفّذ المطوّرون خدمة غو وتطبيق الويب، ثم يختبر فريق الجودة النسخة أثناء تشغيلها. وفي كل مرحلة، يرفق الوكيل النتيجة وينقل المهمة إلى المرحلة التالية.",
+      "ms": 39649
+    },
+    {
+      "id": "fr-workflow",
+      "lang": "fr",
+      "text": "Voici comment les agents ont créé SilkPay. Toutes les trois minutes, Gryphon consulte Center pour trouver les tickets prêts pour chaque rôle. Les analystes rédigent les exigences. Les designers enregistrent les maquettes modifiables dans Pix. Les développeurs livrent le service Go et l’application web. Les testeurs vérifient la version en fonctionnement. Chaque agent joint son résultat et fait avancer le ticket.",
+      "ms": 23058
+    }
+  ]
+}

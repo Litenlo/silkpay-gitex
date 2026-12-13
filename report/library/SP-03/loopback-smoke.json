@@ -1,0 +1,45 @@
+{
+  "commit": "e47d60ac4da8bf0ca7f9b482956ad9eceef7d6e1",
+  "testedOrigin": "",
+  "checks": [
+    {
+      "check": "fresh SQLite",
+      "route": "/health",
+      "httpStatus": 200,
+      "health": {
+        "status": "ok",
+        "sha": "e47d60ac4da8bf0ca7f9b482956ad9eceef7d6e1"
+      }
+    },
+    {
+      "route": "/",
+      "httpStatus": 200,
+      "mime": "text/html"
+    },
+    {
+      "route": "/style.css",
+      "httpStatus": 200,
+      "mime": "text/css"
+    },
+    {
+      "route": "/ui.js",
+      "httpStatus": 200,
+      "mime": "javascript"
+    },
+    {
+      "route": "/assets/work-laptop-kit.png",
+      "httpStatus": 200,
+      "mime": "image/png",
+      "sha256": "5c3011062c947c755b220c9ac06580bd0ed35132e363f8b709dc59d57c95ecef"
+    },
+    {
+      "check": "restart with existing SQLite",
+      "route": "/health",
+      "httpStatus": 200,
+      "health": {
+        "status": "ok",
+        "sha": "e47d60ac4da8bf0ca7f9b482956ad9eceef7d6e1"
+      }
+    }
+  ]
+}

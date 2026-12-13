@@ -1,0 +1,190 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-36';
+const { origin, defaultOrigin, debug, sha, email, password } = JSON.parse(readFileSync(`${run}/fixture.json`, 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp36-[a-f0-9]{12}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.textContent`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+async function readAgreement(reference) {
+  return evaluate(`fetch(${JSON.stringify(`/api/murabaha/agreements/${reference}`)}, {cache:'no-store'}).then(r => r.json())`);
+}
+function settle(reference, sequence) {
+  return JSON.parse(execFileSync(`${run}/silkpay.exe`, ['record-demo-settlement', `DEMO-SP36-${sequence}`, reference, String(sequence)], {
+    env: { ...process.env, SILKPAY_DB: `${run}/demo.sqlite` }, encoding: 'utf8',
+  }));
+}
+async function assertEstimate(reference, paid, outstanding, status, count) {
+  await has('estimate-status', status);
+  await has('estimate-status', `${count} of 4`);
+  await has('estimate-reference', reference);
+  await has('estimate-agreement', 'Work Laptop Kit');
+  await has('estimate-synthetic', 'Synthetic estimate');
+  const data = await readAgreement(reference);
+  const { earlySettlementEstimate: estimate, settlementSummary: summary } = data;
+  assert.equal(estimate.offerVersion, data.offerVersion);
+  await has('estimate-agreement', `Offer version ${estimate.offerVersion}`);
+  assert.deepEqual([estimate.previouslySettledFils, estimate.outstandingFils, summary.settledFils, summary.remainingFils], [paid, outstanding, paid, outstanding]);
+  for (const [id, amount] of [['estimate-paid', paid], ['estimate-outstanding', outstanding]]) {
+    const formatted = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}).format(amount/100);
+    await has(id, `AED ${formatted}`);
+  }
+  const date = await evaluate(`${el('estimate-calculated-at')}.querySelector('time').dateTime`);
+  assert.match(date, /\+04:00$/);
+  assert(Math.abs(Date.parse(date) - Date.parse(estimate.calculatedAt)) <= 5000);
+  const displayed = await evaluate(`dubaiTimestamp(${JSON.stringify(date)})`);
+  await has('estimate-calculated-at', displayed);
+  assert.equal(await evaluate(`${el('estimate-back')}.getBoundingClientRect().height >= 44`), true);
+  assert.equal(await evaluate(`${el('estimate-details')}.querySelectorAll('button, a, input, form').length`), 0);
+  return { paid, outstanding, status, count, date, displayed };
+}
+async function openEstimate() {
+  await shown('payments-open-estimate');
+  assert.equal(await evaluate(`${el('payments-open-estimate')}.getBoundingClientRect().height >= 44`), true);
+  await evaluate(`${el('payments-open-estimate')}.focus()`);
+  await send('Input.dispatchKeyEvent', {type:'rawKeyDown', key:'Enter', code:'Enter', windowsVirtualKeyCode:13});
+  await send('Input.dispatchKeyEvent', {type:'keyUp', key:'Enter', code:'Enter', windowsVirtualKeyCode:13});
+  await wait(`document.activeElement === ${el('estimate-heading')}`, 'heading focused after keyboard entry');
+}
+async function returnToSchedule(reference) {
+  await click('estimate-back');
+  await has('payments-reference', reference);
+  await wait(`document.activeElement === ${el('payments-open-estimate')}`, 'estimate link focus restored');
+  assert.equal(await evaluate('location.hash'), `#equipment/payments/${reference}`);
+}
+try {
+  const defaultCsp = (await fetch(defaultOrigin)).headers.get('content-security-policy');
+  assert.match(defaultCsp, /frame-ancestors 'none';/);
+  assert.equal((await fetch(`${defaultOrigin}/health`).then(r => r.json())).sha, sha);
+  await send('Page.enable');
+  await send('Page.navigate', { url: origin });
+  await width(1440, 900);
+  for (const [id, value] of [['sign-in-email', email], ['sign-in-password', password]]) {
+    await shown(id);
+    await evaluate(`${el(id)}.focus()`);
+    await send('Input.insertText', { text: value });
+  }
+  await click('sign-in-submit');
+  await click('nav-equipment');
+  await click('equipment-payments');
+  await shown('payments-empty');
+  assert.equal(await evaluate(`!!${el('payments-open-estimate')}`), false);
+  await evaluate("location.hash = 'equipment'");
+  for (const id of ['equipment-create-draft', 'murabaha-submitted', 'murabaha-verified', 'murabaha-supplier-purchased', 'murabaha-possession-recorded', 'murabaha-review-offer', 'accept-offer']) await click(id);
+  await shown('agreement-heading');
+  const reference = await evaluate("location.hash.split('/')[1]");
+  assert.match(reference, /^MA-[a-f0-9]{32}$/);
+  await evaluate("location.hash = 'equipment'");
+  await click('equipment-payments');
+  await click('payments-choose-agreement');
+  await click('murabaha-agreement-row');
+  await openEstimate();
+  const unpaid = await assertEstimate(reference, 0, 440000, 'No payments recorded', 0);
+  const before = await readAgreement(reference);
+  await returnToSchedule(reference);
+  assert.equal(settle(reference, 2).status, 'created');
+  await openEstimate();
+  const partial = await assertEstimate(reference, 110000, 330000, 'Partially settled', 1);
+  await screenshot('developer-estimate-partial-en-1440');
+  await send('Page.reload');
+  await has('estimate-status', 'Partially settled');
+  assert.equal(await evaluate('location.hash'), `#equipment/payments/${reference}/estimate`);
+  await width(390, 844);
+  async function language(code, dir) {
+    await evaluate(`(() => { const menu = document.getElementById('language-select'); menu.value = ${JSON.stringify(code)}; menu.dispatchEvent(new Event('change', {bubbles:true})); })()`);
+    await wait(`document.documentElement.lang === '${code}'`, `${code} catalogue`);
+    assert.equal(await evaluate('document.documentElement.dir'), dir);
+  }
+  await language('ar', 'rtl');
+  await has('estimate-heading', 'تقدير السداد المبكر');
+  await has('estimate-synthetic', 'تقدير تجريبي');
+  await has('estimate-status', 'مسدّد جزئيًا');
+  await has('estimate-outstanding', '٣٬٣٠٠');
+  await screenshot('developer-estimate-partial-ar-390');
+  await language('fr', 'ltr');
+  await has('estimate-synthetic', 'Estimation de démonstration');
+  await has('estimate-status', 'Partiellement réglé');
+  await has('estimate-outstanding', '300,00');
+  await screenshot('developer-estimate-partial-fr-390');
+  await language('en', 'ltr');
+  await returnToSchedule(reference);
+  for (const sequence of [1, 3, 4]) assert.equal(settle(reference, sequence).status, 'created');
+  await openEstimate();
+  const full = await assertEstimate(reference, 440000, 0, 'All instalments settled', 4);
+  await screenshot('developer-estimate-full-en-390');
+  const after = await readAgreement(reference);
+  const repeated = await readAgreement(reference);
+  assert.deepEqual(after.offer, before.offer);
+  assert.deepEqual(repeated.settlementSummary, after.settlementSummary);
+  const missing = 'MA-00000000000000000000000000000000';
+  await evaluate(`location.hash = 'equipment/payments/${missing}/estimate'`);
+  await has('estimate-feedback', 'Estimate unavailable');
+  assert.equal(await evaluate(`!!${el('estimate-details')}`), false);
+  await shown('estimate-back');
+  writeFileSync(`${art}/developer-runtime.json`, JSON.stringify({ testedCommit: sha, origin, csp, defaultCsp, reference, states: [unpaid, partial, full],
+    checks: ['no estimate without an accepted agreement', 'keyboard entry and focus restoration on schedule return', 'matching server amounts, agreement version and Dubai calculation timestamp', 'direct route reload', 'English, Arabic RTL and French live catalogue', 'no horizontal overflow at 1440 and 390 CSS pixels', 'read-only view and unchanged offer and settlement records on repeated reads', 'missing reference hides amounts', 'live exact and default frame-ancestors headers'],
+  }, null, 2));
+  console.log(`SP-36 browser regression passed on ${sha}; agreement ${reference}`);
+} finally {
+  socket.close();
+}

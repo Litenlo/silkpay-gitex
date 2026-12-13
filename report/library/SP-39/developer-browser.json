@@ -1,0 +1,114 @@
+{
+  "sha": "884a1342274d1b1689ff58c3cef6315e0f7d4803",
+  "origin": "",
+  "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "browser": "Chrome/158.0.8127.108",
+  "captures": [
+    {
+      "locale": "en",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "dpr": 1,
+      "name": "developer-en-1440.png"
+    },
+    {
+      "locale": "fr",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "dpr": 1,
+      "name": "developer-fr-1440.png"
+    },
+    {
+      "locale": "ar",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "dpr": 1,
+      "name": "developer-ar-1440.png"
+    },
+    {
+      "locale": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "name": "developer-en-390.png"
+    },
+    {
+      "locale": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "name": "developer-en-390-save.png"
+    },
+    {
+      "locale": "fr",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "name": "developer-fr-390.png"
+    },
+    {
+      "locale": "fr",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "name": "developer-fr-390-save.png"
+    },
+    {
+      "locale": "ar",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "name": "developer-ar-390.png"
+    },
+    {
+      "locale": "ar",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "name": "developer-ar-390-save.png"
+    }
+  ],
+  "readOnly": {
+    "noPosts": true,
+    "unchangedLogicalSQLiteDump": true,
+    "readRetry": true,
+    "backFocus": true,
+    "keyboardRadioAndTab": true
+  },
+  "save": {
+    "staleConflictAndFocus": true,
+    "lostResponseRecoveredAfterReload": true,
+    "oneSavePost": true,
+    "oneCreatedEvent": true,
+    "unchangedAccounts": true,
+    "reference": "MD-bc894c37e79fa85f37aa6dd977a3c478",
+    "plan": "extended",
+    "totalFils": 442000,
+    "installmentsFils": [
+      73667,
+      73667,
+      73667,
+      73667,
+      73666,
+      73666
+    ]
+  }
+}

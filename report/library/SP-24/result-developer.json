@@ -1,0 +1,43 @@
+{
+  "summary": "Implemented the accepted financing agreement archive on local commit 55b29d7ca65ef3349d8c34333410f6533036ab59. Chromium verified the empty archive, saved version and UAE acceptance date, exact agreement reopening, keyboard focus return, and A4 output at the tested mobile and desktop layouts. A later unaccepted offer stayed out of the archive and did not change the first agreement response or printable text. Go tests and live framing checks passed. The formal walkthrough remains with QA.",
+  "files": [
+    {
+      "label": "Development build report and tested SHA",
+      "name": "build.md"
+    },
+    {
+      "label": "Live Chromium assertions and exact-version evidence",
+      "name": "developer-runtime.json"
+    },
+    {
+      "label": "Default, near-miss and exact framing policy",
+      "name": "developer-preview.json"
+    },
+    {
+      "label": "Empty agreement archive at 390 px",
+      "name": "developer-empty-390.png"
+    },
+    {
+      "label": "Populated archive at 390 px",
+      "name": "developer-archive-390.png"
+    },
+    {
+      "label": "Populated archive at 1440 px",
+      "name": "developer-archive-1440.png"
+    },
+    {
+      "label": "Saved agreement print route at 390 px",
+      "name": "developer-print-390.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh synthetic QA preview",
+      "url": "/"
+    },
+    {
+      "label": "Archive design handoff and pinned Pix revisions",
+      "url": "/work/SP-24/design-handoff.md"
+    }
+  ]
+}

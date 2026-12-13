@@ -1,0 +1,18 @@
+{
+  "summary": "Implemented the Go 1.27 / SQLite synthetic bootstrap at local commit e47d60ac4da8bf0ca7f9b482956ad9eceef7d6e1. Go integration tests, vet, build, and real loopback smoke passed; /health returned the exact SHA before and after restart. No push or banking walkthrough.",
+  "files": [
+    {
+      "label": "SP-03 build report and tested SHA",
+      "name": "build.md"
+    },
+    {
+      "label": "Observed loopback smoke results",
+      "name": "loopback-smoke.json"
+    },
+    {
+      "label": "Reproducible loopback smoke check",
+      "name": "loopback-smoke.js"
+    }
+  ],
+  "links": []
+}

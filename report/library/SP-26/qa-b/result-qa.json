@@ -1,0 +1,47 @@
+{
+  "summary": "SP-26 QA passed on 174bfd0505a14c28b5cd4b3f113b09e634b599c8. Go checks and both live frame policies passed. The 34-step clean Chromium replay reached AED 4,400.00; one synthetic settlement updated the matching agreement and schedule to AED 3,300.00, with print round-trip and focus verified at 1440 and 390 CSS px.",
+  "files": [
+    {
+      "label": "QA report and full tested commit",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Replayed 34-step Center walkthrough",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Desktop 1440 px upcoming payments",
+      "name": "desktop-upcoming-1440.png"
+    },
+    {
+      "label": "Desktop 390 px settled payments",
+      "name": "desktop-settled-390.png"
+    },
+    {
+      "label": "Chromium 390 px fully settled schedule",
+      "name": "chromium-fully-settled-390.png"
+    },
+    {
+      "label": "Independent Chromium replay and paired print-return assertions",
+      "name": "qa-chromium.json"
+    },
+    {
+      "label": "Go verification output",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Live frame-policy headers",
+      "name": "qa-frames.json"
+    },
+    {
+      "label": "QA Chromium replay harness",
+      "name": "qa-browser.js"
+    }
+  ],
+  "links": [
+    {
+      "label": "Running synthetic QA preview",
+      "url": "/"
+    }
+  ]
+}

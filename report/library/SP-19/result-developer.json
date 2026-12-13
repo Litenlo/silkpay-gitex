@@ -1,0 +1,47 @@
+{
+  "summary": "Implemented and verified the own-account transfer inbox on local commit 5baf5aae4ffea02749693876731cd9594737be1a. One alert per posted reference, customer-scoped persistent read state, and authorized receipt navigation passed real Go/SQLite and 390/1440 px browser checks. The saved-recipient alert branch remains blocked because the upstream posting and incoming-receipt service is unavailable in this checkout. QA owns the Center walkthrough.",
+  "files": [
+    {
+      "label": "Build report, tested SHA and scope",
+      "name": "build.md"
+    },
+    {
+      "label": "Browser regression results",
+      "name": "browser-checks.json"
+    },
+    {
+      "label": "Repeatable browser verification",
+      "name": "browser-check.js"
+    },
+    {
+      "label": "Empty inbox at 390 px",
+      "name": "dev-inbox-empty-390.png"
+    },
+    {
+      "label": "Unread inbox at 390 px",
+      "name": "dev-inbox-unread-390.png"
+    },
+    {
+      "label": "Persisted read inbox in Desktop at 390 px",
+      "name": "desktop-read-390.png"
+    },
+    {
+      "label": "Unread inbox at 1440 px",
+      "name": "dev-inbox-unread-1440.png"
+    },
+    {
+      "label": "Restored row focus at 1440 px",
+      "name": "dev-inbox-read-1440.png"
+    },
+    {
+      "label": "Live SHA and frame policy checks",
+      "name": "preview-policy.json"
+    }
+  ],
+  "links": [
+    {
+      "label": "Running synthetic preview with the tested read alert",
+      "url": "/"
+    }
+  ]
+}

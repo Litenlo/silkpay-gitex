@@ -1,0 +1,77 @@
+{
+  "ok": false,
+  "origin": "",
+  "sha": "6eb9c5d0838c0ece8edc6934e3fcbc5cb7b6e77a",
+  "completedSteps": [
+    {
+      "n": 1,
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "n": 2,
+      "action": "fill",
+      "id": "sign-in-email"
+    },
+    {
+      "n": 3,
+      "action": "fill",
+      "id": "sign-in-password"
+    },
+    {
+      "n": 4,
+      "action": "click",
+      "id": "sign-in-submit"
+    },
+    {
+      "n": 5,
+      "action": "wait",
+      "id": "home-balance"
+    },
+    {
+      "n": 6,
+      "action": "click",
+      "id": "nav-transfers"
+    },
+    {
+      "n": 7,
+      "action": "fill",
+      "id": "transfer-amount"
+    },
+    {
+      "n": 8,
+      "action": "click",
+      "id": "transfer-review"
+    },
+    {
+      "n": 9,
+      "action": "wait",
+      "id": "transfer-review-heading"
+    },
+    {
+      "n": 10,
+      "action": "click",
+      "id": "transfer-confirm"
+    },
+    {
+      "n": 11,
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "n": 12,
+      "action": "hold"
+    },
+    {
+      "n": 13,
+      "action": "click",
+      "id": "nav-notifications"
+    }
+  ],
+  "checks": {},
+  "screenshots": [
+    "qa-chromium-transfer.png",
+    "qa-chromium-failure.png"
+  ],
+  "failure": "Condition not reached: notification-read-state: Unread"
+}

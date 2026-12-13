@@ -1,0 +1,43 @@
+{
+  "sha": "5baf5aae4ffea02749693876731cd9594737be1a",
+  "browser": "isolated Chrome CDP",
+  "result": [
+    {
+      "width": 390,
+      "height": 844,
+      "devicePixelRatio": 1,
+      "reference": "TR-870909462dbcc71577238a369480761a",
+      "activation": "touch",
+      "return": "visible Back",
+      "checks": [
+        "empty and zero badge",
+        "real posted transfer and badge",
+        "Activity and reload leave unread",
+        "one alert links matching receipt",
+        "receipt focus and restored row focus",
+        "read badge and reload",
+        "sign-out clears badge"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "reference": "TR-30d9173319fdf6f2beaec4f92003a77a",
+      "activation": "Tab and Enter",
+      "return": "browser history Back",
+      "checks": [
+        "empty and zero badge",
+        "real posted transfer and badge",
+        "Activity and reload leave unread",
+        "one alert links matching receipt",
+        "receipt focus and restored row focus",
+        "read badge and reload",
+        "sign-out clears badge",
+        "receipt error leaves marker absent",
+        "marker error retains receipt and count",
+        "marker-only retry succeeds"
+      ]
+    }
+  ]
+}

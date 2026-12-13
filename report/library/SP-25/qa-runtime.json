@@ -1,0 +1,183 @@
+{
+  "sha": "f3f20ad0222f0443d53ecbafb9209c94ee0c2c2a",
+  "matrixAgreement": "MA-f69f3cb78471e7aba6b6ceb185ffb269",
+  "before": {
+    "currency": "AED",
+    "scheduledFils": 440000,
+    "settledFils": 0,
+    "remainingFils": 440000,
+    "installments": [
+      {
+        "sequence": 1,
+        "state": "upcoming",
+        "settlement": null
+      },
+      {
+        "sequence": 2,
+        "state": "upcoming",
+        "settlement": null
+      },
+      {
+        "sequence": 3,
+        "state": "upcoming",
+        "settlement": null
+      },
+      {
+        "sequence": 4,
+        "state": "upcoming",
+        "settlement": null
+      }
+    ]
+  },
+  "partial": {
+    "currency": "AED",
+    "scheduledFils": 440000,
+    "settledFils": 110000,
+    "remainingFils": 330000,
+    "installments": [
+      {
+        "sequence": 1,
+        "state": "settled",
+        "settlement": {
+          "reference": "DEMO-QA-SP25-001",
+          "amountFils": 110000,
+          "recordedAt": "2026-12-09T15:20:06+04:00"
+        }
+      },
+      {
+        "sequence": 2,
+        "state": "upcoming",
+        "settlement": null
+      },
+      {
+        "sequence": 3,
+        "state": "upcoming",
+        "settlement": null
+      },
+      {
+        "sequence": 4,
+        "state": "upcoming",
+        "settlement": null
+      }
+    ]
+  },
+  "complete": {
+    "currency": "AED",
+    "scheduledFils": 440000,
+    "settledFils": 440000,
+    "remainingFils": 0,
+    "installments": [
+      {
+        "sequence": 1,
+        "state": "settled",
+        "settlement": {
+          "reference": "DEMO-QA-SP25-001",
+          "amountFils": 110000,
+          "recordedAt": "2026-12-09T15:20:06+04:00"
+        }
+      },
+      {
+        "sequence": 2,
+        "state": "settled",
+        "settlement": {
+          "reference": "DEMO-QA-SP25-002",
+          "amountFils": 110000,
+          "recordedAt": "2026-12-09T15:20:06+04:00"
+        }
+      },
+      {
+        "sequence": 3,
+        "state": "settled",
+        "settlement": {
+          "reference": "DEMO-QA-SP25-003",
+          "amountFils": 110000,
+          "recordedAt": "2026-12-09T15:20:06+04:00"
+        }
+      },
+      {
+        "sequence": 4,
+        "state": "settled",
+        "settlement": {
+          "reference": "DEMO-QA-SP25-004",
+          "amountFils": 110000,
+          "recordedAt": "2026-12-09T15:20:06+04:00"
+        }
+      }
+    ]
+  },
+  "desktopAgreement": "MA-16cf65102ad8f3b39ae625b87367178c",
+  "desktopCliAndRestart": {
+    "replayAfterRestart": {
+      "status": "already_recorded",
+      "settlement": {
+        "reference": "DEMO-QA-SP25-001",
+        "amountFils": 110000,
+        "recordedAt": "2026-12-09T15:14:01+04:00"
+      }
+    },
+    "oldPid": 18844,
+    "replay": {
+      "status": "already_recorded",
+      "settlement": {
+        "reference": "DEMO-QA-SP25-001",
+        "amountFils": 110000,
+        "recordedAt": "2026-12-09T15:14:01+04:00"
+      }
+    },
+    "newPid": 35400,
+    "initial": {
+      "status": "created",
+      "settlement": {
+        "reference": "DEMO-QA-SP25-001",
+        "amountFils": 110000,
+        "recordedAt": "2026-12-09T15:14:01+04:00"
+      }
+    },
+    "healthAfterRestart": {
+      "sha": "f3f20ad0222f0443d53ecbafb9209c94ee0c2c2a",
+      "status": "ok"
+    }
+  },
+  "rejectedEvents": [
+    {
+      "event": "DEMO-QA-SP25-CONFLICT",
+      "target": "MA-f69f3cb78471e7aba6b6ceb185ffb269",
+      "sequence": 1,
+      "exit": 1,
+      "error": "2026/12/09 14:20:06 record synthetic settlement: event reference or installment already used by a different settlement"
+    },
+    {
+      "event": "DEMO-QA-SP25-001",
+      "target": "MA-f69f3cb78471e7aba6b6ceb185ffb269",
+      "sequence": 2,
+      "exit": 1,
+      "error": "2026/12/09 14:20:06 record synthetic settlement: event reference or installment already used by a different settlement"
+    },
+    {
+      "event": "DEMO-QA-SP25-BAD",
+      "target": "MA-f69f3cb78471e7aba6b6ceb185ffb269",
+      "sequence": 5,
+      "exit": 1,
+      "error": "2026/12/09 14:20:06 record synthetic settlement: accepted agreement or installment not found"
+    },
+    {
+      "event": "DEMO-QA-SP25-DRAFT",
+      "target": "MD-57b9a67df26cc1d43abd0f476f0c53ca",
+      "sequence": 1,
+      "exit": 1,
+      "error": "2026/12/09 14:20:06 record synthetic settlement: accepted agreement or installment not found"
+    }
+  ],
+  "ownerAndAccess": {
+    "owner": 200,
+    "foreignAndUnknown": 404,
+    "anonymous": 401,
+    "customerWriteRoute": 404
+  },
+  "invariants": {
+    "acceptedTermsUnchanged": true,
+    "accountsUnchanged": true,
+    "activityUnchanged": true,
+    "settlementRows": 4
+  }
+}

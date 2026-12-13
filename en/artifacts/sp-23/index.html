@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-base="/silkpay-gitex" data-page="task" data-runtime="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>SP-23 · Let customers give their accounts nicknames · SilkPay</title>
+  <meta name="description" content="Customers can give an account a familiar name, change it or restore its original label without changing its account number.">
+  <link rel="canonical" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-23/">
+  <link rel="alternate" hreflang="en" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-23/">
+  <link rel="alternate" hreflang="ar" href="https://litenlo.github.io/silkpay-gitex/ar/artifacts/sp-23/">
+  <link rel="alternate" hreflang="fr" href="https://litenlo.github.io/silkpay-gitex/fr/artifacts/sp-23/">
+  <link rel="alternate" hreflang="x-default" href="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-23/">
+  <meta property="og:url" content="https://litenlo.github.io/silkpay-gitex/en/artifacts/sp-23/">
+  <meta property="og:title" content="SP-23 · Let customers give their accounts nicknames · SilkPay">
+  <meta property="og:description" content="Customers can give an account a familiar name, change it or restore its original label without changing its account number.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://litenlo.github.io/silkpay-gitex/report/library/images/bb63ded1c3c928cecfcf.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/silkpay-gitex/report/gryphon.svg">
+  <link rel="preload" as="font" type="font/ttf" href="/silkpay-gitex/report/fonts/plus-jakarta-600.ttf" crossorigin>
+  <link rel="stylesheet" href="/silkpay-gitex/report/site.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/library.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/records.css">
+  <link rel="stylesheet" href="/silkpay-gitex/report/pages.css">
+  <script type="module" src="/silkpay-gitex/report/site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.2 2.7-1.4l13 8c1.2.7 1.2 2 0 2.8l-13 8C6.4 22.2 5 21.6 5 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M21 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M8 11l4 4L22 4"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="glyph" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5-10 13zM2 8h20m-10 13L8 8l4-5 4 5-4 13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  </svg>
+  <header id="overview">
+    <div class="wrap top">
+      <a href="/silkpay-gitex/en/" class="brand"><img src="/silkpay-gitex/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
+      <nav id="links" aria-label="Report">
+        <a href="/silkpay-gitex/en/" >Overview</a>
+        <a href="/silkpay-gitex/en/demo/" >Demo</a>
+        <a href="/silkpay-gitex/en/build/" >Build replay</a>
+        <a href="/silkpay-gitex/en/artifacts/" class="current">Artifacts</a>
+        <a href="/silkpay-gitex/en/#results">Results</a>
+      </nav>
+      <select id="site-language" dir="ltr" aria-label="Site language"><option value="en" lang="en" selected>EN</option><option value="ar" lang="ar" >العربية</option><option value="fr" lang="fr" >FR</option></select>
+      <button class="btn subtle" aria-label="Source code" data-source><svg><use href="#code"/></svg>Source code</button>
+      <button class="icon hamburger" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+<article class="story">
+  <div class="crumbs"><a href="/silkpay-gitex/en/">SilkPay</a> / <a href="/silkpay-gitex/en/artifacts/">Artifacts</a> / <bdi>SP-23</bdi></div>
+  <div class="story-head with-art">
+    <div><div class="kicker"><bdi>SP-23</bdi> · Completed</div>
+      <h1>Let customers give their accounts nicknames</h1>
+      <p>Customers can give an account a familiar name, change it or restore its original label without changing its account number.</p>
+      <div class="actions">
+        <a class="btn primary" href="#evidence">Task files ↓</a>
+        <a class="btn" href="/silkpay-gitex/en/demo/">Demo ↗</a>
+      </div>
+    </div>
+    
+      <a class="story-art" href="/silkpay-gitex/en/artifacts/#file/SP-23/qa-nickname-desktop.png"><img src="/silkpay-gitex/report/library/images/bb63ded1c3c928cecfcf.png" alt="Let customers give their accounts nicknames" width="1440" height="900"></a>
+    
+  </div>
+  <div class="story-columns">
+    <div>
+      <h2>Task history</h2>
+      <details class="original"><summary>Original brief · EN</summary><p dir="ltr" lang="en">Add a customer-owned nickname editor with a reset to the original account label. Persist the preference in Go and SQLite, keep the account identifier visible, and reflect edits on Home and the account detail. Verify length, whitespace, reload and mobile keyboard focus.</p></details>
+      <ol class="handoffs">
+        
+        <li>
+          <strong>Business analyst</strong> <span class="outcome submitted">Submitted</span>
+          <details><summary>Original records · EN</summary><p dir="ltr" lang="en">Defined SP-23 requirements for owner-only account nicknames, explicit reset, SQLite persistence, stable account IDs, and updates on Home and account detail. Attached the proposed API contract and QA scenarios for Unicode length and whitespace, reload, privacy, mobile keyboard focus, and exact Center framing. No application QA ran during analysis.</p></details>
+        </li>
+        
+        <li>
+          <strong>Pix designer</strong> <span class="outcome submitted">Submitted</span>
+          <details><summary>Original records · EN</summary><p dir="ltr" lang="en">Seven editable Pix frames in the SilkPay Personal master show nickname editing, validation, explicit reset, and updates to Home and account detail with the same visible account ID. Final renders were visually reviewed at 390 and 1440 px. The handoff specifies the proposed Go/SQLite contract, Unicode validation, and keyboard behavior; no live application or persistence checks ran during design.</p></details>
+        </li>
+        
+        <li>
+          <strong>Developer 1</strong> <span class="outcome submitted">Submitted</span>
+          <details><summary>Original records · EN</summary><p dir="ltr" lang="en">Implemented owner-only account nicknames and explicit reset. Verified SQLite persistence, Unicode validation, Home/Accounts/detail updates, reload, and mobile-width keyboard focus on abbf89a99aa6e3cb94f78905b05c8ccd304b63d2.</p></details>
+        </li>
+        
+        <li>
+          <strong>QA engineer 1</strong> <span class="outcome submitted">Submitted</span>
+          <details><summary>Original records · EN</summary><p dir="ltr" lang="en">SP-23 passed QA on abbf89a99aa6e3cb94f78905b05c8ccd304b63d2. Verified owner-scoped Go/SQLite nickname validation and persistence, stable account IDs, Home/Accounts/detail updates, explicit reset, keyboard focus at both widths, and retry after a real service outage. The 25-step walkthrough ran in fresh headed Chrome with synthetic SQLite. The exact Center frame policy passed; the Center iframe itself was not run before submission.</p></details>
+        </li>
+        
+      </ol>
+      <h3>Prerequisites</h3>
+      <a class="inline task-ref" href="/silkpay-gitex/en/artifacts/sp-05/"><bdi>SP-05</bdi> · Build the SilkPay shell and live Home</a><a class="inline task-ref" href="/silkpay-gitex/en/artifacts/sp-06/"><bdi>SP-06</bdi> · Build account detail, statements and the ledger</a>
+    </div>
+    <div id="evidence">
+      <h2>Task files</h2>
+      <p>Original files are shown in their recorded languages.</p>
+      
+        
+        <details class="bundle" open>
+          <summary>Requirements <span>3</span></summary>
+          <div><a href="/silkpay-gitex/en/artifacts/#file/SP-23/acceptance-scenarios.md"><bdi dir="ltr">SP-23/acceptance-scenarios.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/requirements.md"><bdi dir="ltr">SP-23/requirements.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/result-analyst.json"><bdi dir="ltr">SP-23/result-analyst.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Pix designs <span>5</span></summary>
+          <div><a href="/silkpay-gitex/en/artifacts/#file/SP-23/design-handoff.md"><bdi dir="ltr">SP-23/design-handoff.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/nickname-editor-1440.png"><bdi dir="ltr">SP-23/nickname-editor-1440.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/nickname-validation-390.png"><bdi dir="ltr">SP-23/nickname-validation-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/pix-revisions.md"><bdi dir="ltr">SP-23/pix-revisions.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/result-designer.json"><bdi dir="ltr">SP-23/result-designer.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Development <span>4</span></summary>
+          <div><a href="/silkpay-gitex/en/artifacts/#file/SP-23/build.md"><bdi dir="ltr">SP-23/build.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/developer-reset-focus-390.png"><bdi dir="ltr">SP-23/developer-reset-focus-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/developer-validation-390.png"><bdi dir="ltr">SP-23/developer-validation-390.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/result-developer.json"><bdi dir="ltr">SP-23/result-developer.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+        
+        <details class="bundle" open>
+          <summary>Testing <span>13</span></summary>
+          <div><a href="/silkpay-gitex/en/artifacts/#file/SP-23/qa-browser-checks.js"><bdi dir="ltr">SP-23/qa-browser-checks.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/qa-chromium-failure.json"><bdi dir="ltr">SP-23/qa-chromium-failure.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/qa-chromium.json"><bdi dir="ltr">SP-23/qa-chromium.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/qa-frames.json"><bdi dir="ltr">SP-23/qa-frames.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/qa-go.md"><bdi dir="ltr">SP-23/qa-go.md</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/qa-nickname-desktop.png"><bdi dir="ltr">SP-23/qa-nickname-desktop.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/qa-nickname-error.png"><bdi dir="ltr">SP-23/qa-nickname-error.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/qa-nickname-reset.png"><bdi dir="ltr">SP-23/qa-nickname-reset.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/qa-nickname-saved.png"><bdi dir="ltr">SP-23/qa-nickname-saved.png</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/qa-regression.js"><bdi dir="ltr">SP-23/qa-regression.js</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/qa-report.json"><bdi dir="ltr">SP-23/qa-report.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/result-qa.json"><bdi dir="ltr">SP-23/result-qa.json</bdi> <span>↗</span></a><a href="/silkpay-gitex/en/artifacts/#file/SP-23/walkthrough.json"><bdi dir="ltr">SP-23/walkthrough.json</bdi> <span>↗</span></a></div>
+        </details>
+        
+      
+      <a class="inline" href="/silkpay-gitex/en/artifacts/">All project artifacts ↗</a>
+    </div>
+  </div>
+  <div class="turn-page">
+    <a href="/silkpay-gitex/en/artifacts/sp-22/">Previous task · <bdi>SP-22</bdi></a>
+    <a href="/silkpay-gitex/en/artifacts/sp-24/">Next task · <bdi>SP-24</bdi></a>
+  </div>
+</article>
+
+      <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>Run it yourself.</h2></div>
+        <button class="btn primary" data-source><svg><use href="#code"/></svg>Explore the source</button></div>
+      <div class="language-links"><a href="/silkpay-gitex/en/artifacts/sp-23/" lang="en" hreflang="en">English</a><a href="/silkpay-gitex/ar/artifacts/sp-23/" lang="ar" hreflang="ar">العربية</a><a href="/silkpay-gitex/fr/artifacts/sp-23/" lang="fr" hreflang="fr">Français</a></div>
+      <footer><a class="brand" href="https://codegryphon.ai/"><img src="/silkpay-gitex/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>GITEX GLOBAL 2026 · SilkPay uses fictional data only.</span><a href="https://github.com/Litenlo/silkpay-gitex">GitHub ↗</a><a href="#overview">Back to top ↑</a></footer>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="panel-title"><div class="panel-top"><span id="panel-title"></span><button aria-label="Close" class="icon" data-close><svg><use href="#x"/></svg></button></div><div id="panel"></div></dialog>
+  <noscript>Enable JavaScript for the replay and the interactive presentation.</noscript>
+</body>
+</html>

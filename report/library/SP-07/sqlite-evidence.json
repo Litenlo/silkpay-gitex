@@ -1,0 +1,35 @@
+{
+  "testedCommit": "2d9e32c798aebe5291ad15f841e7f02516cd952c",
+  "quoteCounts": {
+    "quotes": 2,
+    "posted": 1
+  },
+  "balances": [
+    {
+      "id": "SP-A-CUR",
+      "balanceFils": 725000
+    },
+    {
+      "id": "SP-A-SAV",
+      "balanceFils": 225000
+    }
+  ],
+  "events": [
+    {
+      "reference": "TR-a2e9b2b060a440be480d344b0bb2c64c",
+      "amountFils": 25000
+    }
+  ],
+  "legs": [
+    {
+      "reference": "TR-a2e9b2b060a440be480d344b0bb2c64c",
+      "accountId": "SP-A-CUR",
+      "direction": "debit"
+    },
+    {
+      "reference": "TR-a2e9b2b060a440be480d344b0bb2c64c",
+      "accountId": "SP-A-SAV",
+      "direction": "credit"
+    }
+  ]
+}

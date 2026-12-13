@@ -1,0 +1,31 @@
+{
+  "summary": "Delivered monthly account insights on local commit a99f38287bdee6af11a3803c9f4e2a6c8d8744d2. November reconciled to both synthetic Go/SQLite statements: AED 75.25 income, AED 125.50 outgoings, and −AED 50.25 net, excluding both own-account legs. The October empty state was verified in Desktop at 390 and 1440 CSS px. Exact-SHA framing headers were verified; QA owns the Center iframe and formal walkthrough.",
+  "files": [
+    {
+      "label": "Build report and tested SHA",
+      "name": "build.md"
+    },
+    {
+      "label": "Live statement reconciliation and framing headers",
+      "name": "developer-reconciliation.json"
+    },
+    {
+      "label": "Desktop browser: empty month at 390 px",
+      "name": "developer-empty-390.png"
+    },
+    {
+      "label": "Desktop browser: empty month at 1440 px",
+      "name": "developer-empty-1440.png"
+    },
+    {
+      "label": "Desktop browser: populated November at 1440 px",
+      "name": "developer-november-1440.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Running synthetic development preview",
+      "url": "/"
+    }
+  ]
+}

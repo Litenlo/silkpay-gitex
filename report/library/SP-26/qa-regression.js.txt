@@ -1,0 +1,158 @@
+import assert from 'node:assert/strict';
+import {spawn,execFileSync} from 'node:child_process';
+import {existsSync} from 'node:fs';
+import {mkdtemp,readFile,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {setTimeout as sleep} from 'node:timers/promises';
+import {walkthroughLogin,walkthroughSteps} from '../../.local/walkthrough-steps.mjs';
+
+const sha='2898b51a4e9a880ca51981a2b69db5b0e1511eeb';
+const root=resolve('.local/sp26-qa-4743b13a');
+const output=resolve('center-jobs/SP-26');
+const scratch=await mkdtemp(resolve(root,'browser-'));
+const db=resolve(scratch,'fixture.sqlite');
+const origin='';
+const browserExe=process.argv[2];
+assert.ok(browserExe && existsSync(browserExe));
+const evidence={sha,origin,completed:[],cases:{}};
+const save=(name,data)=>writeFile(resolve(output,name),JSON.stringify(data,null,2)+'\n');
+const steps=walkthroughSteps(JSON.parse(await readFile(resolve(output,'walkthrough.json'),'utf8')));
+let server, chrome, ws;
+
+async function wait(label,fn) {
+  for(let n=0;n<120;n++) { const result=await fn(); if(result) return result; await sleep(100); }
+  throw Error('Timed out: '+label);
+}
+async function start(){
+  server=spawn(resolve(root,'silkpay.exe'),[],{cwd:root,windowsHide:true,stdio:'ignore',env:{...process.env,PORT:'57983',SILKPAY_DB:db,SILKPAY_SHA:sha,SILKPAY_DEMO_PASSWORD:walkthroughLogin.password,SILKPAY_FRAME_ANCESTOR:''}});
+  await wait('exact Go build health',async()=>{
+    if(server.exitCode!==null) throw Error('Go server exited '+server.exitCode);
+    return (await fetch(origin+'/health').then(r=>r.json()).catch(()=>null))?.sha===sha;
+  });
+  return server.pid;
+}
+async function stop(){
+  if(!server || server.exitCode!==null) return;
+  const finished=new Promise(r=>server.once('exit',r)); server.kill(); await finished;
+}
+
+try {
+  const beforePid=await start();
+  const profile=resolve(scratch,'profile');
+  chrome=spawn(browserExe,['--no-first-run','--no-default-browser-check','--disable-background-networking','--remote-debugging-port=0','--remote-debugging-address=demo-host',`--user-data-dir=${profile}`,'--window-size=1200,930','about:blank'],{windowsHide:true,stdio:'ignore'});
+  const debug=await wait('fresh headed Chromium',async()=> (await readFile(resolve(profile,'DevToolsActivePort'),'utf8').catch(()=>'' )).split(/\r?\n/)[0]);
+  const [target]=await fetch(`:${debug}/json/list`).then(r=>r.json()).then(items=>items.filter(t=>t.type==='page'));
+  ws=new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((r,j)=>{ws.addEventListener('open',r,{once:true});ws.addEventListener('error',j,{once:true});});
+  let sequence=0;
+  const pending=new Map(), watched=new Map(), requests=[];
+  ws.addEventListener('message',({data})=>{
+    const m=JSON.parse(data);
+    if(m.method==='Network.requestWillBeSent'){
+      const u=new URL(m.params.request.url);
+      if(u.origin===origin && u.pathname.startsWith('/api/')) watched.set(m.params.requestId,{method:m.params.request.method,path:u.pathname});
+    }
+    if(m.method==='Network.responseReceived' && watched.has(m.params.requestId)) requests.push({...watched.get(m.params.requestId),status:m.params.response.status});
+    const callback=pending.get(m.id);
+    if(callback){pending.delete(m.id);clearTimeout(callback.timer);if(m.error)callback.reject(Error(m.error.message));else callback.accept(m.result);}
+  });
+  const send=(method,params={})=>new Promise((accept,reject)=>{
+    const id=++sequence;
+    const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},18000);
+    pending.set(id,{accept,reject,timer});ws.send(JSON.stringify({id,method,params}));
+  });
+  const evaluate=async(expression)=>{
+    const data=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+    if(data.exceptionDetails)throw Error(data.exceptionDetails.exception?.description || 'Browser evaluation failed');
+    return data.result.value;
+  };
+  const selector=id=>`document.querySelector(${JSON.stringify(`[data-testid="${id}"]`)})`;
+  const visible=id=>wait(id,()=>evaluate(`Boolean(${selector(id)}?.getClientRects().length)`));
+  const text=(id,value)=>wait(`${id} shows ${value}`,()=>evaluate(`${selector(id)}?.innerText.includes(${JSON.stringify(value)})`));
+  const click=async id=>{await visible(id);await evaluate(`${selector(id)}.click(); true`);};
+  const backFromPrint=async()=>{
+    const find=`Array.from(document.querySelectorAll('.agreement-print-view a')).find(a=>a.textContent.trim()==='Back to agreement')`;
+    await wait('visible Back to agreement link',()=>evaluate(`Boolean((${find})?.getClientRects().length)`));
+    await evaluate(`(${find}).click();true`);
+  };
+  const returnViaPrint=async(label,reference,width)=>{
+    const printHash=await evaluate('location.hash');
+    await backFromPrint();
+    await text('agreement-reference',reference);
+    const detailHash=await evaluate('location.hash');
+    const hasBack=await evaluate(`Boolean(${selector('agreement-back-payments')}?.getClientRects().length)`);
+    evidence.cases[label]={printHash,detailHash,hasBack,width};
+    if (!hasBack) {
+      await shot(`qa-${label}-${width}.png`);
+      await evaluate(`location.hash=${JSON.stringify('#equipment/payments/'+reference)};true`);
+    } else await click('agreement-back-payments');
+    await text('payments-reference',reference);
+  };
+  const fill=async(id,value)=>{
+    await visible(id);
+    const outcome=await evaluate(`(()=>{const el=${selector(id)}; el.focus(); el.value=${JSON.stringify(value)}; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); return el.value.length})()`);
+    assert.equal(outcome,value.length,`fill ${id}`);
+  };
+  const api=async (path,options={})=>evaluate(`fetch(${JSON.stringify(path)},${JSON.stringify(options)}).then(async r=>({status:r.status,value:await r.json()}))`);
+  const get=async p=>{const r=await api(p);assert.equal(r.status,200,p);return r.value;};
+  const shot=async name=>{const {data}=await send('Page.captureScreenshot',{format:'png'});await writeFile(resolve(output,name),data,'base64');};
+  await send('Network.enable');await send('Page.enable');await send('Page.bringToFront');
+  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+  await send('Page.navigate',{url:origin});
+  evidence.viewport=await evaluate('({width:innerWidth,height:innerHeight,dpr:devicePixelRatio})');
+
+  for(const [index,step] of steps.entries()){
+    evidence.currentStep={index:index+1,action:step.action,id:step.id};
+    if(step.action==='wait'){await visible(step.id);if(step.text)await text(step.id,step.text);}
+    if(step.action==='fill')await fill(step.id,step.value);
+    if(step.action==='click')await click(step.id);
+    if(step.action==='hold')await sleep(step.ms);
+    if(step.id==='payments-empty'){assert.deepEqual((await get('/api/murabaha/agreements')).agreements,[]);await shot('qa-empty.png');}
+    evidence.completed.push(evidence.currentStep);
+  }
+  delete evidence.currentStep;
+  assert.equal(evidence.viewport.width,1440);assert.equal(evidence.viewport.height,900);
+  const reference=await evaluate(`${selector('payments-open-agreement')}.dataset.reference`);
+  assert.match(reference,/^MA-[a-f0-9]{32}$/);
+  const endpoint=`/api/murabaha/agreements/${reference}`;
+  const before=await get(endpoint);const [first,second]=before.offer.installments;
+  const balances=await get('/api/accounts');
+  assert.equal(before.settlementSummary.remainingFils,440000);
+  assert.deepEqual(before.settlementSummary.installments.map(i=>i.state),Array(4).fill('upcoming'));
+  await text('payments-next-due',first.dueDate);
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.payment-column-headings')).display"),'grid');
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await shot('qa-upcoming-1440.png');
+  await click('payments-open-agreement');await text('agreement-reference',reference);await click('agreement-print-view');await visible('print-agreement');
+  const paper=()=>evaluate("document.querySelector('.agreement-print-view article').innerText");const originalPaper=await paper();
+  await returnViaPrint('return-after-print-upcoming',reference,1440);
+  const settle=sequence=>JSON.parse(execFileSync(resolve(root,'silkpay.exe'),['record-demo-settlement',`DEMO-QA26-${sequence}`,reference,String(sequence)],{cwd:root,env:{...process.env,SILKPAY_DB:db},encoding:'utf8'}));
+  assert.equal(settle(1).status,'created');
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+  const mobile=await evaluate('({width:innerWidth,height:innerHeight,dpr:devicePixelRatio})');assert.equal(mobile.width,390);assert.equal(mobile.height,844);
+  await evaluate(`${selector('payments-refresh')}.focus();true`);await click('payments-refresh');
+  await text('payments-feedback','Payments updated.');await text('payments-remaining','AED 3,300.00');await text('payments-settled-count','1 of 4');await text('payments-next-due',second.dueDate);
+  await text('payment-instalment-1','Settlement DEMO-QA26-1');await text('payment-instalment-1','UAE time');
+  assert.equal(await evaluate('document.activeElement?.dataset.testid'),'payments-refresh');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.payment-column-headings')).display"),'none');
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));await shot('qa-settled-390.png');
+  const after=await get(endpoint);assert.deepEqual(after.offer,before.offer);assert.equal(after.settlementSummary.remainingFils,330000);assert.deepEqual(await get('/api/accounts'),balances);
+  await click('payments-open-agreement');await text('agreement-reference',reference);await click('agreement-print-view');await visible('print-agreement');assert.equal(await paper(),originalPaper);
+  await returnViaPrint('return-after-print-settled',reference,390);await text('payments-remaining','AED 3,300.00');
+  await click('payments-open-agreement');await text('agreement-reference',reference);await click('agreement-back-payments');await text('payments-reference',reference);
+  await wait('open agreement focus restored',()=>evaluate("document.activeElement?.dataset.testid==='payments-open-agreement'"));
+  await stop();const afterPid=await start();assert.notEqual(beforePid,afterPid);assert.deepEqual(await get(endpoint),after);
+  for(const i of [2,3,4])assert.equal(settle(i).status,'created');
+  await click('payments-refresh');await text('payments-remaining','AED 0.00');await text('payments-next-due','All instalments settled');await text('payments-settled-count','4 of 4');await shot('qa-fully-settled-390.png');
+  const missing='MA-00000000000000000000000000000000';
+  const paymentRoute=async id=>{await evaluate(`location.hash='equipment/payments/${id}';true`);await visible('payments-unavailable');};
+  await paymentRoute(missing);await click('payments-retry');await visible('payments-unavailable');assert.ok(await evaluate(`location.hash.endsWith('${missing}')`));
+  const generic=await evaluate(`${selector('payments-unavailable')}.innerText`);
+  await click('sign-out');await visible('sign-in-submit');const fixtures=JSON.parse(await readFile(resolve(root,'login.json'),'utf8'));
+  await fill('sign-in-email',fixtures.otherEmail);await fill('sign-in-password',walkthroughLogin.password);await click('sign-in-submit');await visible('nav-equipment');
+  assert.equal((await api(endpoint)).status,404);assert.deepEqual((await get('/api/murabaha/agreements')).agreements,[]);
+  await paymentRoute(reference);await text('payments-unavailable',generic);await shot('qa-foreign-390.png');
+  evidence.cases={...evidence.cases,reference,before:before.settlementSummary,after:after.settlementSummary,nextBefore:first.dueDate,nextAfter:second.dueDate,mobile,immutablePrint:true,balancesUnchanged:true,beforePid,afterPid,fullySettled:true,missingRetry:true,foreignGeneric:true};evidence.ok=Object.values(evidence.cases).every(c=>c?.hasBack!==false); evidence.requests=requests;
+  await save('qa-chromium.json',evidence);console.log(JSON.stringify({ok:evidence.ok,steps:evidence.completed.length,cases:evidence.cases}));
+} catch(error){evidence.ok=false;evidence.failure=error.message;await save('qa-chromium-failure.json',evidence);throw error;}
+finally {ws?.close();chrome?.kill();await stop();}

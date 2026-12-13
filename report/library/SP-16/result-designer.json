@@ -1,0 +1,27 @@
+{
+  "summary": "Completed the editable A4 financing agreement and 390 px print states in the shared SilkPay Pix master. The visually reviewed agreement includes the AED cost breakdown, accepted version and timestamp, and all four dated instalments. The handoff attaches the exact SP-13 Activity, saved receipt, and accepted agreement Pix revisions. Native print and PDF pagination were not tested.",
+  "files": [
+    {
+      "label": "Design handoff and pinned SP-16 and SP-13 Pix revisions",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Verified A4 agreement Pix render",
+      "name": "agreement-a4.png"
+    },
+    {
+      "label": "Verified mobile print states Pix render",
+      "name": "print-states-390.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "SP-16 editable A4 and mobile print revision index",
+      "url": "/work/SP-16/design-handoff.md"
+    },
+    {
+      "label": "SP-13 pinned Activity and saved receipt dependency index",
+      "url": "/work/SP-13/design-handoff.md"
+    }
+  ]
+}

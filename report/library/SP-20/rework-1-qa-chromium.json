@@ -1,0 +1,115 @@
+{
+  "sha": "85083e7f1027ec79d558c5943c682cd5ba3f1850",
+  "checks": [
+    "Stable walkthrough prefix replayed from sign-in to the saved recipient.",
+    "Name field receives focus; Save updates the name; renamed entry and reference persist after reload.",
+    "Archive initially focuses Cancel; Escape restores the trigger; Tab reaches the confirmation; focus returns to Add and the empty state persists after reload.",
+    "Transfer account selectors only show own accounts; no transfer submitted; dashboard balance unchanged."
+  ],
+  "api": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/sign-in",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/activity",
+      "status": 200
+    },
+    {
+      "path": "/api/recipients",
+      "status": 200
+    },
+    {
+      "path": "/api/recipients",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/recipients",
+      "status": 200
+    },
+    {
+      "path": "/api/recipients/a75e67b4eb21cec98ee0e7282bce7974",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/recipients",
+      "status": 200
+    },
+    {
+      "path": "/api/recipients/a75e67b4eb21cec98ee0e7282bce7974",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/recipients",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "path": "/api/activity",
+      "status": 200
+    }
+  ],
+  "accounts": [
+    [
+      "Everyday Current · AED 7,500.00",
+      "Savings · AED 2,000.00"
+    ],
+    [
+      "Everyday Current · AED 7,500.00",
+      "Savings · AED 2,000.00"
+    ]
+  ],
+  "wide": [
+    1440,
+    960,
+    1
+  ],
+  "mobile": [
+    390,
+    844,
+    1
+  ]
+}

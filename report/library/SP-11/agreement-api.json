@@ -1,0 +1,117 @@
+{
+  "activityBeforeAcceptance": 0,
+  "health": {
+    "sha": "d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5",
+    "status": "ok"
+  },
+  "replayStatus": 200,
+  "agreement": {
+    "reference": "MA-4629c611b56e5d3cba0020a43578adaf",
+    "draftReference": "MD-5fb15c1ccb05491bc1c77d96e2235a66",
+    "status": "active",
+    "acceptedAt": "2026-12-09T12:52:02+04:00",
+    "offerVersion": 1,
+    "offer": {
+      "offerVersion": 1,
+      "assetId": "SP-E-LAPTOP",
+      "assetName": "Work Laptop Kit",
+      "possessionAt": "2026-12-09T12:50:25+04:00",
+      "currency": "AED",
+      "costFils": 400000,
+      "permittedExpenseFils": 0,
+      "markupFils": 40000,
+      "totalFils": 440000,
+      "upfrontFils": 0,
+      "startDate": "2026-12-09",
+      "installments": [
+        {
+          "sequence": 1,
+          "dueDate": "2027-01-09",
+          "amountFils": 110000
+        },
+        {
+          "sequence": 2,
+          "dueDate": "2027-02-09",
+          "amountFils": 110000
+        },
+        {
+          "sequence": 3,
+          "dueDate": "2027-03-09",
+          "amountFils": 110000
+        },
+        {
+          "sequence": 4,
+          "dueDate": "2027-04-09",
+          "amountFils": 110000
+        }
+      ],
+      "issuedAt": "2026-12-09T12:50:25+04:00",
+      "expiresAt": "2026-12-10T12:50:25+04:00"
+    }
+  },
+  "review": {
+    "state": "available",
+    "offer": {
+      "offerVersion": 1,
+      "assetId": "SP-E-LAPTOP",
+      "assetName": "Work Laptop Kit",
+      "possessionAt": "2026-12-09T12:50:25+04:00",
+      "currency": "AED",
+      "costFils": 400000,
+      "permittedExpenseFils": 0,
+      "markupFils": 40000,
+      "totalFils": 440000,
+      "upfrontFils": 0,
+      "startDate": "2026-12-09",
+      "installments": [
+        {
+          "sequence": 1,
+          "dueDate": "2027-01-09",
+          "amountFils": 110000
+        },
+        {
+          "sequence": 2,
+          "dueDate": "2027-02-09",
+          "amountFils": 110000
+        },
+        {
+          "sequence": 3,
+          "dueDate": "2027-03-09",
+          "amountFils": 110000
+        },
+        {
+          "sequence": 4,
+          "dueDate": "2027-04-09",
+          "amountFils": 110000
+        }
+      ],
+      "issuedAt": "2026-12-09T12:50:25+04:00",
+      "expiresAt": "2026-12-10T12:50:25+04:00"
+    }
+  },
+  "beforePossession": "awaiting_possession",
+  "accounts": {
+    "currency": "AED",
+    "totalFils": 950000,
+    "accounts": [
+      {
+        "id": "SP-A-CUR",
+        "name": "Everyday Current",
+        "currency": "AED",
+        "balanceFils": 750000
+      },
+      {
+        "id": "SP-A-SAV",
+        "name": "Savings",
+        "currency": "AED",
+        "balanceFils": 200000
+      }
+    ]
+  },
+  "activity": {
+    "reference": "MA-4629c611b56e5d3cba0020a43578adaf",
+    "kind": "murabaha",
+    "amountFils": 440000,
+    "occurredAt": "2026-12-09T12:52:02+04:00"
+  }
+}

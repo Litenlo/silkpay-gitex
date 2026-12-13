@@ -1,0 +1,27 @@
+{
+  "summary": "Seven editable Pix frames in the SilkPay Personal master show nickname editing, validation, explicit reset, and updates to Home and account detail with the same visible account ID. Final renders were visually reviewed at 390 and 1440 px. The handoff specifies the proposed Go/SQLite contract, Unicode validation, and keyboard behavior; no live application or persistence checks ran during design.",
+  "files": [
+    {
+      "label": "Account nickname design handoff",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Pinned Pix revision index",
+      "name": "pix-revisions.md"
+    },
+    {
+      "label": "Mobile validation at 390 px — Pix render",
+      "name": "nickname-validation-390.png"
+    },
+    {
+      "label": "Desktop editor at 1440 px — Pix render",
+      "name": "nickname-editor-1440.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Seven pinned editable Pix revisions",
+      "url": "/work/SP-23/pix-revisions.md"
+    }
+  ]
+}

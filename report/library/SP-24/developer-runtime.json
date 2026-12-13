@@ -1,0 +1,19 @@
+{
+  "testedCommit": "55b29d7ca65ef3349d8c34333410f6533036ab59",
+  "origin": "",
+  "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "reference": "MA-34b541d4579ec0ab009c74e4d295bb4d",
+  "acceptedAt": "2026-12-10T13:29:47+04:00",
+  "acceptedVersion": 1,
+  "laterOfferIssuedAt": "2026-12-10T13:29:49+04:00",
+  "laterDraft": "MD-9dfcb8977b2ab4f1535db638a8efd407",
+  "pdfBytes": 51837,
+  "checks": [
+    "empty 390 px archive",
+    "populated 390 and 1440 px layouts without horizontal overflow",
+    "exact metadata and reference",
+    "keyboard focus on heading and restoration to selected row through print",
+    "A4 PDF generated",
+    "later unaccepted offer excluded; first response and paper unchanged"
+  ]
+}

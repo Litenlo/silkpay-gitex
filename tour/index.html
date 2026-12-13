@@ -1,0 +1,92 @@
+<!doctype html>
+<html data-base="/silkpay-gitex" data-runtime="browser" lang="en-AE" dir="ltr">
+<head>
+  <meta name="robots" content="noindex">
+  <script defer src="/silkpay-gitex/runtime/browser.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/silkpay-gitex/report/gryphon.svg">
+  <title>SilkPay Personal</title>
+  <link rel="stylesheet" href="/silkpay-gitex/style.css">
+  <link rel="stylesheet" href="/silkpay-gitex/silkpay_components.css">
+  <link rel="stylesheet" href="/silkpay-gitex/brass_limestone.css">
+  <script src="/silkpay-gitex/translations.js" defer></script>
+  <script src="/silkpay-gitex/localization.js" defer></script>
+  <script src="/silkpay-gitex/silkpay_icons.js" defer></script>
+  <script src="/silkpay-gitex/views.js" defer></script>
+  <script src="/silkpay-gitex/account_nickname_views.js" defer></script>
+  <script src="/silkpay-gitex/transfer_views.js" defer></script>
+  <script src="/silkpay-gitex/equipment_views.js" defer></script>
+  <script src="/silkpay-gitex/equipment_plan_views.js" defer></script>
+  <script src="/silkpay-gitex/recipient_views.js" defer></script>
+  <script src="/silkpay-gitex/insight_views.js" defer></script>
+  <script src="/silkpay-gitex/monthly_insight_views.js" defer></script>
+  <script src="/silkpay-gitex/agreement_print.js" defer></script>
+  <script src="/silkpay-gitex/agreement_views.js" defer></script>
+  <script src="/silkpay-gitex/servicing_views.js" defer></script>
+  <script src="/silkpay-gitex/financing_payments.js" defer></script>
+  <script src="/silkpay-gitex/early_settlement_views.js" defer></script>
+  <script src="/silkpay-gitex/notification_views.js" defer></script>
+  <script src="/silkpay-gitex/ui.js" defer></script>
+  <script src="/silkpay-gitex/report/guest.js" defer></script>
+  <script src="/silkpay-gitex/report/player.js" defer></script>
+  <link rel="stylesheet" href="/silkpay-gitex/report/pointer.css">
+</head>
+<body>
+  <aside class="report-nav" hidden>
+    <a href="/silkpay-gitex/" data-i18n="Back to report">Back to report</a>
+    <span data-i18n="Your private demo · Use fictional data">Your private demo · Use fictional data</span>
+    <a href="/silkpay-gitex/#SP-41" id="related" target="_blank" rel="noopener" data-i18n="How was this built?">How was this built?</a>
+    <button id="reset-demo" type="button" data-i18n="Reset demo">Reset demo</button>
+  </aside>
+  <header class="site-header shell">
+    <p class="brand">SilkPay Personal</p>
+    <div class="language-control">
+      <label for="language-select" data-i18n="Language">Language</label>
+      <select id="language-select" data-testid="language-select" data-i18n-label="Language" dir="ltr">
+        <option value="en" lang="en-AE">English</option>
+        <option value="ar" lang="ar-AE">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</option>
+        <option value="fr" lang="fr">Fran&#231;ais</option>
+      </select>
+    </div>
+    <div id="session-controls" class="session-controls" hidden>
+      <nav aria-label="Dashboard" data-i18n-label="Dashboard">
+        <a id="home-tab" href="#home" data-testid="nav-home" data-nav-icon="home"><span data-i18n="Home">Home</span></a>
+        <a id="accounts-tab" href="#accounts" data-testid="nav-accounts" data-nav-icon="accounts"><span data-i18n="Accounts">Accounts</span></a>
+        <a id="transfers-tab" href="#transfers" data-testid="nav-transfers" data-nav-icon="transfers"><span data-i18n="Transfers">Transfers</span></a>
+        <a id="recipients-tab" href="#recipients" data-testid="nav-recipients" data-nav-icon="recipients"><span data-i18n="Recipients">Recipients</span></a>
+        <a id="activity-tab" href="#activity" data-testid="nav-activity" data-nav-icon="activity"><span data-i18n="Activity">Activity</span></a>
+        <a id="notifications-tab" href="#notifications" data-testid="nav-notifications" data-nav-icon="notifications"><span data-i18n="Notifications">Notifications</span><span id="notifications-badge" data-testid="notifications-badge" aria-hidden="true" hidden></span></a>
+      </nav>
+      <button id="sign-out" type="button" data-testid="sign-out" data-i18n="Sign out">Sign out</button>
+    </div>
+  </header>
+  <main class="shell">
+    <p id="app-message" role="status" data-testid="app-status"></p>
+    <button id="retry" type="button" data-testid="session-retry" hidden data-i18n="Retry">Retry</button>
+    <section id="sign-in" class="sign-in" aria-labelledby="sign-in-heading" data-testid="sign-in" hidden>
+      <div class="sign-in-intro">
+        <h1 id="sign-in-heading" data-i18n="Welcome back">Welcome back</h1>
+        <p class="warning" data-i18n="Demo · Synthetic data only">Demo · Synthetic data only</p>
+      </div>
+      <form id="credentials" class="panel" method="dialog">
+        <label for="email" data-i18n="Email">Email</label>
+        <input id="email" name="email" type="email" dir="ltr" autocomplete="username" maxlength="254" data-testid="sign-in-email" required>
+        <label for="password" data-i18n="Password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="1024" data-testid="sign-in-password" required>
+        <div class="form-feedback"><p id="sign-in-error" role="alert" tabindex="-1" data-testid="sign-in-error" hidden></p></div>
+        <button id="sign-in-button" type="submit" class="primary" data-testid="sign-in-submit" data-i18n="Sign in">Sign in</button>
+      </form>
+      <picture class="photo-slot welcome-art" data-testid="welcome-art">
+        <source media="(max-width: 55.999rem)" srcset="/silkpay-gitex/assets/welcome-mobile-480.jpg 480w, /silkpay-gitex/assets/welcome-mobile-768.jpg 768w" sizes="(max-width: 25rem) calc(100vw - 3rem), 84vw" width="768" height="960">
+        <img alt="" width="1440" height="810" decoding="async" fetchpriority="high" src="/silkpay-gitex/assets/welcome-desktop-720.jpg" srcset="/silkpay-gitex/assets/welcome-desktop-720.jpg 720w, /silkpay-gitex/assets/welcome-desktop-1440.jpg 1440w" sizes="(min-width: 90rem) 47rem, 51vw">
+      </picture>
+    </section>
+    <section id="dashboard" aria-label="Customer dashboard" data-i18n-label="Customer dashboard" hidden>
+      <p class="secondary" id="demo-notice" data-i18n="Demo · Synthetic data">Demo · Synthetic data</p>
+      <section id="customer-view" aria-label="Dashboard content" data-i18n-label="Dashboard content" data-testid="dashboard"></section>
+    </section>
+    <noscript><p>Enable JavaScript to use the local demo.</p></noscript>
+  </main>
+</body>
+</html>

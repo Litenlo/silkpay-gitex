@@ -1,0 +1,538 @@
+{
+  "ok": true,
+  "sha": "3e63d8e5394b174eaa7fd1b764d590c1af4f22d0",
+  "checks": [
+    {
+      "name": "Live health identifies handoff archive",
+      "passed": true,
+      "actual": [
+        "ok",
+        "3e63d8e5394b174eaa7fd1b764d590c1af4f22d0"
+      ],
+      "expected": [
+        "ok",
+        "3e63d8e5394b174eaa7fd1b764d590c1af4f22d0"
+      ]
+    },
+    {
+      "name": "Amina synthetic login",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Omar synthetic login",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Default month read",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Omitted month uses UAE calendar",
+      "passed": true,
+      "actual": "2026-12",
+      "expected": "2026-12"
+    },
+    {
+      "name": "Opening balance is not movement",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Account, month and AED metadata",
+      "passed": true,
+      "actual": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2026-12",
+        "AED"
+      ],
+      "expected": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2026-12",
+        "AED"
+      ]
+    },
+    {
+      "name": "All three amounts encoded as JSON integers",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Exact fils totals",
+      "passed": true,
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Quote AED 37.19",
+      "passed": true,
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "Unconfirmed quote is not movement",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Account, month and AED metadata",
+      "passed": true,
+      "actual": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2026-12",
+        "AED"
+      ],
+      "expected": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2026-12",
+        "AED"
+      ]
+    },
+    {
+      "name": "All three amounts encoded as JSON integers",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Exact fils totals",
+      "passed": true,
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Post synthetic own-account transfer",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Source debit only",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Account, month and AED metadata",
+      "passed": true,
+      "actual": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2026-12",
+        "AED"
+      ],
+      "expected": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2026-12",
+        "AED"
+      ]
+    },
+    {
+      "name": "All three amounts encoded as JSON integers",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Exact fils totals",
+      "passed": true,
+      "actual": [
+        0,
+        3719,
+        -3719
+      ],
+      "expected": [
+        0,
+        3719,
+        -3719
+      ]
+    },
+    {
+      "name": "Destination credit only",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Account, month and AED metadata",
+      "passed": true,
+      "actual": [
+        "SP-A-SAV",
+        "Savings",
+        "2026-12",
+        "AED"
+      ],
+      "expected": [
+        "SP-A-SAV",
+        "Savings",
+        "2026-12",
+        "AED"
+      ]
+    },
+    {
+      "name": "All three amounts encoded as JSON integers",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Exact fils totals",
+      "passed": true,
+      "actual": [
+        3719,
+        0,
+        3719
+      ],
+      "expected": [
+        3719,
+        0,
+        3719
+      ]
+    },
+    {
+      "name": "Empty month",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Account, month and AED metadata",
+      "passed": true,
+      "actual": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2000-01",
+        "AED"
+      ],
+      "expected": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2000-01",
+        "AED"
+      ]
+    },
+    {
+      "name": "All three amounts encoded as JSON integers",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Exact fils totals",
+      "passed": true,
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Second customer sees no first-customer transfer",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Account, month and AED metadata",
+      "passed": true,
+      "actual": [
+        "SP-B-CUR",
+        "Everyday Current",
+        "2026-12",
+        "AED"
+      ],
+      "expected": [
+        "SP-B-CUR",
+        "Everyday Current",
+        "2026-12",
+        "AED"
+      ]
+    },
+    {
+      "name": "All three amounts encoded as JSON integers",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Exact fils totals",
+      "passed": true,
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Anonymous access denied",
+      "passed": true,
+      "actual": 401,
+      "expected": 401
+    },
+    {
+      "name": "Missing account denied",
+      "passed": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Amina cannot read Omar",
+      "passed": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Foreign account indistinguishable from missing",
+      "passed": true,
+      "actual": {
+        "error": "Account not found."
+      },
+      "expected": {
+        "error": "Account not found."
+      }
+    },
+    {
+      "name": "Omar cannot read Amina",
+      "passed": true,
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Reject invalid month ''",
+      "passed": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Reject invalid month '0000-01'",
+      "passed": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Reject invalid month '2028-2'",
+      "passed": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Reject invalid month '2028-13'",
+      "passed": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Reject invalid month '2028-02&month=2028-03'",
+      "passed": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "SP-A-CUR/2028-01 response",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Account, month and AED metadata",
+      "passed": true,
+      "actual": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2028-01",
+        "AED"
+      ],
+      "expected": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2028-01",
+        "AED"
+      ]
+    },
+    {
+      "name": "All three amounts encoded as JSON integers",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Exact fils totals",
+      "passed": true,
+      "actual": [
+        0,
+        17,
+        -17
+      ],
+      "expected": [
+        0,
+        17,
+        -17
+      ]
+    },
+    {
+      "name": "SP-A-CUR/2028-02 response",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Account, month and AED metadata",
+      "passed": true,
+      "actual": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2028-02",
+        "AED"
+      ],
+      "expected": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2028-02",
+        "AED"
+      ]
+    },
+    {
+      "name": "All three amounts encoded as JSON integers",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Exact fils totals",
+      "passed": true,
+      "actual": [
+        201,
+        33,
+        168
+      ],
+      "expected": [
+        201,
+        33,
+        168
+      ]
+    },
+    {
+      "name": "SP-A-CUR/2028-03 response",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Account, month and AED metadata",
+      "passed": true,
+      "actual": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2028-03",
+        "AED"
+      ],
+      "expected": [
+        "SP-A-CUR",
+        "Everyday Current",
+        "2028-03",
+        "AED"
+      ]
+    },
+    {
+      "name": "All three amounts encoded as JSON integers",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Exact fils totals",
+      "passed": true,
+      "actual": [
+        49,
+        0,
+        49
+      ],
+      "expected": [
+        49,
+        0,
+        49
+      ]
+    },
+    {
+      "name": "SP-B-CUR/2028-02 response",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Account, month and AED metadata",
+      "passed": true,
+      "actual": [
+        "SP-B-CUR",
+        "Everyday Current",
+        "2028-02",
+        "AED"
+      ],
+      "expected": [
+        "SP-B-CUR",
+        "Everyday Current",
+        "2028-02",
+        "AED"
+      ]
+    },
+    {
+      "name": "All three amounts encoded as JSON integers",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Exact fils totals",
+      "passed": true,
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

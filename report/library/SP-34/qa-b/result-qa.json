@@ -1,0 +1,47 @@
+{
+  "summary": "SP-34 passed QA on archived commit 6c8eba3fd8282772ef5fc68dde912faad8bef41b. Go checks, responsive crops and fallbacks, localized alt text, live framing headers, and the Desktop sign-in-to-catalogue walkthrough passed on a fresh synthetic SQLite instance.",
+  "files": [
+    {
+      "label": "QA report and tested commit",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Center walkthrough: sign-in to Work Laptop Kit",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Live CSP headers",
+      "name": "qa-frame-policy.json"
+    },
+    {
+      "label": "Verified served JPEG assets",
+      "name": "qa-assets.json"
+    },
+    {
+      "label": "Isolated Chromium runtime assertions",
+      "name": "qa-runtime.json"
+    },
+    {
+      "label": "Desktop walkthrough result at 390 px",
+      "name": "qa-desktop-walkthrough-390.png"
+    },
+    {
+      "label": "Welcome crop at 390 px",
+      "name": "qa-desktop-welcome-390.png"
+    },
+    {
+      "label": "Welcome crop at 1440 px",
+      "name": "qa-desktop-welcome-1440.png"
+    },
+    {
+      "label": "Catalogue crop at 1440 px",
+      "name": "qa-desktop-catalogue-1440.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Running synthetic QA preview",
+      "url": "/"
+    }
+  ]
+}

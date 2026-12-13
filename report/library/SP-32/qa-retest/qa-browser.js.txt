@@ -1,0 +1,233 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run, mode] = process.argv.slice(2);
+const art = 'center-jobs/SP-32/qa-retest';
+const { origin, sha } = JSON.parse(readFileSync(`${run}/${mode === "walkthrough" ? "walk-runtime" : "runtime"}.json`, 'utf8'));
+const debug = Number(process.env.SP32_CHROMIUM_PORT);
+const { email, password } = JSON.parse(readFileSync(`${run}/login.json`, 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp32-qa-final-[a-f0-9]{8}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.innerText`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+const lang = (code, dir) => wait(`JSON.stringify([document.documentElement.lang,document.documentElement.dir]) === '${JSON.stringify([code,dir])}'`, code);
+async function select(code) {
+  await shown('language-select');
+  await evaluate(`(() => { const select = ${el('language-select')}; select.focus(); select.value = '${code}'; select.dispatchEvent(new Event('change', {bubbles:true})); })()`);
+  await lang(code, code === 'ar' ? 'rtl' : 'ltr');
+  assert.equal(await evaluate(`document.activeElement === ${el('language-select')}`), true);
+}
+async function fill(id, value) {
+  await shown(id);
+  await evaluate(`(() => {const input=${el(id)}; input.focus(); input.value='';})()`);
+  if (value) await send('Input.insertText', {text:value});
+}
+async function go(hash) { await evaluate(`location.hash=${JSON.stringify(hash)}; void 0`); }
+const api = path => evaluate(`fetch(${JSON.stringify(path)}).then(r=>r.json())`);
+const evidence = {sha, origin, csp, browser:(await send('Browser.getVersion')).product};
+try {
+  await send('Page.enable');
+  await send('Page.navigate',{url:origin});
+  await width(390,844);
+  if (mode === 'walkthrough') {
+    const { walkthroughSteps } = await import('../../../.local/walkthrough-steps.mjs');
+    const steps = walkthroughSteps(JSON.parse(readFileSync(`${art}/walkthrough.json`, 'utf8')));
+    let completed = 0;
+    try {
+      for (const step of steps) {
+        if (step.action === 'hold') await delay(step.ms);
+        else if (step.action === 'click') await click(step.id);
+        else if (step.action === 'wait') {
+          await shown(step.id);
+          if (step.text) await has(step.id, step.text);
+        } else if (step.id === 'language-select') await select(step.value);
+        else await fill(step.id, step.value);
+        completed++;
+      }
+      await screenshot('qa-chromium-walkthrough-390');
+      const result = { ...evidence, completed, total: steps.length, final: await evaluate(text('transfer-receipt')) };
+      writeFileSync(`${art}/qa-walkthrough-replay.json`, JSON.stringify(result, null, 2));
+      console.log(JSON.stringify(result));
+    } catch (error) {
+      console.error(`Stopped at step ${completed + 1}: ${error.message}`);
+      throw error;
+    }
+  } else {
+  await shown('sign-in-email');
+  await select('en');
+  await select('fr');
+  await fill('sign-in-email',email);
+  await fill('sign-in-password','wrong-demo-password');
+  await click('sign-in-submit');
+  await wait("document.body.innerText.includes('incorrect')",'French invalid credentials');
+  await fill('sign-in-password',password);
+  await click('sign-in-submit');
+  try { await shown('home-balance'); } catch (error) { console.log(await evaluate('({route:location.hash,body:document.body.innerText.slice(0,450)})')); throw error; }
+  await has('account-display-label','Compte courant');
+  const before = (await api('/api/accounts')).accounts;
+  assert(before.some(a=>a.name==='Everyday Current'));
+  await go('transfers');
+  await shown('transfer-amount');
+  await select('en');
+  await fill('transfer-amount','125,501');
+  await select('fr');
+  assert.equal(await evaluate(`${el('transfer-amount')}.value`),'125,501');
+  for (const invalid of ['125,501','1 125,50','1\u202f125,50','125,5.0','1e2','0','']) {
+    await fill('transfer-amount',invalid);
+    await click('transfer-review');
+    await has('transfer-error','deux décimales');
+    assert.equal(await evaluate(`document.activeElement === ${el('transfer-amount')}`),true);
+  }
+  await screenshot('qa-chromium-transfer-error-390');
+  await fill('transfer-amount','125.50');
+  await click('transfer-review');
+  await has('transfer-summary-amount','125,50\u00a0AED');
+  await click('transfer-edit');
+  await fill('transfer-amount','125,50');
+  await click('transfer-review');
+  await has('transfer-summary-amount','125,50\u00a0AED');
+  await has('transfer-terms','Crédité sur');
+  await select('en');
+  await has('transfer-summary-amount','AED 125.50');
+  await select('fr');
+  await click('transfer-confirm');
+  await has('transfer-receipt','Virement enregistré');
+  const receiptHash = await evaluate('location.hash');
+  const receipt = await api(`/api/${receiptHash.slice(1)}`);
+  assert.equal(receipt.amountFils,12550);
+  const after = (await api('/api/accounts')).accounts;
+  const deltas = after.map(a=>a.balanceFils-before.find(b=>b.id===a.id).balanceFils).sort((a,b)=>a-b);
+  assert.deepEqual(deltas,[-12550,12550]);
+  await send('Page.reload');
+  await has('transfer-receipt','Virement enregistré');
+  await lang('fr','ltr');
+  await screenshot('qa-chromium-receipt-390');
+  evidence.transfer={invalidCases:7,amountFils:receipt.amountFils,deltas,reloadedLocale:'fr'};
+  const frenchLabels = 'Compte courant \u2192 Compte d\u2019\u00e9pargne';
+  const englishLabels = 'Everyday Current \u2192 Savings';
+  const receiptTerms = await evaluate(text('transfer-terms'));
+  assert(receiptTerms.includes('Compte courant'));
+  assert(receiptTerms.includes('Compte d\u2019\u00e9pargne'));
+  await click('nav-notifications');
+  await has('notification-row', frenchLabels);
+  await has('notification-row', '125,50\u00a0AED');
+  const mobile = await evaluate(text('notification-row'));
+  evidence.unreadSingular=await evaluate(text('notifications-unread-count'));
+  assert(mobile.includes(receipt.reference));
+  assert(!mobile.includes(englishLabels));
+  await screenshot('qa-chromium-inbox-390');
+  await width(1440,1000);
+  assert.equal(await evaluate(text('notification-row')), mobile);
+  await screenshot('qa-chromium-inbox-1440');
+  await select('en');
+  await has('notification-row', englishLabels);
+  await select('fr');
+  await has('notification-row', frenchLabels);
+  await send('Page.reload');
+  await lang('fr','ltr');
+  await has('notification-row', frenchLabels);
+  assert.equal(await evaluate(text('notification-row')), mobile);
+  await click('notification-row');
+  await has('transfer-receipt', 'Virement enregistr\u00e9');
+  assert.equal(await evaluate(text('transfer-terms')), receiptTerms);
+  await click('transfer-receipt-back');
+  await has('notifications-unread-count', '0 non lues');
+  await has('notification-row', frenchLabels);
+  const notification = (await api('/api/notifications')).items.find(item => item.reference === receipt.reference);
+  assert.equal(notification.amountFils, 12550);
+  assert(notification.readAt);
+  evidence.notifications = {reference:receipt.reference, frenchLabels, englishLabels, receiptTerms, beforeRead:mobile, reloadedLocale:'fr', liveLocaleSwitch:true, notificationMarkedRead:true};
+  await width(390,844);
+  await go('equipment');
+  for (const id of ['equipment-create-draft','murabaha-submitted','murabaha-verified','murabaha-supplier-purchased','murabaha-possession-recorded']) await click(id);
+  await wait(`Boolean(${el('murabaha-review-offer')} || ${el('draft-check-offer')})`, 'offer action');
+  if (await evaluate(`Boolean(${el('murabaha-review-offer')})`)) await click('murabaha-review-offer');
+  else { await click('draft-check-offer'); await click('issue-offer'); }
+  await has('firm-offer-heading','Offre ferme de mourabaha');
+  await has('firm-offer-total','AED');
+  await click('accept-offer');
+  await click('agreement-print-view');
+  await has('agreement-heading','Contrat de financement');
+  await has('agreement-paper','Kit ordinateur portable professionnel');
+  const frPaper=await evaluate(text('agreement-paper'));
+  assert.match(frPaper,/Référence du contrat\s: .+ · Version 1/);
+  assert.match(frPaper,/4\u202f400,00\u00a0AED/);
+  const dates = await evaluate("[...document.querySelectorAll('.paper-schedule time')].map(x=>x.dateTime)");
+  assert.equal(dates.length,4);
+  const pdfFr=await send('Page.printToPDF',{preferCSSPageSize:true});
+  assert(Buffer.from(pdfFr.data,'base64').subarray(0,5).equals(Buffer.from('%PDF-')));
+  await width(1440,1000);
+  await screenshot('qa-chromium-agreement-1440');
+  await select('en');
+  const enPaper=await evaluate(text('agreement-paper'));
+  assert.match(enPaper,/Agreement reference: .+ · Version 1/);
+  assert.match(enPaper,/AED 4,400.00/);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.paper-schedule time')].map(x=>x.dateTime)"),dates);
+  const pdfEn=await send('Page.printToPDF',{preferCSSPageSize:true});
+  assert(Buffer.from(pdfEn.data,'base64').subarray(0,5).equals(Buffer.from('%PDF-')));
+  writeFileSync(`${run}/agreement-fr.pdf`,pdfFr.data,'base64');
+  writeFileSync(`${run}/agreement-en.pdf`,pdfEn.data,'base64');
+  assert.deepEqual((await api('/api/accounts')).accounts.map(a=>a.balanceFils),after.map(a=>a.balanceFils));
+  evidence.financing={version:1,totalFils:440000,dates,depositBalancesUnchanged:true,pdfBytes:{fr:Buffer.from(pdfFr.data,'base64').length,en:Buffer.from(pdfEn.data,'base64').length}};
+  evidence.viewports=[[390,844,1],[1440,1000,1]];
+  writeFileSync(`${art}/qa-chromium-runtime.json`, JSON.stringify(evidence,null,2)+'\n');
+  console.log(JSON.stringify(evidence,null,2));
+  }
+} finally { socket.close(); }

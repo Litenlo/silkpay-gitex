@@ -1,0 +1,189 @@
+{
+  "ok": false,
+  "origin": "",
+  "sha": "6eb9c5d0838c0ece8edc6934e3fcbc5cb7b6e77a",
+  "completedSteps": [
+    {
+      "n": 1,
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "n": 2,
+      "action": "fill",
+      "id": "sign-in-email"
+    },
+    {
+      "n": 3,
+      "action": "fill",
+      "id": "sign-in-password"
+    },
+    {
+      "n": 4,
+      "action": "click",
+      "id": "sign-in-submit"
+    },
+    {
+      "n": 5,
+      "action": "wait",
+      "id": "home-balance"
+    },
+    {
+      "n": 6,
+      "action": "click",
+      "id": "nav-transfers"
+    },
+    {
+      "n": 7,
+      "action": "fill",
+      "id": "transfer-amount"
+    },
+    {
+      "n": 8,
+      "action": "click",
+      "id": "transfer-review"
+    },
+    {
+      "n": 9,
+      "action": "wait",
+      "id": "transfer-review-heading"
+    },
+    {
+      "n": 10,
+      "action": "click",
+      "id": "transfer-confirm"
+    },
+    {
+      "n": 11,
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "n": 12,
+      "action": "hold"
+    },
+    {
+      "n": 13,
+      "action": "click",
+      "id": "nav-notifications"
+    },
+    {
+      "n": 14,
+      "action": "wait",
+      "id": "notifications-unread-count"
+    },
+    {
+      "n": 15,
+      "action": "click",
+      "id": "notification-row"
+    },
+    {
+      "n": 16,
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "n": 17,
+      "action": "click",
+      "id": "transfer-receipt-back"
+    },
+    {
+      "n": 18,
+      "action": "wait",
+      "id": "notifications-unread-count"
+    },
+    {
+      "n": 19,
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "n": 20,
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "n": 21,
+      "action": "click",
+      "id": "equipment-create-draft"
+    },
+    {
+      "n": 22,
+      "action": "click",
+      "id": "murabaha-submitted"
+    },
+    {
+      "n": 23,
+      "action": "click",
+      "id": "murabaha-verified"
+    },
+    {
+      "n": 24,
+      "action": "click",
+      "id": "murabaha-supplier-purchased"
+    },
+    {
+      "n": 25,
+      "action": "click",
+      "id": "murabaha-possession-recorded"
+    },
+    {
+      "n": 26,
+      "action": "click",
+      "id": "murabaha-review-offer"
+    },
+    {
+      "n": 27,
+      "action": "wait",
+      "id": "firm-offer-total"
+    },
+    {
+      "n": 28,
+      "action": "click",
+      "id": "accept-offer"
+    },
+    {
+      "n": 29,
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "n": 30,
+      "action": "hold"
+    },
+    {
+      "n": 31,
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "n": 32,
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "n": 33,
+      "action": "click",
+      "id": "equipment-payments"
+    },
+    {
+      "n": 34,
+      "action": "wait",
+      "id": "payments-remaining"
+    },
+    {
+      "n": 35,
+      "action": "wait",
+      "id": "payment-instalment-1"
+    }
+  ],
+  "checks": {
+    "walkthrough": "Synthetic sign-in, opening balance, posted AED 250 transfer, notification read via receipt, accepted firm offer, and upcoming instalments."
+  },
+  "screenshots": [
+    "qa-chromium-final-transfer.png",
+    "qa-chromium-final-walkthrough-final.png",
+    "qa-chromium-final-failure.png"
+  ],
+  "failure": "The input did not match the regular expression /,debit,-250\\.00$/. Input:\n\n'\"2026-12-10T16:11:26+04:00\",\"TR-2e7dab4b57b33824c498ebd3287c4c7b\",\"Sent transfer\",\"debit\",-250.00'\n"
+}

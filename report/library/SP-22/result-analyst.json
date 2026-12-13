@@ -1,0 +1,19 @@
+{
+  "summary": "Defined monthly Income, Outgoings and Net movement across owned deposit accounts, including exact integer-fils calculation, UAE month boundaries and exclusion of both own-account transfer legs. Attached the proposed summary API contract, open decisions, statement reconciliation fixture, and QA scenarios for empty months at 390 and 1440 CSS pixels and exact Center framing. No application QA was run in this analyst stage.",
+  "files": [
+    {
+      "label": "SP-22 requirements and summary API contract",
+      "name": "requirements.md"
+    },
+    {
+      "label": "Statement reconciliation and QA acceptance scenarios",
+      "name": "acceptance-scenarios.md"
+    }
+  ],
+  "links": [
+    {
+      "label": "SP-22 analyst requirements",
+      "url": "/work/SP-22/requirements.md"
+    }
+  ]
+}

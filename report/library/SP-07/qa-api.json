@@ -1,0 +1,364 @@
+{
+  "ok": true,
+  "sha": "2d9e32c798aebe5291ad15f841e7f02516cd952c",
+  "origin": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "data": {
+        "sha": "2d9e32c798aebe5291ad15f841e7f02516cd952c",
+        "status": "ok"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 200,
+      "data": {
+        "id": "SP-A",
+        "name": "Amina Noor",
+        "email": "amina@example.test"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200,
+      "data": {
+        "currency": "AED",
+        "totalFils": 950000,
+        "accounts": [
+          {
+            "id": "SP-A-CUR",
+            "name": "Everyday Current",
+            "currency": "AED",
+            "balanceFils": 750000
+          },
+          {
+            "id": "SP-A-SAV",
+            "name": "Savings",
+            "currency": "AED",
+            "balanceFils": 200000
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/quote",
+      "status": 400,
+      "data": {
+        "error": "Enter a positive AED amount with at most two decimal places within the demo limit."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/quote",
+      "status": 400,
+      "data": {
+        "error": "Enter a positive AED amount with at most two decimal places within the demo limit."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/quote",
+      "status": 400,
+      "data": {
+        "error": "Enter a positive AED amount with at most two decimal places within the demo limit."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/quote",
+      "status": 400,
+      "data": {
+        "error": "Enter a positive AED amount with at most two decimal places within the demo limit."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/quote",
+      "status": 400,
+      "data": {
+        "error": "Invalid transfer request."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/quote",
+      "status": 409,
+      "data": {
+        "error": "Insufficient funds in the source account."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/quote",
+      "status": 400,
+      "data": {
+        "error": "Choose two different accounts."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/quote",
+      "status": 404,
+      "data": {
+        "error": "Transfer or account not found."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/quote",
+      "status": 201,
+      "data": {
+        "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+        "sourceId": "SP-A-CUR",
+        "sourceName": "Everyday Current",
+        "destinationId": "SP-A-SAV",
+        "destinationName": "Savings",
+        "currency": "AED",
+        "amountFils": 12345,
+        "feeFils": 0,
+        "totalDebitFils": 12345,
+        "expiresAt": "2026-12-09T04:57:18+04:00"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200,
+      "data": {
+        "currency": "AED",
+        "totalFils": 950000,
+        "accounts": [
+          {
+            "id": "SP-A-CUR",
+            "name": "Everyday Current",
+            "currency": "AED",
+            "balanceFils": 750000
+          },
+          {
+            "id": "SP-A-SAV",
+            "name": "Savings",
+            "currency": "AED",
+            "balanceFils": 200000
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/transfers/TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+      "status": 404,
+      "data": {
+        "error": "Transfer or account not found."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/TR-7caf257fd26f7ff3a7359d7d7d29f2c6/confirm",
+      "status": 200,
+      "data": {
+        "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+        "sourceId": "SP-A-CUR",
+        "sourceName": "Everyday Current",
+        "destinationId": "SP-A-SAV",
+        "destinationName": "Savings",
+        "currency": "AED",
+        "amountFils": 12345,
+        "feeFils": 0,
+        "totalDebitFils": 12345,
+        "expiresAt": "2026-12-09T04:57:18+04:00",
+        "postedAt": "2026-12-09T04:47:18+04:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/TR-7caf257fd26f7ff3a7359d7d7d29f2c6/confirm",
+      "status": 200,
+      "data": {
+        "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+        "sourceId": "SP-A-CUR",
+        "sourceName": "Everyday Current",
+        "destinationId": "SP-A-SAV",
+        "destinationName": "Savings",
+        "currency": "AED",
+        "amountFils": 12345,
+        "feeFils": 0,
+        "totalDebitFils": 12345,
+        "expiresAt": "2026-12-09T04:57:18+04:00",
+        "postedAt": "2026-12-09T04:47:18+04:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/TR-7caf257fd26f7ff3a7359d7d7d29f2c6/confirm",
+      "status": 200,
+      "data": {
+        "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+        "sourceId": "SP-A-CUR",
+        "sourceName": "Everyday Current",
+        "destinationId": "SP-A-SAV",
+        "destinationName": "Savings",
+        "currency": "AED",
+        "amountFils": 12345,
+        "feeFils": 0,
+        "totalDebitFils": 12345,
+        "expiresAt": "2026-12-09T04:57:18+04:00",
+        "postedAt": "2026-12-09T04:47:18+04:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/TR-7caf257fd26f7ff3a7359d7d7d29f2c6/confirm",
+      "status": 200,
+      "data": {
+        "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+        "sourceId": "SP-A-CUR",
+        "sourceName": "Everyday Current",
+        "destinationId": "SP-A-SAV",
+        "destinationName": "Savings",
+        "currency": "AED",
+        "amountFils": 12345,
+        "feeFils": 0,
+        "totalDebitFils": 12345,
+        "expiresAt": "2026-12-09T04:57:18+04:00",
+        "postedAt": "2026-12-09T04:47:18+04:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/TR-7caf257fd26f7ff3a7359d7d7d29f2c6/confirm",
+      "status": 200,
+      "data": {
+        "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+        "sourceId": "SP-A-CUR",
+        "sourceName": "Everyday Current",
+        "destinationId": "SP-A-SAV",
+        "destinationName": "Savings",
+        "currency": "AED",
+        "amountFils": 12345,
+        "feeFils": 0,
+        "totalDebitFils": 12345,
+        "expiresAt": "2026-12-09T04:57:18+04:00",
+        "postedAt": "2026-12-09T04:47:18+04:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/transfers/TR-7caf257fd26f7ff3a7359d7d7d29f2c6/confirm",
+      "status": 200,
+      "data": {
+        "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+        "sourceId": "SP-A-CUR",
+        "sourceName": "Everyday Current",
+        "destinationId": "SP-A-SAV",
+        "destinationName": "Savings",
+        "currency": "AED",
+        "amountFils": 12345,
+        "feeFils": 0,
+        "totalDebitFils": 12345,
+        "expiresAt": "2026-12-09T04:57:18+04:00",
+        "postedAt": "2026-12-09T04:47:18+04:00"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/transfers/TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+      "status": 200,
+      "data": {
+        "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+        "sourceId": "SP-A-CUR",
+        "sourceName": "Everyday Current",
+        "destinationId": "SP-A-SAV",
+        "destinationName": "Savings",
+        "currency": "AED",
+        "amountFils": 12345,
+        "feeFils": 0,
+        "totalDebitFils": 12345,
+        "expiresAt": "2026-12-09T04:57:18+04:00",
+        "postedAt": "2026-12-09T04:47:18+04:00"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200,
+      "data": {
+        "currency": "AED",
+        "totalFils": 950000,
+        "accounts": [
+          {
+            "id": "SP-A-CUR",
+            "name": "Everyday Current",
+            "currency": "AED",
+            "balanceFils": 737655
+          },
+          {
+            "id": "SP-A-SAV",
+            "name": "Savings",
+            "currency": "AED",
+            "balanceFils": 212345
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity",
+      "status": 200,
+      "data": [
+        {
+          "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+          "kind": "transfer",
+          "amountFils": 12345,
+          "occurredAt": "2026-12-09T04:47:18+04:00",
+          "direction": "internal"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts/SP-A-CUR",
+      "status": 200,
+      "data": {
+        "id": "SP-A-CUR",
+        "name": "Everyday Current",
+        "currency": "AED",
+        "balanceFils": 737655,
+        "activity": [
+          {
+            "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+            "kind": "transfer",
+            "amountFils": 12345,
+            "occurredAt": "2026-12-09T04:47:18+04:00",
+            "direction": "debit"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts/SP-A-SAV",
+      "status": 200,
+      "data": {
+        "id": "SP-A-SAV",
+        "name": "Savings",
+        "currency": "AED",
+        "balanceFils": 212345,
+        "activity": [
+          {
+            "reference": "TR-7caf257fd26f7ff3a7359d7d7d29f2c6",
+            "kind": "transfer",
+            "amountFils": 12345,
+            "occurredAt": "2026-12-09T04:47:18+04:00",
+            "direction": "credit"
+          }
+        ]
+      }
+    }
+  ]
+}

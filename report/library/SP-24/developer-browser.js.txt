@@ -1,0 +1,156 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-24';
+const { origin, debug, sha, email, password } = JSON.parse(readFileSync(`${run}/fixture.json`, 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp24-[a-f0-9]{12}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.innerText`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+const api = path => evaluate(`fetch(${JSON.stringify(path)}, { cache: 'no-store' }).then(r => r.json())`);
+async function enter(id) {
+  await shown(id);
+  await evaluate(`${el(id)}.focus()`);
+  for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key:'Enter', code:'Enter', windowsVirtualKeyCode:13 });
+}
+async function offer() {
+  for (const id of ['equipment-create-draft','murabaha-submitted','murabaha-verified','murabaha-supplier-purchased',
+    'murabaha-possession-recorded','murabaha-review-offer']) await click(id);
+  await shown('accept-offer');
+  const path = await evaluate("location.hash.slice(1).replace('equipment/','')");
+  const review = await api(`/api/murabaha/${path}`);
+  return { ...review, draftReference: path.split('/')[1] };
+}
+try {
+  await send('Page.enable');
+  await send('Page.navigate', { url: origin });
+  await width(390,844);
+  await wait(`!!(${el('sign-in-email')}?.getClientRects().length || ${el('nav-equipment')}?.getClientRects().length)`, 'session ready');
+  if (await evaluate(`!!${el('sign-in-email')}?.getClientRects().length`)) {
+    for (const [id, value] of [['sign-in-email',email], ['sign-in-password',password]]) {
+      await evaluate(`${el(id)}.focus()`);
+      await send('Input.insertText', { text:value });
+    }
+    await click('sign-in-submit');
+  }
+  await click('nav-equipment');
+  await click('equipment-agreements');
+  await has('agreement-archive-empty','No accepted agreements yet');
+  await screenshot('developer-empty-390');
+  await click('archive-back-financing');
+  const first = await offer();
+  assert.equal(first.state,'available');
+  await click('accept-offer');
+  await shown('agreement-reference');
+  const reference = await evaluate("location.hash.split('/')[1]");
+  assert.match(reference,/^MA-[a-f0-9]{32}$/);
+  const endpoint = `/api/murabaha/agreements/${reference}`;
+  const before = await api(endpoint);
+  assert.deepEqual(before.offer,first.offer);
+  await click('agreement-list-link');
+  await has('archive-version',`Version ${before.offerVersion}`);
+  await has('archive-reference',reference);
+  await has('archive-accepted-at','UAE time');
+  assert.equal(await evaluate(`${el('archive-accepted-at')}.dateTime`),before.acceptedAt);
+  assert.equal(await evaluate(`${el('murabaha-agreement-row')}.getAttribute('aria-label')`),`Open agreement ${reference}`);
+  assert(await evaluate(`${el('murabaha-agreement-row')}.getBoundingClientRect().height >= 48`));
+  await screenshot('developer-archive-390');
+  await enter('murabaha-agreement-row');
+  await wait(`document.activeElement === ${el('agreement-heading')}`, 'agreement heading focus');
+  await click('agreement-print-view');
+  await shown('print-agreement');
+  const paper = await evaluate("document.querySelector('.agreement-print-view article').innerText");
+  assert(paper.includes(reference));
+  const pdf = await send('Page.printToPDF',{ preferCSSPageSize:true, printBackground:true });
+  const pdfBytes = Buffer.from(pdf.data,'base64');
+  assert.equal(pdfBytes.subarray(0,5).toString(),'%PDF-');
+  assert.match(pdfBytes.toString('latin1'),/\/MediaBox\s*\[0 0 59[45](?:\.\d+)? 84[12](?:\.\d+)?\]/);
+  await screenshot('developer-print-390');
+  await click('agreement-print-back');
+  await wait(`location.hash.endsWith('?via=archive') ? !!${el('agreement-list-link')} : false`, 'print return to archive context');
+  await enter('agreement-list-link');
+  await wait(`document.activeElement === ${el('murabaha-agreement-row')}`, 'archive row focus');
+  await click('archive-back-financing');
+  const later = await offer();
+  assert.equal(later.state,'available');
+  assert.notEqual(later.draftReference,first.draftReference);
+  assert(Date.parse(later.offer.issuedAt)>Date.parse(first.offer.issuedAt));
+  const list = await api('/api/murabaha/agreements');
+  assert.deepEqual(list.agreements.map(a=>a.reference),[reference]);
+  assert.deepEqual(await api(endpoint),before);
+  await click('nav-home');
+  await click('nav-equipment');
+  await width(1440,900);
+  await click('equipment-agreements');
+  await has('archive-reference',reference);
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.archive-row')).gridTemplateColumns.split(' ').length"),3);
+  await screenshot('developer-archive-1440');
+  await click('murabaha-agreement-row');
+  await click('agreement-print-view');
+  await shown('print-agreement');
+  assert.equal(await evaluate("document.querySelector('.agreement-print-view article').innerText"),paper);
+  writeFileSync(`${art}/developer-runtime.json`, JSON.stringify({ testedCommit:sha, origin, csp, reference,
+    acceptedAt:before.acceptedAt, acceptedVersion:before.offerVersion, laterOfferIssuedAt:later.offer.issuedAt,
+    laterDraft:later.draftReference, pdfBytes:pdfBytes.length,
+    checks:['empty 390 px archive','populated 390 and 1440 px layouts without horizontal overflow','exact metadata and reference',
+      'keyboard focus on heading and restoration to selected row through print','A4 PDF generated','later unaccepted offer excluded; first response and paper unchanged'] },null,2));
+  console.log(`SP-24 browser regression passed on ${sha}`);
+} finally { socket.close(); }

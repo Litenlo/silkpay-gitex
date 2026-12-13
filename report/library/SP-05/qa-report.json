@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "sha": "03711f6c7a994586ade9b48fd9ef378bcebf1309",
+  "revisionSource": "Git archive of the developer handoff; the newer checkout was left unchanged.",
+  "goChecks": {
+    "ok": true,
+    "topLevelTestsPassed": 9,
+    "commands": [
+      "go test -mod=readonly -count=1 -v ./...",
+      "go vet -mod=readonly ./...",
+      "go mod verify",
+      "node --check ui.js",
+      "node --check views.js",
+      "go build -mod=readonly -buildvcs=false -o <run>/silkpay.exe ."
+    ],
+    "evidence": "qa-commands.md"
+  },
+  "previewPolicy": {
+    "ok": true,
+    "unset": "frame-ancestors 'none'",
+    "wrongOrigin": "frame-ancestors 'none'",
+    "exactOptIn": "frame-ancestors ",
+    "evidence": "qa-preview-policy.json"
+  },
+  "browserChecks": [
+    {
+      "check": "Initial sign-in",
+      "ok": true,
+      "viewport": "1440x900 CSS px, DPR 1",
+      "observed": "Welcome back, synthetic data notice, email and password fields, and Sign in on a fresh loopback origin.",
+      "screenshot": "qa-sign-in-desktop.png"
+    },
+    {
+      "check": "Live desktop Home",
+      "ok": true,
+      "viewport": "1440x900 CSS px, DPR 1",
+      "observed": "Synthetic sign-in opened Home with AED 9,500.00 total, AED 7,500.00 current and AED 2,000.00 savings from Go and SQLite, plus empty recent activity.",
+      "screenshot": "qa-home-desktop.png"
+    },
+    {
+      "check": "Responsive Home and account navigation",
+      "ok": true,
+      "viewport": "390x844 CSS px, DPR 1",
+      "observed": "Home stacked balance and accounts without visible clipping. Accounts opened from navigation and its current-account row opened SP-A-CUR at AED 7,500.00 with no posted movements.",
+      "screenshot": "qa-home-mobile.png"
+    },
+    {
+      "check": "Walkthrough ending and empty Activity",
+      "ok": true,
+      "viewport": "390x844 CSS px, DPR 1",
+      "observed": "After the sign-in and Home balance steps, tapping Activity opened the visible No activity yet. result; the page stayed on that result before further QA. All eight saved steps passed the Center schema validator.",
+      "screenshot": "qa-activity-empty.png"
+    },
+    {
+      "check": "Backend unavailable and recovery",
+      "ok": true,
+      "viewport": "390x844 CSS px, DPR 1",
+      "observed": "Stopping the isolated Go process produced account and activity errors with Retry and no AED amount. Restarting the same binary and SQLite file, then tapping Retry, restored AED 9,500.00 and the empty feed without signing in again.",
+      "screenshot": "qa-home-unavailable.png"
+    }
+  ],
+  "notRun": [
+    "Center-hosted iframe playback: Center opens it after submission; walkthrough actions were exercised in the native Desktop browser on the loopback stand.",
+    "Transient loading indicator was not separately captured.",
+    "Transfer and murabaha posting were out of scope."
+  ]
+}

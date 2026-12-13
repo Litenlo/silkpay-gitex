@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const origin = '';
+const output = 'center-jobs/SP-13';
+const sha = 'a26674cd85360925c8c5aba7db8ffcbbf408d54e';
+const fixture = JSON.parse(readFileSync('.local/sp12-dev-77ff15210d9e/login.json', 'utf8'));
+assert.equal((await fetch(`${origin}/health`).then((r) => r.json())).sha, sha);
+const target = await fetch('/json/new?about:blank', { method: 'PUT' }).then((r) => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const parsed = JSON.parse(data);
+  const call = pending.get(parsed.id);
+  if (!call) return;
+  pending.delete(parsed.id);
+  if (parsed.error) call.reject(Error(parsed.error.message));
+  else call.resolve(parsed.result);
+});
+function send(method, params = {}) {
+  return new Promise((resolve, reject) => {
+    const id = ++serial;
+    pending.set(id, { resolve, reject });
+    socket.send(JSON.stringify({ id, method, params }));
+  });
+}
+async function evaluate(expression) {
+  const result = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+  if (result.exceptionDetails) throw Error('Page evaluation failed');
+  return result.result.value;
+}
+const sel = (id) => `document.querySelector('[data-testid="${id}"]')`;
+async function wait(expression) {
+  for (let i = 0; i < 80; i++) {
+    if (await evaluate(expression)) return;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw Error(`State not reached: ${expression}`);
+}
+async function enter(expression) {
+  await wait(`!!(${expression})`);
+  await evaluate(`${expression}.focus()`);
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+}
+async function shot(name) {
+  const { data } = await send('Page.captureScreenshot', { format: 'png' });
+  writeFileSync(`${output}/${name}.png`, data, 'base64');
+}
+async function unchangedRead(path) {
+  return evaluate(`fetch(${JSON.stringify(path)}).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })`);
+}
+try {
+  await send('Page.enable');
+  await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 900, deviceScaleFactor: 1, mobile: false });
+  await send('Page.navigate', { url: origin });
+  await wait(`!!${sel('sign-in-submit')}`);
+  for (const [id, value] of [['sign-in-email', 'amina@example.test'], ['sign-in-password', fixture.password]]) {
+    await evaluate(`${sel(id)}.focus()`);
+    await send('Input.insertText', { text: value });
+  }
+  await enter(sel('sign-in-submit'));
+  await wait(`!!${sel('home-balance')}`);
+  const receipt = await evaluate(`(async () => {
+    const post = (path, body) => fetch(path, { method: 'POST', ...(body ? {headers: {'Content-Type':'application/json'}, body: JSON.stringify(body)} : {}) }).then(r => {if (!r.ok) throw Error(r.status); return r.json();});
+    const q = await post('/api/transfers/quote', {sourceId:'SP-A-CUR',destinationId:'SP-A-SAV',amount:'250.00'});
+    return post('/api/transfers/'+q.reference+'/confirm');
+  })()`);
+  assert.equal(receipt.direction, 'internal');
+  const before = await unchangedRead('/api/accounts');
+  const activity = await unchangedRead('/api/activity');
+  const agreementRef = activity.find((row) => row.kind === 'murabaha').agreementReference;
+  assert.ok(agreementRef);
+  const agreementPath = `/api/murabaha/agreements/${agreementRef}`;
+  const accepted = await unchangedRead(agreementPath);
+  await enter('document.querySelector("#activity-tab")');
+  await wait(`!!${sel('activity-search')}`);
+  await evaluate(`${sel('activity-search')}.focus()`);
+  await send('Input.insertText', { text: receipt.reference });
+  await enter(sel('activity-search-apply'));
+  await wait(`document.querySelector('#activity-results')?.textContent === '1 posted event.'`);
+  await enter(sel('activity-row'));
+  await wait(`document.activeElement === ${sel('transfer-receipt')}`);
+  assert.equal(await evaluate(`${sel('transfer-reference')}.textContent`), `Reference: ${receipt.reference}`);
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await shot('developer-receipt-320');
+  await enter(sel('transfer-receipt-back'));
+  await wait(`document.activeElement.dataset.reference === ${JSON.stringify(receipt.reference)}`);
+  assert.equal(await evaluate(`${sel('activity-search')}.value`), receipt.reference);
+  await shot('developer-activity-focus-320');
+  await enter(sel('activity-search-clear'));
+  await enter(`document.querySelector('[data-reference="${agreementRef}"]')`);
+  await wait(`document.activeElement === ${sel('agreement-heading')}`);
+  await enter(sel('agreement-print-view'));
+  await wait(`document.activeElement === ${sel('agreement-heading')} && !!${sel('print-agreement')}`);
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  assert.equal(await evaluate(`${sel('offer-installments')}.tBodies[0].rows.length`), accepted.offer.installments.length);
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
+  await shot('developer-print-390');
+  await send('Emulation.setEmulatedMedia', { media: 'print' });
+  assert.equal(await evaluate(`getComputedStyle(${sel('print-agreement')}.parentElement).display`), 'none');
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".site-header")).display'), 'none');
+  assert.equal(await evaluate(`getComputedStyle(${sel('offer-installments')}.tHead).display`), 'table-header-group');
+  assert.match(await evaluate(`${sel('agreement-paper')}.innerText`), /Not legally binding/);
+  const { data } = await send('Page.printToPDF', { preferCSSPageSize: true, displayHeaderFooter: false });
+  const pdf = Buffer.from(data, 'base64');
+  assert.match(pdf.toString('latin1'), /\/MediaBox\s*\[0 0 59[45](?:\.\d+)? 84[12](?:\.\d+)?\]/);
+  writeFileSync('.local/sp13-developer/agreement-a4.pdf', pdf);
+  assert.deepEqual(await unchangedRead('/api/accounts'), before);
+  assert.deepEqual(await unchangedRead(agreementPath), accepted);
+  const evidence = { sha, receiptDirection: receipt.direction, keyboardDetailAndReturn: true, agreementRef,
+    printedA4Bytes: pdf.length, savedInstallments: accepted.offer.installments.length, unchangedAccountsAndAgreement: true,
+    nativeDialog: 'not run', pdfTextExtraction: 'not run' };
+  writeFileSync(`${output}/developer-runtime.json`, JSON.stringify(evidence, null, 2) + '\n');
+  console.log(JSON.stringify(evidence));
+} finally {
+  socket.close();
+  await fetch(`/json/close/${target.id}`);
+}

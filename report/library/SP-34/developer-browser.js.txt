@@ -1,0 +1,175 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-34';
+const { origin, debug, sha, email, password } = JSON.parse(readFileSync(`${run}/fixture.json`, 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp34-dev-[a-f0-9]{8}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.innerText`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+const lang = (code, dir) => wait(`JSON.stringify([document.documentElement.lang,document.documentElement.dir]) === '${JSON.stringify([code,dir])}'`, code);
+async function select(code) {
+  await shown('language-select');
+  await evaluate(`(() => { const select = ${el('language-select')}; select.focus(); select.value = '${code}'; select.dispatchEvent(new Event('change', {bubbles:true})); })()`);
+  await lang(code, code === 'ar' ? 'rtl' : 'ltr');
+  assert.equal(await evaluate(`document.activeElement === ${el('language-select')}`), true);
+}
+const evidence = {sha, origin, csp, browser: (await send('Browser.getVersion')).product, checks: []};
+const key = id => id === 'welcome-art' ? `${el(id)}.querySelector('img')` : el(id);
+const measure = async (id, action) => evaluate(`(() => {
+  const img=${key(id)}, button=${el(action)};
+  const rect=e=>{const {x,y,width,height}=e.getBoundingClientRect();return [x,y,width,height];};
+  return {src:img.currentSrc,alt:img.alt,natural:[img.naturalWidth,img.naturalHeight],slot:rect(img.parentElement),control:rect(button),focus:document.activeElement===button,overflow:document.documentElement.scrollWidth>innerWidth};
+})()`);
+const paused = new Map();
+let targetArt;
+socket.addEventListener('message',({data})=>{
+  const event=JSON.parse(data);
+  if(event.method!=='Fetch.requestPaused')return;
+  const req=event.params;
+  if(req.request.url.includes(`/assets/${targetArt}-`)) paused.set(req.requestId,req.request.url);
+  else void send('Fetch.continueRequest',{requestId:req.requestId});
+});
+async function intercept(subject) {
+  targetArt=subject;
+  await send('Fetch.enable',{patterns:[{urlPattern:'*/assets/*.jpg'}]});
+}
+async function release(fail) {
+  for(let i=0;i<100;i+=1){if(paused.size)break;await delay(50);}
+  assert(paused.size,'Expected a real requested image');
+  for(const [requestId,url] of paused) {
+    assert(url.startsWith(origin+'/assets/'));
+    if(fail)await send('Fetch.failRequest',{requestId,errorReason:'Failed'});
+    else await send('Fetch.continueRequest',{requestId});
+    paused.delete(requestId);
+  }
+  await send('Fetch.disable');
+}
+async function artCheck({viewport,subject,id,action,crop,fail=false}) {
+  await shown(action);
+  await evaluate(`${key(id)}.parentElement.scrollIntoView({block:'nearest'});${el(action)}.focus();void 0`);
+  const before=await measure(id,action);
+  assert.equal(before.natural[0],0);
+  assert(before.slot[2]>0); assert(before.slot[3]>0); assert(before.focus);
+  assert.equal(before.overflow,false);
+  await release(fail);
+  if(fail)await wait(`${key(id)}.hidden`,'image error handled');
+  else await wait(`${key(id)}.naturalWidth>0`,'optimized image decoded');
+  const after=await measure(id,action);
+  assert.deepEqual(after.slot,before.slot);
+  assert.deepEqual(after.control,before.control);
+  assert.equal(after.focus,true);
+  assert.equal(after.overflow,false);
+  const ratio=after.slot[2]/after.slot[3];
+  const expected=crop==='desktop'?1.5:subject==='welcome'?1536/808:1536/862;
+  assert(Math.abs(ratio-expected)<0.002);
+  if(!fail){
+    assert.match(after.src,new RegExp(`/${subject}-${crop}-\\d+\\.jpg$`));
+    assert(Math.abs(after.natural[0]/after.natural[1]-expected)<0.015);
+  }
+  if(subject==='welcome')assert.equal(after.alt,'');
+  evidence.checks.push({viewport,dpr:await evaluate('devicePixelRatio'),subject,crop,failedRequest:fail,slotStable:true,controlStable:true,keyboardFocusRetained:true,...after});
+  if(!fail)await screenshot(`developer-${subject}-${viewport}`);
+}
+try {
+  await send('Page.enable');
+  await send('Network.enable');
+  await send('Network.clearBrowserCookies');
+  await send('Network.setCacheDisabled',{cacheDisabled:true});
+  for(const [viewport,height,crop] of [[390,970,'mobile'],[1440,1000,'desktop']]){
+    await send('Page.navigate',{url:'about:blank'});
+    await wait(`location.href==='about:blank'`, 'blank document');
+    await width(viewport,height);
+    await intercept('welcome');
+    await send('Page.navigate',{url:origin});
+    await artCheck({viewport,subject:'welcome',id:'welcome-art',action:'sign-in-submit',crop});
+  }
+  // Authenticate against the real loopback API with the isolated test fixture.
+  const signIn = await evaluate(`fetch('/api/sign-in',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(${JSON.stringify({email,password})})}).then(r=>r.status)`);
+  assert.equal(signIn,200);
+  await send('Page.reload');
+  await shown('nav-equipment');
+  for(const [viewport,height,crop] of [[390,970,'mobile'],[1440,1000,'desktop']]){
+    await width(viewport,height);
+    await intercept('catalogue');
+    await click('nav-equipment');
+    await artCheck({viewport,subject:'catalogue',id:'equipment-art',action:'equipment-create-draft',crop});
+    assert.match(await evaluate(`${el('equipment-art')}.alt`),/power adapter and coiled USB-C cable/);
+    await select('fr');
+    assert.match(await evaluate(`${el('equipment-art')}.alt`),/adaptateur secteur et un câble USB-C enroulé/);
+    await select('ar');
+    assert.match(await evaluate(`${el('equipment-art')}.alt`),/محول طاقة/);
+    await select('en');
+    await evaluate("location.hash='home'; void 0");
+    await shown('nav-equipment');
+  }
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:970,deviceScaleFactor:2,mobile:false});
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'),[390,970,2]);
+  await intercept('catalogue');
+  await click('nav-equipment');
+  await artCheck({viewport:390,subject:'catalogue',id:'equipment-art',action:'equipment-create-draft',crop:'mobile',fail:true});
+  await click('equipment-create-draft');
+  await shown('equipment-draft-detail');
+  evidence.localizedAlt=['en','fr','ar'];
+  evidence.draftAfterImageFailure=true;
+  writeFileSync(`${art}/developer-runtime.json`,JSON.stringify(evidence,null,2)+'\n');
+  console.log(JSON.stringify(evidence,null,2));
+} finally { socket.close(); }

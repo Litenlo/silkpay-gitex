@@ -1,0 +1,37 @@
+{
+  "run": ".local/sp08-qa-a6e696f359414228aeb61861b46ab0ef",
+  "tests": 13,
+  "checks": [
+    {
+      "health": {
+        "sha": "2df8d262fa902b3d800067efd743241d19ed1463",
+        "status": "ok"
+      },
+      "origin": "",
+      "pid": 13476,
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "mode": "default"
+    },
+    {
+      "health": {
+        "sha": "2df8d262fa902b3d800067efd743241d19ed1463",
+        "status": "ok"
+      },
+      "origin": "",
+      "pid": 25720,
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "mode": "wrong"
+    },
+    {
+      "health": {
+        "sha": "2df8d262fa902b3d800067efd743241d19ed1463",
+        "status": "ok"
+      },
+      "origin": "",
+      "pid": 29640,
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+      "mode": "exact"
+    }
+  ],
+  "sha": "2df8d262fa902b3d800067efd743241d19ed1463"
+}

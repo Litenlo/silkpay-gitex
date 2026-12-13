@@ -1,0 +1,14 @@
+{
+  "summary": "Defined the real-API equipment journey from illustrated catalogue through the printable version-bound agreement, including customer and simulator actions, seven acceptance scenarios, and exact-origin Center preview requirements. The Desktop walkthrough and live header checks are specified, not executed.",
+  "files": [
+    {
+      "label": "SP-12 requirements and acceptance scenarios",
+      "name": "requirements.md"
+    },
+    {
+      "label": "Desktop walkthrough and framing evidence plan",
+      "name": "qa-scenario-plan.md"
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "sha": "fcd69d882f32c79bac519026a9b05cff57ca4c01",
+  "testedCommit": "fcd69d882f32c79bac519026a9b05cff57ca4c01",
+  "scope": "Exact archive, clean browser sessions and separate synthetic loopback SQLite fixtures.",
+  "automatedChecks": [
+    {
+      "status": "passed",
+      "artifact": "qa-fixed-commands.md",
+      "check": "13 uncached Go tests, vet, module verification and build"
+    },
+    {
+      "status": "passed",
+      "artifact": "qa-fixed-preview-policy.json",
+      "check": "Live default and wrong-origin CSP deny all framing; exact  alone is allowed"
+    }
+  ],
+  "browserChecks": [
+    {
+      "check": "Original AED 0 click regression",
+      "width": 390,
+      "browser": "Gryphon Desktop Chromium 134",
+      "screenshot": "qa-fixed-desktop-rejection-390.png",
+      "outcome": "Verified the quote request reached the app. Inline correction appeared without further input, and the amount had visible focus.",
+      "status": "passed",
+      "height": 844
+    },
+    {
+      "reference": "TR-6533fc7965ec96907bf26f3bd5eba50f",
+      "check": "Walkthrough from signed-out state through rejection, corrected AED 6.25 review and posted receipt",
+      "width": 390,
+      "browser": "Gryphon Desktop Chromium 134",
+      "screenshot": "qa-fixed-desktop-receipt-390.png",
+      "status": "passed",
+      "height": 844
+    },
+    {
+      "check": "Enter rejected AED 1.001 with inline correction and a visible outline on the amount",
+      "width": 1440,
+      "browser": "Gryphon Desktop Chromium 134",
+      "screenshot": "qa-fixed-desktop-rejection-1440.png",
+      "status": "passed",
+      "height": 900
+    },
+    {
+      "reference": "TR-88ac47f9aab3e5793c9c9d60347c7096",
+      "check": "Four invalid quotes and HTTP statuses, inline association and focus, edit/cancel, keyboard confirmation, persisted receipt, searchable Activity and statement, and both resulting balances",
+      "width": 390,
+      "browser": "Chrome/158.0.8127.108",
+      "artifact": "qa-fixed-chromium-checks.json",
+      "status": "passed",
+      "height": 844
+    },
+    {
+      "reference": "TR-d5ac8aef65ede6b002a34bec32bacb6c",
+      "check": "Four invalid quotes and HTTP statuses, inline association and focus, edit/cancel, keyboard confirmation, persisted receipt, searchable Activity and statement, and both resulting balances",
+      "width": 1440,
+      "browser": "Chrome/158.0.8127.108",
+      "artifact": "qa-fixed-chromium-checks.json",
+      "status": "passed",
+      "height": 900
+    }
+  ],
+  "centerIframe": "Not exercised in this QA round; Center opens its iframe after submission."
+}

@@ -1,0 +1,242 @@
+{
+  "ok": true,
+  "testedCommit": "2df8d262fa902b3d800067efd743241d19ed1463",
+  "origin": "",
+  "checks": [
+    {
+      "check": "Pinned build health",
+      "method": "GET",
+      "path": "/health",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Anonymous catalogue blocked",
+      "method": "GET",
+      "path": "/api/equipment",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "check": "Anonymous draft listing blocked",
+      "method": "GET",
+      "path": "/api/murabaha/drafts",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "check": "Anonymous creation blocked",
+      "method": "POST",
+      "path": "/api/murabaha/drafts",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "check": "Sign in as owner",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Sign in as second customer",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Read initial accounts",
+      "method": "GET",
+      "path": "/api/accounts",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Read initial ledger activity",
+      "method": "GET",
+      "path": "/api/activity",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Fetch authenticated catalogue",
+      "method": "GET",
+      "path": "/api/equipment",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Catalogue artwork resolves",
+      "method": "GET",
+      "path": "/assets/work-laptop-kit.png",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Draft list starts empty",
+      "method": "GET",
+      "path": "/api/murabaha/drafts",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Missing item rejected",
+      "method": "POST",
+      "path": "/api/murabaha/drafts",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "check": "Unknown item rejected",
+      "method": "POST",
+      "path": "/api/murabaha/drafts",
+      "expected": 404,
+      "actual": 404
+    },
+    {
+      "check": "Rejected creation leaves no drafts",
+      "method": "GET",
+      "path": "/api/murabaha/drafts",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Create real estimate",
+      "method": "POST",
+      "path": "/api/murabaha/drafts",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "check": "Sign in as owner in a fresh session",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Draft listed in a fresh owner session",
+      "method": "GET",
+      "path": "/api/murabaha/drafts",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Persisted detail and event reopen unchanged",
+      "method": "GET",
+      "path": "/api/murabaha/drafts/MD-b2f5baed793a46f84b48c53c6dbdca36",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Anonymous reopen blocked",
+      "method": "GET",
+      "path": "/api/murabaha/drafts/MD-b2f5baed793a46f84b48c53c6dbdca36",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "check": "Other customer cannot reopen owner draft",
+      "method": "GET",
+      "path": "/api/murabaha/drafts/MD-b2f5baed793a46f84b48c53c6dbdca36",
+      "expected": 404,
+      "actual": 404
+    },
+    {
+      "check": "Other customer list stays empty",
+      "method": "GET",
+      "path": "/api/murabaha/drafts",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Create a second real estimate",
+      "method": "POST",
+      "path": "/api/murabaha/drafts",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "check": "First audit trail remains independent",
+      "method": "GET",
+      "path": "/api/murabaha/drafts/MD-b2f5baed793a46f84b48c53c6dbdca36",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "Account balances unchanged",
+      "method": "GET",
+      "path": "/api/accounts",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "check": "No posting in ledger activity",
+      "method": "GET",
+      "path": "/api/activity",
+      "expected": 200,
+      "actual": 200
+    }
+  ],
+  "draft": {
+    "reference": "MD-b2f5baed793a46f84b48c53c6dbdca36",
+    "item": {
+      "id": "SP-E-LAPTOP",
+      "name": "Work Laptop Kit",
+      "imagePath": "/assets/work-laptop-kit.png",
+      "costFils": 400000,
+      "profitFils": 40000,
+      "installmentCount": 4
+    },
+    "createdAt": "2026-12-09T08:28:37+04:00",
+    "currency": "AED",
+    "status": "draft",
+    "totalFils": 440000,
+    "feeFils": 0,
+    "upfrontFils": 0,
+    "installmentsFils": [
+      110000,
+      110000,
+      110000,
+      110000
+    ],
+    "events": [
+      {
+        "kind": "created",
+        "occurredAt": "2026-12-09T08:28:37+04:00"
+      }
+    ]
+  },
+  "secondDraft": {
+    "reference": "MD-c523d67922b16211c0e4c17f34217873",
+    "item": {
+      "id": "SP-E-LAPTOP",
+      "name": "Work Laptop Kit",
+      "imagePath": "/assets/work-laptop-kit.png",
+      "costFils": 400000,
+      "profitFils": 40000,
+      "installmentCount": 4
+    },
+    "createdAt": "2026-12-09T08:28:37+04:00",
+    "currency": "AED",
+    "status": "draft",
+    "totalFils": 440000,
+    "feeFils": 0,
+    "upfrontFils": 0,
+    "installmentsFils": [
+      110000,
+      110000,
+      110000,
+      110000
+    ],
+    "events": [
+      {
+        "kind": "created",
+        "occurredAt": "2026-12-09T08:28:37+04:00"
+      }
+    ]
+  },
+  "accountBalancesUnchanged": true,
+  "activityUnchanged": true
+}

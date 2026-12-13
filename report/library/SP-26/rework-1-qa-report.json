@@ -1,0 +1,93 @@
+{
+  "ok": false,
+  "sha": "2898b51a4e9a880ca51981a2b69db5b0e1511eeb",
+  "summary": "QA failed: opening Printable agreement from Financing payments and selecting Back to agreement drops the payments origin. The return-to-payments link disappears at 1440 px and 390 px, preventing restoration of the selected agreement and focus.",
+  "goChecks": [
+    "go test -count=1 ./...",
+    "go vet ./...",
+    "go mod verify",
+    "go build: archived candidate"
+  ],
+  "browserChecks": [
+    {
+      "outcome": "All 33 saved steps reached the visible AED 4,400.00 result after returning directly from the matching agreement.",
+      "status": "passed",
+      "check": "Independent fresh Chromium walkthrough"
+    },
+    {
+      "outcome": "Signed in on a fresh synthetic preview and clicked through Equipment to the visible No accepted agreements yet result.",
+      "status": "passed",
+      "check": "Desktop sign-in to empty payments"
+    },
+    {
+      "outcome": "Compared the API and UI: AED 4,400.00 to AED 3,300.00, one of four settled, next due date moved to instalment two; no horizontal overflow at 1440 or 390 CSS px.",
+      "status": "passed",
+      "check": "Settlement and layout"
+    },
+    {
+      "outcome": "The matching reference, immutable offer and printable text were unchanged after settlement. Deposit balances were unchanged.",
+      "status": "passed",
+      "check": "Agreement and print terms"
+    },
+    {
+      "outcome": "Print and agreement detail omit via=payments, so the visible Back to financing payments link is lost at both widths. Direct return without opening print restores focus.",
+      "status": "failed",
+      "observed": {
+        "return-after-print-upcoming": {
+          "printHash": "#agreements/MA-3a4fd945cad7420e32b204ee059e6576/print",
+          "detailHash": "#agreements/MA-3a4fd945cad7420e32b204ee059e6576",
+          "hasBack": false,
+          "width": 1440
+        },
+        "return-after-print-settled": {
+          "printHash": "#agreements/MA-3a4fd945cad7420e32b204ee059e6576/print",
+          "detailHash": "#agreements/MA-3a4fd945cad7420e32b204ee059e6576",
+          "hasBack": false,
+          "width": 390
+        }
+      },
+      "check": "Return from print through agreement to payments"
+    },
+    {
+      "outcome": "Settlement persisted across a real service restart; four settled instalments left AED 0.00; missing reference and retry stayed on the requested reference.",
+      "status": "passed",
+      "check": "Restart, fully settled, missing retry"
+    },
+    {
+      "outcome": "The second-customer browser check timed out before a confirmed sign-in. No owner-isolation result claimed.",
+      "status": "incomplete",
+      "check": "Foreign-reference check"
+    },
+    {
+      "outcome": "Due-today fixture not exercised; the live framing header checks passed but Center iframe playback was not observed.",
+      "status": "not_run",
+      "check": "Due-today and Center iframe"
+    }
+  ],
+  "framingChecks": {
+    "value": [
+      {
+        "mode": "default",
+        "url": "",
+        "sha": "2898b51a4e9a880ca51981a2b69db5b0e1511eeb",
+        "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        "xFrameOptions": null
+      },
+      {
+        "mode": "near",
+        "url": "",
+        "sha": "2898b51a4e9a880ca51981a2b69db5b0e1511eeb",
+        "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        "xFrameOptions": null
+      },
+      {
+        "mode": "preview",
+        "url": "",
+        "sha": "2898b51a4e9a880ca51981a2b69db5b0e1511eeb",
+        "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+        "xFrameOptions": null
+      }
+    ],
+    "Count": 3
+  }
+}

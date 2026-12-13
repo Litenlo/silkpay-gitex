@@ -1,0 +1,47 @@
+{
+  "summary": "SP-13 QA passed on 65d3c9e72672338464cf03dcbcdcd8a1f83af1e8. The corrected selector passed the 35-step walkthrough validation and fresh Chromium rehearsals. Both saved receipts survived reload with keyboard focus restored on return. Native Chrome print preview opened and cancelled, restoring focus. Verified the four-installment A4 output, a three-page long schedule, and exact-only Center framing. Center iframe playback was not run before submission.",
+  "files": [
+    {
+      "label": "QA report and exact tested SHA",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Validated 35-step walkthrough",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Uncached Go checks and exact archive build",
+      "name": "qa-rework-go.md"
+    },
+    {
+      "label": "Live frame headers: default, near match and exact origin",
+      "name": "qa-rework-frames.json"
+    },
+    {
+      "label": "Fresh headed Chromium walkthrough evidence",
+      "name": "qa-desktop-rework-chromium.json"
+    },
+    {
+      "label": "Printable agreement in headed Chrome at 320 CSS px",
+      "name": "qa-desktop-rework-print-320.png"
+    },
+    {
+      "label": "Rasterized Chromium A4 output",
+      "name": "qa-rework-a4.png"
+    },
+    {
+      "label": "Native print preview and Cancel verification",
+      "name": "qa-print-cancel-events.json"
+    },
+    {
+      "label": "Native Chrome print preview screenshot",
+      "name": "qa-native-preview.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh, exact-revision synthetic loopback preview",
+      "url": "/"
+    }
+  ]
+}

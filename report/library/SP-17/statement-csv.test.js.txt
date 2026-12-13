@@ -1,0 +1,31 @@
+// Run from the checkout with: node --test center-jobs/SP-17/statement-csv.test.js
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import vm from 'node:vm';
+
+const views = readFileSync(new URL('../../views.js', import.meta.url), 'utf8');
+const { statementCSV, statementCSVText } = vm.runInNewContext(views + '\n({ statementCSV, statementCSVText });');
+const header = 'Date and time (UAE),Reference,Description,Direction,Amount (AED)\r\n';
+
+test('preserves all rows, Dubai timestamps and exact signed AED amounts', () => {
+  const occurredAt = '2026-12-08T23:59:59+04:00';
+  const debit = { occurredAt, reference: 'A,"B"\r\nC', kind: 'transfer', direction: 'debit', amountFils: 12550 };
+  const credit = { occurredAt, reference: 'IN', kind: 'transfer', direction: 'credit', amountFils: 1 };
+  assert.equal(statementCSV([debit, credit]), header +
+    '"2026-12-08T23:59:59+04:00","A,""B""\r\nC","Sent transfer","debit",-125.50\r\n' +
+    '"2026-12-08T23:59:59+04:00","IN","Received transfer","credit",+0.01\r\n');
+  assert.equal(statementCSV(Array(250).fill(credit)).split('\r\n').length, 252);
+  assert.match(statementCSV([{ ...credit, amountFils: Number.MAX_SAFE_INTEGER }]), /,\+90071992547409\.91\r\n$/);
+});
+
+test('neutralizes spreadsheet formula text without rewriting ordinary text', () => {
+  for (const value of ['=1+1', '+1', '-1', '@SUM(A1)', '\ttext', '\ntext', '\rtext', '  \u200B=1', '＝1', '＋1', '－1', '＠SUM(A1)']) {
+    assert.equal(statementCSVText(value), `"'${value}"`);
+  }
+  assert.equal(statementCSVText('REF-123, "قيد"'), '"REF-123, ""قيد"""');
+});
+
+test('exports headers even when there are zero matching movements', () => {
+  assert.equal(statementCSV([]), header);
+});

@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "sha": "2898b51a4e9a880ca51981a2b69db5b0e1511eeb",
+  "fixture": "Exact Git archive, Go/SQLite on loopback, separate synthetic databases for Desktop, Chromium, and Center preview.",
+  "goChecks": {
+    "status": "passed",
+    "detail": "Uncached Go tests, vet, module verification, archived build, and syntax checks on all 12 JavaScript files.",
+    "evidence": "qa-go.md"
+  },
+  "frameChecks": {
+    "status": "passed",
+    "detail": "The live shell denied framing by default and for the trailing-slash near-match. Only the exact configured  was allowed. No conflicting X-Frame-Options was present; /health reported the exact SHA.",
+    "evidence": "qa-frames.json"
+  },
+  "browserChecks": [
+    {
+      "check": "Invalid and valid synthetic sign-in",
+      "status": "passed",
+      "detail": "Desktop observed the invalid submit reach /api/sign-in and waited for the visible incorrect-credentials error before filling again. Valid synthetic account then reached AED 9,500.00; headed Chromium independently observed POST 200.",
+      "evidence": [
+        "qa-invalid-sign-in.png",
+        "qa-chromium.json"
+      ]
+    },
+    {
+      "check": "AED transfer and negative transfer case",
+      "status": "passed",
+      "detail": "The AED 8,000.00 quote returned 409 with visible insufficient-funds feedback and no balance or Activity change. Posting AED 250.00 from Current to Savings produced a receipt and balances of AED 7,250.00 and AED 2,250.00, with the aggregate unchanged.",
+      "evidence": [
+        "qa-invalid-transfer.png",
+        "qa-transfer.png",
+        "qa-chromium.json"
+      ]
+    },
+    {
+      "check": "UAE dates and statements",
+      "status": "passed",
+      "detail": "The same UAE day retained the transfer; the adjacent day excluded it. Current debit and Savings credit statements shared one transfer reference. Reversing the date bounds returned HTTP 400.",
+      "evidence": [
+        "qa-statement.png",
+        "qa-chromium.json"
+      ]
+    },
+    {
+      "check": "Application, purchase, possession, offer, and agreement",
+      "status": "passed",
+      "detail": "Premature possession returned 409 and did not change the draft. The browser then exercised submitted, verified, supplier purchased, possession recorded, and the AED 4,400.00 firm offer. The accepted agreement recorded four AED 1,100.00 installments without a deposit debit.",
+      "evidence": [
+        "qa-firm-offer.png",
+        "qa-agreement.png",
+        "qa-chromium.json"
+      ]
+    },
+    {
+      "check": "SQLite restart and visible showcase",
+      "status": "passed",
+      "detail": "Reopened the same SQLite file in a different Go process after confirming the old service stopped. The browser reopened the accepted agreement; six live response bodies for accounts, Activity, receipt, agreement, draft and statement were identical. The tester-authored 27-step showcase validated locally and completed in a fresh headed Chrome session, ending on the agreement.",
+      "evidence": [
+        "walkthrough.json",
+        "qa-chromium.json",
+        "qa-agreement.png"
+      ]
+    }
+  ],
+  "notRun": [
+    "Center's post-submission iframe playback"
+  ],
+  "previewUrl": "/"
+}

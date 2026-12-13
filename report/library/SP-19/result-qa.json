@@ -1,0 +1,47 @@
+{
+  "summary": "SP-19 passed QA for posted own-account notifications at 5baf5aae4ffea02749693876731cd9594737be1a. Real Go and SQLite checks, mobile and desktop browser checks, and exact frame policy passed. The walkthrough ends on the read alert. Saved-recipient alert coverage is blocked by the upstream posting and incoming-receipt dependency; Center iframe playback was not run before submission.",
+  "files": [
+    {
+      "label": "QA report and exact tested revision",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Center walkthrough from synthetic sign-in to read notification",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Go commands and real test results",
+      "name": "qa-commands.md"
+    },
+    {
+      "label": "Live frame-policy and revision checks",
+      "name": "qa-frame-policy.json"
+    },
+    {
+      "label": "Independent Chromium touch, keyboard, and failure recovery",
+      "name": "qa-chromium-checks.json"
+    },
+    {
+      "label": "Desktop mobile empty inbox",
+      "name": "qa-desktop-empty-390.png"
+    },
+    {
+      "label": "Desktop mobile unread inbox",
+      "name": "qa-desktop-unread-390.png"
+    },
+    {
+      "label": "Desktop mobile linked receipt",
+      "name": "qa-desktop-receipt-390.png"
+    },
+    {
+      "label": "Desktop mobile read state",
+      "name": "qa-desktop-read-390.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh synthetic Center preview",
+      "url": "/"
+    }
+  ]
+}

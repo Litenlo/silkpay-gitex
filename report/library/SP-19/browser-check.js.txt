@@ -1,0 +1,198 @@
+// Run from the checkout against the two disposable Go/SQLite instances and isolated Chrome.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [sha, run, mobilePort, desktopPort, debugPort] = process.argv.slice(2);
+const devtools = `:${debugPort}`;
+const artifacts = 'center-jobs/SP-19';
+const login = JSON.parse(readFileSync(`${run}/login.json`, 'utf8'));
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function devtoolsPage() {
+  const target = await fetch(`${devtools}/json/new?about:blank`, { method: 'PUT' }).then((r) => r.json());
+  const socket = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    socket.addEventListener('open', resolve, { once: true });
+    socket.addEventListener('error', reject, { once: true });
+  });
+  const requests = new Map();
+  let serial = 0;
+  socket.addEventListener('message', ({ data }) => {
+    const reply = JSON.parse(data);
+    const pending = requests.get(reply.id);
+    if (!pending) return;
+    requests.delete(reply.id);
+    if (reply.error) pending.reject(Error(reply.error.message));
+    else pending.resolve(reply.result);
+  });
+  return {
+    close: async () => { socket.close(); await fetch(`${devtools}/json/close/${target.id}`); },
+    send: (method, params = {}) => new Promise((resolve, reject) => {
+      requests.set(++serial, { resolve, reject });
+      socket.send(JSON.stringify({ id: serial, method, params }));
+    }),
+  };
+}
+
+function dbQuery(db, query) {
+  return execFileSync('python', ['-c', 'import sqlite3,sys\nwith sqlite3.connect(sys.argv[1]) as c: print(c.execute(sys.argv[2]).fetchall())', db, query], { encoding: 'utf8' }).trim();
+}
+
+async function exercise(width, height, port, db, withFailures) {
+  const origin = `:${port}`;
+  assert.deepEqual(await fetch(`${origin}/health`).then((r) => r.json()), { status: 'ok', sha });
+  const { close, send } = await devtoolsPage();
+  let receiptBroken = false;
+  let markerBroken = false;
+  let phase = 'start';
+  const evaluate = async (expression) => {
+    const result = await send('Runtime.evaluate', { expression, returnByValue: true });
+    if (result.exceptionDetails) throw Error('Browser expression failed');
+    return result.result.value;
+  };
+  const selector = (id) => `document.querySelector(${JSON.stringify(`[data-testid="${id}"]`)})`;
+  const wait = async (condition, description) => {
+    for (let i = 0; i < 120; i++) {
+      if (await evaluate(condition)) return;
+      await pause(50);
+    }
+    throw Error(`Timed out at ${width}px (${phase}): ${description}`);
+  };
+  const visible = (id) => wait(`!!${selector(id)}?.getClientRects().length`, id);
+  const text = (id) => evaluate(`${selector(id)}?.textContent`);
+  const click = async (id) => { await visible(id); await evaluate(`${selector(id)}.click()`); };
+  const tap = async (id) => {
+    await visible(id);
+    const { x, y } = await evaluate(`(() => {const el = ${selector(id)}; el.scrollIntoView({block:'center'}); const r = el.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+    await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  const input = async (id, value) => {
+    await visible(id);
+    await evaluate(`${selector(id)}.focus()`);
+    await send('Input.insertText', { text: value });
+  };
+  const key = async (key, keyCode) => {
+    for (const type of ['keyDown', 'keyUp']) {
+      await send('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode: keyCode,
+        ...(type === 'keyDown' && key === 'Enter' ? { text: '\r' } : {}) });
+    }
+  };
+  const expectFocus = (id) => wait(`document.activeElement === ${selector(id)}`, `focus on ${id}`);
+  const fit = async () => assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  const shot = async (state) => {
+    await fit();
+    const { data } = await send('Page.captureScreenshot', { format: 'png' });
+    writeFileSync(`${artifacts}/${state}-${width}.png`, data, 'base64');
+  };
+  const assertState = async (state) => {
+    await visible('notification-read-state');
+    assert.equal(await text('notification-read-state'), state);
+    assert.equal(await evaluate('document.querySelectorAll("[data-testid=notification-row]").length'), 1);
+    assert.equal(await evaluate(`${selector('notifications-badge')}.hidden`), state === 'Read');
+    assert.equal(await evaluate(`${selector('nav-notifications')}.getAttribute('aria-label')`), state === 'Read' ? null : 'Notifications, 1 unread');
+  };
+
+  try {
+    const mobile = width === 390;
+    await send('Page.enable');
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+    await send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
+    await send('Page.navigate', { url: origin });
+    await visible('sign-in-submit');
+    assert.deepEqual(await evaluate('[innerWidth, innerHeight, devicePixelRatio]'), [width, height, 1]);
+    await input('sign-in-email', login.email);
+    await input('sign-in-password', login.password);
+    await key('Enter', 13);
+    await visible('nav-notifications');
+    if (mobile) await tap('nav-notifications');
+    else await click('nav-notifications');
+    await visible('notifications-empty');
+    assert.equal(await text('notifications-unread-count'), '0 unread');
+    assert.equal(await evaluate(`${selector('notifications-badge')}.hidden`), true);
+    if (mobile) await shot('dev-inbox-empty');
+
+    phase = 'post transfer';
+    await click('nav-transfers');
+    await input('transfer-amount', '250.00');
+    await click('transfer-review');
+    await click('transfer-confirm');
+    await visible('transfer-receipt');
+    const reference = (await text('transfer-reference')).slice('Reference: '.length);
+    await wait(`${selector('notifications-badge')}.textContent === '1'`, 'badge updated after posting');
+    await click('nav-activity');
+    await click('activity-row');
+    await visible('transfer-receipt');
+    assert.equal(await text('transfer-reference'), `Reference: ${reference}`);
+    assert.equal(await text('notifications-badge'), '1');
+    await click('nav-notifications');
+    await assertState('Unread');
+    assert.equal(await text('notification-reference'), reference);
+    assert.equal(await text('notification-amount'), 'AED 250.00');
+    await send('Page.reload');
+    await visible('notification-row');
+    await assertState('Unread');
+    await shot('dev-inbox-unread');
+
+    phase = 'open alert';
+    if (withFailures) {
+      dbQuery(db, 'ALTER TABLE transfer_quotes RENAME TO test_unavailable_quotes');
+      receiptBroken = true;
+      dbQuery(db, "CREATE TRIGGER test_fail_marker BEFORE INSERT ON notification_reads BEGIN SELECT RAISE(ABORT, 'fixture mark failure'); END");
+      markerBroken = true;
+    }
+    if (mobile) {
+      await tap('notification-row');
+    } else {
+      await visible('notifications-home');
+      await evaluate(`${selector('notifications-home')}.focus()`);
+      await key('Tab', 9);
+      await expectFocus('notification-row');
+      await key('Enter', 13);
+    }
+    if (withFailures) {
+      await visible('notification-receipt-error-back');
+      assert.equal(dbQuery(db, 'SELECT count(*) FROM notification_reads'), '[(0,)]');
+      dbQuery(db, 'ALTER TABLE test_unavailable_quotes RENAME TO transfer_quotes');
+      receiptBroken = false;
+      await click('view-retry');
+      await visible('notification-mark-retry');
+      assert.equal(await text('notifications-badge'), '1');
+      assert.equal(dbQuery(db, 'SELECT count(*) FROM notification_reads'), '[(0,)]');
+      dbQuery(db, 'DROP TRIGGER test_fail_marker');
+      markerBroken = false;
+      await click('notification-mark-retry');
+    }
+    await visible('transfer-receipt');
+    await expectFocus('transfer-receipt');
+    assert.equal(await text('transfer-reference'), `Reference: ${reference}`);
+    assert.equal(await text('transfer-summary-amount'), 'AED 250.00');
+    await wait(`${selector('notifications-badge')}.hidden`, 'cleared badge after successful mark');
+    if (mobile) await tap('transfer-receipt-back');
+    else await evaluate('history.back()');
+    await assertState('Read');
+    await expectFocus('notification-row');
+    assert.equal(await evaluate(`${selector('notification-row')}.tabIndex`), 0);
+    await shot('dev-inbox-read');
+
+    phase = 'read persistence';
+    await send('Page.reload');
+    await visible('notification-row');
+    await assertState('Read');
+    await click('sign-out');
+    await visible('sign-in-submit');
+    assert.equal(await evaluate(`${selector('notifications-badge')}.hidden`), true);
+    return { width, height, devicePixelRatio: 1, reference, activation: mobile ? 'touch' : 'Tab and Enter', return: mobile ? 'visible Back' : 'browser history Back', checks: ['empty and zero badge', 'real posted transfer and badge', 'Activity and reload leave unread', 'one alert links matching receipt', 'receipt focus and restored row focus', 'read badge and reload', 'sign-out clears badge', ...(withFailures ? ['receipt error leaves marker absent', 'marker error retains receipt and count', 'marker-only retry succeeds'] : [])] };
+  } finally {
+    if (receiptBroken) dbQuery(db, 'ALTER TABLE test_unavailable_quotes RENAME TO transfer_quotes');
+    if (markerBroken) dbQuery(db, 'DROP TRIGGER test_fail_marker');
+    await close();
+  }
+}
+
+const result = [];
+result.push(await exercise(390, 844, mobilePort, `${run}/mobile.sqlite`, false));
+result.push(await exercise(1440, 900, desktopPort, `${run}/desktop.sqlite`, true));
+writeFileSync(`${artifacts}/browser-checks.json`, JSON.stringify({ sha, browser: 'isolated Chrome CDP', result }, null, 2) + '\n');
+console.log(JSON.stringify({ sha, result }, null, 2));
