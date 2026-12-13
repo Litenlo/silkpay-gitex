@@ -1,0 +1,19 @@
+{
+  "summary": "Extended the existing SilkPay Personal Pix master with an editable icon library and Activity empty-state and posted receipt references at 390 and 1440 px. Visually checked all five saved revisions. Pix reported font substitution; no runtime QA was performed.",
+  "files": [
+    {
+      "label": "SP-28 design handoff and pinned Pix revision index",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Verified icon library preview",
+      "name": "icon-library.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "SP-28 handoff with five pinned Pix revisions",
+      "url": "/work/SP-28/design-handoff.md"
+    }
+  ]
+}

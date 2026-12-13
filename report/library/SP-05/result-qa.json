@@ -1,0 +1,42 @@
+{
+  "summary": "SP-05 QA passed on 03711f6c7a994586ade9b48fd9ef378bcebf1309. Nine Go tests and live frame-policy checks passed. The Desktop browser verified synthetic sign-in, real AED balances, responsive Accounts and empty Activity, and retry after a real backend outage. The walkthrough ends on the visible empty Activity state; Center iframe playback follows submission.",
+  "files": [
+    {
+      "label": "QA report with exact tested revision and browser checks",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Center walkthrough: sign-in, live Home, and empty Activity",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Go and JavaScript command output",
+      "name": "qa-commands.md"
+    },
+    {
+      "label": "Live preview-policy response headers",
+      "name": "qa-preview-policy.json"
+    },
+    {
+      "label": "Desktop browser: initial sign-in",
+      "name": "qa-sign-in-desktop.png"
+    },
+    {
+      "label": "Desktop browser: live Home",
+      "name": "qa-home-desktop.png"
+    },
+    {
+      "label": "Mobile browser: live Home",
+      "name": "qa-home-mobile.png"
+    },
+    {
+      "label": "Mobile browser: empty Activity walkthrough result",
+      "name": "qa-activity-empty.png"
+    },
+    {
+      "label": "Mobile browser: unavailable Home during backend outage",
+      "name": "qa-home-unavailable.png"
+    }
+  ],
+  "links": []
+}

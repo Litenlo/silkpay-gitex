@@ -1,0 +1,62 @@
+{
+  "health": {
+    "sha": "22fb2066090842c161f6f937ee78b9a028fc81f0",
+    "status": "ok"
+  },
+  "origin": "",
+  "agreementUrl": "/#agreements/MA-2ffb5fb869b916fbe8ca22742798e4b6",
+  "liveEstimate": {
+    "currency": "AED",
+    "offerVersion": 1,
+    "previouslySettledFils": 110000,
+    "outstandingFils": 330000
+  },
+  "savedInstallments": [
+    {
+      "sequence": 1,
+      "dueDate": "2027-01-10",
+      "amountFils": 110000
+    },
+    {
+      "sequence": 2,
+      "dueDate": "2027-02-10",
+      "amountFils": 110000
+    },
+    {
+      "sequence": 3,
+      "dueDate": "2027-03-10",
+      "amountFils": 110000
+    },
+    {
+      "sequence": 4,
+      "dueDate": "2027-04-10",
+      "amountFils": 110000
+    }
+  ],
+  "itemizedProgress": [
+    {
+      "sequence": 1,
+      "state": "settled",
+      "settlement": {
+        "reference": "DEMO-SP35-SMOKE",
+        "amountFils": 110000,
+        "recordedAt": "2026-12-10T13:55:26+04:00"
+      }
+    },
+    {
+      "sequence": 2,
+      "state": "upcoming",
+      "settlement": null
+    },
+    {
+      "sequence": 3,
+      "state": "upcoming",
+      "settlement": null
+    },
+    {
+      "sequence": 4,
+      "state": "upcoming",
+      "settlement": null
+    }
+  ]
+}

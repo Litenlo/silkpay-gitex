@@ -1,0 +1,22 @@
+{
+  "summary": "Implemented and verified the authenticated equipment catalogue and owner-scoped SQLite murabaha drafts at 2df8d262fa902b3d800067efd743241d19ed1463. The synthetic AED estimate is itemized, the creation event is stored atomically, and no funds are moved. Browser creation and reopening passed.",
+  "files": [
+    {
+      "label": "Build report and tested commit",
+      "name": "build.md"
+    },
+    {
+      "label": "Browser evidence: reopened itemized draft",
+      "name": "draft-estimate.png"
+    },
+    {
+      "label": "Go integration and regression test output",
+      "name": "go-tests.md"
+    },
+    {
+      "label": "SQLite evidence: persisted draft, creation event, and unchanged balances",
+      "name": "sqlite-evidence.json"
+    }
+  ],
+  "links": []
+}

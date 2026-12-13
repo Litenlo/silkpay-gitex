@@ -1,0 +1,190 @@
+{
+  "sha": "2898b51a4e9a880ca51981a2b69db5b0e1511eeb",
+  "origin": "",
+  "completed": [
+    {
+      "index": 1,
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "index": 2,
+      "action": "fill",
+      "id": "sign-in-email"
+    },
+    {
+      "index": 3,
+      "action": "fill",
+      "id": "sign-in-password"
+    },
+    {
+      "index": 4,
+      "action": "click",
+      "id": "sign-in-submit"
+    },
+    {
+      "index": 5,
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "index": 6,
+      "action": "click",
+      "id": "equipment-payments"
+    },
+    {
+      "index": 7,
+      "action": "wait",
+      "id": "payments-empty"
+    },
+    {
+      "index": 8,
+      "action": "hold"
+    },
+    {
+      "index": 9,
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "index": 10,
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "index": 11,
+      "action": "click",
+      "id": "equipment-create-draft"
+    },
+    {
+      "index": 12,
+      "action": "click",
+      "id": "murabaha-submitted"
+    },
+    {
+      "index": 13,
+      "action": "click",
+      "id": "murabaha-verified"
+    },
+    {
+      "index": 14,
+      "action": "click",
+      "id": "murabaha-supplier-purchased"
+    },
+    {
+      "index": 15,
+      "action": "click",
+      "id": "murabaha-possession-recorded"
+    },
+    {
+      "index": 16,
+      "action": "click",
+      "id": "murabaha-review-offer"
+    },
+    {
+      "index": 17,
+      "action": "wait",
+      "id": "firm-offer-total"
+    },
+    {
+      "index": 18,
+      "action": "click",
+      "id": "accept-offer"
+    },
+    {
+      "index": 19,
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "index": 20,
+      "action": "click",
+      "id": "agreement-list-link"
+    },
+    {
+      "index": 21,
+      "action": "click",
+      "id": "murabaha-agreement-row"
+    },
+    {
+      "index": 22,
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "index": 23,
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "index": 24,
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "index": 25,
+      "action": "click",
+      "id": "equipment-payments"
+    },
+    {
+      "index": 26,
+      "action": "wait",
+      "id": "payments-remaining"
+    },
+    {
+      "index": 27,
+      "action": "wait",
+      "id": "payments-settled-count"
+    },
+    {
+      "index": 28,
+      "action": "wait",
+      "id": "payment-instalment-1"
+    },
+    {
+      "index": 29,
+      "action": "click",
+      "id": "payments-open-agreement"
+    },
+    {
+      "index": 30,
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "index": 31,
+      "action": "click",
+      "id": "agreement-back-payments"
+    },
+    {
+      "index": 32,
+      "action": "wait",
+      "id": "payments-remaining"
+    },
+    {
+      "index": 33,
+      "action": "hold"
+    }
+  ],
+  "cases": {
+    "return-after-print-upcoming": {
+      "printHash": "#agreements/MA-3a4fd945cad7420e32b204ee059e6576/print",
+      "detailHash": "#agreements/MA-3a4fd945cad7420e32b204ee059e6576",
+      "hasBack": false,
+      "width": 1440
+    },
+    "return-after-print-settled": {
+      "printHash": "#agreements/MA-3a4fd945cad7420e32b204ee059e6576/print",
+      "detailHash": "#agreements/MA-3a4fd945cad7420e32b204ee059e6576",
+      "hasBack": false,
+      "width": 390
+    }
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1.0000000447034836
+  },
+  "ok": false,
+  "failure": "Timed out: nav-equipment"
+}

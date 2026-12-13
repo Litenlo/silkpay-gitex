@@ -1,0 +1,147 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-30';
+const { origin, debug, sha, email, password } = JSON.parse(readFileSync(`${run}/fixture.json`, 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp30$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.innerText`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+const lang = (code, dir) => wait(`JSON.stringify([document.documentElement.lang,document.documentElement.dir]) === '${JSON.stringify([code,dir])}'`, code);
+async function select(code) {
+  await shown('language-select');
+  await evaluate(`(() => { const select = ${el('language-select')}; select.focus(); select.value = '${code}'; select.dispatchEvent(new Event('change', {bubbles:true})); })()`);
+  await lang(code, code === 'ar' ? 'rtl' : 'ltr');
+  assert.equal(await evaluate(`document.activeElement === ${el('language-select')}`), true);
+}
+try {
+  await send('Page.enable');
+  await send('Page.navigate',{url: origin});
+  await width(390,844);
+  await shown('sign-in-email');
+  await lang('en','ltr');
+  await select('ar');
+  assert.match(await evaluate("document.querySelector('#sign-in-heading').innerText"),/\p{Script=Arabic}/u);
+  await screenshot('developer-sign-in-ar-390');
+  for (const [id,value] of [['sign-in-email',email],['sign-in-password',password]]) {
+    await evaluate(`${el(id)}.focus()`);
+    await send('Input.insertText',{text:value});
+  }
+  await click('sign-in-submit');
+  await has('home-balance','\u0669\u066c\u0665\u0660\u0660\u066b\u0660\u0660');
+  await screenshot('developer-home-ar-390');
+  await click('nav-transfers');
+  await shown('transfer-amount');
+  const form = el('transfer-form');
+  await evaluate(`${el('transfer-amount')}.focus()`);
+  await send('Input.insertText',{text:'17.25'});
+  const before = await evaluate(`JSON.stringify([...new FormData(${form})])`);
+  assert(before.includes('17.25'));
+  await select('fr');
+  assert.equal(await evaluate('location.hash'),'#transfers');
+  assert.equal(await evaluate(`JSON.stringify([...new FormData(${form})])`),before);
+  await has('transfer-review','V\u00e9rifier le virement');
+  await width(1440,900);
+  await screenshot('developer-transfer-fr-1440');
+  await send('Page.reload');
+  await shown('transfer-amount');
+  await lang('fr','ltr');
+  await has('transfer-review','V\u00e9rifier le virement');
+  await send('Page.navigate',{url:`${origin}/#accounts`});
+  await shown('account-row');
+  await lang('fr','ltr');
+  assert.match(await evaluate("document.querySelector('#customer-view h2').innerText"),/Comptes/);
+  assert.match(await evaluate("document.querySelector('.row-value').innerText"),/7\s500,00\sAED/u);
+  const timestamp = await evaluate("dubaiTimestamp('2027-02-27T21:05:00Z')");
+  assert.match(timestamp,/28.*01:05/u);
+  assert.equal(await evaluate("formatAED(-900719925474099399n)"),'\u22129\u202f007\u202f199\u202f254\u202f740\u202f993,99\u00a0AED');
+  assert.equal(await evaluate("translate('Untranslated test value')"),'Untranslated test value');
+  await select('en');
+  assert.equal(await evaluate('location.hash'),'#accounts');
+  assert.match(await evaluate("document.querySelector('.row-value').innerText"),/AED 7,500\.00/);
+  await click('nav-home');
+  await has('home-balance','AED 9,500.00');
+  await click('nav-equipment');
+  await click('equipment-agreements');
+  await has('agreement-archive-empty','No accepted agreements yet.');
+  assert.equal(await evaluate(`Array.from(${el('language-select')}.options).find(option => option.value === 'ar').textContent`),'\u0627\u0644\u0639\u0631\u0628\u064a\u0629');
+  await click('archive-back-financing');
+  for (const id of ['equipment-create-draft','murabaha-submitted','murabaha-verified','murabaha-supplier-purchased',
+    'murabaha-possession-recorded','murabaha-review-offer','accept-offer']) await click(id);
+  await shown('agreement-reference');
+  await click('nav-home');
+  await click('nav-equipment');
+  await click('equipment-payments');
+  await has('payments-remaining','AED 4,400.00');
+  await select('fr');
+  await has('payments-remaining','4\u202f400,00\u00a0AED');
+  await has('payment-instalment-1','\u00c0 venir');
+  await click('nav-notifications');
+  await has('notifications-unread-count','0 non lues');
+  await select('en');
+  await has('notifications-unread-count','0 unread');
+  await click('sign-out');
+  await shown('sign-in-email');
+  await lang('en','ltr');
+  writeFileSync(`${art}/developer-runtime.json`,JSON.stringify({testedCommit:sha,origin,csp,dubaiTimestamp:timestamp,
+    checks:['English default and Arabic RTL sign-in','sign-in and Arabic AED on real dashboard','French switch preserves transfer route, form values and option IDs','French survives reload and direct Accounts route','exact large AED and UAE day rollover','fallback and English format restoration','archive and payment amount/state updates, notification count, and sign-out']},null,2));
+  console.log(`SP-30 browser checks passed on ${sha}`);
+} finally { socket.close(); }

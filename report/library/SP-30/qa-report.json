@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "sha": "43bdd292d0245a8874946f1df3587a7fa148d528",
+  "previewUrl": "/",
+  "automatedChecks": {
+    "status": "passed",
+    "checks": [
+      "Uncached Go tests",
+      "Go vet",
+      "Go module verification",
+      "Archived candidate build",
+      "JavaScript syntax checks"
+    ],
+    "evidence": "qa-go.md"
+  },
+  "browserChecks": [
+    {
+      "name": "Language switch and direction",
+      "status": "passed",
+      "observed": "English default; Arabic RTL on sign-in and Home with localized AED display.",
+      "evidence": [
+        "qa-chromium.json",
+        "qa-sign-in-ar-390.png",
+        "qa-home-ar-390.png"
+      ]
+    },
+    {
+      "name": "In-place switch and persistence",
+      "status": "passed",
+      "observed": "French preserved the transfer route, customer-entered values and option IDs; persisted after reload and direct Accounts navigation. Switching back restored English.",
+      "evidence": [
+        "qa-chromium.json",
+        "qa-transfer-fr-1440.png"
+      ]
+    },
+    {
+      "name": "Shared formatting and fallback",
+      "status": "passed",
+      "observed": "Verified exact large AED amount, Dubai date at day rollover, English fallback and restoration, financing state updates and notifications.",
+      "evidence": [
+        "qa-chromium.json"
+      ]
+    },
+    {
+      "name": "Center preview framing policy",
+      "status": "passed",
+      "observed": "Live CSP denied framing with default and near-match configuration; exact configuration allowed only . No conflicting X-Frame-Options header was returned.",
+      "evidence": [
+        "qa-frames.json"
+      ]
+    },
+    {
+      "name": "Center walkthrough",
+      "status": "passed",
+      "observed": "The saved nine-step sequence replayed in clean Chromium. Desktop independently confirmed English synthetic sign-in, AED 9,500.00 on Home and AED 7,500.00 on Accounts after clicking the navigation link.",
+      "evidence": [
+        "walkthrough.json",
+        "qa-walkthrough-accounts.png",
+        "qa-desktop-accounts.png"
+      ]
+    }
+  ],
+  "limitations": [
+    "The supported Center walkthrough actions do not select a native language option. Language switching was exercised separately in browser regression.",
+    "The actual Center iframe opens after submission; this report verifies the live framing headers and standalone browser walkthrough, not a post-submission iframe run."
+  ]
+}

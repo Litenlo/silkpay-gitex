@@ -1,0 +1,44 @@
+  const focus=()=>evaluate('document.activeElement?.dataset.testid');
+  const enter=async()=>{for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:type==='keyDown'?'\r':undefined,unmodifiedText:type==='keyDown'?'\r':undefined});};
+  const keyOn=async(id)=>{await visible(id);await evaluate(`${selector(id)}.focus();true`);await enter();};
+  const account=()=>get('/api/accounts/SP-A-CUR');
+  const patches=()=>requests.filter(r=>r.method==='PATCH'&&r.path.endsWith('/nickname'));
+  for(const [index,step] of steps.entries()){
+    evidence.currentStep={index:index+1,action:step.action,id:step.id};
+    if(step.action==='wait'){await visible(step.id);if(step.text)await text(step.id,step.text);}
+    if(step.action==='fill')await fill(step.id,step.value);
+    if(step.action==='click')await click(step.id);
+    if(step.action==='hold')await sleep(step.ms);
+    if(index===7)await evaluate("document.querySelector('[data-testid=nickname-form]').addEventListener('submit',()=>window.qaSubmits=(window.qaSubmits||0)+1,true);true");
+    if(index===10){assert.equal(await evaluate('window.qaSubmits'),1);assert.equal(patches().length,0);assert.equal(await focus(),'nickname-input');await shot('qa-nickname-error.png');}
+    if(index===14){assert.equal(await focus(),'nickname-edit');await text('account-detail','Daily spending');await text('account-id','SP-A-CUR');await shot('qa-nickname-saved.png');}
+    if(index===23){await text('account-row','SP-A-CUR');await shot('qa-nickname-reset.png');}
+    evidence.completed.push(evidence.currentStep);
+  }
+  delete evidence.currentStep;
+  assert.equal(evidence.viewport.width,390);assert.equal(evidence.viewport.height,844);assert.ok(Math.abs(evidence.viewport.dpr-1)<1e-6);
+  assert.equal((await account()).nickname,null);
+  assert.equal(patches().length,2);
+  evidence.cases.walkthrough={submitEventObserved:true,invalidPatchSent:false,writes:2,end:'Everyday Current / SP-A-CUR'};
+  await click('account-row');await keyOn('nickname-edit');assert.equal(await focus(),'nickname-input');
+  await fill('nickname-input','\u00a0   \u00a0');await enter();await text('nickname-error','Enter a nickname');assert.equal(await focus(),'nickname-input');
+  await fill('nickname-input','😀'.repeat(33));await enter();await text('nickname-error','Use 32 characters or fewer.');assert.equal(await focus(),'nickname-input');assert.equal(patches().length,2);
+  await fill('nickname-input','\u00a0Daily  spending\u00a0');await enter();await text('nickname-status','Nickname saved.');assert.equal(await focus(),'nickname-edit');
+  const saved=await account();assert.equal(saved.name,'Everyday Current');assert.equal(saved.nickname,'Daily  spending');
+  const label=()=>evaluate(`${selector('account-display-label')}?.textContent`);
+  await send('Page.reload');await text('account-id','SP-A-CUR');assert.equal(await label(),saved.nickname);
+  await click('nav-home');await wait('Home exact saved label',async()=>await label()===saved.nickname);
+  await send('Page.reload');await visible('account-row');assert.equal(await label(),saved.nickname);
+  await click('nav-accounts');await visible('account-row');assert.equal(await label(),saved.nickname);
+  await click('account-row');await keyOn('nickname-edit');await fill('nickname-input','Ignored change');await keyOn('nickname-cancel');assert.equal(await focus(),'nickname-edit');assert.deepEqual(await account(),saved);
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'),true);
+  const pid=server.pid;await stop();const restarted=await start();assert.notEqual(pid,restarted);await send('Page.reload');await text('account-id','SP-A-CUR');assert.deepEqual(await account(),saved);assert.equal(await label(),saved.nickname);
+  await keyOn('nickname-edit');await keyOn('nickname-reset');await text('nickname-status','Original label restored.');assert.equal(await focus(),'nickname-edit');assert.equal((await account()).nickname,null);
+  await send('Page.reload');await text('account-detail','Everyday Current');await text('account-id','SP-A-CUR');
+  await click('sign-out');await visible('sign-in-submit');
+  evidence.cases.keyboard={open:'nickname-input',invalid:'nickname-input',save:'nickname-edit',cancel:'nickname-edit',reset:'nickname-edit',noHorizontalOverflow:true};
+  evidence.cases.persistence={browserReloads:true,homeAndAccounts:true,previousPid:pid,restartPid:restarted,resetReload:true,signedOut:true};
+  evidence.requests=requests.filter(r=>r.path.includes('/nickname')||r.path==='/api/sign-in');evidence.ok=true;
+  await save('qa-chromium.json',evidence);console.log(JSON.stringify({ok:true,steps:evidence.completed.length,cases:evidence.cases}));
+} catch(error){evidence.ok=false;evidence.failure=error.message;await save('qa-chromium-failure.json',evidence);throw error;}
+finally {ws?.close();chrome?.kill();await stop();}

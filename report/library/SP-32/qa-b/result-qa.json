@@ -1,0 +1,47 @@
+{
+  "summary": "Verified SP-32 French singular unread wording and accessible navigation at 390 and 1440 CSS px on 942e9b433db4f8d44e2e43222ad91e1c7c1afd39. Go, live CSP, AED transfer reconciliation, and French/English agreement parity passed in the tested scope. Desktop reached the French receipt after reauthentication; all 26 saved steps passed in clean Chromium without that interruption. Partial scenarios and the initial Desktop 401 are documented.",
+  "links": [
+    {
+      "url": "/",
+      "label": "Untouched synthetic Center preview"
+    }
+  ],
+  "files": [
+    {
+      "name": "qa-report.json",
+      "label": "QA report and full tested commit"
+    },
+    {
+      "name": "walkthrough.json",
+      "label": "Verified 26-step Center walkthrough"
+    },
+    {
+      "name": "qa-exact-desktop-receipt.png",
+      "label": "Desktop posted French receipt"
+    },
+    {
+      "name": "qa-exact-desktop-expired.png",
+      "label": "Initial Desktop session interruption"
+    },
+    {
+      "name": "qa-exact-walkthrough-390.png",
+      "label": "Clean Chromium final walkthrough receipt at 390 px"
+    },
+    {
+      "name": "qa-exact-chromium-inbox-390.png",
+      "label": "French singular inbox at 390 px"
+    },
+    {
+      "name": "qa-exact-chromium-inbox-1440.png",
+      "label": "French singular inbox at 1440 px"
+    },
+    {
+      "name": "qa-exact-chromium-agreement-1440.png",
+      "label": "French printable agreement at 1440 px"
+    },
+    {
+      "name": "qa-exact-frames.json",
+      "label": "Live framing headers"
+    }
+  ]
+}

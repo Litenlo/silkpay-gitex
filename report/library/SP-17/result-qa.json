@@ -1,0 +1,43 @@
+{
+  "summary": "QA passed on 2082f86adf496c7bc19312a25262bf8382d6f9eb. Go checks and live frame policies passed. Desktop downloads verified UAE date and direction filters, signed AED, quoted and formula-safe text, all 250 matching rows, and header-only output for empty results. The synthetic sign-in walkthrough ends on a visible filtered result.",
+  "files": [
+    {
+      "label": "QA report and tested revision",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Desktop-tested Center walkthrough",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Go commands and results",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Live frame-policy evidence",
+      "name": "qa-preview-policy.json"
+    },
+    {
+      "label": "Parsed Desktop CSV downloads",
+      "name": "qa-csv-evidence.json"
+    },
+    {
+      "label": "390 px outgoing statement and CSV action",
+      "name": "qa-outgoing-390.png"
+    },
+    {
+      "label": "390 px filtered-empty statement",
+      "name": "qa-empty-390.png"
+    },
+    {
+      "label": "Walkthrough final visible result",
+      "name": "qa-walkthrough-result.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Running QA-tested synthetic preview",
+      "url": "/"
+    }
+  ]
+}

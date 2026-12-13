@@ -1,0 +1,21 @@
+{
+  "ok": false,
+  "sha": "5b8b2b51047497dda70a8edbd2cf7698014832e2",
+  "origin": "",
+  "checks": [],
+  "requests": [
+    {
+      "label": "Synthetic sign-in",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 200
+    },
+    {
+      "label": "Synthetic sign-in",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 401
+    }
+  ],
+  "failure": "Expected values to be strictly equal:\n\n401 !== 200\n"
+}

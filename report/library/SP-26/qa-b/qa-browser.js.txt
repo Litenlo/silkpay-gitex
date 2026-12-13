@@ -1,0 +1,184 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-26/qa-b';
+const completed = [];
+const { origin, debug, sha, email, password } = JSON.parse(readFileSync(`${run}/fixture.json`, 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp26-qa-rerun-[a-f0-9]{8}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.innerText`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+async function returnFromPrint(reference, remaining, label) {
+  await click('payments-open-agreement');
+  await has('agreement-reference', reference);
+  await click('agreement-print-view');
+  await shown('print-agreement');
+  const printHash = await evaluate('location.hash');
+  assert.equal(printHash, `#agreements/${reference}/print?via=payments`);
+  assert.equal(await evaluate("document.body.innerText.includes('DEMO-QA26-1')"), false);
+  await click('agreement-print-back');
+  await has('agreement-reference', reference);
+  const detailHash = await evaluate('location.hash');
+  assert.equal(detailHash, `#agreements/${reference}?via=payments`);
+  await click('agreement-back-payments');
+  await has('payments-reference', reference);
+  await has('payments-remaining', remaining);
+  const paymentsHash = await evaluate('location.hash');
+  assert.equal(paymentsHash, `#equipment/payments/${reference}`);
+  const focusRestored = await evaluate(`document.activeElement === ${el('payments-open-agreement')}`);
+  assert.equal(focusRestored, true);
+  const viewport = await evaluate('[innerWidth, innerHeight, devicePixelRatio]');
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  return { label, viewport, printHash, detailHash, paymentsHash, focusRestored, remaining };
+}
+
+async function readAgreement(reference) {
+  return evaluate(`fetch(${JSON.stringify(`/api/murabaha/agreements/${reference}`)}, {cache:'no-store'}).then(r => r.json())`);
+}
+function settle(reference, sequence) {
+  return JSON.parse(execFileSync(`${run}/silkpay.exe`, ['record-demo-settlement', `DEMO-QA26-${sequence}`, reference, String(sequence)], {
+    env: { ...process.env, SILKPAY_DB: `${run}/demo.sqlite` }, encoding: 'utf8',
+  }));
+}
+try {
+  await send('Page.enable');
+  await send('Page.navigate', { url: origin });
+  await width(1440, 900);
+  const steps = JSON.parse(readFileSync(`${art}/walkthrough.json`, 'utf8'));
+  for (const [index, step] of steps.entries()) {
+    const { action, id } = step;
+    try {
+      if (action === 'hold') await delay(step.ms);
+      else if (action === 'click') await click(id);
+      else if (action === 'wait') {
+        await shown(id);
+        if (step.text) await has(id, step.text);
+      } else if (action === 'fill') {
+        await shown(id);
+        const value = id === 'sign-in-password' ? password : email;
+        assert.equal(step.value, value);
+        await evaluate(`${el(id)}.focus()`);
+        await send('Input.insertText', { text: value });
+      } else throw new Error('Unknown walkthrough action');
+    } catch (error) {
+      throw new Error(`Walkthrough step ${index + 1} (${action} ${id || ''}): ${error.message}`);
+    }
+    completed.push({ ordinal:index+1, action, ...(id ? { id } : {}) });
+  }
+  const reference = await evaluate("location.hash.split('/').at(-1)");
+  assert.match(reference, /^MA-[a-f0-9]{32}$/);
+  await has('payments-reference', reference);
+  const getBalances = () => evaluate("fetch('/api/accounts').then(async r => ({status:r.status, data:await r.json()}))");
+  const beforeBalances = await getBalances();
+  assert.equal(beforeBalances.status, 200);
+  const before = await readAgreement(reference);
+  const [first, second] = before.offer.installments;
+  assert.equal(before.settlementSummary.remainingFils, 440000);
+  assert.deepEqual(before.settlementSummary.installments.map(i => i.state), Array(4).fill('upcoming'));
+  await has('payments-settled-count', '0 of 4');
+  await has('payments-next-due', first.dueDate);
+  await has('payment-instalment-1', 'Upcoming');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.payment-column-headings')).display"), 'grid');
+  await screenshot('chromium-upcoming-1440');
+  const desktopReturn = await returnFromPrint(reference, 'AED 4,400.00', 'upcoming');
+  assert.equal(settle(reference, 1).status, 'created');
+  await width(390, 844);
+  await click('payments-refresh');
+  await has('payments-feedback', 'Payments updated.');
+  assert.equal(await evaluate(`document.activeElement === ${el('payments-refresh')}`), true);
+  await has('payments-remaining', 'AED 3,300.00');
+  await has('payments-next-due', second.dueDate);
+  await has('payments-settled-count', '1 of 4');
+  await has('payment-instalment-1', 'Settlement DEMO-QA26-1');
+  await has('payment-instalment-1', 'UAE time');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.payment-column-headings')).display"), 'none');
+  await screenshot('chromium-settled-390');
+  const after = await readAgreement(reference);
+  assert.deepEqual(after.offer, before.offer);
+  assert.equal(after.settlementSummary.remainingFils, 330000);
+  assert.deepEqual(await getBalances(), beforeBalances);
+  const mobileReturn = await returnFromPrint(reference, 'AED 3,300.00', 'settled');
+  for (const sequence of [2, 3, 4]) assert.equal(settle(reference, sequence).status, 'created');
+  await click('payments-refresh');
+  await has('payments-remaining', 'AED 0.00');
+  await has('payments-next-due', 'All instalments settled');
+  await has('payments-settled-count', '4 of 4');
+  await screenshot('chromium-fully-settled-390');
+  const missing = 'MA-00000000000000000000000000000000';
+  await evaluate(`location.hash = 'equipment/payments/${missing}'`);
+  await shown('payments-unavailable');
+  await click('payments-retry');
+  await shown('payments-unavailable');
+  assert.equal(await evaluate(`location.hash.endsWith('${missing}')`), true);
+  writeFileSync(`${art}/qa-chromium.json`, JSON.stringify({ ok: true, sha, origin, csp, reference, completed,
+    before: before.settlementSummary, after: after.settlementSummary, returnsFromPrint: [desktopReturn, mobileReturn],
+    checks: ['empty accepted list', '1440 px aligned columns', '390 px stacked layout and refresh focus',
+      'no horizontal page overflow at either width', 'matching agreement and unchanged offer', 'print excludes settlement metadata',
+      'visible print-back and payments-back links restore the selected agreement and link focus at both widths', 'fully settled', 'missing reference and scoped retry'],
+  }, null, 2));
+  console.log(`SP-26 browser regression passed on ${sha}`);
+} catch (error) {
+  writeFileSync(`${art}/qa-chromium.json`, JSON.stringify({ ok:false, sha, origin, completed, failure:error.message },null,2));
+  throw error;
+} finally {
+  socket.close();
+}

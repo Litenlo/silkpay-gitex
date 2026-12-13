@@ -1,0 +1,47 @@
+{
+  "summary": "SP-31 Arabic Accounts outage copy and retry passed at 390 and 1440 CSS px. Go, live framing, Arabic transfer validation, financing and receipt/agreement print checks passed. Desktop reached the Arabic receipt and clean Chromium replayed all 23 saved steps.",
+  "links": [
+    {
+      "url": "/",
+      "label": "Fresh exact-build synthetic preview"
+    }
+  ],
+  "files": [
+    {
+      "name": "qa-report.json",
+      "label": "QA report and tested commit"
+    },
+    {
+      "name": "walkthrough.json",
+      "label": "Verified 23-step walkthrough"
+    },
+    {
+      "name": "qa-desktop-receipt.png",
+      "label": "Desktop Arabic posted receipt"
+    },
+    {
+      "name": "developer-rework-home-error-390.png",
+      "label": "Arabic Home outage at 390 px"
+    },
+    {
+      "name": "developer-rework-accounts-error-1440.png",
+      "label": "Arabic Accounts outage at 1440 px"
+    },
+    {
+      "name": "developer-rework-home-recovered-390.png",
+      "label": "Arabic Home after successful retry"
+    },
+    {
+      "name": "qa-runtime.json",
+      "label": "Chromium banking, printing and framing evidence"
+    },
+    {
+      "name": "developer-rework-outage.json",
+      "label": "Outage recovery checks"
+    },
+    {
+      "name": "qa-walkthrough-replay.json",
+      "label": "Independent walkthrough replay"
+    }
+  ]
+}

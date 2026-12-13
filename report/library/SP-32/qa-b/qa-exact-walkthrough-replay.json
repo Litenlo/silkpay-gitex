@@ -1,0 +1,112 @@
+{
+  "ok": true,
+  "sha": "942e9b433db4f8d44e2e43222ad91e1c7c1afd39",
+  "origin": "",
+  "steps": [
+    {
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "action": "fill",
+      "id": "sign-in-email"
+    },
+    {
+      "action": "fill",
+      "id": "sign-in-password"
+    },
+    {
+      "action": "click",
+      "id": "sign-in-submit"
+    },
+    {
+      "action": "wait",
+      "id": "home-balance"
+    },
+    {
+      "action": "click",
+      "id": "nav-accounts"
+    },
+    {
+      "action": "wait",
+      "id": "account-row"
+    },
+    {
+      "action": "click",
+      "id": "nav-transfers"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-amount"
+    },
+    {
+      "action": "fill",
+      "id": "transfer-amount"
+    },
+    {
+      "action": "fill",
+      "id": "language-select"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-review"
+    },
+    {
+      "action": "click",
+      "id": "transfer-review"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-error"
+    },
+    {
+      "action": "hold"
+    },
+    {
+      "action": "fill",
+      "id": "transfer-amount"
+    },
+    {
+      "action": "click",
+      "id": "transfer-review"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-summary-amount"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-terms"
+    },
+    {
+      "action": "click",
+      "id": "transfer-confirm"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "action": "click",
+      "id": "nav-notifications"
+    },
+    {
+      "action": "wait",
+      "id": "notification-row"
+    },
+    {
+      "action": "click",
+      "id": "notification-row"
+    },
+    {
+      "action": "wait",
+      "id": "transfer-summary-amount"
+    },
+    {
+      "action": "hold"
+    }
+  ],
+  "route": "#notifications/TR-b9306d0ef1b54bb3c4c4429f403fc51b",
+  "reference": "TR-b9306d0ef1b54bb3c4c4429f403fc51b",
+  "amountFils": 12550
+}

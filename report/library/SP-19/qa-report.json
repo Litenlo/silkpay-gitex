@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "sha": "5baf5aae4ffea02749693876731cd9594737be1a",
+  "scope": "Posted own-account transfer notifications in the local Go/SQLite build",
+  "goChecks": [
+    "Uncached full Go test suite including TestTransferNotifications",
+    "Go vet",
+    "Go module verification",
+    "Go build"
+  ],
+  "browserChecks": [
+    {
+      "screenshots": [
+        "qa-desktop-empty-390.png",
+        "qa-desktop-unread-390.png",
+        "qa-desktop-receipt-390.png",
+        "qa-desktop-read-390.png"
+      ],
+      "reference": "TR-2864bea9993cb8379e38a6dc8846912d",
+      "check": "Gryphon Desktop mobile walkthrough",
+      "observed": "Fresh synthetic sign-in, empty inbox, one unread alert after an AED 250.00 Current-to-Savings transfer, linked receipt with the same reference, cleared badge on read, persistence after page reload, and a still-navigable read alert",
+      "status": "passed",
+      "viewport": "390x844 DPR 1"
+    },
+    {
+      "observed": "390x844 and 1440x900 at DPR 1; one matching alert, Activity and reload leave it unread, receipt opens and return restores focus, read persists after reload and sign-out clears badge",
+      "status": "passed",
+      "evidence": "qa-chromium-checks.json",
+      "check": "Independent Chromium mobile touch and desktop keyboard"
+    },
+    {
+      "observed": "Receipt failure writes no marker; marker write failure leaves receipt visible with badge still unread; retry clears badge",
+      "status": "passed",
+      "evidence": "qa-chromium-checks.json",
+      "check": "Controlled receipt and marker recovery in Chromium"
+    }
+  ],
+  "framePolicy": {
+    "observed": "Default and near-miss deny framing; exact opt-in permits only ; no conflicting X-Frame-Options",
+    "status": "passed",
+    "evidence": "qa-frame-policy.json"
+  },
+  "preview": "/",
+  "walkthrough": "walkthrough.json",
+  "limitations": [
+    {
+      "status": "blocked",
+      "reason": "Upstream saved-recipient posting and authorized incoming receipts are unavailable in the candidate.",
+      "check": "Saved-recipient outgoing and incoming alerts"
+    },
+    {
+      "status": "not_run",
+      "reason": "Center opens its iframe after submission; direct Desktop rehearsal and live HTTP frame-policy checks are recorded separately.",
+      "check": "Actual Center iframe playback"
+    }
+  ]
+}

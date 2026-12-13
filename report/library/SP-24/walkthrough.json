@@ -1,0 +1,123 @@
+[
+  {
+    "action": "wait",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-email",
+    "value": "amina@example.test"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-password",
+    "value": "demo-only"
+  },
+  {
+    "action": "click",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "click",
+    "id": "nav-equipment"
+  },
+  {
+    "action": "click",
+    "id": "equipment-agreements"
+  },
+  {
+    "action": "wait",
+    "id": "agreement-archive-empty",
+    "text": "No accepted agreements yet."
+  },
+  {
+    "action": "hold",
+    "ms": 1000
+  },
+  {
+    "action": "click",
+    "id": "archive-back-financing"
+  },
+  {
+    "action": "click",
+    "id": "equipment-create-draft"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-submitted"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-verified"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-supplier-purchased"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-possession-recorded"
+  },
+  {
+    "action": "click",
+    "id": "murabaha-review-offer"
+  },
+  {
+    "action": "wait",
+    "id": "firm-offer-total",
+    "text": "AED 4,400.00"
+  },
+  {
+    "action": "click",
+    "id": "accept-offer"
+  },
+  {
+    "action": "wait",
+    "id": "agreement-heading",
+    "text": "Murabaha agreement"
+  },
+  {
+    "action": "click",
+    "id": "agreement-list-link"
+  },
+  {
+    "action": "wait",
+    "id": "agreement-archive-heading",
+    "text": "Agreement archive"
+  },
+  {
+    "action": "wait",
+    "id": "archive-version",
+    "text": "Version"
+  },
+  {
+    "action": "wait",
+    "id": "archive-accepted-at",
+    "text": "UAE time"
+  },
+  {
+    "action": "hold",
+    "ms": 1400
+  },
+  {
+    "action": "click",
+    "id": "murabaha-agreement-row"
+  },
+  {
+    "action": "wait",
+    "id": "agreement-heading",
+    "text": "Murabaha agreement"
+  },
+  {
+    "action": "click",
+    "id": "agreement-print-view"
+  },
+  {
+    "action": "wait",
+    "id": "print-agreement"
+  },
+  {
+    "action": "hold",
+    "ms": 1800
+  }
+]

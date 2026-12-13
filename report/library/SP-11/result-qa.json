@@ -1,0 +1,22 @@
+{
+  "summary": "SP-11 automated QA passed on d5161e03dfdb9b8870c6242b3a8b66c6ce3d4cf5. Go checks and 59 live and fixture assertions passed. The Desktop walkthrough verified possession gating, acceptance of the reviewed version and matching terms in the printable view. Native paper pagination was not verified.",
+  "files": [
+    {
+      "label": "QA report: tested commit, commands, and outcomes",
+      "name": "qa-report.md"
+    },
+    {
+      "label": "Go test, vet, module verification, and build output",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Live API and SQLite assertions",
+      "name": "qa-api.json"
+    },
+    {
+      "label": "Desktop: printable agreement with all four saved installments",
+      "name": "qa-printable-agreement.png"
+    }
+  ],
+  "links": []
+}

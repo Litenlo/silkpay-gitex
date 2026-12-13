@@ -1,0 +1,47 @@
+{
+  "summary": "SP-23 passed QA on abbf89a99aa6e3cb94f78905b05c8ccd304b63d2. Verified owner-scoped Go/SQLite nickname validation and persistence, stable account IDs, Home/Accounts/detail updates, explicit reset, keyboard focus at both widths, and retry after a real service outage. The 25-step walkthrough ran in fresh headed Chrome with synthetic SQLite. The exact Center frame policy passed; the Center iframe itself was not run before submission.",
+  "files": [
+    {
+      "label": "QA report and tested commit",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Final 25-step nickname walkthrough",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Pinned archive and Go checks",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Live frame policy and build identity",
+      "name": "qa-frames.json"
+    },
+    {
+      "label": "Headed Chromium and SQLite restart results",
+      "name": "qa-chromium.json"
+    },
+    {
+      "label": "Mobile whitespace validation and input focus",
+      "name": "qa-nickname-error.png"
+    },
+    {
+      "label": "Mobile saved nickname and stable ID",
+      "name": "qa-nickname-saved.png"
+    },
+    {
+      "label": "Mobile Home after explicit reset",
+      "name": "qa-nickname-reset.png"
+    },
+    {
+      "label": "Desktop saved nickname and stable ID",
+      "name": "qa-nickname-desktop.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh synthetic exact-build preview",
+      "url": "/"
+    }
+  ]
+}

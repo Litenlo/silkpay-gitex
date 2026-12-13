@@ -1,0 +1,75 @@
+{
+  "ok": false,
+  "sha": "884a1342274d1b1689ff58c3cef6315e0f7d4803",
+  "summary": "The six-instalment draft saves correctly, but its heading remains English in French. Both plan radios share one data-testid, preventing the requested non-default Center replay.",
+  "environment": "Exact Go archive, fresh isolated synthetic SQLite fixtures, Chromium 158 at 1440×1000 and 390×844 CSS px (DPR 1), and Gryphon Desktop at 719×986 CSS px (DPR 1.75). Port 4210 was occupied; no other chat's process was stopped.",
+  "goChecks": {
+    "ok": true,
+    "checks": [
+      "Uncached Go tests",
+      "Go vet",
+      "Module verification",
+      "Build"
+    ],
+    "evidence": "qa-go.md"
+  },
+  "browserChecks": [
+    {
+      "name": "Same-item comparison and exact Go terms",
+      "ok": true,
+      "status": "passed",
+      "observed": "SP-E-LAPTOP returned four 110000-fils instalments or two 73334 and four 73333, each schedule totaling 440000 fils. The browser displayed both rounded values. The changed-markup recovery fixture saved the revised 442000-fils plan.",
+      "evidence": "qa-browser.json"
+    },
+    {
+      "name": "Read-only comparison and explicit save",
+      "ok": true,
+      "status": "passed",
+      "observed": "No POST during navigation, selection, locale changes, retry and reload. The logical SQLite dump was identical. Stale terms cleared selection and required another explicit save; double activation sent one save POST. Simulated lost response reconciled one draft and one created event without changing balances.",
+      "evidence": "qa-browser.json"
+    },
+    {
+      "name": "Comparison keyboard, mobile wrapping and locale rules",
+      "ok": true,
+      "status": "passed",
+      "observed": "Arrow and Tab selection at both widths; no horizontal page overflow. French grouping and decimal comma; Arabic RTL and isolated LTR AED tokens. Selection survived locale switching. This check covers the comparison, not the saved-draft heading.",
+      "evidence": [
+        "qa-browser.json",
+        "qa-en-1440.png",
+        "qa-fr-390-save.png",
+        "qa-ar-390-save.png"
+      ]
+    },
+    {
+      "name": "Desktop save/reload and French draft heading",
+      "ok": false,
+      "status": "failed",
+      "observed": "Desktop keyboard selected six instalments, switched to French, saved once, and reloaded the same draft with six instalments and the original reference. The primary heading still read 'Murabaha draft estimate'; the surrounding content was French. The same defect reproduced in fresh Chromium. The archived catalogue has no entry for the heading key.",
+      "expected": "The saved-draft heading uses French, and the chosen plan and reference persist.",
+      "evidence": [
+        "qa-desktop-french-heading.png",
+        "qa-walkthrough-replay.json"
+      ]
+    },
+    {
+      "name": "Required non-default Center walkthrough",
+      "ok": false,
+      "status": "blocked",
+      "observed": "Both standard and extended inputs expose data-testid=equipment-plan-select. The supported ID-only click selected standard in fresh Chromium, and there is no unique extended test ID. The provided fallback walkthrough validated and completed all 19 steps, reopening the four-instalment draft in French; it does not substitute for the six-instalment Center walkthrough. The Desktop browser selected six by keyboard. The actual Center TV iframe was not exercised.",
+      "evidence": [
+        "walkthrough.json",
+        "qa-walkthrough-replay.json",
+        "qa-walkthrough-draft.png"
+      ]
+    },
+    {
+      "name": "Live frame policy",
+      "ok": true,
+      "status": "passed",
+      "observed": "The pinned service returned HTTP 200. Unset and trailing-slash values used frame-ancestors 'none'; the exact value allowed only , with no conflicting X-Frame-Options.",
+      "evidence": "qa-frames.json"
+    }
+  ],
+  "limitations": "The independent browser fixtures did not separately cover every analyst-matrix edge, including alternate same-name item UI, legacy draft migration, and all localized error permutations. The Go suite ran; browser evidence is not claimed for those cases.",
+  "developerNext": "Add the missing French heading translation and give the radios unique stable test IDs keyed by plan. QA can then re-record and replay the six-instalment scenario."
+}

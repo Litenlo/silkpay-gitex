@@ -1,0 +1,47 @@
+{
+  "summary": "SP-36 passed QA on 5fdf2d01164758dcad1642899bccce941190022b: all three settlement states matched the live Go/SQLite API; English, Arabic RTL and French passed; the Desktop journey and all 25 saved Chromium walkthrough steps reached the estimate from Financing payments. Go and exact-origin framing passed.",
+  "links": [
+    {
+      "url": "/",
+      "label": "Running isolated synthetic preview"
+    }
+  ],
+  "files": [
+    {
+      "name": "qa-report.json",
+      "label": "QA report and tested commit"
+    },
+    {
+      "name": "walkthrough.json",
+      "label": "25-step Center walkthrough"
+    },
+    {
+      "name": "qa-desktop-estimate.png",
+      "label": "Desktop final unpaid estimate"
+    },
+    {
+      "name": "qa-estimate-partial-en-1440.png",
+      "label": "Partially settled estimate at 1440 CSS px"
+    },
+    {
+      "name": "qa-estimate-partial-ar-390.png",
+      "label": "Arabic RTL at 390 CSS px"
+    },
+    {
+      "name": "qa-estimate-partial-fr-390.png",
+      "label": "French at 390 CSS px"
+    },
+    {
+      "name": "qa-estimate-full-en-390.png",
+      "label": "Fully settled estimate at 390 CSS px"
+    },
+    {
+      "name": "qa-runtime.json",
+      "label": "Live browser and API evidence"
+    },
+    {
+      "name": "qa-frames.json",
+      "label": "Live framing evidence"
+    }
+  ]
+}

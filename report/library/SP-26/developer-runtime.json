@@ -1,0 +1,106 @@
+{
+  "testedCommit": "174bfd0505a14c28b5cd4b3f113b09e634b599c8",
+  "origin": "",
+  "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "reference": "MA-52095d35fa25ab79956ba3f595747dd0",
+  "before": {
+    "currency": "AED",
+    "scheduledFils": 440000,
+    "settledFils": 0,
+    "remainingFils": 440000,
+    "installments": [
+      {
+        "sequence": 1,
+        "state": "upcoming",
+        "settlement": null
+      },
+      {
+        "sequence": 2,
+        "state": "upcoming",
+        "settlement": null
+      },
+      {
+        "sequence": 3,
+        "state": "upcoming",
+        "settlement": null
+      },
+      {
+        "sequence": 4,
+        "state": "upcoming",
+        "settlement": null
+      }
+    ]
+  },
+  "after": {
+    "currency": "AED",
+    "scheduledFils": 440000,
+    "settledFils": 110000,
+    "remainingFils": 330000,
+    "installments": [
+      {
+        "sequence": 1,
+        "state": "settled",
+        "settlement": {
+          "reference": "DEMO-SP26-1",
+          "amountFils": 110000,
+          "recordedAt": "2026-12-10T15:04:53+04:00"
+        }
+      },
+      {
+        "sequence": 2,
+        "state": "upcoming",
+        "settlement": null
+      },
+      {
+        "sequence": 3,
+        "state": "upcoming",
+        "settlement": null
+      },
+      {
+        "sequence": 4,
+        "state": "upcoming",
+        "settlement": null
+      }
+    ]
+  },
+  "returnsFromPrint": [
+    {
+      "label": "upcoming",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "printHash": "#agreements/MA-52095d35fa25ab79956ba3f595747dd0/print?via=payments",
+      "detailHash": "#agreements/MA-52095d35fa25ab79956ba3f595747dd0?via=payments",
+      "paymentsHash": "#equipment/payments/MA-52095d35fa25ab79956ba3f595747dd0",
+      "focusRestored": true,
+      "remaining": "AED 4,400.00"
+    },
+    {
+      "label": "settled",
+      "viewport": [
+        390,
+        844,
+        1
+      ],
+      "printHash": "#agreements/MA-52095d35fa25ab79956ba3f595747dd0/print?via=payments",
+      "detailHash": "#agreements/MA-52095d35fa25ab79956ba3f595747dd0?via=payments",
+      "paymentsHash": "#equipment/payments/MA-52095d35fa25ab79956ba3f595747dd0",
+      "focusRestored": true,
+      "remaining": "AED 3,300.00"
+    }
+  ],
+  "checks": [
+    "empty accepted list",
+    "archive selection",
+    "1440 px aligned columns",
+    "390 px stacked layout and refresh focus",
+    "no horizontal page overflow at either width",
+    "matching agreement and unchanged offer",
+    "print excludes settlement metadata",
+    "visible print-back and payments-back links restore the selected agreement and link focus at both widths",
+    "fully settled",
+    "missing reference and scoped retry"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "summary": "QA passed on a99f38287bdee6af11a3803c9f4e2a6c8d8744d2 using the archived Go build and synthetic SQLite data. November reconciled to both statements: AED 75.25 income, AED 125.50 outgoings, and −AED 50.25 net, excluding both AED 250 own-account transfer legs. October showed three zero totals at 390 and 1440 CSS px. The synthetic Desktop walkthrough and exact opt-in framing headers passed; Center opens its iframe after submission.",
+  "files": [
+    {
+      "label": "QA report and tested commit",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Center walkthrough from sign-in to Monthly insights",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Go tests, vet, module verification and build",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Live summary and statement reconciliation",
+      "name": "qa-reconciliation.json"
+    },
+    {
+      "label": "Live exact-origin frame policy evidence",
+      "name": "qa-frame-policy.json"
+    },
+    {
+      "label": "Desktop browser: November at 1440 px",
+      "name": "qa-november-1440.png"
+    },
+    {
+      "label": "Desktop browser: empty October at 1440 px",
+      "name": "qa-empty-1440.png"
+    },
+    {
+      "label": "Desktop browser: empty October at 390 px",
+      "name": "qa-empty-390.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Running synthetic QA preview",
+      "url": "/"
+    }
+  ]
+}

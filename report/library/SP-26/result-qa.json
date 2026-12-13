@@ -1,0 +1,48 @@
+{
+  "summary": "QA failed: opening Printable agreement from Financing payments and selecting Back to agreement drops the payments origin. The return-to-payments link disappears at 1440 px and 390 px, preventing restoration of the selected agreement and focus.",
+  "returnToDevelopment": true,
+  "files": [
+    {
+      "name": "qa-report.json",
+      "label": "Failed QA report and tested SHA"
+    },
+    {
+      "name": "walkthrough.json",
+      "label": "Saved 33-step synthetic walkthrough"
+    },
+    {
+      "name": "qa-go.md",
+      "label": "Exact-revision Go check log"
+    },
+    {
+      "name": "qa-frames.json",
+      "label": "Live default, near-miss, and exact frame policy"
+    },
+    {
+      "name": "qa-chromium-failure.json",
+      "label": "Chromium reproduction and interrupted secondary login"
+    },
+    {
+      "name": "qa-return-after-print-upcoming-1440.png",
+      "label": "1440 px missing return link after print"
+    },
+    {
+      "name": "qa-return-after-print-settled-390.png",
+      "label": "390 px missing return link after print"
+    },
+    {
+      "name": "qa-upcoming-1440.png",
+      "label": "1440 px upcoming instalments"
+    },
+    {
+      "name": "qa-settled-390.png",
+      "label": "390 px settled instalment"
+    }
+  ],
+  "links": [
+    {
+      "url": "/",
+      "label": "Running local synthetic candidate"
+    }
+  ]
+}

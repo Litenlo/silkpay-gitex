@@ -1,0 +1,34 @@
+[
+  {
+    "port": 4213,
+    "status": 200,
+    "sha": "942e9b433db4f8d44e2e43222ad91e1c7c1afd39",
+    "pid": 65752,
+    "mode": "default",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  },
+  {
+    "port": 4213,
+    "status": 200,
+    "sha": "942e9b433db4f8d44e2e43222ad91e1c7c1afd39",
+    "pid": 14100,
+    "mode": "near-miss",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  },
+  {
+    "port": 4214,
+    "status": 200,
+    "sha": "942e9b433db4f8d44e2e43222ad91e1c7c1afd39",
+    "pid": 20576,
+    "mode": "chromium",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'"
+  },
+  {
+    "port": 4211,
+    "status": 200,
+    "sha": "942e9b433db4f8d44e2e43222ad91e1c7c1afd39",
+    "pid": 58644,
+    "mode": "desktop",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'"
+  }
+]

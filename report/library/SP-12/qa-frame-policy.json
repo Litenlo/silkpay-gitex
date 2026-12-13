@@ -1,0 +1,57 @@
+[
+  {
+    "mode": "default",
+    "origin": "",
+    "xFrameOptions": null,
+    "sha": "7e69f663fcbccc54c85788dbf204bd6a3eb635ab",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "port": 52182,
+    "passed": true,
+    "pid": 276,
+    "status": 200
+  },
+  {
+    "mode": "near",
+    "origin": "",
+    "xFrameOptions": null,
+    "sha": "7e69f663fcbccc54c85788dbf204bd6a3eb635ab",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "port": 52185,
+    "passed": true,
+    "pid": 9784,
+    "status": 200
+  },
+  {
+    "mode": "desktop",
+    "origin": "",
+    "xFrameOptions": null,
+    "sha": "7e69f663fcbccc54c85788dbf204bd6a3eb635ab",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "port": 52187,
+    "passed": true,
+    "pid": 21048,
+    "status": 200
+  },
+  {
+    "mode": "wide",
+    "origin": "",
+    "xFrameOptions": null,
+    "sha": "7e69f663fcbccc54c85788dbf204bd6a3eb635ab",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "port": 52189,
+    "passed": true,
+    "pid": 36444,
+    "status": 200
+  },
+  {
+    "mode": "preview",
+    "origin": "",
+    "xFrameOptions": null,
+    "sha": "7e69f663fcbccc54c85788dbf204bd6a3eb635ab",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "port": 52191,
+    "passed": true,
+    "pid": 25240,
+    "status": 200
+  }
+]

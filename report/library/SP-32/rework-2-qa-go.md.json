@@ -1,0 +1,1 @@
+{"body": "<h1>SP-32 Go verification</h1>\n<p>Archived commit: d595a73a0b956e2eeb1d3935fdbcaad21e78a9f1\ntest -count=1 ./... (exit 0)\nok  \tsilkpay-personal\t14.004s\nvet ./... (exit 0)\nmod verify (exit 0)\nall modules verified\nbuild -buildvcs=false -o [local file] . (exit 0)</p>\n"}

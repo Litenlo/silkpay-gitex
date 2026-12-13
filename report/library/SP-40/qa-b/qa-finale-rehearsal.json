@@ -1,0 +1,18 @@
+{
+  "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+  "recordedBy": "Exhibition operator verification",
+  "scope": "Isolated Go/SQLite preview of the accepted candidate in Chrome, with shortened pacing for the navigation rehearsal",
+  "languages": [
+    "en",
+    "ar",
+    "fr"
+  ],
+  "checks": [
+    "All 24 scene captions and all three workflow recaps reached the presentation",
+    "All 27 local narration tracks began playback in Chrome",
+    "The sign-in, accounts, statement, insights, transfer, notification receipt, plan choice, accepted Murabaha, agreement print view, servicing request and read-only early-settlement journey completed in every locale",
+    "Arabic used RTL, and the final caption fit at 1280 by 720",
+    "The results screen presented five pages of completed ticket titles using an isolated rehearsal snapshot"
+  ],
+  "passed": true
+}

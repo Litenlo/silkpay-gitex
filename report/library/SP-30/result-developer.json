@@ -1,0 +1,35 @@
+{
+  "summary": "Implemented persistent EN / العربية / Français language switching in the existing Go and SQLite application with document RTL for Arabic, a shared English-fallback catalogue, and exact AED and Dubai timestamp formatting. Verified reload, direct navigation, English restoration, preserved transfer form values, and in-place financing updates on commit 43bdd292d0245a8874946f1df3587a7fa148d528. Go and browser checks passed; QA owns the Center walkthrough.",
+  "files": [
+    {
+      "label": "Development build report and tested commit",
+      "name": "build.md"
+    },
+    {
+      "label": "Chromium localization and persistence assertions",
+      "name": "developer-runtime.json"
+    },
+    {
+      "label": "Live framing headers",
+      "name": "developer-preview.json"
+    },
+    {
+      "label": "Arabic RTL sign-in at 390 px",
+      "name": "developer-sign-in-ar-390.png"
+    },
+    {
+      "label": "Arabic Home at 390 px",
+      "name": "developer-home-ar-390.png"
+    },
+    {
+      "label": "French transfer form at 1440 px",
+      "name": "developer-transfer-fr-1440.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh synthetic QA preview",
+      "url": "/"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "summary": "Implemented financing help from accepted agreements and payments with localized validation, idempotent retry, synthetic replies and reloadable history. Go and Chromium passed against synthetic local SQLite on 4d6f549c6f3e656b16e255e810d840c7e14cc334. The formal walkthrough and iframe check remain with QA.",
+  "files": [
+    {
+      "label": "Development build report and tested SHA",
+      "name": "build.md"
+    },
+    {
+      "label": "Chromium and live framing evidence",
+      "name": "developer-runtime.json"
+    },
+    {
+      "label": "Repeatable developer replay",
+      "name": "developer-browser.js"
+    },
+    {
+      "label": "English form at 1440 px",
+      "name": "developer-form-en-1440.png"
+    },
+    {
+      "label": "Arabic keyboard validation at 390 px",
+      "name": "developer-validation-ar-390.png"
+    },
+    {
+      "label": "French saved history at 390 px",
+      "name": "developer-history-fr-390.png"
+    },
+    {
+      "label": "Design handoff and pinned revisions",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "English, Arabic and French servicing strings",
+      "name": "servicing-strings.md"
+    }
+  ],
+  "links": [
+    {
+      "label": "Pinned editable financing help screen",
+      "url": "ref-3486250c"
+    }
+  ]
+}

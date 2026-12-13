@@ -1,0 +1,444 @@
+{
+  "ok": true,
+  "sha": "2e745e237c8afcc6f76631f3a3af9129ad52805d",
+  "checks": [
+    {
+      "name": "Initial health SHA",
+      "status": "passed",
+      "actual": "2e745e237c8afcc6f76631f3a3af9129ad52805d",
+      "expected": "2e745e237c8afcc6f76631f3a3af9129ad52805d"
+    },
+    {
+      "name": "Anonymous GET denied",
+      "status": "passed",
+      "actual": 401,
+      "expected": 401
+    },
+    {
+      "name": "Anonymous POST denied",
+      "status": "passed",
+      "actual": 401,
+      "expected": 401
+    },
+    {
+      "name": "Anonymous PATCH denied",
+      "status": "passed",
+      "actual": 401,
+      "expected": 401
+    },
+    {
+      "name": "Anonymous DELETE denied",
+      "status": "passed",
+      "actual": 401,
+      "expected": 401
+    },
+    {
+      "name": "Amina sign-in",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Omar sign-in",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Amina initial list",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Amina starts empty",
+      "status": "passed",
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Omar initial list",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Omar starts empty",
+      "status": "passed",
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Reject blank name",
+      "status": "passed",
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Reject hidden name control",
+      "status": "passed",
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Reject 81-character name",
+      "status": "passed",
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Reject non-demo reference",
+      "status": "passed",
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Reject empty reference suffix",
+      "status": "passed",
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Reject punctuated suffix",
+      "status": "passed",
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "List after rejected creates",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Rejected creates leave list empty",
+      "status": "passed",
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Create normalized recipient",
+      "status": "passed",
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "Stable ID format",
+      "status": "passed",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Trim name and normalize reference",
+      "status": "passed",
+      "actual": {
+        "id": "851ba388731e5c75ad9c29f9d1d96aac",
+        "name": "QA Alpha",
+        "reference": "DEMO-SP18A"
+      },
+      "expected": {
+        "id": "851ba388731e5c75ad9c29f9d1d96aac",
+        "name": "QA Alpha",
+        "reference": "DEMO-SP18A"
+      }
+    },
+    {
+      "name": "Create independent Omar row",
+      "status": "passed",
+      "actual": 201,
+      "expected": 201
+    },
+    {
+      "name": "Separate IDs",
+      "status": "passed",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Omar isolated list",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Omar sees only his row",
+      "status": "passed",
+      "actual": [
+        {
+          "id": "618e94ca59b169d9905213b7911bc8d5",
+          "name": "QA Omar",
+          "reference": "DEMO-SP18B"
+        }
+      ],
+      "expected": [
+        {
+          "id": "618e94ca59b169d9905213b7911bc8d5",
+          "name": "QA Omar",
+          "reference": "DEMO-SP18B"
+        }
+      ]
+    },
+    {
+      "name": "Omar cannot rename Amina row",
+      "status": "passed",
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Omar cannot archive Amina row",
+      "status": "passed",
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Reject newline on rename",
+      "status": "passed",
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Amina list after rejected edits",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Rejected edits leave Amina row unchanged",
+      "status": "passed",
+      "actual": [
+        {
+          "id": "851ba388731e5c75ad9c29f9d1d96aac",
+          "name": "QA Alpha",
+          "reference": "DEMO-SP18A"
+        }
+      ],
+      "expected": [
+        {
+          "id": "851ba388731e5c75ad9c29f9d1d96aac",
+          "name": "QA Alpha",
+          "reference": "DEMO-SP18A"
+        }
+      ]
+    },
+    {
+      "name": "Rename own recipient",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Rename preserves ID and reference",
+      "status": "passed",
+      "actual": {
+        "id": "851ba388731e5c75ad9c29f9d1d96aac",
+        "name": "QA Alpha Renamed",
+        "reference": "DEMO-SP18A"
+      },
+      "expected": {
+        "id": "851ba388731e5c75ad9c29f9d1d96aac",
+        "name": "QA Alpha Renamed",
+        "reference": "DEMO-SP18A"
+      }
+    },
+    {
+      "name": "Restart health SHA",
+      "status": "passed",
+      "actual": "2e745e237c8afcc6f76631f3a3af9129ad52805d",
+      "expected": "2e745e237c8afcc6f76631f3a3af9129ad52805d"
+    },
+    {
+      "name": "Amina sign-in",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Omar sign-in",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Amina list after restart",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Amina renamed row survives restart",
+      "status": "passed",
+      "actual": [
+        {
+          "id": "851ba388731e5c75ad9c29f9d1d96aac",
+          "name": "QA Alpha Renamed",
+          "reference": "DEMO-SP18A"
+        }
+      ],
+      "expected": [
+        {
+          "id": "851ba388731e5c75ad9c29f9d1d96aac",
+          "name": "QA Alpha Renamed",
+          "reference": "DEMO-SP18A"
+        }
+      ]
+    },
+    {
+      "name": "Omar list after restart",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Omar isolated row survives restart",
+      "status": "passed",
+      "actual": [
+        {
+          "id": "618e94ca59b169d9905213b7911bc8d5",
+          "name": "QA Omar",
+          "reference": "DEMO-SP18B"
+        }
+      ],
+      "expected": [
+        {
+          "id": "618e94ca59b169d9905213b7911bc8d5",
+          "name": "QA Omar",
+          "reference": "DEMO-SP18B"
+        }
+      ]
+    },
+    {
+      "name": "Archive own recipient",
+      "status": "passed",
+      "actual": 204,
+      "expected": 204
+    },
+    {
+      "name": "Archive repeat rejected",
+      "status": "passed",
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Archived row cannot be renamed",
+      "status": "passed",
+      "actual": 404,
+      "expected": 404
+    },
+    {
+      "name": "Second restart health SHA",
+      "status": "passed",
+      "actual": "2e745e237c8afcc6f76631f3a3af9129ad52805d",
+      "expected": "2e745e237c8afcc6f76631f3a3af9129ad52805d"
+    },
+    {
+      "name": "Amina sign-in",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Omar sign-in",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Amina final list",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Amina archive survives restart",
+      "status": "passed",
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Omar final list",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "Omar unaffected by archive",
+      "status": "passed",
+      "actual": [
+        {
+          "id": "618e94ca59b169d9905213b7911bc8d5",
+          "name": "QA Omar",
+          "reference": "DEMO-SP18B"
+        }
+      ],
+      "expected": [
+        {
+          "id": "618e94ca59b169d9905213b7911bc8d5",
+          "name": "QA Omar",
+          "reference": "DEMO-SP18B"
+        }
+      ]
+    },
+    {
+      "name": "SQLite retained archived row with same ID",
+      "status": "passed",
+      "actual": [
+        "QA Alpha Renamed",
+        "DEMO-SP18A",
+        1
+      ],
+      "expected": [
+        "QA Alpha Renamed",
+        "DEMO-SP18A",
+        1
+      ]
+    },
+    {
+      "name": "No financial records or balances changed",
+      "status": "passed",
+      "actual": {
+        "balances": [
+          [
+            "SP-A-CUR",
+            750000
+          ],
+          [
+            "SP-A-SAV",
+            200000
+          ],
+          [
+            "SP-B-CUR",
+            100000
+          ]
+        ],
+        "posted_activity": [],
+        "account_legs": [],
+        "transfer_quotes": []
+      },
+      "expected": {
+        "balances": [
+          [
+            "SP-A-CUR",
+            750000
+          ],
+          [
+            "SP-A-SAV",
+            200000
+          ],
+          [
+            "SP-B-CUR",
+            100000
+          ]
+        ],
+        "posted_activity": [],
+        "account_legs": [],
+        "transfer_quotes": []
+      }
+    },
+    {
+      "name": "Desktop service health SHA",
+      "status": "passed",
+      "actual": "2e745e237c8afcc6f76631f3a3af9129ad52805d",
+      "expected": "2e745e237c8afcc6f76631f3a3af9129ad52805d"
+    }
+  ]
+}

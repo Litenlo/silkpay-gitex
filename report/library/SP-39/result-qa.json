@@ -1,0 +1,47 @@
+{
+  "summary": "QA failed on 884a1342274d1b1689ff58c3cef6315e0f7d4803. The French saved draft displays an English heading after reload. Duplicate plan radio test IDs prevent the ID-only Center walkthrough from selecting six instalments. Desktop saved and reopened six by keyboard; the fallback replay only demonstrates four. Go checks, same-item AED comparison, no-write verification, responsive comparison and framing passed. Return to development.",
+  "returnToDevelopment": true,
+  "files": [
+    {
+      "label": "QA report and exact tested commit",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Desktop screenshot of untranslated French draft heading",
+      "name": "qa-desktop-french-heading.png"
+    },
+    {
+      "label": "Selector collision and fallback replay results",
+      "name": "qa-walkthrough-replay.json"
+    },
+    {
+      "label": "Center-compatible fallback walkthrough (four instalments)",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Fresh Chromium and SQLite regression results",
+      "name": "qa-browser.json"
+    },
+    {
+      "label": "English desktop comparison",
+      "name": "qa-en-1440.png"
+    },
+    {
+      "label": "French mobile comparison and save action",
+      "name": "qa-fr-390-save.png"
+    },
+    {
+      "label": "Arabic RTL mobile comparison and save action",
+      "name": "qa-ar-390-save.png"
+    },
+    {
+      "label": "Uncached Go checks",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Live frame-policy verification",
+      "name": "qa-frames.json"
+    }
+  ],
+  "links": []
+}

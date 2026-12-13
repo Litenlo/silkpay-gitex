@@ -1,0 +1,80 @@
+{
+  "browserChecks": [
+    {
+      "evidence": "qa-runtime.json",
+      "status": "passed",
+      "states": [
+        {
+          "paid": 0,
+          "outstanding": 440000,
+          "status": "No payments recorded",
+          "count": 0,
+          "date": "2026-12-11T12:04:45+04:00",
+          "displayed": "11 Dec 2026, 12:04 PM"
+        },
+        {
+          "paid": 110000,
+          "outstanding": 330000,
+          "status": "Partially settled",
+          "count": 1,
+          "date": "2026-12-11T12:04:45+04:00",
+          "displayed": "11 Dec 2026, 12:04 PM"
+        },
+        {
+          "paid": 440000,
+          "outstanding": 0,
+          "status": "All instalments settled",
+          "count": 4,
+          "date": "2026-12-11T12:04:46+04:00",
+          "displayed": "11 Dec 2026, 12:04 PM"
+        }
+      ],
+      "check": "Unpaid, partially settled, and fully settled API-to-UI reconciliation"
+    },
+    {
+      "detail": "Verified accepted offer version and reference, no payment controls, and unchanged offer and settlement records across repeated reads.",
+      "status": "passed",
+      "check": "Agreement metadata, server Dubai calculation date, and read-only behavior"
+    },
+    {
+      "detail": "Checked 390 by 844 and 1440 by 900 CSS pixels at DPR 1, with no horizontal overflow in the captured views.",
+      "status": "passed",
+      "check": "English, Arabic RTL, French and responsive layout"
+    },
+    {
+      "detail": "Empty schedule has no estimate link; missing reference hides amounts. Enter focuses the estimate heading, Back restores link focus, and reload preserves the route.",
+      "status": "passed",
+      "check": "Empty and missing agreement, reload, keyboard and focus"
+    },
+    {
+      "detail": "Signed in from a fresh origin, created and accepted a demo agreement, then opened the estimate via Financing payments. The visible result had AED 0.00 paid and AED 4,400.00 outstanding.",
+      "status": "passed",
+      "evidence": "qa-desktop-estimate.png",
+      "check": "Desktop walkthrough"
+    },
+    {
+      "detail": "All saved actions verified on a different fresh synthetic database; no hard-coded agreement ID.",
+      "status": "passed",
+      "completed": 25,
+      "total": 25,
+      "check": "Saved walkthrough replay"
+    }
+  ],
+  "goChecks": {
+    "evidence": "qa-go.md",
+    "status": "passed"
+  },
+  "sha": "5fdf2d01164758dcad1642899bccce941190022b",
+  "ok": true,
+  "frameChecks": {
+    "detail": "Unset and trailing-slash near miss deny framing; the exact opt-in permits only the required Center origin with no conflicting X-Frame-Options.",
+    "status": "passed",
+    "evidence": "qa-frames.json"
+  },
+  "summary": "SP-36 passed QA on 5fdf2d01164758dcad1642899bccce941190022b: all three settlement states matched the live Go/SQLite API; English, Arabic RTL and French passed; the Desktop journey and all 25 saved Chromium walkthrough steps reached the estimate from Financing payments. Go and exact-origin framing passed.",
+  "limitations": [
+    "Actual Center TV iframe playback is post-submission and was not verified.",
+    "Transient failure and sign-out race rehearsal were not run.",
+    "Port 4210 was occupied; isolated loopback ports were used without stopping the existing service."
+  ]
+}

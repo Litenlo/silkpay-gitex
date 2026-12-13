@@ -1,0 +1,124 @@
+[
+  {
+    "id": "sign-in-submit",
+    "action": "wait",
+    "text": "Sign in"
+  },
+  {
+    "value": "amina@example.test",
+    "id": "sign-in-email",
+    "action": "fill"
+  },
+  {
+    "value": "demo-only",
+    "id": "sign-in-password",
+    "action": "fill"
+  },
+  {
+    "id": "sign-in-submit",
+    "action": "click"
+  },
+  {
+    "id": "nav-notifications",
+    "action": "wait",
+    "text": "Notifications"
+  },
+  {
+    "id": "nav-notifications",
+    "action": "click"
+  },
+  {
+    "id": "notifications-empty",
+    "action": "wait",
+    "text": "No notifications yet"
+  },
+  {
+    "ms": 1300,
+    "action": "hold"
+  },
+  {
+    "id": "nav-transfers",
+    "action": "click"
+  },
+  {
+    "id": "transfer-amount",
+    "action": "wait"
+  },
+  {
+    "value": "250.00",
+    "id": "transfer-amount",
+    "action": "fill"
+  },
+  {
+    "id": "transfer-review",
+    "action": "click"
+  },
+  {
+    "id": "transfer-review-heading",
+    "action": "wait",
+    "text": "Review transfer"
+  },
+  {
+    "id": "transfer-confirm",
+    "action": "click"
+  },
+  {
+    "id": "transfer-receipt",
+    "action": "wait",
+    "text": "Transfer posted"
+  },
+  {
+    "id": "nav-notifications",
+    "action": "click"
+  },
+  {
+    "id": "notifications-badge",
+    "action": "wait",
+    "text": "1"
+  },
+  {
+    "id": "notification-read-state",
+    "action": "wait",
+    "text": "Unread"
+  },
+  {
+    "ms": 1600,
+    "action": "hold"
+  },
+  {
+    "id": "notification-row",
+    "action": "click"
+  },
+  {
+    "id": "transfer-receipt",
+    "action": "wait",
+    "text": "Transfer posted"
+  },
+  {
+    "id": "transfer-summary-amount",
+    "action": "wait",
+    "text": "AED 250.00"
+  },
+  {
+    "ms": 1500,
+    "action": "hold"
+  },
+  {
+    "id": "transfer-receipt-back",
+    "action": "click"
+  },
+  {
+    "id": "notifications-unread-count",
+    "action": "wait",
+    "text": "0 unread"
+  },
+  {
+    "id": "notification-read-state",
+    "action": "wait",
+    "text": "Read"
+  },
+  {
+    "ms": 2200,
+    "action": "hold"
+  }
+]

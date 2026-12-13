@@ -1,0 +1,232 @@
+{
+  "sha": "abbf89a99aa6e3cb94f78905b05c8ccd304b63d2",
+  "origin": "",
+  "completed": [
+    {
+      "index": 1,
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "index": 2,
+      "action": "fill",
+      "id": "sign-in-email"
+    },
+    {
+      "index": 3,
+      "action": "fill",
+      "id": "sign-in-password"
+    },
+    {
+      "index": 4,
+      "action": "click",
+      "id": "sign-in-submit"
+    },
+    {
+      "index": 5,
+      "action": "wait",
+      "id": "account-row"
+    },
+    {
+      "index": 6,
+      "action": "click",
+      "id": "account-row"
+    },
+    {
+      "index": 7,
+      "action": "wait",
+      "id": "account-id"
+    },
+    {
+      "index": 8,
+      "action": "click",
+      "id": "nickname-edit"
+    },
+    {
+      "index": 9,
+      "action": "fill",
+      "id": "nickname-input"
+    },
+    {
+      "index": 10,
+      "action": "click",
+      "id": "nickname-save"
+    },
+    {
+      "index": 11,
+      "action": "wait",
+      "id": "nickname-error"
+    },
+    {
+      "index": 12,
+      "action": "hold"
+    },
+    {
+      "index": 13,
+      "action": "fill",
+      "id": "nickname-input"
+    },
+    {
+      "index": 14,
+      "action": "click",
+      "id": "nickname-save"
+    },
+    {
+      "index": 15,
+      "action": "wait",
+      "id": "nickname-status"
+    },
+    {
+      "index": 16,
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "index": 17,
+      "action": "wait",
+      "id": "account-row"
+    },
+    {
+      "index": 18,
+      "action": "click",
+      "id": "account-row"
+    },
+    {
+      "index": 19,
+      "action": "wait",
+      "id": "account-detail"
+    },
+    {
+      "index": 20,
+      "action": "click",
+      "id": "nickname-edit"
+    },
+    {
+      "index": 21,
+      "action": "click",
+      "id": "nickname-reset"
+    },
+    {
+      "index": 22,
+      "action": "wait",
+      "id": "nickname-status"
+    },
+    {
+      "index": 23,
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "index": 24,
+      "action": "wait",
+      "id": "account-row"
+    },
+    {
+      "index": 25,
+      "action": "hold"
+    }
+  ],
+  "cases": {
+    "walkthrough": {
+      "submitEventObserved": true,
+      "invalidPatchSent": false,
+      "writes": 2,
+      "end": "Everyday Current / SP-A-CUR"
+    },
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1.0000000447034836
+      },
+      "tabFromInput": "nickname-save",
+      "invalidFocus": "nickname-input",
+      "saveAndResetFocus": "nickname-edit"
+    },
+    "recovery": {
+      "duplicateLabelsHaveDistinctIds": true,
+      "angleBracketsLiteral": true,
+      "accountFieldsUnchanged": true,
+      "saveAndResetRetriedAfterRealServiceOutage": true
+    },
+    "keyboard": {
+      "open": "nickname-input",
+      "invalid": "nickname-input",
+      "save": "nickname-edit",
+      "cancel": "nickname-edit",
+      "reset": "nickname-edit",
+      "noHorizontalOverflow": true
+    },
+    "persistence": {
+      "browserReloads": true,
+      "homeAndAccounts": true,
+      "previousPid": 39760,
+      "restartPid": 39816,
+      "resetReload": true,
+      "signedOut": true
+    }
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1.0000000447034836
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/accounts/SP-A-CUR/nickname",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/accounts/SP-A-CUR/nickname",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/accounts/SP-A-CUR/nickname",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/accounts/SP-A-CUR/nickname",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/accounts/SP-A-CUR/nickname",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/accounts/SP-A-CUR/nickname",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/accounts/SP-A-CUR/nickname",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/accounts/SP-A-SAV/nickname",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/accounts/SP-A-CUR/nickname",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/accounts/SP-A-CUR/nickname",
+      "status": 200
+    }
+  ],
+  "ok": true
+}

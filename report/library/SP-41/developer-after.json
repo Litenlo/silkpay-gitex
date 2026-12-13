@@ -1,0 +1,60 @@
+{
+  "testedCommit": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+  "mode": "after",
+  "framing": [
+    {
+      "name": "default",
+      "health": {
+        "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+        "status": "ok"
+      },
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "xfo": null
+    },
+    {
+      "name": "near-miss",
+      "health": {
+        "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+        "status": "ok"
+      },
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "xfo": null
+    },
+    {
+      "name": "exact",
+      "health": {
+        "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+        "status": "ok"
+      },
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+      "xfo": null
+    }
+  ],
+  "checks": [
+    "Landing empty state and visible loading/error/retry on the live accounts route",
+    "Both viewport widths at DPR 1; no page-level horizontal overflow in captured screens; Arabic RTL and French labels; original assets served responsively; keyboard validation; posted transfer survived reload; explicit agreement acceptance and unchanged deposit balances"
+  ],
+  "passed": true,
+  "contrast": {
+    "text/panel": 14.03,
+    "muted/panel": 9.21,
+    "action/action-ink": 10.19,
+    "focus/raised": 10.3,
+    "boundary/raised": 3.61,
+    "error/panel": 8.76,
+    "success/emphasis": 9.49
+  },
+  "transfer": {
+    "amountFils": 12550,
+    "reference": "TR-91a155372984a0280fa394ca2145cab1",
+    "balanceDeltas": [
+      -12550,
+      12550
+    ]
+  },
+  "financing": {
+    "agreementRef": "MA-e350163319fac91e6589134fa817a89a",
+    "installmentCount": 4,
+    "totalFils": 440000
+  }
+}

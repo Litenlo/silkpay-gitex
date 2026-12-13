@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "sha": "55b29d7ca65ef3349d8c34333410f6533036ab59",
+  "automatedChecks": [
+    "Uncached Go suite, vet, module verification and build passed from the pinned Git archive. The Go lifecycle test includes owner scoping and foreign-reference rejection.",
+    "Live /health verified the exact revision. Default and near-match framing denied embedding; only the exact configured Center origin was allowed, with no conflicting X-Frame-Options header."
+  ],
+  "browserChecks": [
+    {
+      "check": "Empty archive and 28-step walkthrough",
+      "status": "passed",
+      "detail": "Fresh headed Chrome on Desktop and a fresh synthetic SQLite database. The empty archive matched the empty API list; then the customer accepted a synthetic offer, opened the archive and finished the saved sequence on the printable agreement.",
+      "evidence": [
+        "walkthrough.json",
+        "qa-chromium.json",
+        "qa-empty-390.png"
+      ]
+    },
+    {
+      "check": "Saved version and exact agreement reopening",
+      "status": "passed",
+      "detail": "The archive displayed the exact saved reference, version 1 and UAE acceptance date. The time element matched the API timestamp; reopening showed the same saved reference. Layouts at 390 × 844 and 1440 × 900 had no horizontal page overflow.",
+      "evidence": [
+        "qa-archive-390.png",
+        "qa-archive-1440.png",
+        "qa-chromium.json"
+      ]
+    },
+    {
+      "check": "Existing print layout and keyboard focus",
+      "status": "passed",
+      "detail": "The printable route included the saved reference. Chromium generated a PDF with an A4 MediaBox. The archive opened the agreement heading with focus, and returning through the print and agreement views restored focus to the selected archive row.",
+      "evidence": [
+        "qa-print-390.png",
+        "qa-chromium.json"
+      ]
+    },
+    {
+      "check": "Later offer and SQLite restart regression",
+      "status": "passed",
+      "detail": "A later offer on a different unaccepted draft did not enter the archive. The older accepted agreement response remained identical, including after a real process restart on the same SQLite file. Reopened printable text was also identical.",
+      "evidence": [
+        "qa-chromium.json"
+      ]
+    }
+  ],
+  "limitations": "The interactive OS print dialog was not tested. The Center iframe itself runs after submission; this run verified desktop browser playback and live response headers, not iframe playback."
+}

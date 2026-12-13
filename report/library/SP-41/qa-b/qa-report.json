@@ -1,0 +1,66 @@
+{
+  "browserChecks": [
+    {
+      "status": "passed",
+      "evidence": "qa-desktop-receipt.png",
+      "actual": "Synthetic sign-in, review and posted AED 125.50 receipt, TR-96fc3af942b902057a84043555886968",
+      "check": "Desktop walkthrough at 390 CSS px"
+    },
+    {
+      "status": "passed",
+      "evidence": "developer-after.json",
+      "actual": [
+        "Landing empty state and visible loading/error/retry on the live accounts route",
+        "Both viewport widths at DPR 1; no page-level horizontal overflow in captured screens; Arabic RTL and French labels; original assets served responsively; keyboard validation; posted transfer survived reload; explicit agreement acceptance and unchanged deposit balances"
+      ],
+      "check": "Clean Chromium archive replay at 390 and 1440 CSS px, DPR 1"
+    },
+    {
+      "status": "passed",
+      "evidence": [
+        "qa-compare-home-390.png",
+        "qa-compare-home-1440.png",
+        "qa-compare-review-fr-390.png",
+        "qa-compare-receipt-ar-390.png"
+      ],
+      "actual": "Captured comparable sign-in, Home, French transfer review and Arabic receipt at both widths; baseline left and candidate right",
+      "check": "Matched running-app baseline and redesign captures"
+    },
+    {
+      "status": "passed",
+      "evidence": "developer-after.json",
+      "actual": {
+        "text/panel": 14.03,
+        "muted/panel": 9.21,
+        "action/action-ink": 10.19,
+        "focus/raised": 10.3,
+        "boundary/raised": 3.61,
+        "error/panel": 8.76,
+        "success/emphasis": 9.49
+      },
+      "check": "Selected contrast pairs and keyboard validation"
+    },
+    {
+      "status": "passed",
+      "evidence": "qa-frames.json",
+      "actual": "Exact Center origin only; default and trailing slash deny framing; no conflicting X-Frame-Options",
+      "check": "Live framing headers"
+    }
+  ],
+  "baselineSha": "aec79cad013ce83caadcfd47b742a02157cdb22f",
+  "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+  "ok": true,
+  "goChecks": [
+    "go test ./...",
+    "go vet ./...",
+    "go mod verify",
+    "go build -buildvcs=false"
+  ],
+  "limitations": [
+    "Center iframe playback is post-submission and was not checked.",
+    "Desktop language-selection helper did not verify Arabic; fresh Chromium passed localized checks.",
+    "Initial Desktop mobile viewport capture showed the welcome image before it painted; clean Chromium confirmed loaded responsive artwork.",
+    "Selected contrast pairs are not a full WCAG audit.",
+    "Port 4211 was already occupied; existing sessions were untouched."
+  ]
+}

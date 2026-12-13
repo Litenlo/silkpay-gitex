@@ -1,0 +1,194 @@
+{
+  "sha": "2898b51a4e9a880ca51981a2b69db5b0e1511eeb",
+  "origin": "",
+  "completed": [
+    {
+      "index": 1,
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "index": 2,
+      "action": "fill",
+      "id": "sign-in-email"
+    },
+    {
+      "index": 3,
+      "action": "fill",
+      "id": "sign-in-password"
+    },
+    {
+      "index": 4,
+      "action": "click",
+      "id": "sign-in-submit"
+    },
+    {
+      "index": 5,
+      "action": "wait",
+      "id": "home-balance"
+    },
+    {
+      "index": 6,
+      "action": "click",
+      "id": "nav-transfers"
+    },
+    {
+      "index": 7,
+      "action": "fill",
+      "id": "transfer-amount"
+    },
+    {
+      "index": 8,
+      "action": "click",
+      "id": "transfer-review"
+    },
+    {
+      "index": 9,
+      "action": "wait",
+      "id": "transfer-review-heading"
+    },
+    {
+      "index": 10,
+      "action": "click",
+      "id": "transfer-confirm"
+    },
+    {
+      "index": 11,
+      "action": "wait",
+      "id": "transfer-receipt"
+    },
+    {
+      "index": 12,
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "index": 13,
+      "action": "wait",
+      "id": "home-balance"
+    },
+    {
+      "index": 14,
+      "action": "click",
+      "id": "account-row"
+    },
+    {
+      "index": 15,
+      "action": "wait",
+      "id": "statement-results"
+    },
+    {
+      "index": 16,
+      "action": "click",
+      "id": "nav-home"
+    },
+    {
+      "index": 17,
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "index": 18,
+      "action": "click",
+      "id": "equipment-create-draft"
+    },
+    {
+      "index": 19,
+      "action": "click",
+      "id": "murabaha-submitted"
+    },
+    {
+      "index": 20,
+      "action": "click",
+      "id": "murabaha-verified"
+    },
+    {
+      "index": 21,
+      "action": "click",
+      "id": "murabaha-supplier-purchased"
+    },
+    {
+      "index": 22,
+      "action": "click",
+      "id": "murabaha-possession-recorded"
+    },
+    {
+      "index": 23,
+      "action": "click",
+      "id": "murabaha-review-offer"
+    },
+    {
+      "index": 24,
+      "action": "wait",
+      "id": "firm-offer-total"
+    },
+    {
+      "index": 25,
+      "action": "click",
+      "id": "accept-offer"
+    },
+    {
+      "index": 26,
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "index": 27,
+      "action": "hold"
+    }
+  ],
+  "cases": {
+    "invalidTransfer": {
+      "status": 409,
+      "visible": "Insufficient funds",
+      "stateUnchanged": true
+    },
+    "statement": {
+      "day": "2026-12-10",
+      "nextDay": "2026-12-11",
+      "debitAndCreditReference": "TR-b2357936f9509f1b279d779311249db0",
+      "reversedRangeStatus": 400
+    },
+    "invalidPossession": {
+      "status": 409,
+      "stateUnchanged": true
+    },
+    "workflow": [
+      "created",
+      "submitted",
+      "verified",
+      "supplier_purchased",
+      "possession_recorded"
+    ],
+    "restart": {
+      "beforePid": 41388,
+      "afterPid": 32612,
+      "sameDatabase": true,
+      "persisted": [
+        "/api/accounts",
+        "/api/activity",
+        "/api/transfers/TR-b2357936f9509f1b279d779311249db0",
+        "/api/murabaha/agreements/MA-38123fe3ef326925cbf8d51a1e417402",
+        "/api/murabaha/drafts/MD-81325e933734cf0a9c14f61c3c1213af",
+        "/api/accounts/SP-A-CUR"
+      ],
+      "balancesFils": [
+        725000,
+        225000
+      ],
+      "agreement": "MA-38123fe3ef326925cbf8d51a1e417402",
+      "installmentDates": [
+        "2027-01-10",
+        "2027-02-10",
+        "2027-03-10",
+        "2027-04-10"
+      ]
+    }
+  },
+  "viewport": {
+    "width": 1060,
+    "height": 820,
+    "dpr": 1.0000000447034836
+  },
+  "ok": true
+}

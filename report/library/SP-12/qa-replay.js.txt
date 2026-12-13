@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict';
+import {readFileSync, writeFileSync} from 'node:fs';
+
+const [run, port, debug] = process.argv.slice(2);
+const art = 'center-jobs/SP-12';
+const origin = `:${port}`;
+const cdp = `:${debug}`;
+const sha = '77ff15210d9e79bf008fc2fb0d028d3fdf1874aa';
+const login = JSON.parse(readFileSync(`${run}/login.json`, 'utf8'));
+const wait = (id, text) => ({action:'wait', id, ...(text ? {text} : {})});
+const click = id => ({action:'click', id});
+const hold = ms => ({action:'hold', ms});
+const steps = [wait('sign-in-submit'), {action:'fill',id:'sign-in-email',value:login.email}, {action:'fill',id:'sign-in-password',value:login.password}, click('sign-in-submit'), wait('home-balance','AED 9,500.00'), click('nav-equipment'), wait('equipment-heading','Equipment catalogue'), hold(1300), click('equipment-create-draft'), wait('murabaha-submitted','Submit application'), hold(900), click('murabaha-submitted'), wait('murabaha-verified','Simulate bank verification'), click('murabaha-verified'), wait('murabaha-supplier_purchased','Simulate supplier purchase'), click('murabaha-supplier_purchased'), wait('murabaha-possession_recorded','Simulate bank possession'), hold(1300), click('murabaha-possession_recorded'), wait('murabaha-review-offer','Review firm offer'), click('murabaha-review-offer'), wait('firm-offer-total','AED 4,400.00'), hold(1900), click('accept-offer'), wait('agreement-heading','Murabaha agreement'), wait('agreement-reference','MA-'), click('agreement-print-view'), wait('print-agreement','Print agreement'), hold(2300)];
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const target = await fetch(`${cdp}/json/new?about:blank`, {method:'PUT'}).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true});});
+let serial = 0;
+const pending = new Map();
+const requests = [];
+socket.addEventListener('message', ({data}) => {
+  const m = JSON.parse(data);
+  if (m.method === 'Network.responseReceived' && m.params.response.url.startsWith(origin + '/api/')) {
+    requests.push({path:new URL(m.params.response.url).pathname,status:m.params.response.status});
+  }
+  const entry = pending.get(m.id);
+  if (!entry) return;
+  pending.delete(m.id);
+  if (m.error) entry.reject(Error(m.error.message)); else entry.resolve(m.result);
+});
+const send = (method, params = {}) => new Promise((resolve,reject) => {const id=++serial;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}));});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate',{expression,returnByValue:true});
+  if (r.exceptionDetails) throw Error('Browser evaluation failed');
+  return r.result.value;
+};
+const sel = id => `document.querySelector(${JSON.stringify(`[data-testid="${id}"]`)})`;
+const ready = async (expression, label) => {
+  for (let i=0;i<100;i++) {if (await evaluate(expression)) return; await delay(80);}
+  throw Error(`Visible condition not reached: ${label}`);
+};
+const shot = async name => {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  const {data} = await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+  writeFileSync(`${art}/qa-${name}-1440.png`,data,'base64');
+};
+const text = () => evaluate('document.body.innerText');
+const workflow = async expected => assert.deepEqual(await evaluate(`Array.from(${sel('murabaha-workflow')}.querySelectorAll('button,a')).map(x=>x.dataset.testid)`),[expected]);
+let agreement;
+let offerSchedule;
+try {
+  await send('Page.enable'); await send('Network.enable');
+  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+  await send('Page.navigate',{url:origin});
+  for (const step of steps) {
+    const {action,id} = step;
+    if (action === 'hold') {await delay(step.ms); continue;}
+    const el=sel(id);
+    await ready(`!!${el}?.getClientRects().length` ,id);
+    if (action === 'fill') {
+      await evaluate(`${el}.focus()`); await send('Input.insertText',{text:step.value});
+    } else if (action === 'click') {
+      const p=await evaluate(`(()=>{const el=${el};el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+      for (const type of ['mousePressed','mouseReleased']) await send('Input.dispatchMouseEvent',{type,...p,button:'left',clickCount:1});
+    } else if (step.text) {
+      await ready(`${el}.textContent.includes(${JSON.stringify(step.text)})`,id);
+    }
+    if (action !== 'wait') continue;
+    if (id === 'equipment-heading') {
+      assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'),[1440,900,1]);
+      await ready(`!!Array.from(document.images).find(x=>x.src.includes('work-laptop-kit') && x.complete && x.naturalWidth>0)`,'generated artwork');
+    }
+    if (id.startsWith('murabaha-')) {
+      await workflow(id);
+      await send('Page.reload');
+      await ready(`!!${el}?.getClientRects().length`,`${id} after reload`);
+      await workflow(id);
+      if (id === 'murabaha-possession_recorded') await shot('awaiting-possession');
+    }
+    if (id === 'firm-offer-total') {
+      const page=await text();
+      for (const term of ['AED 4,000.00','AED 0.00','AED 400.00','AED 4,400.00','Offer version\n1']) assert(page.includes(term),term);
+      offerSchedule=page.match(/\d{4}-\d{2}-\d{2}\nAED 1,100\.00/g);
+      assert.equal(offerSchedule?.length,4);
+      await shot('firm-offer');
+    }
+    if (id === 'agreement-reference') {
+      agreement=(await evaluate(`${el}.textContent`)).split(': ')[1];
+      assert.match(agreement,/^MA-/);
+      assert((await text()).includes('Active · Accepted'));
+      assert((await text()).includes('No deposit account was charged'));
+    }
+    if (id === 'print-agreement') {
+      const page=await text();
+      assert(page.includes(agreement));
+      assert(page.includes('Offer version\n1'));
+      assert.deepEqual(page.match(/\d{4}-\d{2}-\d{2}\nAED 1,100\.00/g),offerSchedule);
+      await shot('printable-agreement');
+      await send('Emulation.setEmulatedMedia',{media:'print'});
+      const {data}=await send('Page.printToPDF',{printBackground:true});
+      assert(Buffer.from(data,'base64').subarray(0,4).equals(Buffer.from('%PDF')));
+      await send('Emulation.setEmulatedMedia',{media:''});
+    }
+  }
+  await send('Page.navigate',{url:origin+'/#home'});
+  await ready(`${sel('home-balance')}?.textContent.includes('AED 9,500.00')`,'unchanged balance');
+  await send('Page.navigate',{url:origin+'/#activity'});
+  await ready(`${sel('activity-row')}?.textContent.includes(${JSON.stringify(agreement)})`,'activity reference');
+  assert.equal(await evaluate('document.querySelectorAll(\'[data-testid="activity-row"]\').length'),1);
+  await evaluate(`${sel('activity-row')}.click()`);
+  await ready(`!!${sel('activity-open-agreement')}?.getClientRects().length`,'activity detail agreement link');
+  await evaluate(`${sel('activity-open-agreement')}.click()`);
+  await ready(`${sel('agreement-reference')}?.textContent.includes(${JSON.stringify(agreement)})`,'activity opens saved agreement');
+  await evaluate(`${sel('agreement-list-link')}.click()`);
+  await ready(`!!${sel('murabaha-agreement-row')}?.getClientRects().length`,'listed saved agreement');
+  await evaluate(`${sel('murabaha-agreement-row')}.click()`);
+  await ready(`${sel('agreement-reference')}?.textContent.includes(${JSON.stringify(agreement)})`,'list opens saved agreement');
+  await evaluate(`${sel('sign-out')}.click()`);
+  await ready(`!!${sel('sign-in-submit')}?.getClientRects().length`,'sign-out');
+  writeFileSync(`${art}/walkthrough.json`,JSON.stringify(steps,null,2)+'\n');
+  writeFileSync(`${art}/qa-chromium.json`,JSON.stringify({sha,viewport:[1440,900,1],agreement,offerSchedule,requests,checks:['Center steps completed','art loaded','one next action and reload at each workflow state','itemized version 1 and four dates','same agreement and schedule in print route','Chromium generated PDF bytes','balance unchanged and exactly one activity row','agreement reopens through Activity and Agreements','sign-out']},null,2)+'\n');
+  console.log(`1440x900 walkthrough: ${steps.length} steps; agreement ${agreement}`);
+} finally {socket.close(); await fetch(`${cdp}/json/close/${target.id}`);}

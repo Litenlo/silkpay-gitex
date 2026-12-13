@@ -1,0 +1,26 @@
+{
+  "summary": "SP-18 passed QA on commit 2e745e237c8afcc6f76631f3a3af9129ad52805d. Go checks, 53 live API assertions, and the Desktop recipient walkthrough passed. Recipient IDs stayed stable, changes persisted across restarts, customers remained isolated, and no ledger entries or balance changes resulted.",
+  "files": [
+    {
+      "label": "QA report: tested commit, commands, and outcomes",
+      "name": "qa-report.md"
+    },
+    {
+      "label": "Go test, vet, module, and build output",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Sanitized live API and SQLite evidence",
+      "name": "qa-api.json"
+    },
+    {
+      "label": "Desktop: renamed synthetic recipient",
+      "name": "qa-recipient-renamed.png"
+    },
+    {
+      "label": "Desktop: archive confirmation and empty directory",
+      "name": "qa-recipient-archived.png"
+    }
+  ],
+  "links": []
+}

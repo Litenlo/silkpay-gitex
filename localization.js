@@ -202,6 +202,14 @@ function initializeLanguage() {
   }
   let saved;
   try { saved = localStorage.getItem(languageKey); } catch { /* Keep switching usable without storage. */ }
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  if (url.pathname === '/bank/' && requested && Object.hasOwn(localeSettings, requested)) {
+    saved = requested;
+    url.searchParams.delete('lang');
+    history.replaceState(history.state, '', url);
+    try { localStorage.setItem(languageKey, saved); } catch { /* Use the requested language for this visit. */ }
+  }
   applyLanguage(saved);
   setDisplay(document.querySelector('title'), copy('SilkPay Personal'));
   select.value = silkPayLanguage;

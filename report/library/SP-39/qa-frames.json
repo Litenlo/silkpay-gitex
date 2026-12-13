@@ -1,0 +1,56 @@
+[
+  {
+    "status": 200,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "sha": "884a1342274d1b1689ff58c3cef6315e0f7d4803",
+    "pid": 65248,
+    "xfo": null,
+    "mode": "desktop",
+    "origin": ""
+  },
+  {
+    "status": 200,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "sha": "884a1342274d1b1689ff58c3cef6315e0f7d4803",
+    "pid": 35556,
+    "xfo": null,
+    "mode": "default",
+    "origin": ""
+  },
+  {
+    "status": 200,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "sha": "884a1342274d1b1689ff58c3cef6315e0f7d4803",
+    "pid": 50044,
+    "xfo": null,
+    "mode": "nonmatch",
+    "origin": ""
+  },
+  {
+    "status": 200,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "sha": "884a1342274d1b1689ff58c3cef6315e0f7d4803",
+    "pid": 54548,
+    "xfo": null,
+    "mode": "regression",
+    "origin": ""
+  },
+  {
+    "status": 200,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "sha": "884a1342274d1b1689ff58c3cef6315e0f7d4803",
+    "pid": 6112,
+    "xfo": null,
+    "mode": "replay",
+    "origin": ""
+  },
+  {
+    "status": 200,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "sha": "884a1342274d1b1689ff58c3cef6315e0f7d4803",
+    "pid": 20396,
+    "xfo": null,
+    "mode": "preview",
+    "origin": ""
+  }
+]

@@ -18,6 +18,8 @@ Open [the report](http://127.0.0.1:8080/). The server embeds the web client, rep
 - **Watch presentation** runs the actual banking application in an iframe. Follow Amina in English, Arabic and French, or select a single language. The full tour takes about six minutes. You can pause, mute or restart it. The highlights under **The app** take about a minute.
 - **Try SilkPay** opens [the interactive bank](http://127.0.0.1:8080/bank/). Choose **Sign in as Amina** with the prefilled fictional account. Try a transfer for AED 125.50, open the receipt, then compare equipment plans and request a fixed-price offer. Use **Reset demo** to start over.
 - **Build replay** shows the reconstructed board and timeline. Seek through the project or explore [the redesign](http://127.0.0.1:8080/#SP-41) and [the final rehearsal](http://127.0.0.1:8080/#SP-40). **How was this built?** links a bank screen to a related work item.
+- **Library** opens [the 1,279 project files](http://127.0.0.1:8080/#library) and the [documents ZIP](http://127.0.0.1:8080/documents.zip). Search by task, title or filename. Follow [the requirements](http://127.0.0.1:8080/#file/SP-01/requirements.md), [a Pix frame](http://127.0.0.1:8080/#file/SP-31/pix-proof-2bf13e12.html) and [the final QA report](http://127.0.0.1:8080/#file/SP-40/qa-b/qa-report.json).
+- **Language** switches the site between [English](http://127.0.0.1:8080/), [Arabic](http://127.0.0.1:8080/?lang=ar) and [French](http://127.0.0.1:8080/?lang=fr). The bank and the short tour open in the selected language. Task briefs, stage notes and evidence retain their recorded wording.
 - **Source code** includes a ZIP download when an operator attaches a reviewed archive before startup.
 
 Use invented data only. This educational prototype simulates transactions, financing and bank actions. It has no connection to real accounts, suppliers, card networks or payment rails. The artwork on the report is a concept illustration.
@@ -47,7 +49,7 @@ python tests/browser.py
 python tests/browser.py --full
 ```
 
-The default smoke test checks the replay, task search, a posted transfer, RTL, reset and the mobile highlights. Pass `--chrome` to use installed Chrome or `--url` to change the loopback port. The full test runs the three-language presentation in real time.
+The default smoke test checks the replay, task search, library, Pix reader, language selection, a posted transfer, RTL, reset and the mobile highlights. Pass `--chrome` to use installed Chrome or `--url` to change the loopback port. The full test runs the three-language presentation in real time.
 
 ## What was measured
 
@@ -55,12 +57,12 @@ The default smoke test checks the replay, task search, a posted transfer, RTL, r
 | --- | ---: |
 | Completed tasks | 41 |
 | Participating agents | 6 |
-| Elapsed time | 70 h 15 min |
-| Combined assignment time | 119 h 47 min |
+| Recorded stage time, overlaps counted once | 17 h 39 min |
+| Combined stage time across agents | 29 h 02 min |
 | Returns for rework | 9 |
 | Glyphs used | 18,536.58 |
 
-A human operator helped restore the exhibition setup and verified and submitted the final QA result. Assignment time includes idle intervals. The [methodology](docs/experiment.md) explains the figures and the limits of the replay.
+A human operator helped restore the exhibition setup and verified and submitted the final QA result. Timing covers attempts ending in a submission or rework request. It excludes breaks between those attempts and can include waiting within them. The [methodology](docs/experiment.md) explains the figures and the limits of the replay.
 
 ## Repository map
 
@@ -68,6 +70,7 @@ A human operator helped restore the exhibition setup and verified and submitted 
 - The other Go files implement the ledger, transfers, equipment plans, agreements, servicing, notifications and SQLite migrations.
 - `index.html`, `ui.js`, `*_views.js`, `localization.js` and `translations.js` implement the banking experience.
 - `report/` contains the microsite, presentation player, 27 narration clips and [task history](report/history.json).
+- [Project files](report/library/catalog.json) indexes the published materials. [Library notes](docs/library.md) explain the scope and the changes made for publication.
 - [Operations](docs/operations.md) covers the visitor lifecycle and release packaging. [Asset notes](NOTICE.md) document provenance.
 
 This is a distribution snapshot. Exhibition commit references identify the original builds and are independent of this repository’s history.

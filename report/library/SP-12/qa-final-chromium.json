@@ -1,0 +1,208 @@
+{
+  "sha": "7e69f663fcbccc54c85788dbf204bd6a3eb635ab",
+  "viewport": [
+    1440,
+    900,
+    1
+  ],
+  "agreement": "MA-51bf168f0f6fbb60a433518fefe26689",
+  "offerSchedule": [
+    "2027-01-09\nAED 1,100.00",
+    "2027-02-09\nAED 1,100.00",
+    "2027-03-09\nAED 1,100.00",
+    "2027-04-09\nAED 1,100.00"
+  ],
+  "requests": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/sign-in",
+      "status": 200
+    },
+    {
+      "path": "/api/activity",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "path": "/api/equipment",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts",
+      "status": 201
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6/actions",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6/actions",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6/actions",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6/actions",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6/offer",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6/offer",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6/offer",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/drafts/MD-4fa1b2b07d3660f34b711c6c80ad55f6/offer/accept",
+      "status": 201
+    },
+    {
+      "path": "/api/murabaha/agreements/MA-51bf168f0f6fbb60a433518fefe26689",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/agreements/MA-51bf168f0f6fbb60a433518fefe26689",
+      "status": 200
+    },
+    {
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "path": "/api/activity",
+      "status": 200
+    },
+    {
+      "path": "/api/activity",
+      "status": 200
+    },
+    {
+      "path": "/api/activity/MA-51bf168f0f6fbb60a433518fefe26689",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/agreements/MA-51bf168f0f6fbb60a433518fefe26689",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/agreements",
+      "status": 200
+    },
+    {
+      "path": "/api/murabaha/agreements/MA-51bf168f0f6fbb60a433518fefe26689",
+      "status": 200
+    },
+    {
+      "path": "/api/sign-out",
+      "status": 204
+    }
+  ],
+  "checks": [
+    "Center steps completed",
+    "art loaded",
+    "one next action and reload at each workflow state",
+    "itemized version 1 and four dates",
+    "same agreement and schedule in print route",
+    "Chromium generated PDF bytes",
+    "balance unchanged and exactly one activity row",
+    "agreement reopens through Activity and Agreements",
+    "sign-out"
+  ]
+}

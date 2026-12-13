@@ -1,0 +1,43 @@
+{
+  "summary": "Integrated the approved responsive SilkPay artwork on the local Go/SQLite app. Verified sign-in and catalogue crops at 390 and 1440 CSS px, localized catalogue alt text, stable layout and controls under delayed or failed image loads, and the live build SHA 6c8eba3fd8282772ef5fc68dde912faad8bef41b. QA owns the Center walkthrough. No push.",
+  "files": [
+    {
+      "label": "Development build report and tested SHA",
+      "name": "build.md"
+    },
+    {
+      "label": "Chromium runtime assertions",
+      "name": "developer-runtime.json"
+    },
+    {
+      "label": "Optimized asset sizes and dimensions",
+      "name": "developer-assets.json"
+    },
+    {
+      "label": "Sign-in at 390 px",
+      "name": "developer-welcome-390.png"
+    },
+    {
+      "label": "Sign-in at 1440 px",
+      "name": "developer-welcome-1440.png"
+    },
+    {
+      "label": "Equipment catalogue at 390 px",
+      "name": "developer-catalogue-390.png"
+    },
+    {
+      "label": "Equipment catalogue at 1440 px",
+      "name": "developer-catalogue-1440.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Running synthetic development preview",
+      "url": "/"
+    },
+    {
+      "label": "Approved SP-29 handoff and pinned Pix revisions",
+      "url": "/work/SP-29/design-handoff.md"
+    }
+  ]
+}

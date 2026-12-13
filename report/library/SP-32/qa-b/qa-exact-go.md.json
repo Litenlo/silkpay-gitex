@@ -1,0 +1,1 @@
+{"body": "<h1>SP-32 Go verification</h1>\n<p>Archived commit: 942e9b433db4f8d44e2e43222ad91e1c7c1afd39\nFirst attempt: VCS stamping could not read the enclosing checkout; the candidate is an archive.\ntest -count=1 ./...: exit 0\nok  \tsilkpay-personal\t12.811s\nvet ./...: exit 0\nmod verify: exit 0\nall modules verified\nbuild -o ../silkpay.exe .: exit 0</p>\n"}

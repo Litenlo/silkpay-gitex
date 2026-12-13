@@ -1,0 +1,50 @@
+{
+  "testedCommit": "aec79cad013ce83caadcfd47b742a02157cdb22f",
+  "mode": "before",
+  "framing": [
+    {
+      "name": "default",
+      "health": {
+        "sha": "aec79cad013ce83caadcfd47b742a02157cdb22f",
+        "status": "ok"
+      },
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "xfo": null
+    },
+    {
+      "name": "near-miss",
+      "health": {
+        "sha": "aec79cad013ce83caadcfd47b742a02157cdb22f",
+        "status": "ok"
+      },
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "xfo": null
+    },
+    {
+      "name": "exact",
+      "health": {
+        "sha": "aec79cad013ce83caadcfd47b742a02157cdb22f",
+        "status": "ok"
+      },
+      "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+      "xfo": null
+    }
+  ],
+  "checks": [
+    "Both viewport widths at DPR 1; no page-level horizontal overflow in captured screens; Arabic RTL and French labels; original assets served responsively; keyboard validation; posted transfer survived reload; explicit agreement acceptance and unchanged deposit balances"
+  ],
+  "passed": true,
+  "transfer": {
+    "amountFils": 12550,
+    "reference": "TR-41fb69a2919ae562bb51251b825c3840",
+    "balanceDeltas": [
+      -12550,
+      12550
+    ]
+  },
+  "financing": {
+    "agreementRef": "MA-c39d74a8370a0e104c2edd50fce5c55f",
+    "installmentCount": 4,
+    "totalFils": 440000
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "sha": "a99f38287bdee6af11a3803c9f4e2a6c8d8744d2",
+  "fixture": "Archived Go build with disposable synthetic SQLite data; no external payment rail.",
+  "goChecks": {
+    "status": "passed",
+    "evidence": "qa-go.md",
+    "checks": [
+      "Uncached Go tests",
+      "go vet",
+      "go mod verify",
+      "Go build"
+    ]
+  },
+  "apiChecks": [
+    {
+      "status": "passed",
+      "evidence": "qa-reconciliation.json",
+      "detail": "November: income 7525 fils, outgoings 12550 fils, net -5025 fils, two included movements. Both AED 250 own-account legs appear on the statements and are excluded from the summary. October is zero."
+    },
+    {
+      "status": "passed",
+      "evidence": "qa-frame-policy.json",
+      "detail": "Live CSP and X-Frame-Options checked for the default, near-match and exact opt-in. Only exact demo-host opt-in permits that ancestor via CSP; X-Frame-Options is absent."
+    }
+  ],
+  "browserChecks": [
+    {
+      "status": "passed",
+      "check": "Desktop walkthrough from synthetic sign-in to Home and Monthly insights",
+      "evidence": "walkthrough.json",
+      "detail": "Sign-in reached Home, the Monthly insights link opened the current month, and three zero totals and the empty-state message appeared."
+    },
+    {
+      "status": "passed",
+      "check": "Populated November at 1440 CSS px",
+      "evidence": "qa-november-1440.png",
+      "detail": "The browser displayed AED 75.25, AED 125.50, negative AED 50.25 and the own-account exclusion note, matching the live API."
+    },
+    {
+      "status": "passed",
+      "check": "Empty October at 1440 CSS px",
+      "evidence": "qa-empty-1440.png",
+      "detail": "Selecting October displayed three zero totals and the empty-state message in the desktop layout."
+    },
+    {
+      "status": "passed",
+      "check": "Empty October at 390 CSS px",
+      "evidence": "qa-empty-390.png",
+      "detail": "The selected month, stacked zero totals, empty-state message and transfer explanation were visible in the mobile layout."
+    }
+  ],
+  "interruptions": [
+    "The first desktop October assertion was interrupted by an expired synthetic session. A fresh sign-in followed by the same October selection showed the expected result."
+  ],
+  "centerIframe": {
+    "status": "not_run",
+    "detail": "The ticket specifies that Center opens the actual iframe after submission. Desktop steps and exact response headers were checked separately."
+  }
+}

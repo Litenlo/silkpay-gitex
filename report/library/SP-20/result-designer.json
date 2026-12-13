@@ -1,0 +1,27 @@
+{
+  "summary": "SP-20 design: ten editable frames in the SilkPay Personal Pix master cover adding, renaming, and archiving synthetic recipients, with validation, confirmation, and mobile/desktop layouts. The handoff maps the UI to the SP-18 API and specifies keyboard focus, reload behavior, and QA checks. Pix renders were visually reviewed; live UI, persistence, and preview headers were not tested in this design stage.",
+  "files": [
+    {
+      "label": "Design handoff",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Pinned Pix revision index",
+      "name": "pix-revisions.md"
+    },
+    {
+      "label": "Mobile archive confirmation — Pix render",
+      "name": "archive-confirmation.png"
+    },
+    {
+      "label": "Desktop directory — Pix render",
+      "name": "directory-desktop.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Pinned editable Pix revisions",
+      "url": "/work/SP-20/pix-revisions.md"
+    }
+  ]
+}

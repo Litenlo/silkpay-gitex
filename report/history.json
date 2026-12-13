@@ -1,38 +1,30 @@
 {
-  "elapsedMs": 252916713,
-  "workedMs": 431236787,
   "finishedAt": 1796999685366,
   "glyphs": 18536.580049,
   "agents": [
     {
       "id": "analyst",
-      "title": "Business analyst",
-      "workedMs": 12090551
+      "title": "Business analyst"
     },
     {
       "id": "designer",
-      "title": "Pix designer",
-      "workedMs": 28658880
+      "title": "Pix designer"
     },
     {
       "id": "developer-a",
-      "title": "Developer 1",
-      "workedMs": 166332666
+      "title": "Developer 1"
     },
     {
       "id": "developer-b",
-      "title": "Developer 2",
-      "workedMs": 22247607
+      "title": "Developer 2"
     },
     {
       "id": "qa",
-      "title": "QA engineer 1",
-      "workedMs": 185295279
+      "title": "QA engineer 1"
     },
     {
       "id": "qa-b",
-      "title": "QA engineer 2",
-      "workedMs": 16611804
+      "title": "QA engineer 2"
     }
   ],
   "tickets": [

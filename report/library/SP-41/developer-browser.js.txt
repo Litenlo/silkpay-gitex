@@ -1,0 +1,261 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { spawn } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { createServer } from 'node:net';
+import { once } from 'node:events';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const [root, sha, chrome, mode] = process.argv.slice(2);
+assert.match(root, /^\.local\/sp41-(before|after)-[a-f0-9]{7}$/);
+assert.ok(['before', 'after'].includes(mode));
+assert.match(sha, /^[a-f0-9]{40}$/);
+const run = resolve(root, randomUUID());
+mkdirSync(run);
+const artifacts = 'center-jobs/SP-41';
+const password = randomUUID(); // Disposable synthetic fixture only.
+const children = [];
+const evidence = { testedCommit: sha, mode, framing: [], checks: [], passed: false };
+const output = (name, body) => writeFileSync(`${artifacts}/${name}.json`, JSON.stringify(body, null, 2));
+
+async function poll(read, label) {
+  for (let i = 0; i < 120; i++) {
+    const value = await read();
+    if (value) return value;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+async function service(name, ancestor) {
+  const probe = createServer().listen(0, 'demo-host');
+  await once(probe, 'listening');
+  const port = probe.address().port;
+  await new Promise((ok, fail) => probe.close(error => error ? fail(error) : ok()));
+  const proc = spawn(resolve(root, 'silkpay.exe'), [], { cwd: resolve(root, 'source'), windowsHide: true,
+    env: { ...process.env, PORT: String(port), SILKPAY_DB: resolve(run, `${name}.sqlite`), SILKPAY_SHA: sha, SILKPAY_DEMO_PASSWORD: password, SILKPAY_FRAME_ANCESTOR: ancestor } });
+  children.push(proc);
+  let log = '';
+  proc.stderr.on('data', chunk => { log += chunk; });
+  const origin = await poll(() => {
+    if (proc.exitCode !== null) throw new Error(`${name} service exited (${proc.exitCode}): ${log.trim()}`);
+    return log.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
+  }, `${name} listening`);
+  const page = await fetch(origin);
+  const health = await fetch(`${origin}/health`).then(r => r.json());
+  assert.deepEqual(health, { status: 'ok', sha });
+  const csp = page.headers.get('content-security-policy');
+  const xfo = page.headers.get('x-frame-options');
+  const allowed = ancestor === '';
+  assert.ok(csp.includes(`frame-ancestors ${allowed ? ancestor : "'none'"};`));
+  assert.equal(xfo, null);
+  evidence.framing.push({ name, health, csp, xfo });
+  if (!allowed) proc.kill();
+  return origin;
+}
+
+let socket;
+try {
+  await service('default', '');
+  await service('near-miss', '/');
+  const origin = await service('exact', '');
+  let cookie;
+  async function api(path, status, data) {
+    const res = await fetch(`${origin}/api/${path}`, { method: data ? 'POST' : 'GET',
+      headers: { 'Content-Type': 'application/json', ...(cookie ? { Cookie: cookie } : {}) }, body: data ? JSON.stringify(data) : undefined });
+    assert.equal(res.status, status, path);
+    if (path === 'sign-in') cookie = res.headers.getSetCookie()[0].split(';')[0];
+    return res.json();
+  }
+  await api('sign-in', 200, { email: 'amina@example.test', password });
+  const proc = spawn(chrome, ['--headless=new', '--disable-background-networking', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${resolve(run, 'chrome')}`, 'about:blank'], { windowsHide: true });
+  children.push(proc);
+  let log = '';
+  proc.stderr.on('data', chunk => { log += chunk; });
+  const debuggerOrigin = await poll(() => log.match(/DevTools listening on ws:\/\/(127\.0\.0\.1:\d+)/)?.[1], 'Chromium debugger');
+  const tab = await fetch(`http://${debuggerOrigin}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+  socket = new WebSocket(tab.webSocketDebuggerUrl);
+  await new Promise((ok, fail) => { socket.addEventListener('open', ok, { once: true }); socket.addEventListener('error', fail, { once: true }); });
+  let serial = 0;
+  const pending = new Map();
+  socket.addEventListener('message', ({ data }) => {
+    const msg = JSON.parse(data);
+    const pair = pending.get(msg.id);
+    if (!pair) return;
+    pending.delete(msg.id);
+    if (msg.error) pair.reject(new Error(msg.error.message)); else pair.resolve(msg.result);
+  });
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    const id = ++serial;
+    pending.set(id, { resolve, reject });
+    socket.send(JSON.stringify({ id, method, params }));
+  });
+  const evaluate = async expression => {
+    const reply = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    if (reply.exceptionDetails) throw new Error(`Evaluation failed: ${reply.exceptionDetails.text}`);
+    return reply.result.value;
+  };
+  const el = id => `document.querySelector('[data-testid="${id}"]')`;
+  const wait = (expression, label) => poll(() => evaluate(expression), label);
+  const visible = id => wait(`Boolean(${el(id)}?.getClientRects().length)`, id);
+  const text = (id, value) => wait(`${el(id)}?.textContent.includes(${JSON.stringify(value)})`, id);
+  const focus = id => wait(`document.activeElement === ${el(id)}`, `${id} focus`);
+  const click = async id => {
+    await visible(id);
+    const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+    for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  };
+  const choose = (selector, value) => evaluate(`(() => {const control = ${selector}; control.value = ${JSON.stringify(value)}; control.dispatchEvent(new Event('change', {bubbles:true}));})()`);
+  const viewport = async (width, height) => {
+    await send('Emulation.setDeviceMetricsOverride', { width, height, mobile: false, deviceScaleFactor: 1 });
+    assert.deepEqual(await evaluate('[innerWidth, innerHeight, devicePixelRatio]'), [width, height, 1]);
+  };
+  const capture = async (name, fromTop = true) => {
+    assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+    if (fromTop) await evaluate('scrollTo(0,0)');
+    const { data } = await send('Page.captureScreenshot', { format: 'png' });
+    writeFileSync(`${artifacts}/${name}.png`, data, 'base64');
+  };
+  const lang = 'document.getElementById("language-select")';
+  const select = async (code) => {
+    await choose(lang, code);
+    assert.equal(await evaluate('document.documentElement.dir'), code === 'ar' ? 'rtl' : 'ltr');
+  };
+  const go = (hash) => evaluate(`void (location.hash = ${JSON.stringify(hash)})`);
+  const key = async (key, code, windowsVirtualKeyCode) => {
+    for (const type of ['rawKeyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode });
+  };
+  const fill = async (id, value) => {
+    await visible(id);
+    await evaluate(`(() => { const field = ${el(id)}; field.focus(); field.select(); })()`);
+    await send('Input.insertText', { text: value });
+  };
+  const pair = async (state, id) => {
+    for (const width of [390, 1440]) {
+      await viewport(width, width === 390 ? 844 : 900);
+      await visible(id);
+      await capture(`${mode}-${state}-${width}`);
+    }
+  };
+  const art = (id, prefix) => wait(`${el(id)}${id === 'welcome-art' ? '.querySelector("img")' : ''}.naturalWidth > 0 ? ${el(id)}${id === 'welcome-art' ? '.querySelector("img")' : ''}.currentSrc.includes(${JSON.stringify(prefix)}) : false`, `${id} loaded ${prefix}`);
+  await send('Page.enable');
+  await viewport(390, 844);
+  await send('Page.navigate', { url: origin });
+  await visible('sign-in-email');
+  await select('fr');
+  await art('welcome-art', 'welcome-mobile');
+  await capture(`${mode}-sign-in-390`);
+  await viewport(1440, 900);
+  await art('welcome-art', 'welcome-desktop');
+  await capture(`${mode}-sign-in-1440`);
+  const [name, ...value] = cookie.split('=');
+  assert((await send('Network.setCookie', { url: origin, name, value: value.join('='), httpOnly: true })).success);
+  await send('Page.reload');
+  await visible('home-balance');
+  await select('en');
+  await pair('home', 'home-balance');
+  if (mode === 'after') {
+    const color = await evaluate(`Object.fromEntries(['text','muted','ink','panel','raised','action','action-ink','focus','boundary','error','success','emphasis'].map(token => [token, getComputedStyle(document.documentElement).getPropertyValue('--' + token).trim()]))`);
+    const luminance = hex => hex.slice(1).match(/../g).map(part => parseInt(part, 16) / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4).reduce((sum, c, i) => sum + c * [.2126,.7152,.0722][i], 0);
+    evidence.contrast = {};
+    for (const [fg, bg, minimum] of [['text','panel',4.5], ['muted','panel',4.5], ['action','action-ink',4.5], ['focus','raised',3], ['boundary','raised',3], ['error','panel',4.5], ['success','emphasis',3]]) {
+      const levels = [luminance(color[fg]), luminance(color[bg])];
+      const value = (Math.max(...levels) + .05) / (Math.min(...levels) + .05);
+      assert.ok(value >= minimum, `${fg}/${bg}: ${value}`);
+      evidence.contrast[`${fg}/${bg}`] = Number(value.toFixed(2));
+    }
+    await visible('activity-empty');
+    // Fault only the next account GET in this disposable browser; retry reaches real SQLite.
+    await evaluate(`(() => { const real = window.fetch.bind(window); let fail = true; window.fetch = async (url, opts) => { if (fail) if (String(url) === '/api/accounts') { fail = false; await new Promise(ok => setTimeout(ok, 650)); throw new TypeError('Synthetic read outage'); } return real(url, opts); }; })()`);
+    await click('nav-accounts');
+    await visible('view-loading');
+    await visible('view-unavailable');
+    await click('view-retry');
+    await visible('accounts-balance');
+    evidence.checks.push('Landing empty state and visible loading/error/retry on the live accounts route');
+  }
+  await click('nav-accounts');
+  await select('ar');
+  await pair('accounts-ar', 'account-row');
+  if (mode === 'after') {
+    assert.equal(await evaluate(`getComputedStyle(${el('account-row')}.querySelector('.row-value')).direction`), 'ltr');
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await click('nav-home');
+    await visible('home-new-transfer');
+    assert.equal(await evaluate(`getComputedStyle(${el('home-new-transfer')}).transitionDuration`), '0s');
+    await click('home-new-transfer');
+  } else await click('nav-transfers');
+  const before = (await api('accounts', 200)).accounts;
+  await viewport(390, 844);
+  await fill('transfer-amount', '0');
+  await key('Tab', 'Tab', 9);
+  await focus('transfer-review');
+  if (mode === 'after') {
+    assert.equal(await evaluate(`getComputedStyle(${el('transfer-review')}).outlineColor`), 'rgb(245, 206, 159)');
+    assert.equal(await evaluate(`getComputedStyle(${el('transfer-review')}).outlineStyle`), 'solid');
+  }
+  await key(' ', 'Space', 32);
+  await visible('transfer-error');
+  await focus('transfer-amount');
+  assert.equal(await evaluate(`${el('transfer-amount')}.getAttribute('aria-invalid')`), 'true');
+  if (mode === 'after') await capture('after-validation-ar-390', false);
+  await fill('transfer-amount', '125.50');
+  await select('fr');
+  assert.equal(await evaluate(`${el('transfer-amount')}.value`), '125.50');
+  await click('transfer-review');
+  await text('transfer-summary-amount', '125,50');
+  await pair('review-fr', 'transfer-review-heading');
+  await select('ar');
+  await click('transfer-confirm');
+  await visible('transfer-receipt');
+  await focus('transfer-receipt');
+  const receiptPath = await evaluate('location.hash.slice(1)');
+  const receipt = await api(receiptPath, 200);
+  assert.equal(receipt.amountFils, 12550);
+  assert.equal(await evaluate(`${el('transfer-reference')}.querySelector('bdi[dir=ltr]').textContent`), receipt.reference);
+  const after = (await api('accounts', 200)).accounts;
+  assert.deepEqual(after.map(a => a.balanceFils - before.find(b => b.id === a.id).balanceFils).sort((a,b) => a-b), [-12550, 12550]);
+  if (mode === 'after') assert.ok(await evaluate(`${el('transfer-reference')}.querySelector('bdi').getBoundingClientRect().height < 30`));
+  await pair('receipt-ar', 'transfer-receipt');
+  await send('Page.reload');
+  await visible('transfer-receipt');
+  assert.equal(await evaluate('location.hash.slice(1)'), receiptPath);
+  await select('en');
+  await go('equipment');
+  await viewport(390, 844);
+  await visible('equipment-art');
+  await art('equipment-art', 'catalogue-mobile');
+  await capture(`${mode}-catalogue-390`);
+  await viewport(1440, 900);
+  await art('equipment-art', 'catalogue-desktop');
+  await capture(`${mode}-catalogue-1440`);
+  if (mode === 'after') assert.match(await evaluate(`${el('equipment-art')}.alt`), /wood desk/);
+  for (const id of ['equipment-create-draft', 'murabaha-submitted', 'murabaha-verified', 'murabaha-supplier-purchased', 'murabaha-possession-recorded', 'murabaha-review-offer']) await click(id);
+  await select('ar');
+  await text('firm-offer-total', 'AED 4,400.00');
+  assert.equal(await evaluate(`${el('offer-installments')}.querySelectorAll('time[datetime]').length`), 4);
+  await pair('offer-ar', 'firm-offer-heading');
+  await click('accept-offer');
+  await visible('agreement-heading');
+  const agreementRef = await evaluate('location.hash.split("/")[1]');
+  const agreement = await api(`murabaha/agreements/${agreementRef}`, 200);
+  assert.equal(agreement.offer.totalFils, 440000);
+  assert.equal(agreement.offer.installments.length, 4);
+  assert.deepEqual((await api('accounts', 200)).accounts.map(a => a.balanceFils), after.map(a => a.balanceFils));
+  await select('fr');
+  await pair('agreement-fr', 'agreement-heading');
+  await click('agreement-print-view');
+  await visible('print-agreement');
+  evidence.checks.push('Both viewport widths at DPR 1; no page-level horizontal overflow in captured screens; Arabic RTL and French labels; original assets served responsively; keyboard validation; posted transfer survived reload; explicit agreement acceptance and unchanged deposit balances');
+  evidence.transfer = { amountFils: receipt.amountFils, reference: receipt.reference, balanceDeltas: [-12550, 12550] };
+  evidence.financing = { agreementRef, installmentCount: 4, totalFils: agreement.offer.totalFils };
+  evidence.passed = true;
+  console.log(`SP-41 ${mode} Chromium replay passed on ${sha}`);
+} catch (error) {
+  evidence.error = error.message;
+  throw error;
+} finally {
+  output(`developer-${mode}`, evidence);
+  socket?.close();
+  for (const child of children.reverse()) if (child.exitCode === null) child.kill();
+}

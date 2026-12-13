@@ -1,0 +1,23 @@
+{
+  "summary": "Four editable Pix frames show the populated and empty agreement archive at mobile and desktop widths and the reopened saved agreement. The reopened specimen links to the unchanged SP-16 A4 print design. All four final Pix renders were visually reviewed. The handoff documents exact-version reads and the later-offer regression. The Go check could not run because Go was unavailable in the checked locations; no browser or print checks ran during design.",
+  "files": [
+    {
+      "label": "Agreement archive design handoff and pinned Pix revisions",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Empty archive at 390 px — Pix render",
+      "name": "archive-empty-390.png"
+    },
+    {
+      "label": "Populated archive at 1440 px — Pix render",
+      "name": "archive-1440.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Pinned editable Pix revisions and SP-16 print reference",
+      "url": "/work/SP-24/design-handoff.md"
+    }
+  ]
+}

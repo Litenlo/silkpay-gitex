@@ -1,0 +1,87 @@
+{
+  "scope": "Static palette pairs and generated PNG crops; not a live UI or keyboard audit",
+  "assets": {
+    "welcome-desktop-16x9": {
+      "dimensions": [
+        1440,
+        810
+      ],
+      "bytes": 1433484,
+      "source": "welcome-wide-source.png"
+    },
+    "welcome-mobile-4x5": {
+      "dimensions": [
+        720,
+        900
+      ],
+      "bytes": 942237,
+      "source": "welcome-portrait-source.png"
+    },
+    "laptop-4x3": {
+      "dimensions": [
+        1200,
+        900
+      ],
+      "bytes": 1238947,
+      "source": "laptop-source.png"
+    }
+  },
+  "contrast": {
+    "body on canvas": {
+      "foreground": "#F8ECE0",
+      "background": "#181614",
+      "ratio": 15.52,
+      "required": 4.5,
+      "passed": true
+    },
+    "muted on panel": {
+      "foreground": "#D3BFB2",
+      "background": "#2C2420",
+      "ratio": 8.6,
+      "required": 4.5,
+      "passed": true
+    },
+    "primary button": {
+      "foreground": "#211A15",
+      "background": "#F2BE83",
+      "ratio": 10.19,
+      "required": 4.5,
+      "passed": true
+    },
+    "link on panel": {
+      "foreground": "#F2BE83",
+      "background": "#2C2420",
+      "ratio": 9.03,
+      "required": 4.5,
+      "passed": true
+    },
+    "focus on input": {
+      "foreground": "#F5CE9F",
+      "background": "#382D26",
+      "ratio": 9.04,
+      "required": 3,
+      "passed": true
+    },
+    "error on form": {
+      "foreground": "#FFA79F",
+      "background": "#241F1C",
+      "ratio": 8.76,
+      "required": 4.5,
+      "passed": true
+    },
+    "success on panel": {
+      "foreground": "#B8D6AB",
+      "background": "#2C2420",
+      "ratio": 9.6,
+      "required": 4.5,
+      "passed": true
+    },
+    "field outline on canvas": {
+      "foreground": "#8D776A",
+      "background": "#181614",
+      "ratio": 4.28,
+      "required": 3,
+      "passed": true
+    }
+  }
+}

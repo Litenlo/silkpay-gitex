@@ -1,0 +1,63 @@
+{
+  "summary": "SP-31 Arabic Accounts outage copy and retry passed at 390 and 1440 CSS px. Go, live framing, Arabic transfer validation, financing and receipt/agreement print checks passed. Desktop reached the Arabic receipt and clean Chromium replayed all 23 saved steps.",
+  "ok": true,
+  "goChecks": {
+    "evidence": "qa-go.md",
+    "status": "passed"
+  },
+  "browserChecks": [
+    {
+      "observed": "Injected a browser request failure only for the Accounts read. Mobile Home and desktop Accounts showed fully Arabic errors; in-place locale switches refreshed the copy. Desktop pending state used the Arabic loading label. Retry hit the real local service and restored account data.",
+      "status": "passed",
+      "evidence": "developer-rework-outage.json",
+      "id": "accounts-outage"
+    },
+    {
+      "observed": "Six invalid amounts rejected; keyboard focus and field association checked. Arabic and Latin inputs preserved 12,550 fils. The receipt survived reload, canonical reference was isolated, and the Arabic notification was exercised.",
+      "status": "passed",
+      "evidence": "qa-runtime.json",
+      "id": "banking"
+    },
+    {
+      "observed": "Arabic offer, accepted agreement and four instalments checked. Total 440,000 fils; deposit balances unchanged.",
+      "status": "passed",
+      "evidence": "qa-runtime.json",
+      "id": "financing"
+    },
+    {
+      "observed": "Measured 390x844 and 1440x900 CSS px at DPR 1 in Chromium; captured the Arabic outage and banking states.",
+      "status": "passed",
+      "id": "responsive"
+    },
+    {
+      "observed": "Generated Arabic and English receipt and agreement PDFs, each one page. Browser print direction matched locale and navigation was hidden. Long schedule pagination, pixel review of PDF output, and print-dialog focus return were not checked.",
+      "status": "passed",
+      "evidence": "qa-runtime.json",
+      "id": "printing"
+    },
+    {
+      "observed": "Live framing denied by default and with a trailing-slash near miss; only the exact Center origin was allowed.",
+      "status": "passed",
+      "evidence": "qa-frames.json",
+      "id": "frames"
+    },
+    {
+      "observed": "Started at English sign-in, switched the transfer form to Arabic, observed the visible field rejection before correcting the amount, then posted one transfer and reached the RTL receipt for AED 125.50. The initial sign-in batch paused on a locale redraw; the fresh sign-in control worked.",
+      "status": "passed",
+      "evidence": "qa-desktop-receipt.png",
+      "id": "desktop"
+    },
+    {
+      "observed": "A separate clean Chromium run exercised all 23 saved actions, including Accounts, and ended on the posted Arabic RTL receipt. Center iframe playback was not run.",
+      "status": "passed",
+      "evidence": "qa-walkthrough-replay.json",
+      "id": "center-walkthrough"
+    },
+    {
+      "observed": "Preference storage edge cases, full statement and monthly parity, recipient mutations and external posting, stale offers, instalment posting, full keyboard and assistive-technology matrix, and Center iframe playback.",
+      "status": "not_run",
+      "id": "extended-matrix"
+    }
+  ],
+  "sha": "de0fa1ba40f37ba7ca57f930eafabb755bec749b"
+}

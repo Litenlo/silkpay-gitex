@@ -1,0 +1,47 @@
+{
+  "summary": "SP-41 smoke QA passed on 381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22. Go and clean Chromium passed; Desktop posted an AED 125.50 synthetic transfer. Attached matched 390/1440 captures, locale and contrast checks, exact framing headers and the Center walkthrough. Actual Center iframe playback was not verified.",
+  "links": [
+    {
+      "url": "/",
+      "label": "Running tested synthetic preview"
+    }
+  ],
+  "files": [
+    {
+      "name": "qa-report.json",
+      "label": "QA report and exact tested SHA"
+    },
+    {
+      "name": "walkthrough.json",
+      "label": "Center walkthrough: sign-in to posted transfer"
+    },
+    {
+      "name": "qa-desktop-receipt.png",
+      "label": "Desktop posted transfer receipt"
+    },
+    {
+      "name": "qa-go.md",
+      "label": "Go test, vet and module checks"
+    },
+    {
+      "name": "qa-frames.json",
+      "label": "Exact live framing headers"
+    },
+    {
+      "name": "developer-after.json",
+      "label": "Clean Chromium candidate checks"
+    },
+    {
+      "name": "developer-before.json",
+      "label": "Clean Chromium baseline checks"
+    },
+    {
+      "name": "qa-compare-home-390.png",
+      "label": "Before/after home at 390 CSS px"
+    },
+    {
+      "name": "qa-compare-home-1440.png",
+      "label": "Before/after home at 1440 CSS px"
+    }
+  ]
+}

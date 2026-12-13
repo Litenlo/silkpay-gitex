@@ -1,0 +1,19 @@
+{
+  "summary": "Defined SP-19 requirements for an inbox backed by posted synthetic transfers, one alert per customer and transfer reference, persistent read state, and authorized receipt navigation. Attached service contracts, open integration decisions, and QA scenarios for duplicate prevention, reload and restart, mobile access, privacy, and exact Center framing. No application QA ran in this analyst stage.",
+  "files": [
+    {
+      "label": "SP-19 inbox requirements and service contract",
+      "name": "requirements.md"
+    },
+    {
+      "label": "QA acceptance scenarios and Desktop walkthrough plan",
+      "name": "acceptance-scenarios.md"
+    }
+  ],
+  "links": [
+    {
+      "label": "SP-19 analyst requirements",
+      "url": "/work/SP-19/requirements.md"
+    }
+  ]
+}

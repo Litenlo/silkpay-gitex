@@ -1,0 +1,19 @@
+{
+  "summary": "Defined SP-13 requirements for Activity, persisted transfer receipts, keyboard and mobile states, and printing the saved agreement against the pinned SP-16 design. Attached the expected service contract, open integration decisions, and QA scenarios for persistence, privacy, print and exact Center framing. No application QA was run in this stage.",
+  "files": [
+    {
+      "label": "SP-13 requirements and service contract",
+      "name": "requirements.md"
+    },
+    {
+      "label": "QA acceptance scenarios and evidence plan",
+      "name": "acceptance-scenarios.md"
+    }
+  ],
+  "links": [
+    {
+      "label": "SP-13 requirements with pinned SP-16 Pix revisions",
+      "url": "/work/SP-13/requirements.md"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"body": "<h1>SP-39 exact archive QA</h1>\n<p>Commit: 884a1342274d1b1689ff58c3cef6315e0f7d4803\nArchive: .local/sp39-qa-a61fa7a2\ntest (exit 0)\nok  \tsilkpay-personal\t12.161s\nvet (exit 0)\nmod (exit 0)\nall modules verified\nbuild (exit 0)</p>\n"}

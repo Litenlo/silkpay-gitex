@@ -1,0 +1,18 @@
+[
+  {
+    "port": 46177,
+    "health": {
+      "sha": "2082f86adf496c7bc19312a25262bf8382d6f9eb",
+      "status": "ok"
+    },
+    "contentSecurityPolicy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'"
+  },
+  {
+    "port": 46178,
+    "health": {
+      "sha": "2082f86adf496c7bc19312a25262bf8382d6f9eb",
+      "status": "ok"
+    },
+    "contentSecurityPolicy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  }
+]

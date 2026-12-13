@@ -1,0 +1,27 @@
+{
+  "rejectedSteps": [
+    {
+      "step": 15,
+      "id": "murabaha-supplier_purchased",
+      "action": "wait"
+    },
+    {
+      "step": 16,
+      "id": "murabaha-supplier_purchased",
+      "action": "click"
+    },
+    {
+      "step": 17,
+      "id": "murabaha-possession_recorded",
+      "action": "wait"
+    },
+    {
+      "step": 19,
+      "id": "murabaha-possession_recorded",
+      "action": "click"
+    }
+  ],
+  "maxSteps": 35,
+  "requiredIdPattern": "^[a-z0-9-]{1,75}$",
+  "failure": "Invalid walkthrough.json step 15"
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "status": 200,
+    "url": "",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "mode": "desktop",
+    "sha": "de0fa1ba40f37ba7ca57f930eafabb755bec749b"
+  },
+  {
+    "status": 200,
+    "url": "",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "mode": "origin",
+    "sha": "de0fa1ba40f37ba7ca57f930eafabb755bec749b"
+  },
+  {
+    "status": 200,
+    "url": "",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "mode": "defaultOrigin",
+    "sha": "de0fa1ba40f37ba7ca57f930eafabb755bec749b"
+  },
+  {
+    "status": 200,
+    "url": "",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "mode": "otherOrigin",
+    "sha": "de0fa1ba40f37ba7ca57f930eafabb755bec749b"
+  },
+  {
+    "status": 200,
+    "url": "",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "mode": "walk",
+    "sha": "de0fa1ba40f37ba7ca57f930eafabb755bec749b"
+  },
+  {
+    "status": 200,
+    "url": "",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "mode": "center",
+    "sha": "de0fa1ba40f37ba7ca57f930eafabb755bec749b"
+  },
+  {
+    "status": 200,
+    "url": "",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "mode": "outage",
+    "sha": "de0fa1ba40f37ba7ca57f930eafabb755bec749b"
+  }
+]

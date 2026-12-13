@@ -14,9 +14,12 @@
       agreements: section === 'servicing' ? '38' : section === 'print' ? '16' : '24',
       equipment: action === 'compare' ? '39' : action === 'payments' ? (detail === 'estimate' ? '36' : '26') : '12'
     };
-    byId('related').href = '/#SP-' + (Object.hasOwn(task, page) ? task[page] : '41');
+    const report = silkPayLanguage === 'en' ? '/' : '/?lang=' + silkPayLanguage;
+    document.querySelector('.report-nav a').href = report;
+    byId('related').href = report + '#SP-' + (Object.hasOwn(task, page) ? task[page] : '41');
   }
   window.addEventListener('hashchange', linkToBuild);
+  byId('language-select').addEventListener('change', linkToBuild);
   linkToBuild();
   setDisplay(signIn, copy('Sign in as Amina'));
   byId('reset-demo').onclick = async () => {

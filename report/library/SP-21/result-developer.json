@@ -1,0 +1,22 @@
+{
+  "summary": "Implemented and verified monthly per-account AED insights in local commit 3e63d8e5394b174eaa7fd1b764d590c1af4f22d0. Go integration tests verified UAE boundaries, both sides of own-account transfers, empty months, and customer isolation. Live HTTP and Amina’s browser confirmed the signed totals and empty state. No push.",
+  "files": [
+    {
+      "label": "SP-21 build report and tested SHA",
+      "name": "build.md"
+    },
+    {
+      "label": "Go integration and regression test output",
+      "name": "go-tests.md"
+    },
+    {
+      "label": "Live API evidence for a confirmed own-account transfer",
+      "name": "insights-api.json"
+    },
+    {
+      "label": "Desktop browser: posted monthly insight totals",
+      "name": "sp21-monthly-insights.png"
+    }
+  ],
+  "links": []
+}

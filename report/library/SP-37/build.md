@@ -1,0 +1,8 @@
+# SP-37 Developer build report
+
+- Local commit: `5b8b2b51047497dda70a8edbd2cf7698014832e2`. Author and committer: Project author. Nothing pushed. The Go build succeeded and `/health` for the isolated service returned the exact SHA.
+- Private Financing help history is available from accepted agreements and financing payments. The three topics return distinct immediate synthetic replies. The receipt, accepted version, and Submitted/Replied timestamps are stored in SQLite. No payments or agreement changes are made.
+- The integration test verified unauthenticated and foreign requests are rejected, only the accepted version is allowed, concurrent duplicate submissions return the same receipt, changing the topic under a used key is rejected, and history and replay survive closing and reopening the database. Activity, balances and agreement count did not change.
+- Full Go tests, vet, module verification, changed JavaScript syntax checks and Git whitespace checks passed. See `checks.md`.
+- Browser smoke: signed in as Amina, opened Financing help from the agreement, checked the empty state and all three choices, submitted Payment schedule, observed both UAE timestamps and the synthetic reply, then reloaded and saw the same receipt. The initial browser automation select operation failed verification before submission; keyboard selection followed by submission succeeded. The authenticated API returned the one matching receipt. See `runtime.json` and `servicing-browser.png`.
+- Persistence across service restart was checked by the Go integration test. QA owns the visible demo walkthrough.

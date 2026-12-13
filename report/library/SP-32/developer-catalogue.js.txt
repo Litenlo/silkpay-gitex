@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+// Intercept the catalogue's Map construction to inspect all rows, not just the
+// surviving entries (duplicate keys would otherwise be silently overwritten).
+const entries = runInNewContext(readFileSync('translations.js', 'utf8') + '\nsilkPayTranslations', {
+  Map: class { constructor(entries) { return entries; } },
+});
+const keys = new Set();
+const slots = text => [...text.matchAll(/\{\w+\}/g)].map(match => match[0]).sort().join(',');
+for (const [english, entry] of entries) {
+  assert(!keys.has(english), `Duplicate English key: ${english}`);
+  keys.add(english);
+  assert(entry.fr?.trim(), `Missing French text: ${english}`);
+  assert.equal(slots(entry.fr), slots(english), `Mismatched placeholders: ${english}`);
+}
+// Computed keys are checked by the relevant runtime scenarios, not by this scan.
+const literals = /(?:copy|translate)\(\s*(['"])((?:\\.|(?!\1).)*?)\1/g;
+for (const file of readdirSync('.').filter(name => name.endsWith('.js'))) {
+  for (const [, , key] of readFileSync(file, 'utf8').matchAll(literals)) {
+    if (key.trim()) assert(keys.has(key), `${file}: missing catalogue entry ${key}`);
+  }
+}
+console.log(`${keys.size} unique nonempty French entries; literal keys and placeholders verified`);

@@ -1,0 +1,46 @@
+{
+  "summary": "SP-08 passed QA on fcd69d882f32c79bac519026a9b05cff57ca4c01. The 390 px Desktop zero-amount error is now visible; the 1440 px keyboard rejection, independent two-width regression, exact-origin CSP and synthetic receipt walkthrough passed.",
+  "links": [],
+  "files": [
+    {
+      "name": "qa-report.json",
+      "label": "Passing QA report and exact tested SHA"
+    },
+    {
+      "name": "walkthrough.json",
+      "label": "Desktop-tested walkthrough to posted receipt"
+    },
+    {
+      "name": "qa-fixed-commands.md",
+      "label": "Go commands and results"
+    },
+    {
+      "name": "qa-fixed-preview-policy.json",
+      "label": "Live frame-policy evidence"
+    },
+    {
+      "name": "qa-fixed-chromium-checks.json",
+      "label": "Independent Chromium matrix"
+    },
+    {
+      "name": "qa-fixed-desktop-rejection-390.png",
+      "label": "Desktop 390 px visible rejection"
+    },
+    {
+      "name": "qa-fixed-desktop-receipt-390.png",
+      "label": "Desktop 390 px walkthrough receipt"
+    },
+    {
+      "name": "qa-fixed-desktop-rejection-1440.png",
+      "label": "Desktop 1440 px keyboard rejection"
+    },
+    {
+      "name": "qa-fixed-chromium-review-1440.png",
+      "label": "Chromium 1440 px Confirm keyboard focus"
+    },
+    {
+      "name": "qa-fixed-chromium-statement-390.png",
+      "label": "Chromium 390 px filtered statement"
+    }
+  ]
+}

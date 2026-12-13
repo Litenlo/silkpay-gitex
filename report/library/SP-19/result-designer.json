@@ -1,0 +1,23 @@
+{
+  "summary": "Designed and visually reviewed the editable SP-19 Notifications inbox in the SilkPay Pix master, including mobile and desktop navigation, unread and empty states, persisted receipt handoff, read-state return focus, and recovery. The handoff specifies owner-scoped Go/SQLite read state. Live reload, persistence, browser navigation, and framing checks were not run in this designer stage.",
+  "files": [
+    {
+      "label": "Design handoff and pinned Pix revision index",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Mobile unread inbox Pix render",
+      "name": "inbox-unread-390.png"
+    },
+    {
+      "label": "Mobile read inbox and return focus Pix render",
+      "name": "inbox-read-focus-390.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "SP-19 Notifications pinned Pix revisions",
+      "url": "/work/SP-19/design-handoff.md"
+    }
+  ]
+}

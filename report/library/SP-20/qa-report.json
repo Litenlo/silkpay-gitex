@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "sha": "f2a29169cb8e143d574c548ef093b81cb67c86ba",
+  "goChecks": [
+    "Uncached tests passed",
+    "Vet passed",
+    "Module verification passed",
+    "Archived build passed"
+  ],
+  "goEvidence": "qa-rework-go.md",
+  "framePolicy": "qa-rework-frame.json",
+  "browserChecks": [
+    {
+      "observed": "Signed in, confirmed the seeded balance, added and renamed DEMO-QASP20 using the stable Edit hook, confirmed archive using the stable Archive hook, and reached Recipient archived / No saved recipients yet.",
+      "status": "passed",
+      "screenshots": [
+        "qa-rework-desktop-archived.png"
+      ],
+      "check": "Desktop walkthrough on a fresh synthetic database"
+    },
+    {
+      "observed": "Different SQLite row IDs shared the same literal selectors. The name field received focus; rename and reference survived reload. Archive focused Cancel, Escape restored the trigger, and confirmed archive returned focus to Add and survived reload.",
+      "status": "passed",
+      "evidence": "qa-rework-chromium.json",
+      "screenshots": [
+        "qa-rework-archive-1440.png",
+        "qa-rework-archive-390.png"
+      ],
+      "check": "Clean Chromium recipient persistence and keyboard focus at 1440 and 390 CSS pixels"
+    },
+    {
+      "observed": "Only SP-A-CUR and SP-A-SAV were offered; no transfer was submitted, and the balance remained AED 9,500.00.",
+      "status": "passed",
+      "evidence": "qa-rework-chromium.json",
+      "check": "Transfer destination isolation"
+    },
+    {
+      "observed": "All 24 validated steps ran in a third clean Chromium fixture through the archived empty state.",
+      "status": "passed",
+      "evidence": "qa-rework-chromium.json",
+      "check": "Literal saved Center walkthrough"
+    }
+  ],
+  "notes": [
+    "The initial Desktop session had expired; the rename was not marked passed in that attempt. A separate fresh Desktop fixture completed the full user flow.",
+    "Live CSP and absence of X-Frame-Options were checked for default, near-match and exact-origin modes. Center opens its actual iframe after submission; that iframe is not part of this pre-submission result."
+  ]
+}

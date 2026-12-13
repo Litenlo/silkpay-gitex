@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import { readFile, writeFile } from 'node:fs/promises';
+
+const run = process.argv[2];
+const candidate = '2df8d262fa902b3d800067efd743241d19ed1463';
+const { stands: { api } } = JSON.parse(await readFile(`${run}/manifest.json`, 'utf8'));
+const origin = new URL(api.origin);
+assert.equal(origin.hostname, 'demo-host');
+const base = '/api/murabaha/drafts';
+const checks = [];
+const report = 'center-jobs/SP-09/qa-api.json';
+
+async function request(check, path, expected, { cookie, data, method = 'GET' } = {}) {
+  const headers = new Headers();
+  if (cookie) headers.set('Cookie', cookie);
+  if (data !== undefined) headers.set('Content-Type', 'application/json');
+  if (method === 'POST') headers.set('Origin', origin.origin);
+  const res = await fetch(new URL(path, origin), {
+    headers, method, redirect: 'error', signal: AbortSignal.timeout(8000),
+    body: data === undefined ? undefined : JSON.stringify(data),
+  });
+  checks.push({ check, method, path, expected, actual: res.status });
+  assert.equal(res.status, expected, check);
+  return res;
+}
+const json = async (...args) => (await request(...args)).json();
+const post = (cookie, data) => ({ cookie, data, method: 'POST' });
+async function signIn(name, file) {
+  const data = JSON.parse(await readFile(`${run}/${file}`, 'utf8'));
+  const res = await request(`Sign in as ${name}`, '/api/sign-in', 200, post(undefined, data));
+  const cookie = res.headers.get('set-cookie')?.split(';')[0];
+  assert.ok(cookie, 'Session cookie issued');
+  return { cookie };
+}
+
+let outcome;
+try {
+  assert.deepEqual(await json('Pinned build health', '/health', 200), { sha: candidate, status: 'ok' });
+  await request('Anonymous catalogue blocked', '/api/equipment', 401);
+  await request('Anonymous draft listing blocked', base, 401);
+  await request('Anonymous creation blocked', base, 401, post(undefined, {}));
+  const owner = await signIn('owner', 'login.json');
+  const other = await signIn('second customer', 'second.json');
+  const before = await json('Read initial accounts', '/api/accounts', 200, owner);
+  const activity = await json('Read initial ledger activity', '/api/activity', 200, owner);
+  const { items } = await json('Fetch authenticated catalogue', '/api/equipment', 200, owner);
+  const laptop = items.find(({ name }) => name === 'Work Laptop Kit');
+  assert.ok(laptop, 'Seeded laptop must appear in catalogue');
+  assert.deepEqual([laptop.costFils, laptop.profitFils, laptop.installmentCount], [400000, 40000, 4]);
+  const art = await request('Catalogue artwork resolves', '/' + laptop.imagePath.replace(/^\//, ''), 200, owner);
+  assert.match(art.headers.get('content-type'), /^image\/png/);
+  assert.deepEqual(await json('Draft list starts empty', base, 200, owner), { drafts: [] });
+  await request('Missing item rejected', base, 400, post(owner.cookie, {}));
+  await request('Unknown item rejected', base, 404, post(owner.cookie, { itemId: 'SP-QA-NOT-AVAILABLE' }));
+  assert.deepEqual(await json('Rejected creation leaves no drafts', base, 200, owner), { drafts: [] });
+  const draft = await json('Create real estimate', base, 201, post(owner.cookie, { itemId: laptop.id }));
+  assert.match(draft.reference, /^MD-[a-f0-9]{32}$/);
+  assert.deepEqual(draft.item, laptop);
+  assert.deepEqual([draft.currency, draft.status, draft.totalFils, draft.feeFils, draft.upfrontFils], ['AED', 'draft', 440000, 0, 0]);
+  assert.deepEqual(draft.installmentsFils, [110000, 110000, 110000, 110000]);
+  assert.equal(draft.installmentsFils.reduce((sum, amount) => sum + amount, 0), draft.totalFils);
+  assert.ok(Number.isFinite(Date.parse(draft.createdAt)));
+  assert.deepEqual(draft.events, [{ kind: 'created', occurredAt: draft.createdAt }]);
+  const detail = `${base}/${draft.reference}`;
+  const freshOwner = await signIn('owner in a fresh session', 'login.json');
+  assert.deepEqual(await json('Draft listed in a fresh owner session', base, 200, freshOwner), {
+    drafts: [{ reference: draft.reference, item: laptop, createdAt: draft.createdAt }],
+  });
+  assert.deepEqual(await json('Persisted detail and event reopen unchanged', detail, 200, freshOwner), draft);
+  await request('Anonymous reopen blocked', detail, 401);
+  await request('Other customer cannot reopen owner draft', detail, 404, other);
+  assert.deepEqual(await json('Other customer list stays empty', base, 200, other), { drafts: [] });
+  const secondDraft = await json('Create a second real estimate', base, 201, post(freshOwner.cookie, { itemId: laptop.id }));
+  assert.notEqual(secondDraft.reference, draft.reference);
+  assert.deepEqual(secondDraft.events, [{ kind: 'created', occurredAt: secondDraft.createdAt }]);
+  assert.deepEqual(await json('First audit trail remains independent', detail, 200, freshOwner), draft);
+  assert.deepEqual(await json('Account balances unchanged', '/api/accounts', 200, freshOwner), before);
+  assert.deepEqual(await json('No posting in ledger activity', '/api/activity', 200, freshOwner), activity);
+  outcome = { ok: true, testedCommit: candidate, origin: origin.origin, checks, draft, secondDraft, accountBalancesUnchanged: true, activityUnchanged: true };
+} catch (error) {
+  outcome = { ok: false, testedCommit: candidate, origin: origin.origin, checks, failedCheck: error.message };
+  process.exitCode = 1;
+}
+await writeFile(report, JSON.stringify(outcome, null, 2) + '\n');
+console.log(outcome.ok ? `Passed ${checks.length} live HTTP checks and payload assertions.` : outcome.failedCheck);

@@ -1,0 +1,23 @@
+{
+  "summary": "Designed and visually reviewed editable Activity, filtered keyboard-return, and sent, received and own-account receipt states in the existing SilkPay Pix master. The mobile accepted agreement links to the unchanged SP-16 A4 specimen. The handoff specifies real API reads and print behavior; browser, API and native printing checks were not run in the designer stage.",
+  "files": [
+    {
+      "label": "Design handoff and pinned Pix revision index",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Activity and visible keyboard focus · 390 px Pix render",
+      "name": "activity-focus-390.png"
+    },
+    {
+      "label": "Recipient-safe receipt · 320 px Pix render",
+      "name": "receipt-incoming-320.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "SP-13 pinned Activity, receipts and SP-16 print revisions",
+      "url": "/work/SP-13/design-handoff.md"
+    }
+  ]
+}

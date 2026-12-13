@@ -1,0 +1,47 @@
+{
+  "summary": "Verified SP-39 on the archived rework: same-item AED estimates, no database writes before explicit save, keyboard and responsive comparison, Arabic RTL, and the French six-instalment draft. Desktop reopened the saved draft and clean Chromium replayed all 20 saved steps.",
+  "links": [
+    {
+      "url": "/",
+      "label": "Untouched exact-build synthetic preview"
+    }
+  ],
+  "files": [
+    {
+      "name": "qa-report.json",
+      "label": "QA report and exact tested commit"
+    },
+    {
+      "name": "walkthrough.json",
+      "label": "Verified 20-step walkthrough"
+    },
+    {
+      "name": "qa-desktop-draft.png",
+      "label": "Desktop reopened French draft"
+    },
+    {
+      "name": "qa-en-1440.png",
+      "label": "English desktop comparison at 1440 px"
+    },
+    {
+      "name": "qa-fr-390-save.png",
+      "label": "French mobile save at 390 px"
+    },
+    {
+      "name": "qa-ar-390-save.png",
+      "label": "Arabic RTL mobile save at 390 px"
+    },
+    {
+      "name": "qa-browser.json",
+      "label": "Browser and SQLite regression evidence"
+    },
+    {
+      "name": "qa-walkthrough-replay.json",
+      "label": "Independent walkthrough replay evidence"
+    },
+    {
+      "name": "qa-frames.json",
+      "label": "Live frame policy evidence"
+    }
+  ]
+}

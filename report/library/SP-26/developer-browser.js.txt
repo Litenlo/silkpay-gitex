@@ -1,0 +1,171 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-26';
+const { origin, debug, sha, email, password } = JSON.parse(readFileSync(`${run}/fixture.json`, 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp26-[a-f0-9]{12}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.innerText`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+async function returnFromPrint(reference, remaining, label) {
+  await click('payments-open-agreement');
+  await has('agreement-reference', reference);
+  await click('agreement-print-view');
+  await shown('print-agreement');
+  const printHash = await evaluate('location.hash');
+  assert.equal(printHash, `#agreements/${reference}/print?via=payments`);
+  assert.equal(await evaluate("document.body.innerText.includes('DEMO-SP26-1')"), false);
+  await click('agreement-print-back');
+  await has('agreement-reference', reference);
+  const detailHash = await evaluate('location.hash');
+  assert.equal(detailHash, `#agreements/${reference}?via=payments`);
+  await click('agreement-back-payments');
+  await has('payments-reference', reference);
+  await has('payments-remaining', remaining);
+  const paymentsHash = await evaluate('location.hash');
+  assert.equal(paymentsHash, `#equipment/payments/${reference}`);
+  const focusRestored = await evaluate(`document.activeElement === ${el('payments-open-agreement')}`);
+  assert.equal(focusRestored, true);
+  const viewport = await evaluate('[innerWidth, innerHeight, devicePixelRatio]');
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  return { label, viewport, printHash, detailHash, paymentsHash, focusRestored, remaining };
+}
+
+async function readAgreement(reference) {
+  return evaluate(`fetch(${JSON.stringify(`/api/murabaha/agreements/${reference}`)}, {cache:'no-store'}).then(r => r.json())`);
+}
+function settle(reference, sequence) {
+  return JSON.parse(execFileSync(`${run}/silkpay.exe`, ['record-demo-settlement', `DEMO-SP26-${sequence}`, reference, String(sequence)], {
+    env: { ...process.env, SILKPAY_DB: `${run}/demo.sqlite` }, encoding: 'utf8',
+  }));
+}
+try {
+  await send('Page.enable');
+  await send('Page.navigate', { url: origin });
+  await width(1440, 900);
+  await wait(`!!(${el('sign-in-email')}?.getClientRects().length || ${el('nav-equipment')}?.getClientRects().length)`, 'session ready');
+  if (await evaluate(`!!${el('sign-in-email')}?.getClientRects().length`)) {
+    for (const [id, value] of [['sign-in-email', email], ['sign-in-password', password]]) {
+      await evaluate(`${el(id)}.focus()`);
+      await send('Input.insertText', { text: value });
+    }
+    await click('sign-in-submit');
+  }
+  await click('nav-equipment');
+  await click('equipment-payments');
+  await has('payments-empty', 'No accepted agreements yet');
+  await evaluate("location.hash = 'equipment'");
+  for (const id of ['equipment-create-draft', 'murabaha-submitted', 'murabaha-verified', 'murabaha-supplier-purchased',
+    'murabaha-possession-recorded', 'murabaha-review-offer', 'accept-offer']) await click(id);
+  await shown('agreement-heading');
+  const reference = await evaluate("location.hash.split('/')[1]");
+  assert.match(reference, /^MA-[a-f0-9]{32}$/);
+  await evaluate("location.hash = 'equipment'");
+  await click('equipment-payments');
+  await has('payments-remaining', 'AED 4,400.00');
+  await click('payments-choose-agreement');
+  await click('murabaha-agreement-row');
+  await has('payments-settled-count', '0 of 4');
+  const before = await readAgreement(reference);
+  const [first, second] = before.offer.installments;
+  await has('payments-next-due', first.dueDate);
+  await has('payment-instalment-1', 'Upcoming');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.payment-column-headings')).display"), 'grid');
+  await screenshot('developer-upcoming-1440');
+  const desktopReturn = await returnFromPrint(reference, 'AED 4,400.00', 'upcoming');
+  assert.equal(settle(reference, 1).status, 'created');
+  await width(390, 844);
+  await click('payments-refresh');
+  await has('payments-feedback', 'Payments updated.');
+  assert.equal(await evaluate(`document.activeElement === ${el('payments-refresh')}`), true);
+  await has('payments-remaining', 'AED 3,300.00');
+  await has('payments-next-due', second.dueDate);
+  await has('payments-settled-count', '1 of 4');
+  await has('payment-instalment-1', 'Settlement DEMO-SP26-1');
+  await has('payment-instalment-1', 'UAE time');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.payment-column-headings')).display"), 'none');
+  await screenshot('developer-settled-390');
+  const after = await readAgreement(reference);
+  assert.deepEqual(after.offer, before.offer);
+  assert.equal(after.settlementSummary.remainingFils, 330000);
+  const mobileReturn = await returnFromPrint(reference, 'AED 3,300.00', 'settled');
+  for (const sequence of [2, 3, 4]) assert.equal(settle(reference, sequence).status, 'created');
+  await click('payments-refresh');
+  await has('payments-remaining', 'AED 0.00');
+  await has('payments-next-due', 'All instalments settled');
+  await has('payments-settled-count', '4 of 4');
+  const missing = 'MA-00000000000000000000000000000000';
+  await evaluate(`location.hash = 'equipment/payments/${missing}'`);
+  await shown('payments-unavailable');
+  await click('payments-retry');
+  await shown('payments-unavailable');
+  assert.equal(await evaluate(`location.hash.endsWith('${missing}')`), true);
+  writeFileSync(`${art}/developer-runtime.json`, JSON.stringify({ testedCommit: sha, origin, csp, reference,
+    before: before.settlementSummary, after: after.settlementSummary, returnsFromPrint: [desktopReturn, mobileReturn],
+    checks: ['empty accepted list', 'archive selection', '1440 px aligned columns', '390 px stacked layout and refresh focus',
+      'no horizontal page overflow at either width', 'matching agreement and unchanged offer', 'print excludes settlement metadata',
+      'visible print-back and payments-back links restore the selected agreement and link focus at both widths', 'fully settled', 'missing reference and scoped retry'],
+  }, null, 2));
+  console.log(`SP-26 browser regression passed on ${sha}`);
+} finally {
+  socket.close();
+}

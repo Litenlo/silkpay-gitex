@@ -1,0 +1,27 @@
+{
+  "summary": "Implemented private, accepted-version servicing requests. Verified owner isolation, duplicate handling, version conflicts, restart persistence, and browser submission. Local commit 5b8b2b51047497dda70a8edbd2cf7698014832e2.",
+  "files": [
+    {
+      "name": "build.md",
+      "label": "Build report and tested SHA"
+    },
+    {
+      "name": "checks.md",
+      "label": "Automated checks"
+    },
+    {
+      "name": "runtime.json",
+      "label": "Live API history before and after browser submission"
+    },
+    {
+      "name": "servicing-browser.png",
+      "label": "Browser receipt and status timeline"
+    }
+  ],
+  "links": [
+    {
+      "url": "/#agreements/MA-4af34659e9b55621022e368593039045/servicing",
+      "label": "Local synthetic servicing history"
+    }
+  ]
+}

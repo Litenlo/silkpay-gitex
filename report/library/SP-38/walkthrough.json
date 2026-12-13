@@ -1,0 +1,130 @@
+[
+  {
+    "id": "sign-in-submit",
+    "action": "wait",
+    "text": "Sign in"
+  },
+  {
+    "value": "amina@example.test",
+    "id": "sign-in-email",
+    "action": "fill"
+  },
+  {
+    "value": "demo-only",
+    "id": "sign-in-password",
+    "action": "fill"
+  },
+  {
+    "id": "sign-in-submit",
+    "action": "click"
+  },
+  {
+    "id": "nav-equipment",
+    "action": "click"
+  },
+  {
+    "id": "equipment-create-draft",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-submitted",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-verified",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-supplier-purchased",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-possession-recorded",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-review-offer",
+    "action": "click"
+  },
+  {
+    "id": "accept-offer",
+    "action": "click"
+  },
+  {
+    "id": "agreement-servicing",
+    "action": "click"
+  },
+  {
+    "id": "servicing-heading",
+    "action": "wait",
+    "text": "Financing help"
+  },
+  {
+    "id": "servicing-empty",
+    "action": "wait",
+    "text": "No servicing requests yet."
+  },
+  {
+    "id": "servicing-send",
+    "action": "click"
+  },
+  {
+    "id": "servicing-topic-error",
+    "action": "wait",
+    "text": "Choose a topic before sending."
+  },
+  {
+    "value": "schedule",
+    "id": "servicing-topic",
+    "action": "fill"
+  },
+  {
+    "id": "servicing-send",
+    "action": "click"
+  },
+  {
+    "id": "servicing-selected",
+    "action": "wait",
+    "text": "Payment schedule"
+  },
+  {
+    "id": "servicing-open-request",
+    "action": "wait",
+    "text": "SR-"
+  },
+  {
+    "id": "servicing-back",
+    "action": "click"
+  },
+  {
+    "id": "agreement-servicing",
+    "action": "click"
+  },
+  {
+    "id": "servicing-open-request",
+    "action": "click"
+  },
+  {
+    "id": "servicing-selected",
+    "action": "wait",
+    "text": "Payment schedule"
+  },
+  {
+    "value": "fr",
+    "id": "language-select",
+    "action": "fill"
+  },
+  {
+    "id": "servicing-heading",
+    "action": "wait",
+    "text": "Aide au financement"
+  },
+  {
+    "id": "servicing-events",
+    "action": "wait"
+  },
+  {
+    "ms": 1800,
+    "action": "hold"
+  }
+]

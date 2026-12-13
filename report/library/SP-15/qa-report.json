@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "sha": "2898b51a4e9a880ca51981a2b69db5b0e1511eeb",
+  "automatedChecks": [
+    "Clean detached worktree; binary VCS stamps matched the full SHA and vcs.modified=false",
+    "Uncached Go tests, go vet, module verification, build, and 12 JavaScript syntax checks passed",
+    "Live CSP denied framing by default and with a near-match value; the exact value allowed only . No X-Frame-Options header was present."
+  ],
+  "browserChecks": [
+    {
+      "check": "Synthetic sign-in and starting balance",
+      "status": "passed",
+      "detail": "The embedded Desktop browser reached AED 9,500.00 with no prior activity. The fresh headed Chromium rehearsal independently observed POST /api/sign-in 200.",
+      "evidence": [
+        "qa-chromium.json"
+      ]
+    },
+    {
+      "check": "Transfer and insufficient-funds rejection",
+      "status": "passed",
+      "detail": "The AED 8,000.00 quote returned 409 and showed Insufficient funds before further typing, with no balance or Activity change. The AED 250.00 internal transfer posted a receipt; balances became AED 7,250.00 and AED 2,250.00, with AED 9,500.00 total unchanged.",
+      "evidence": [
+        "qa-invalid-transfer.png",
+        "qa-transfer.png",
+        "qa-chromium.json"
+      ]
+    },
+    {
+      "check": "Account statement and UAE dates",
+      "status": "passed",
+      "detail": "Current debit and Savings credit statements matched the posted reference on the same UAE day. The adjacent day excluded it; reversed dates returned HTTP 400.",
+      "evidence": [
+        "qa-statement.png",
+        "qa-chromium.json"
+      ]
+    },
+    {
+      "check": "Equipment financing and accepted Murabaha agreement",
+      "status": "passed",
+      "detail": "Premature possession returned 409 without changing the draft. The valid workflow reached the AED 4,400.00 firm offer and a visible accepted agreement with four AED 1,100.00 installments.",
+      "evidence": [
+        "qa-firm-offer.png",
+        "qa-agreement.png",
+        "qa-chromium.json"
+      ]
+    },
+    {
+      "check": "Final 27-step walkthrough and restart persistence",
+      "status": "passed",
+      "detail": "All saved steps completed in headed Chromium on Desktop with a new browser profile and SQLite fixture. The walkthrough ended on the agreement. After restarting the Go service against the same database, the agreement reopened and six live API responses matched their pre-restart values.",
+      "evidence": [
+        "walkthrough.json",
+        "qa-agreement.png",
+        "qa-chromium.json"
+      ]
+    }
+  ],
+  "limitations": "Center runs its actual iframe after submission. Local QA verified response headers, build health, and browser playback, not the Center iframe itself. The reserved preview database was not used for rehearsal."
+}

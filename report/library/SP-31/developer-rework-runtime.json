@@ -1,0 +1,74 @@
+{
+  "sha": "de0fa1ba40f37ba7ca57f930eafabb755bec749b",
+  "origin": "",
+  "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "browser": "Chrome/158.0.8127.108",
+  "frames": {
+    "exact": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "default": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "nearMiss": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  },
+  "viewports": [
+    [
+      390,
+      844,
+      1
+    ],
+    [
+      1440,
+      900,
+      1
+    ]
+  ],
+  "transfer": {
+    "invalid": [
+      "١٢٥٫٥٠١",
+      "١٬٢٥٠",
+      "١٢٥٫٥.٠",
+      "1e2",
+      "0",
+      "+125"
+    ],
+    "amountFils": 12550,
+    "reference": "TR-2c732ab1245a42503fa54c98f3ab0665",
+    "keyboardFocusAndErrorAssociation": true,
+    "persistedLocale": "ar-AE"
+  },
+  "finance": {
+    "agreementRef": "MA-a34ef97bf3471ed8c403b4c308a07268",
+    "dates": [
+      "2027-01-11",
+      "2027-02-11",
+      "2027-03-11",
+      "2027-04-11"
+    ],
+    "totalFils": 440000,
+    "balancesUnchanged": true
+  },
+  "print": {
+    "receiptAr": {
+      "bytes": 55740,
+      "pageCount": 1,
+      "direction": "rtl",
+      "navigationHidden": true
+    },
+    "receiptEn": {
+      "bytes": 48556,
+      "pageCount": 1,
+      "direction": "ltr",
+      "navigationHidden": true
+    },
+    "agreementAr": {
+      "bytes": 69547,
+      "pageCount": 1,
+      "direction": "rtl",
+      "navigationHidden": true
+    },
+    "agreementEn": {
+      "bytes": 52418,
+      "pageCount": 1,
+      "direction": "ltr",
+      "navigationHidden": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "summary": "Fixed the SP-31 Arabic Accounts outage message and shared loading labels at de0fa1ba40f37ba7ca57f930eafabb755bec749b. Reproduced the original issue, verified Arabic mobile and desktop failure states and successful real-service retry, and reran the English-to-Arabic banking, printing, and live framing checks.",
+  "files": [
+    {
+      "name": "build.md",
+      "label": "Rework build report and tested SHA"
+    },
+    {
+      "name": "developer-rework-outage.json",
+      "label": "Outage and retry runtime results"
+    },
+    {
+      "name": "developer-rework-outage.js",
+      "label": "Reproducible outage regression"
+    },
+    {
+      "name": "developer-rework-home-error-390.png",
+      "label": "Mobile Arabic Home outage"
+    },
+    {
+      "name": "developer-rework-home-recovered-390.png",
+      "label": "Mobile Arabic Home after retry"
+    },
+    {
+      "name": "developer-rework-runtime.json",
+      "label": "Banking, printing, and live framing replay"
+    },
+    {
+      "name": "requirements.md",
+      "label": "Arabic requirements"
+    },
+    {
+      "name": "acceptance-scenarios.md",
+      "label": "QA acceptance and walkthrough plan"
+    },
+    {
+      "name": "design-handoff.md",
+      "label": "Design handoff and pinned Pix revisions"
+    }
+  ],
+  "links": [
+    {
+      "url": "/",
+      "label": "Running synthetic preview on the tested commit"
+    }
+  ]
+}

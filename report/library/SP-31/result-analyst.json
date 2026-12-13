@@ -1,0 +1,14 @@
+{
+  "summary": "Defined Arabic and RTL requirements for SilkPay banking and financing, including the locale and error contract, bidirectional AED formatting, accessible desktop and mobile flows, print output, exact-origin Center framing, and a QA-owned English-to-Arabic walkthrough. Application and browser checks were not run in this analyst stage.",
+  "files": [
+    {
+      "label": "Arabic and RTL requirements and service contract",
+      "name": "requirements.md"
+    },
+    {
+      "label": "QA acceptance scenarios and Desktop walkthrough",
+      "name": "acceptance-scenarios.md"
+    }
+  ],
+  "links": []
+}

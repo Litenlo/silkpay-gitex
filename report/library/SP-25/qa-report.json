@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "sha": "f3f20ad0222f0443d53ecbafb9209c94ee0c2c2a",
+  "goChecks": {
+    "commands": [
+      "go test -mod=readonly -count=1 -v ./...",
+      "go vet -mod=readonly ./...",
+      "go mod verify",
+      "go build -mod=readonly -buildvcs=false"
+    ],
+    "status": "passed",
+    "evidence": "qa-go.md"
+  },
+  "liveChecks": {
+    "commands": [
+      "POST /api/sign-in",
+      "POST /api/murabaha/drafts",
+      "POST /api/murabaha/drafts/{reference}/actions",
+      "POST /api/murabaha/drafts/{reference}/offer/accept",
+      "GET /api/murabaha/agreements/{reference}",
+      "silkpay.exe record-demo-settlement DEMO-QA-SP25-001 <agreement-reference> 1",
+      "GET /api/accounts",
+      "GET /api/activity",
+      "SELECT count(*) FROM murabaha_settlements"
+    ],
+    "status": "passed",
+    "evidence": "qa-runtime.json",
+    "observed": "AED 4,400.00 to 3,300.00 to 0.00 remaining with four distinct records; exact replay kept its timestamp; conflicting and invalid targets were rejected; terms, balances and Activity unchanged; foreign and unknown returned matching 404, anonymous returned 401, and a customer write route was unavailable."
+  },
+  "browserChecks": [
+    {
+      "observed": "Four upcoming rows and AED 4,400.00 remaining before the operator recorded the event. Reload showed one settled and three upcoming rows with AED 3,300.00 remaining. Replay and a real service restart preserved the same reference, time, amount and original schedule.",
+      "status": "passed",
+      "viewport": "900x1200, DPR 1",
+      "screenshots": [
+        "qa-before.png",
+        "qa-after-restart.png"
+      ],
+      "check": "Desktop settlement walkthrough"
+    }
+  ],
+  "coverageNotes": [
+    "Go tests exercised concurrent delivery, write rollback, unavailable reads and Dubai date/uneven-fils projection. The Desktop run did not simulate a timezone boundary.",
+    "Initial live setup lacked the secondary demo seed. The independent ownership matrix used a fresh two-customer fixture; both sign-ins succeeded before authorization assertions."
+  ],
+  "preview": "/#agreements/MA-16cf65102ad8f3b39ae625b87367178c"
+}

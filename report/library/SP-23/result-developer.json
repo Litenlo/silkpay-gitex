@@ -1,0 +1,27 @@
+{
+  "summary": "Implemented owner-only account nicknames and explicit reset. Verified SQLite persistence, Unicode validation, Home/Accounts/detail updates, reload, and mobile-width keyboard focus on abbf89a99aa6e3cb94f78905b05c8ccd304b63d2.",
+  "links": [
+    {
+      "url": "/",
+      "label": "Running synthetic SP-23 preview"
+    },
+    {
+      "url": "/work/SP-23/pix-revisions.md",
+      "label": "Pinned SP-23 Pix revisions"
+    }
+  ],
+  "files": [
+    {
+      "name": "build.md",
+      "label": "Build report and tested commit"
+    },
+    {
+      "name": "developer-validation-390.png",
+      "label": "Desktop browser at 390 px: validation and input focus"
+    },
+    {
+      "name": "developer-reset-focus-390.png",
+      "label": "Desktop browser at 390 px: reset and returned focus"
+    }
+  ]
+}

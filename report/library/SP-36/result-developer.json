@@ -1,0 +1,47 @@
+{
+  "summary": "Implemented and locally committed SP-36 at 5fdf2d01164758dcad1642899bccce941190022b. Financing payments opens a read-only synthetic early-settlement estimate backed by the real Go/SQLite agreement API. Verified unpaid, partially settled and fully settled values, server calculation date, English/Arabic/French, keyboard entry and return focus, and live frame policy. QA owns the visible Center walkthrough.",
+  "files": [
+    {
+      "label": "Development build report and tested commit",
+      "name": "build.md"
+    },
+    {
+      "label": "Live Chromium, API and response-header assertions",
+      "name": "developer-runtime.json"
+    },
+    {
+      "label": "Repeatable Chromium development regression",
+      "name": "developer-browser.js"
+    },
+    {
+      "label": "Desktop browser: unpaid estimate at 390 px",
+      "name": "developer-desktop-unpaid-390.png"
+    },
+    {
+      "label": "Partially settled estimate at 1440 px",
+      "name": "developer-estimate-partial-en-1440.png"
+    },
+    {
+      "label": "Arabic RTL estimate at 390 px",
+      "name": "developer-estimate-partial-ar-390.png"
+    },
+    {
+      "label": "French estimate at 390 px",
+      "name": "developer-estimate-partial-fr-390.png"
+    },
+    {
+      "label": "Fully settled estimate at 390 px",
+      "name": "developer-estimate-full-en-390.png"
+    },
+    {
+      "label": "Design handoff and pinned Pix revisions",
+      "name": "design-handoff.md"
+    }
+  ],
+  "links": [
+    {
+      "label": "Running synthetic Go/SQLite preview",
+      "url": "/"
+    }
+  ]
+}

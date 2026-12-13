@@ -1,0 +1,293 @@
+{
+  "ok": true,
+  "sha": "5b8b2b51047497dda70a8edbd2cf7698014832e2",
+  "origin": "",
+  "checks": [
+    "Owner-only accepted version; unauthorized, foreign, missing, and invalid requests did not create records",
+    "Duplicate returned one receipt (200/201); altered replay rejected; three distinct replies with UAE timelines; balances, activity and agreement unchanged",
+    "New process used same SQLite file and returned identical history and replay receipt"
+  ],
+  "requests": [
+    {
+      "label": "Synthetic sign-in",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 200
+    },
+    {
+      "label": "Synthetic sign-in",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 200
+    },
+    {
+      "label": "Create synthetic draft",
+      "method": "POST",
+      "path": "/api/murabaha/drafts",
+      "status": 201
+    },
+    {
+      "label": "submitted",
+      "method": "POST",
+      "path": "/api/murabaha/drafts/MD-abd7af84b4ade1a220523c358f9b5e0f/actions",
+      "status": 200
+    },
+    {
+      "label": "verified",
+      "method": "POST",
+      "path": "/api/murabaha/drafts/MD-abd7af84b4ade1a220523c358f9b5e0f/actions",
+      "status": 200
+    },
+    {
+      "label": "supplier_purchased",
+      "method": "POST",
+      "path": "/api/murabaha/drafts/MD-abd7af84b4ade1a220523c358f9b5e0f/actions",
+      "status": 200
+    },
+    {
+      "label": "possession_recorded",
+      "method": "POST",
+      "path": "/api/murabaha/drafts/MD-abd7af84b4ade1a220523c358f9b5e0f/actions",
+      "status": 200
+    },
+    {
+      "label": "Accept synthetic offer",
+      "method": "POST",
+      "path": "/api/murabaha/drafts/MD-abd7af84b4ade1a220523c358f9b5e0f/offer/accept",
+      "status": 201
+    },
+    {
+      "label": "Agreement before",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021",
+      "status": 200
+    },
+    {
+      "label": "Balances before",
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "label": "Activity before",
+      "method": "GET",
+      "path": "/api/activity",
+      "status": 200
+    },
+    {
+      "label": "Empty owner history",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 200
+    },
+    {
+      "label": "Unauthenticated",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 401
+    },
+    {
+      "label": "Other customer",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 404
+    },
+    {
+      "label": "Missing agreement",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/unknown/servicing-requests",
+      "status": 404
+    },
+    {
+      "label": "Unauthenticated",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 401
+    },
+    {
+      "label": "Other customer",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 404
+    },
+    {
+      "label": "Missing agreement",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/unknown/servicing-requests",
+      "status": 404
+    },
+    {
+      "label": "Wrong accepted version",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 409
+    },
+    {
+      "label": "Invalid zero version",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 400
+    },
+    {
+      "label": "Invalid topic",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 400
+    },
+    {
+      "label": "No history after rejected requests",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 200
+    },
+    {
+      "label": "Concurrent duplicate",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 201
+    },
+    {
+      "label": "Concurrent duplicate",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 200
+    },
+    {
+      "label": "Exactly one record after duplicate",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 200
+    },
+    {
+      "label": "Changed topic under same submission key",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 409
+    },
+    {
+      "label": "Submit statement",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 201
+    },
+    {
+      "label": "Submit agreement",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 201
+    },
+    {
+      "label": "Three saved requests before restart",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 200
+    },
+    {
+      "label": "Other customer after history exists",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 404
+    },
+    {
+      "label": "Balances after",
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200
+    },
+    {
+      "label": "Activity after",
+      "method": "GET",
+      "path": "/api/activity",
+      "status": 200
+    },
+    {
+      "label": "Agreement after",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021",
+      "status": 200
+    },
+    {
+      "label": "Synthetic sign-in",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 200
+    },
+    {
+      "label": "Same history after executable restart",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 200
+    },
+    {
+      "label": "Replay after executable restart",
+      "method": "POST",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 200
+    },
+    {
+      "label": "No added record after restart replay",
+      "method": "GET",
+      "path": "/api/murabaha/agreements/MA-614938c82ea90f245f402d6ab1df0021/servicing-requests",
+      "status": 200
+    }
+  ],
+  "agreement": "MA-614938c82ea90f245f402d6ab1df0021",
+  "firstPid": 40556,
+  "secondPid": 36692,
+  "history": {
+    "offerVersion": 1,
+    "requests": [
+      {
+        "reference": "SR-NPEFOOLAQCLWG6UYO2VEWJVV6L",
+        "offerVersion": 1,
+        "topic": "statement",
+        "status": "replied",
+        "reply": "Open Financing payments for this agreement to review the recorded and outstanding installments.",
+        "events": [
+          {
+            "status": "submitted",
+            "at": "2026-12-10T16:23:58+04:00"
+          },
+          {
+            "status": "replied",
+            "at": "2026-12-10T16:23:58+04:00"
+          }
+        ]
+      },
+      {
+        "reference": "SR-DP6BZOP4KMOVZKBBTJKFMGKQ4K",
+        "offerVersion": 1,
+        "topic": "schedule",
+        "status": "replied",
+        "reply": "The saved installment schedule shows the agreed amounts and UAE due dates. This request does not change them.",
+        "events": [
+          {
+            "status": "submitted",
+            "at": "2026-12-10T16:23:58+04:00"
+          },
+          {
+            "status": "replied",
+            "at": "2026-12-10T16:23:58+04:00"
+          }
+        ]
+      },
+      {
+        "reference": "SR-4YTVK425GPV2EZM5JIVOKGEEM2",
+        "offerVersion": 1,
+        "topic": "agreement",
+        "status": "replied",
+        "reply": "Open Printable agreement to review the exact offer version you accepted. This request does not amend it.",
+        "events": [
+          {
+            "status": "submitted",
+            "at": "2026-12-10T16:23:58+04:00"
+          },
+          {
+            "status": "replied",
+            "at": "2026-12-10T16:23:58+04:00"
+          }
+        ]
+      }
+    ]
+  }
+}

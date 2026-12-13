@@ -1,0 +1,47 @@
+{
+  "summary": "QA failed on 16a60bc3eea9bc246e9ef35747e82772259154e4: when the Accounts read fails, Arabic Home displays “تعذّر التحميل: accounts.” Retry reaches the real service and restores the balance. Go, framing, the Desktop walkthrough and its 23-step Chromium replay passed. Full QA and the Center TV iframe are not verified. Return to development for the untranslated retry message.",
+  "returnToDevelopment": true,
+  "files": [
+    {
+      "label": "QA report and exact tested commit",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Arabic Home showing the English fallback at 390 CSS px",
+      "name": "qa-arabic-outage-390.png"
+    },
+    {
+      "label": "Failed localization and successful retry evidence",
+      "name": "qa-arabic-outage.json"
+    },
+    {
+      "label": "Reproduction harness for the Accounts retry state",
+      "name": "qa-outage-browser.js"
+    },
+    {
+      "label": "23-step English-to-Arabic walkthrough",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Gryphon Desktop walkthrough final Arabic receipt",
+      "name": "qa-desktop-receipt.png"
+    },
+    {
+      "label": "Independent walkthrough replay result",
+      "name": "qa-walkthrough-replay.json"
+    },
+    {
+      "label": "Arabic receipt print raster",
+      "name": "qa-print-receipt-ar.png"
+    },
+    {
+      "label": "Arabic agreement print raster",
+      "name": "qa-print-agreement-ar.png"
+    },
+    {
+      "label": "Live frame policy checks",
+      "name": "qa-frames.json"
+    }
+  ],
+  "links": []
+}

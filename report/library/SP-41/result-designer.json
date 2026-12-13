@@ -1,0 +1,47 @@
+{
+  "summary": "Completed the SP-41 Designer handoff in the existing SilkPay Personal Pix master. Added 13 editable Arabic variants at 390 and 1440 px, preserving the prior 20 pins and approved French/English layouts. Attached grouped component reuse, shared color variables, native Pix review evidence and locale-specific handoff. Arabic joining and bidi remain for QA in the real application; no runtime checks are claimed.",
+  "files": [
+    {
+      "label": "Brass and Limestone design handoff and baseline pins",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Design reference brief",
+      "name": "design-references.md"
+    },
+    {
+      "label": "Native Pix recovery brief",
+      "name": "pix-recovery.md"
+    },
+    {
+      "label": "Localized coverage and reuse matrix with 13 new pins",
+      "name": "localization-coverage.md"
+    },
+    {
+      "label": "Mobile transfer validation: Pix placement evidence at 390 px",
+      "name": "transfer-validation-ar-390-pix.png"
+    },
+    {
+      "label": "Desktop sign-in: Pix placement evidence at 1440 px",
+      "name": "sign-in-ar-1440-pix.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Arabic Sign-in and language choice - 390 px",
+      "url": "ref-b0013db2"
+    },
+    {
+      "label": "Arabic Sign-in and language choice - 1440 px",
+      "url": "ref-23a7a029"
+    },
+    {
+      "label": "Arabic Transfer review - 390 px",
+      "url": "ref-b5372b3f"
+    },
+    {
+      "label": "Arabic Firm Murabaha offer - 1440 px",
+      "url": "ref-4c73f9f2"
+    }
+  ]
+}

@@ -87,11 +87,10 @@ func TestShowcaseIsolation(t *testing.T) {
 
 func TestExhibitionRecords(t *testing.T) {
 	var data struct {
-		ElapsedMs, WorkedMs, FinishedAt int64
-		Glyphs                          float64
-		Agents                          []struct {
-			ID       string
-			WorkedMs int64
+		FinishedAt int64
+		Glyphs     float64
+		Agents     []struct {
+			ID string
 		}
 		Tickets []struct {
 			Key               string
@@ -110,12 +109,11 @@ func TestExhibitionRecords(t *testing.T) {
 		t.Fatal("unexpected release totals")
 	}
 	roles := map[string]bool{}
-	var work int64
+	released := 0
 	for _, a := range data.Agents {
 		roles[a.ID] = true
-		work += a.WorkedMs
 	}
-	first := data.FinishedAt
+
 	count, rework := 0, 0
 	for i, ticket := range data.Tickets {
 		if ticket.Key != fmt.Sprintf("SP-%02d", i+1) || len(ticket.Work) == 0 || ticket.Finished > data.FinishedAt {
@@ -125,7 +123,9 @@ func TestExhibitionRecords(t *testing.T) {
 			if !roles[w.Role] || w.End < w.Start || w.Start < ticket.Created || w.End > ticket.Finished {
 				t.Fatal(ticket.Key, w.Role)
 			}
-			first = min(first, w.Start)
+			if w.Result == "released" {
+				released++
+			}
 			if w.Result == "rework" {
 				rework++
 			}
@@ -134,7 +134,7 @@ func TestExhibitionRecords(t *testing.T) {
 			}
 		}
 	}
-	if work != data.WorkedMs || data.ElapsedMs != data.FinishedAt-first || count != 114 || rework != 9 {
+	if released != 67 || count != 114 || rework != 9 {
 		t.Fatal("assignment totals disagree")
 	}
 	var plan struct {

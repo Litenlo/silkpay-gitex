@@ -161,8 +161,12 @@ func showcase(v *visits, publicHost string) http.Handler {
 			http.NotFound(w, r)
 			return
 		}
+		if strings.HasPrefix(r.URL.Path, "/report/library/SP-31/pix-proof-") && strings.HasSuffix(r.URL.Path, ".html") {
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'; sandbox")
+		}
 		pages.ServeHTTP(w, r)
 	})
+	router.HandleFunc("GET /documents.zip", downloadDocuments)
 	bank := http.FileServerFS(webFiles)
 	for _, prefix := range []string{"/bank", "/tour"} {
 		router.HandleFunc("GET "+prefix+"/{$}", func(w http.ResponseWriter, r *http.Request) {

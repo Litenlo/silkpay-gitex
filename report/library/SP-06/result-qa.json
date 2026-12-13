@@ -1,0 +1,22 @@
+{
+  "summary": "SP-06 passed QA on d34a4cc7de854bd65eec47da7c2dbb199e46708a. Nine Go tests, 14 live endpoint responses plus two sign-ins, and the Desktop statement walkthrough verified owner scoping, inclusive UAE dates, debit and credit filters, exact integer fils, and persisted movement details against disposable SQLite.",
+  "files": [
+    {
+      "label": "QA report: tested commit, commands, and outcomes",
+      "name": "qa-report.md"
+    },
+    {
+      "label": "Automated Go and JavaScript command output",
+      "name": "qa-commands.md"
+    },
+    {
+      "label": "Sanitized live ledger API results",
+      "name": "qa-api.json"
+    },
+    {
+      "label": "Desktop browser: filtered statement and exact debit amount",
+      "name": "qa-filtered-statement.png"
+    }
+  ],
+  "links": []
+}

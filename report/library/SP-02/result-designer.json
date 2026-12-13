@@ -1,0 +1,19 @@
+{
+  "summary": "SilkPay Personal design handoff: 21 editable Pix frames in one file, including visually checked 390 and 1440 px Home, transfer review, receipt and financing references. The original Work Laptop Kit PNG appears in both financing layouts. The Components page contains reusable editable specimens; Go/SQLite implementation and live walkthrough checks are downstream.",
+  "files": [
+    {
+      "label": "Designer handoff and state specifications",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Original Work Laptop Kit artwork",
+      "name": "work-laptop-kit.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "SilkPay Personal Pix master and pinned revision index",
+      "url": "/work/SP-02/pix-revisions.md"
+    }
+  ]
+}

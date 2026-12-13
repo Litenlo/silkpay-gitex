@@ -1,0 +1,47 @@
+{
+  "summary": "Implemented Brass and Limestone in the live Go/SQLite banking app. Go and Chromium checks passed on 381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22; evidence includes matched 390 and 1440 px captures, a posted synthetic transfer and an accepted agreement. Formal Desktop walkthrough and iframe remain with QA.",
+  "links": [
+    {
+      "url": "ref-741513f9",
+      "label": "Pinned editable Home redesign"
+    }
+  ],
+  "files": [
+    {
+      "name": "build.md",
+      "label": "Build report and tested SHA"
+    },
+    {
+      "name": "developer-walkthrough.md",
+      "label": "Developer replay walkthrough"
+    },
+    {
+      "name": "developer-after.json",
+      "label": "Final Chromium and live framing evidence"
+    },
+    {
+      "name": "comparison-home-mobile.png",
+      "label": "Home and sign-in before/after at 390 px"
+    },
+    {
+      "name": "comparison-home-desktop.png",
+      "label": "Home and sign-in before/after at 1440 px"
+    },
+    {
+      "name": "comparison-flows-mobile.png",
+      "label": "Transfer review and posted receipt before/after at 390 px"
+    },
+    {
+      "name": "comparison-financing-desktop.png",
+      "label": "Catalogue and offer before/after at 1440 px"
+    },
+    {
+      "name": "design-handoff.md",
+      "label": "Pinned design handoff"
+    },
+    {
+      "name": "design-references.md",
+      "label": "Reference brief"
+    }
+  ]
+}

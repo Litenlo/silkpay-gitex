@@ -1,0 +1,51 @@
+[
+  {
+    "action": "wait",
+    "id": "sign-in-submit",
+    "text": "Sign in"
+  },
+  {
+    "action": "wait",
+    "id": "welcome-art"
+  },
+  {
+    "action": "hold",
+    "ms": 1200
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-email",
+    "value": "amina@example.test"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-password",
+    "value": "demo-only"
+  },
+  {
+    "action": "click",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "wait",
+    "id": "nav-equipment",
+    "text": "Explore equipment financing"
+  },
+  {
+    "action": "click",
+    "id": "nav-equipment"
+  },
+  {
+    "action": "wait",
+    "id": "equipment-art"
+  },
+  {
+    "action": "wait",
+    "id": "equipment-create-draft",
+    "text": "Create draft estimate"
+  },
+  {
+    "action": "hold",
+    "ms": 2300
+  }
+]

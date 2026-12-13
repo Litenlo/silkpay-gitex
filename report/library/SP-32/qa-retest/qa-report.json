@@ -1,0 +1,86 @@
+{
+  "ok": false,
+  "sha": "d595a73a0b956e2eeb1d3935fdbcaad21e78a9f1",
+  "summary": "With exactly one unread notification, the French inbox and navigation accessible name say ‘1 non lues’. Expected singular wording, such as ‘1 notification non lue’. The original account-name defect is fixed.",
+  "goChecks": {
+    "status": "passed",
+    "evidence": "qa-go.md",
+    "commands": [
+      "go test -count=1 ./...",
+      "go vet ./...",
+      "go mod verify",
+      "go build -buildvcs=false"
+    ]
+  },
+  "isolation": "Built from the pinned archive. Used separate fresh SQLite databases and loopback origins; port 4210 was occupied by the Center showcase and left untouched.",
+  "browserChecks": [
+    {
+      "id": "F01",
+      "status": "partial",
+      "observed": "Fresh sign-in started in English; French persisted on receipt reload. Unsupported preference, unavailable storage, sign-out and Arabic RTL were not rerun."
+    },
+    {
+      "id": "F02",
+      "status": "failed",
+      "observed": "After exactly one own-account transfer, the French inbox shows ‘1 non lues’ and the navigation accessible name says ‘Notifications, 1 non lues’. The inbox account labels match the receipt, switching locale works, and opening the item marks it read. The rest of the screen/state matrix was not run.",
+      "evidence": [
+        "qa-desktop-inbox-defect.png",
+        "qa-chromium-inbox-390.png",
+        "qa-chromium-inbox-1440.png",
+        "qa-chromium-runtime.json"
+      ]
+    },
+    {
+      "id": "F03",
+      "status": "partial",
+      "observed": "Observed French grouping, decimal comma, two decimals, AED placement, Dubai date label and preserved agreement date-only rows. Month reconciliation and timezone-boundary matrix not run."
+    },
+    {
+      "id": "F04",
+      "status": "partial",
+      "observed": "In-place French switching retained the amount. Seven invalid entries were rejected and focus returned to the amount field. Both decimal forms reviewed as 125,50 AED. Pending-read and exact expiry parity not separately verified."
+    },
+    {
+      "id": "F05",
+      "status": "partial",
+      "observed": "Posted one own-account transfer per fixture; reconciled −12,550/+12,550 fils and reopened the same receipt. External transfer, cancellation and browser idempotency replay not run."
+    },
+    {
+      "id": "F06",
+      "status": "partial",
+      "observed": "Ran live draft, offer and acceptance. French and English agreed on version 1, 440,000 fils total and four due dates. Deposit balances were unchanged. Stale offers and servicing states not covered."
+    },
+    {
+      "id": "F07",
+      "status": "partial",
+      "observed": "Chromium showed the French incorrect-credentials error before successful sign-in. Other rejection and recovery paths not run."
+    },
+    {
+      "id": "F08",
+      "status": "partial",
+      "observed": "Chromium measured 390×844 and 1440×1000 CSS px at DPR 1, with no horizontal overflow in captures. Full keyboard, announcement and disclosure matrix not run."
+    },
+    {
+      "id": "F09",
+      "status": "partial",
+      "observed": "Generated French and English PDFs in Chromium and checked DOM terms and schedule parity. PDF pagination, PDF content extraction and cancellation focus not verified."
+    },
+    {
+      "id": "F10",
+      "status": "passed",
+      "observed": "Live exact-build responses denied framing when unset or configured with a trailing-slash near miss. Exact opt-in allowed only the required origin, without conflicting X-Frame-Options.",
+      "evidence": "qa-frames.json"
+    },
+    {
+      "id": "walkthrough",
+      "status": "passed",
+      "observed": "Desktop ran the visible journey from synthetic sign-in through the French validation error to a reopened French receipt. A clean Chromium regression runner replayed all 26 saved steps after correcting the amount selector, and Center's saved array validator accepted the format. Actual Center TV iframe playback was not run.",
+      "evidence": [
+        "qa-desktop-receipt.png",
+        "qa-walkthrough-replay.json",
+        "qa-chromium-walkthrough-390.png"
+      ]
+    }
+  ],
+  "suggestedFix": "Use locale-aware unread-count wording for both the inbox and the navigation accessible name. Cover zero, one and multiple unread notifications."
+}

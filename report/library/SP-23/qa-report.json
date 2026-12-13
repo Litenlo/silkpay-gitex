@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "sha": "abbf89a99aa6e3cb94f78905b05c8ccd304b63d2",
+  "automatedChecks": [
+    "Pinned Git archive reproduced byte-for-byte; uncached Go suite, go vet, module verification, archive build and named nickname HTTP/SQLite integration test passed.",
+    "Live health and shell probes confirmed the full SHA, default and near-match denial, and exact Center origin allowance with no X-Frame-Options header."
+  ],
+  "browserChecks": [
+    {
+      "check": "25-step Center walkthrough and inline rejection",
+      "status": "passed",
+      "detail": "Fresh headed Chrome and synthetic SQLite: signed in, opened SP-A-CUR, exercised whitespace rejection, saved Daily spending, verified Home and detail, reset, and ended on Everyday Current with its ID. Observed the form submit event and visible validation before further typing; the client intentionally sent no PATCH on invalid input.",
+      "evidence": [
+        "walkthrough.json",
+        "qa-chromium.json",
+        "qa-nickname-error.png"
+      ]
+    },
+    {
+      "check": "Unicode, labels and persistence",
+      "status": "passed",
+      "detail": "The browser rejected NBSP-only and 33 supplementary characters, trimmed NBSP margins, preserved internal double spaces, and kept the account ID. Home, Accounts and detail reflected the nickname, which survived reload and a real process restart. Cancel left it unchanged; explicit reset restored the original label after reload. The Go test covered the 1/32/33 boundaries, forbidden controls and owner isolation.",
+      "evidence": [
+        "qa-go.md",
+        "qa-chromium.json",
+        "qa-nickname-saved.png",
+        "qa-nickname-reset.png"
+      ]
+    },
+    {
+      "check": "Keyboard focus at 390 and 1440 CSS pixels",
+      "status": "passed",
+      "detail": "At 390 × 844, Enter activated editor controls and submitted the form; open/rejection focused the input, and save/cancel/reset returned focus to Edit. There was no horizontal page overflow. At 1440 × 900, Tab moved from input to Save and Enter exercised rejection, save and reset with the expected focus.",
+      "evidence": [
+        "qa-chromium.json",
+        "qa-nickname-error.png",
+        "qa-nickname-desktop.png"
+      ]
+    },
+    {
+      "check": "Duplicate labels, literal text and write recovery",
+      "status": "passed",
+      "detail": "Two accounts with the same <daily> label rendered literal text, retained distinct labeled IDs and links, and kept the original account fields. Stopping the actual Go service separately during save and reset produced visible retry states without false success; restarting and activating Retry completed each operation.",
+      "evidence": [
+        "qa-chromium.json"
+      ]
+    }
+  ],
+  "limitations": "Physical soft keyboard, expiry during editing, simultaneous pending clicks and historical receipt comparison were not exercised. Center iframe playback follows submission; only local desktop playback and live framing headers were verified. No product files were modified."
+}

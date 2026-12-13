@@ -2,6 +2,8 @@
   if (window.parent === window || location.pathname !== '/tour/') return;
   const center = location.origin;
   const mode = new URLSearchParams(location.search).get('mode');
+  const requested = new URLSearchParams(location.search).get('lang');
+  const locale = ['ar','fr'].includes(requested) ? requested : 'en';
   const short = mode === 'highlights';
   let stopped = false;
   let frozenAt = 0, frozenMs = 0;
@@ -22,10 +24,10 @@
   let active = true;
   for (const step of plan.steps) {
     if (step.id === 'sign-out') active = mode === 'all';
-    if (step.id === 'language-select') active = mode === 'all' || step.value === (short ? 'en' : mode);
-    if (short && step.id === 'en-accounts') active = false;
-    if (short && step.id === 'en-transfer') active = true;
-    if (short && step.id === 'en-servicing') break;
+    if (step.id === 'language-select') active = mode === 'all' || step.value === (short ? locale : mode);
+    if (short && step.id === locale+'-accounts') active = false;
+    if (short && step.id === locale+'-transfer') active = true;
+    if (short && step.id === locale+'-servicing') break;
     if (active) steps.push(step);
   }
   const pause = async ms => {

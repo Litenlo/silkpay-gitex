@@ -1,0 +1,7 @@
+{
+  "testedCommit": "43bdd292d0245a8874946f1df3587a7fa148d528",
+  "previewUrl": "",
+  "exactCsp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "defaultCsp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+  "nearMissCsp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+}

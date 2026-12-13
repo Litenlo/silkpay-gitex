@@ -1,0 +1,309 @@
+{
+  "commit": "5c23b1f324a4f6bddc38ea9a10574307cfa030e4",
+  "origin": "",
+  "result": "passed",
+  "requests": [
+    {
+      "label": "Built stand and SQLite ready",
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "data": {
+        "sha": "5c23b1f324a4f6bddc38ea9a10574307cfa030e4",
+        "status": "ok"
+      }
+    },
+    {
+      "label": "Anonymous request denied",
+      "method": "GET",
+      "path": "/api/session",
+      "status": 401,
+      "data": {
+        "error": "Sign in to continue."
+      }
+    },
+    {
+      "label": "Anonymous request denied",
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 401,
+      "data": {
+        "error": "Sign in to continue."
+      }
+    },
+    {
+      "label": "Anonymous request denied",
+      "method": "GET",
+      "path": "/api/accounts/SP-A-CUR",
+      "status": 401,
+      "data": {
+        "error": "Sign in to continue."
+      }
+    },
+    {
+      "label": "Anonymous request denied",
+      "method": "GET",
+      "path": "/api/activity",
+      "status": 401,
+      "data": {
+        "error": "Sign in to continue."
+      }
+    },
+    {
+      "label": "Anonymous request denied",
+      "method": "GET",
+      "path": "/api/activity/QA-missing",
+      "status": 401,
+      "data": {
+        "error": "Sign in to continue."
+      }
+    },
+    {
+      "label": "Invalid credentials rejected",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 401,
+      "data": {
+        "error": "Email or password is incorrect."
+      }
+    },
+    {
+      "label": "Invalid credentials rejected",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 401,
+      "data": {
+        "error": "Email or password is incorrect."
+      }
+    },
+    {
+      "label": "Amina signs in",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 200,
+      "data": {
+        "id": "SP-A",
+        "name": "Amina Noor",
+        "email": "amina@example.test"
+      },
+      "cookiePolicy": "Host-only, HttpOnly, SameSite=Strict, Path=/, Max-Age=28800"
+    },
+    {
+      "label": "Omar signs in",
+      "method": "POST",
+      "path": "/api/sign-in",
+      "status": 200,
+      "data": {
+        "id": "SP-B",
+        "name": "Omar Saleh",
+        "email": "omar@example.test"
+      },
+      "cookiePolicy": "Host-only, HttpOnly, SameSite=Strict, Path=/, Max-Age=28800"
+    },
+    {
+      "label": "SP-A session profile",
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "data": {
+        "id": "SP-A",
+        "name": "Amina Noor",
+        "email": "amina@example.test"
+      }
+    },
+    {
+      "label": "SP-A owner-scoped balances",
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200,
+      "data": {
+        "currency": "AED",
+        "totalFils": 950000,
+        "accounts": [
+          {
+            "id": "SP-A-CUR",
+            "name": "Everyday Current",
+            "currency": "AED",
+            "balanceFils": 750000
+          },
+          {
+            "id": "SP-A-SAV",
+            "name": "Savings",
+            "currency": "AED",
+            "balanceFils": 200000
+          }
+        ]
+      }
+    },
+    {
+      "label": "SP-A account detail agrees with list",
+      "method": "GET",
+      "path": "/api/accounts/SP-A-CUR",
+      "status": 200,
+      "data": {
+        "id": "SP-A-CUR",
+        "name": "Everyday Current",
+        "currency": "AED",
+        "balanceFils": 750000,
+        "activity": []
+      }
+    },
+    {
+      "label": "SP-A account detail agrees with list",
+      "method": "GET",
+      "path": "/api/accounts/SP-A-SAV",
+      "status": 200,
+      "data": {
+        "id": "SP-A-SAV",
+        "name": "Savings",
+        "currency": "AED",
+        "balanceFils": 200000,
+        "activity": []
+      }
+    },
+    {
+      "label": "SP-A foreign account denied",
+      "method": "GET",
+      "path": "/api/accounts/SP-B-CUR",
+      "status": 404,
+      "data": {
+        "error": "Account not found."
+      }
+    },
+    {
+      "label": "SP-A missing account denied",
+      "method": "GET",
+      "path": "/api/accounts/QA-missing",
+      "status": 404,
+      "data": {
+        "error": "Account not found."
+      }
+    },
+    {
+      "label": "SP-A empty fresh activity",
+      "method": "GET",
+      "path": "/api/activity",
+      "status": 200,
+      "data": []
+    },
+    {
+      "label": "SP-A missing activity denied",
+      "method": "GET",
+      "path": "/api/activity/QA-missing",
+      "status": 404,
+      "data": {
+        "error": "Activity not found."
+      }
+    },
+    {
+      "label": "SP-B session profile",
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "data": {
+        "id": "SP-B",
+        "name": "Omar Saleh",
+        "email": "omar@example.test"
+      }
+    },
+    {
+      "label": "SP-B owner-scoped balances",
+      "method": "GET",
+      "path": "/api/accounts",
+      "status": 200,
+      "data": {
+        "currency": "AED",
+        "totalFils": 100000,
+        "accounts": [
+          {
+            "id": "SP-B-CUR",
+            "name": "Everyday Current",
+            "currency": "AED",
+            "balanceFils": 100000
+          }
+        ]
+      }
+    },
+    {
+      "label": "SP-B account detail agrees with list",
+      "method": "GET",
+      "path": "/api/accounts/SP-B-CUR",
+      "status": 200,
+      "data": {
+        "id": "SP-B-CUR",
+        "name": "Everyday Current",
+        "currency": "AED",
+        "balanceFils": 100000,
+        "activity": []
+      }
+    },
+    {
+      "label": "SP-B foreign account denied",
+      "method": "GET",
+      "path": "/api/accounts/SP-A-CUR",
+      "status": 404,
+      "data": {
+        "error": "Account not found."
+      }
+    },
+    {
+      "label": "SP-B missing account denied",
+      "method": "GET",
+      "path": "/api/accounts/QA-missing",
+      "status": 404,
+      "data": {
+        "error": "Account not found."
+      }
+    },
+    {
+      "label": "SP-B empty fresh activity",
+      "method": "GET",
+      "path": "/api/activity",
+      "status": 200,
+      "data": []
+    },
+    {
+      "label": "SP-B missing activity denied",
+      "method": "GET",
+      "path": "/api/activity/QA-missing",
+      "status": 404,
+      "data": {
+        "error": "Activity not found."
+      }
+    },
+    {
+      "label": "SP-A signs out",
+      "method": "POST",
+      "path": "/api/sign-out",
+      "status": 204,
+      "data": null,
+      "cookiePolicy": "Max-Age=0"
+    },
+    {
+      "label": "SP-A previous session denied after sign-out",
+      "method": "GET",
+      "path": "/api/session",
+      "status": 401,
+      "data": {
+        "error": "Sign in to continue."
+      }
+    },
+    {
+      "label": "SP-B signs out",
+      "method": "POST",
+      "path": "/api/sign-out",
+      "status": 204,
+      "data": null,
+      "cookiePolicy": "Max-Age=0"
+    },
+    {
+      "label": "SP-B previous session denied after sign-out",
+      "method": "GET",
+      "path": "/api/session",
+      "status": 401,
+      "data": {
+        "error": "Sign in to continue."
+      }
+    }
+  ]
+}

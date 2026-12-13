@@ -1,0 +1,1 @@
+{"body": "<h1>SP-31 Go verification</h1>\n<p>Archive: de0fa1ba40f37ba7ca57f930eafabb755bec749b\ntest -count=1 ./...: 0\nok  \tsilkpay-personal\t11.805s\nvet ./...: 0\nmod verify: 0\nall modules verified\nbuild -o ../silkpay.exe .: 0</p>\n"}

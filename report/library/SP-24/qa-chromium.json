@@ -1,0 +1,168 @@
+{
+  "sha": "55b29d7ca65ef3349d8c34333410f6533036ab59",
+  "origin": "",
+  "completed": [
+    {
+      "index": 1,
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "index": 2,
+      "action": "fill",
+      "id": "sign-in-email"
+    },
+    {
+      "index": 3,
+      "action": "fill",
+      "id": "sign-in-password"
+    },
+    {
+      "index": 4,
+      "action": "click",
+      "id": "sign-in-submit"
+    },
+    {
+      "index": 5,
+      "action": "click",
+      "id": "nav-equipment"
+    },
+    {
+      "index": 6,
+      "action": "click",
+      "id": "equipment-agreements"
+    },
+    {
+      "index": 7,
+      "action": "wait",
+      "id": "agreement-archive-empty"
+    },
+    {
+      "index": 8,
+      "action": "hold"
+    },
+    {
+      "index": 9,
+      "action": "click",
+      "id": "archive-back-financing"
+    },
+    {
+      "index": 10,
+      "action": "click",
+      "id": "equipment-create-draft"
+    },
+    {
+      "index": 11,
+      "action": "click",
+      "id": "murabaha-submitted"
+    },
+    {
+      "index": 12,
+      "action": "click",
+      "id": "murabaha-verified"
+    },
+    {
+      "index": 13,
+      "action": "click",
+      "id": "murabaha-supplier-purchased"
+    },
+    {
+      "index": 14,
+      "action": "click",
+      "id": "murabaha-possession-recorded"
+    },
+    {
+      "index": 15,
+      "action": "click",
+      "id": "murabaha-review-offer"
+    },
+    {
+      "index": 16,
+      "action": "wait",
+      "id": "firm-offer-total"
+    },
+    {
+      "index": 17,
+      "action": "click",
+      "id": "accept-offer"
+    },
+    {
+      "index": 18,
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "index": 19,
+      "action": "click",
+      "id": "agreement-list-link"
+    },
+    {
+      "index": 20,
+      "action": "wait",
+      "id": "agreement-archive-heading"
+    },
+    {
+      "index": 21,
+      "action": "wait",
+      "id": "archive-version"
+    },
+    {
+      "index": 22,
+      "action": "wait",
+      "id": "archive-accepted-at"
+    },
+    {
+      "index": 23,
+      "action": "hold"
+    },
+    {
+      "index": 24,
+      "action": "click",
+      "id": "murabaha-agreement-row"
+    },
+    {
+      "index": 25,
+      "action": "wait",
+      "id": "agreement-heading"
+    },
+    {
+      "index": 26,
+      "action": "click",
+      "id": "agreement-print-view"
+    },
+    {
+      "index": 27,
+      "action": "wait",
+      "id": "print-agreement"
+    },
+    {
+      "index": 28,
+      "action": "hold"
+    }
+  ],
+  "cases": {
+    "reference": "MA-0f96d11e8b54d9eb21b161990c60a88d",
+    "version": 1,
+    "acceptedAt": "2026-12-10T14:19:29+04:00",
+    "laterIssuedAt": "2026-12-10T14:19:33+04:00",
+    "laterExcluded": true,
+    "snapshotUnchanged": true,
+    "paperUnchanged": true,
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1.0000000447034836
+    },
+    "pdfBytes": 52096,
+    "a4": true,
+    "beforePid": 10852,
+    "afterPid": 15076,
+    "keyboardFocusRestored": true
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1.0000000447034836
+  },
+  "ok": true
+}

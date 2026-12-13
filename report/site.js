@@ -1,9 +1,13 @@
+import { setupLocale, t, translatedTitle, localize, number, timeLabel as hours } from './locale.js';
+import { setupLibrary } from './library.js';
+import { buildClock, recorded } from './timing.js';
 import { setupPresentation } from './presentation.js';
 
 const $ = selector => document.querySelector(selector);
 const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
 const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const hours = ms => `${Math.floor(ms / 3600000)}h ${String(Math.floor(ms / 60000) % 60).padStart(2, '0')}m`;
+setupLocale();
+$('#glyphs').textContent = number(18537);
 const timestamp = ms => new Date(ms).toISOString().slice(5, 16).replace('T', ' ') + ' UTC';
 const drawer = $('#drawer');
 const panel = $('#panel');
@@ -34,17 +38,21 @@ drawer.onclick = event => {
 };
 
 const historyData = await fetch('/report/history.json').then(res => res.json());
-const { tickets, agents, elapsedMs, finishedAt, verification } = historyData;
-const origin = finishedAt - elapsedMs;
-const spans = tickets.flatMap(ticket => ticket.work.map(work => ({...work, ticket}))).sort((a,b) => a.end - b.end);
-const statuses = {submitted:'Submitted', released:'Released', rework:'Returned for rework'};
+const { verification } = historyData;
+const tickets = historyData.tickets.map(ticket=>({...ticket,title:translatedTitle(ticket)}));
+const {tickets: replay, agents, stageMs, agentMs} = buildClock({...historyData,tickets,agents:historyData.agents.map(a=>({...a,title:t(a.title)}))});
+for (const el of document.querySelectorAll('[data-total]')) el.textContent = hours(stageMs);
+$('[data-agents-total]').textContent = hours(agentMs);
+const spans = replay.flatMap(ticket => ticket.work.map(work => ({...work, ticket}))).sort((a,b) => a.end - b.end);
+const statuses = {submitted:t('Submitted'), released:t('Released'), rework:t('Returned for rework')};
 const byRole = id => agents.find(agent => agent.id === id);
 const touched = id => tickets.filter(ticket => ticket.work.some(item => item.role === id));
 const ticketRow = t => `<button class="ticket-row" data-task="${t.key}"><span class="tag">${t.key}</span>${escape(t.title)}${icon('out')}</button>`;
 
 function showPanel(title, html) {
-  $('#panel-title').textContent = title;
+  $('#panel-title').textContent = t(title);
   panel.innerHTML = html;
+  localize(panel);
   if (!drawer.open) drawer.showModal();
   else drawer.querySelector('button').focus();
   drawer.scrollTop = 0;
@@ -57,7 +65,7 @@ function listTasks(role) {
   const search = panel.querySelector('input');
   search.oninput = () => {
     const term = search.value.toLowerCase().trim();
-    $('#matches').innerHTML = list.filter(t => (t.key+' '+t.title).toLowerCase().includes(term)).map(ticketRow).join('') || '<p>No matching tasks.</p>';
+    $('#matches').innerHTML = list.filter(t => (t.key+' '+t.title).toLowerCase().includes(term)).map(ticketRow).join('') || '<p>'+t('No matching tasks.')+'</p>';
   };
   search.oninput();
   search.focus();
@@ -68,14 +76,16 @@ function showTask(key) {
   stop();
   const screen = gallery.find(t => t[3] === key);
   const links = ticket.dependsOn.map(k => ticketRow(tickets.find(t => t.key === k))).join('');
-  showPanel(key + ' · Completed', `<h2>${escape(ticket.title)}</h2><p>${escape(ticket.brief)}</p>
+  showPanel(key + ' · '+t('Completed'), `<h2>${escape(ticket.title)}</h2><div id="attachments"></div>
+    <h3>Original brief</h3><p data-original dir="ltr" lang="en">${escape(ticket.brief)}</p>
     ${screen ? `<h3>${key === 'SP-41' ? 'Home before the redesign' : 'Final build'}</h3>
       ${key === 'SP-41' ? '<img alt="Previous home layout" src="/report/before-home-1440.png"><h3>After the redesign</h3>' : ''}
       <img alt="${screen[0]}" src="/report/after-${screen[1]}-1440.png">` : ''}
     ${key === 'SP-40' ? `<h3>Tested exhibition build</h3><div class="small">${verification.sha}</div><p>An operator verified the recorded evidence and submitted the final result alongside the agents’ work.</p>` : ''}
     <h3>Assignment history</h3>${ticket.work.map(w => `<div class="record"><b>${byRole(w.role).title}</b>${statuses[w.result]}
-      <time>${w.end-w.start<60000 ? '&lt; 1 min' : hours(w.end-w.start)}</time><small>${timestamp(w.start)} → ${timestamp(w.end)}</small>${w.summary ? `<p>${escape(w.summary)}</p>` : ''}</div>`).join('')}
+      <time>${!recorded(w) ? 'Excluded' : w.end-w.start<60000 ? '&lt; 1 min' : hours(w.end-w.start)}</time><small dir="ltr">${timestamp(w.start)} → ${timestamp(w.end)}</small>${w.summary ? `<p lang="en" data-original dir="ltr">${escape(w.summary)}</p>` : ''}</div>`).join('')}
     ${links ? '<h3>Prerequisites</h3>'+links : ''}<button id="back-list" class="inline">← All tasks</button>`);
+  library.attach($('#attachments'),key);
   $('#back-list').onclick = () => listTasks();
 }
 document.addEventListener('click', event => {
@@ -93,19 +103,19 @@ async function showSource() {
     <p>The Go service, SQLite fixtures, web client, automated tests and narrated presentation run together. The report includes a snapshot of the task history.</p>
     ${ready ? `<a href="/silkpay.zip" download class="btn primary">${icon('down')} Download source ZIP</a>` : '<p class="small">Running from the standalone source tree. No release ZIP is attached.</p>'}
     <h3>With Go 1.27</h3><p>${ready ? 'Unzip the archive and open its silkpay folder.' : 'From the repository root, run the following commands.'}</p>
-    <pre>go test ./...\ngo run .</pre><p>Open <code>http://127.0.0.1:8080</code> in a browser. The visitor demo uses fictional money and expires after 30 minutes of inactivity.</p>
+    <pre dir="ltr">go test ./...\ngo run .</pre><p>Open <code dir="ltr">http://127.0.0.1:8080</code> in a browser. The visitor demo uses fictional money and expires after 30 minutes of inactivity.</p>
     <a class="inline" href="/report/history.json" download>Download the 41 task records ↓</a>`);
 }
 
 $('#agents').innerHTML = agents.map((a,i) => `<button class="agent" data-agent="${a.id}">
   <span class="person"><i class="dot"></i>${a.title} ${icon('out')}</span>
-  <span class="muted">${descriptions[i]}</span><span class="meta"><span>${touched(a.id).length} tasks</span><span>${hours(a.workedMs)} assigned</span></span></button>`).join('');
-$('#checks').innerHTML = verification.checks.map(item => `<div>${icon('check')}${escape(item.check)}</div>`).join('');
+  <span class="muted">${t(descriptions[i])}</span><span class="meta"><span>${touched(a.id).length} ${t('tasks')}</span><span>${hours(a.stageMs)} ${t('stage time')}</span></span></button>`).join('');
+$('#checks').innerHTML = verification.checks.map(item => `<div>${icon('check')}${escape(t(item.check))}</div>`).join('');
 
 const lanes = $('#lanes');
 const seek = $('#seek');
 const run = $('#run');
-const pct = ms => 100 * ms / elapsedMs + '%';
+const pct = ms => 100 * ms / stageMs + '%';
 for (const [i,agent] of agents.entries()) {
   const lane = document.createElement('div');
   lane.className = 'lane';
@@ -115,24 +125,21 @@ for (const [i,agent] of agents.entries()) {
   for (const w of spans.filter(w => w.role === agent.id)) {
     const bar = document.createElement('button');
     bar.tabIndex = spans.find(item=>item.ticket===w.ticket)===w ? 0 : -1;
-    bar.style.left = pct(w.start-origin);
+    bar.style.left = pct(w.start);
     bar.style.width = pct(w.end-w.start);
     bar.dataset.task = w.ticket.key;
-    bar.title = w.ticket.key + ' · ' + w.ticket.title + ' · ' + statuses[w.result];
+    bar.title = w.ticket.key + ' · ' + w.ticket.title + ' · ' + statuses[w.result] + ' · ' + (w.end-w.start<60000 ? t('< 1 min') : hours(w.end-w.start));
     bar.setAttribute('aria-label',agent.title+' · '+bar.title);
-    if ((w.end-w.start) / elapsedMs > .075) bar.textContent = w.ticket.key;
+    if ((w.end-w.start) / stageMs > .05) bar.textContent = w.ticket.key;
     lane.lastChild.append(bar);
   }
   lanes.append(lane);
 }
 const board = $('#board');
-const milestones = [...new Set([origin,finishedAt,...tickets.map(t=>t.created),...spans.flatMap(w=>[w.start,w.end])])]
-  .filter(ms=>ms>=origin && ms<=finishedAt).sort((a,b)=>a-b);
-const compressed = [0];
-for (let i=1;i<milestones.length;i++) {
-  // Cap the weight of long gaps without changing the displayed timestamps.
-  compressed.push(compressed[i-1]+Math.min(180000, milestones[i]-milestones[i-1]));
-}
+const milestones = [...new Set([0,stageMs,...replay.map(t=>t.created),...spans.flatMap(w=>[w.start,w.end])])]
+  .filter(ms=>ms>=0 && ms<=stageMs).sort((a,b)=>a-b);
+// Even pacing gives each transition a beat, including instant resubmissions.
+const beats = milestones.map((_,i)=>i);
 function mapTime(from, to, target) {
   const idx = from.findIndex(value => value>=target);
   if (idx<0) return to.at(-1);
@@ -140,7 +147,7 @@ function mapTime(from, to, target) {
   const fraction = (target-from[idx-1])/(from[idx]-from[idx-1]);
   return to[idx-1] + fraction*(to[idx]-to[idx-1]);
 }
-const columns = ['Backlog','Analysis','Pix design','Development','QA','Done'];
+const columns = ['Backlog','Analysis','Pix design','Development','QA','Done'].map(t);
 const columnColors = ['#888999',colors[0],colors[1],colors[2],colors[5],colors[4]];
 let marker = -1;
 function renderBoard(now) {
@@ -148,17 +155,17 @@ function renderBoard(now) {
   if (current===marker || board.hidden) return;
   marker=current;
   const groups = columns.map(()=>[]);
-  for (const t of tickets) {
-    if (t.created>now) continue;
-    const active = t.work.find(w=>w.start<=now && now<w.end);
-    const previous = t.work.findLast(w=>w.end<=now);
-    const next = t.work.find(w=>w.start>now);
+  for (const ticket of replay) {
+    if (ticket.created>now) continue;
+    const active = ticket.work.find(w=>w.start<=now && now<w.end);
+    const previous = ticket.work.findLast(w=>w.end<=now);
+    const next = ticket.work.find(w=>w.start>now);
     const role = active?.role ?? next?.role;
-    const stage = t.finished<=now ? 5 : !active && !previous ? 0 :
+    const stage = ticket.finished<=now ? 5 : !active && !previous ? 0 :
       role==='analyst'?1:role==='designer'?2:role?.startsWith('developer')?3:4;
     const label = stage===5 ? 'Completed' : active ? byRole(role).title :
       previous?.result==='rework' ? 'Rework' : stage===0 ? 'Backlog' : 'Queued';
-    groups[stage].push({t,label,sort:active?Infinity:previous?.end ?? -t.created, active:!!active});
+    groups[stage].push({t:ticket,label:t(label),sort:active?Infinity:previous?.end ?? -ticket.created, active:!!active});
   }
   board.replaceChildren();
   groups.forEach((items,i)=>{
@@ -171,8 +178,8 @@ function renderBoard(now) {
     if (items.length>3) {
       const more = document.createElement('button');
       more.className='more';
-      more.textContent='+'+(items.length-3)+' more';
-      more.onclick=()=>{stop();showPanel(columns[i]+' · '+hours(now-origin),items.map(({t})=>ticketRow(t)).join(''));};
+      more.textContent='+'+(items.length-3)+' '+t('more');
+      more.onclick=()=>{stop();showPanel(columns[i]+' · '+hours(now),items.map(({t})=>ticketRow(t)).join(''));};
       lane.append(more);
     }
     board.append(lane);
@@ -191,30 +198,30 @@ let position = Number(seek.value)/10000;
 let playing = false, previous = 0, frame;
 let initial = true;
 function paint() {
-  const now = origin + elapsedMs * position;
+  const now = stageMs * position;
   renderBoard(now);
   const last = spans.findLast(w => w.end <= now);
   const current = last ?? spans[0];
-  const count = tickets.filter(t => t.finished <= now).length;
-  $('#completed').textContent = count + ' / 41 complete';
-  $('#clock').textContent = hours(elapsedMs*position) + ' / 70h 15m';
+  const count = replay.filter(t => t.finished <= now).length;
+  $('#completed').textContent = count + ' / 41 '+t('complete');
+  $('#clock').textContent = hours(stageMs*position) + ' / ' + hours(stageMs);
   seek.value = Math.round(position*10000);
   seek.setAttribute('aria-valuetext',$('#clock').textContent);
   lanes.style.setProperty('--at',position*100+'%');
   $('#recent').dataset.task = current.ticket.key;
-  $('#recent').innerHTML = `<span>${current.ticket.key} · ${byRole(current.role).title}</span>${escape(current.ticket.title)} · ${last ? statuses[last.result] : 'Assigned'} ${icon('out')}`;
+  $('#recent').innerHTML = `<span>${current.ticket.key} · ${byRole(current.role).title}</span>${escape(current.ticket.title)} · ${last ? statuses[last.result] : t('Assigned')} ${icon('out')}`;
 }
 function stop() {
   playing = false;
   cancelAnimationFrame(frame);
   run.innerHTML = icon('play');
-  run.setAttribute('aria-label','Play build replay');
+  run.setAttribute('aria-label',t('Play build replay'));
 }
 function tick(time) {
   const delta = Math.max(0,time-previous)/(1000*Number($('#duration').value));
   if ($('#compress').checked) {
-    const next = mapTime(milestones, compressed, origin+position*elapsedMs)+delta*compressed.at(-1);
-    position = (mapTime(compressed,milestones,next)-origin)/elapsedMs;
+    const next = mapTime(milestones, beats, position*stageMs)+delta*beats.at(-1);
+    position = mapTime(beats,milestones,next)/stageMs;
   } else position = Math.min(1,position+delta);
   previous = time;
   paint();
@@ -226,7 +233,7 @@ run.onclick = () => {
   if (initial || position === 1) position = 0;
   initial = false;
   playing = true;
-  run.setAttribute('aria-label','Pause build replay');
+  run.setAttribute('aria-label',t('Pause build replay'));
   run.innerHTML = icon('pause');
   previous = performance.now();
   frame = requestAnimationFrame(tick);
@@ -239,25 +246,27 @@ function selectScreen(index) {
   const [name,file,description,key] = gallery[index];
   $('.screen source').srcset = '/report/after-'+file+'-390.png';
   $('.screen img').src = '/report/after-'+file+'-1440.png';
-  $('.screen img').alt = 'SilkPay · '+name;
+  $('.screen img').alt = 'SilkPay · '+t(name);
   $('.screen').scrollTop = 0;
-  $('#description').textContent = description;
-  $('#inspect').textContent = 'View task '+key+' ↗';
+  $('#description').textContent = t(description);
+  $('#inspect').textContent = t('View task')+' '+key+' ↗';
   $('#inspect').dataset.task = key;
   Array.from($('.tabs').children).forEach((el,i) => el.setAttribute('aria-pressed',i===index));
 }
 gallery.forEach(([label],i) => {
   const button = document.createElement('button');
-  button.textContent = label;
+  button.textContent = t(label);
   button.onclick = () => selectScreen(i);
   $('.tabs').append(button);
 });
 selectScreen(0);
 setupPresentation(stop);
+const library = setupLibrary(tickets,stop,showTask);
 
 function openLinkedTask() {
   const task = /^#(SP-\d{2})$/.exec(location.hash);
   if (task) showTask(task[1]);
+  else if (drawer.open) drawer.close();
 }
 window.addEventListener('hashchange',openLinkedTask);
 openLinkedTask();

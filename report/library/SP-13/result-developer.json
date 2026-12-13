@@ -1,0 +1,27 @@
+{
+  "summary": "Fixed the lowercase transfer picker hooks blocking SP-13 QA. Verified the live destination selector, Amina-to-Omar quote, and posted synthetic receipt on 65d3c9e72672338464cf03dcbcdcd8a1f83af1e8. Formal walkthrough and native print still belong to QA.",
+  "files": [
+    {
+      "name": "build.md",
+      "label": "Development build report and tested SHA"
+    },
+    {
+      "name": "rework-developer-checks.json",
+      "label": "Live browser and service checks"
+    },
+    {
+      "name": "rework-developer-receipt.png",
+      "label": "Posted synthetic sender receipt"
+    }
+  ],
+  "links": [
+    {
+      "url": "/",
+      "label": "Running seeded SP-13 preview"
+    },
+    {
+      "url": "/work/SP-13/design-handoff.md",
+      "label": "Pinned SP-13 and SP-16 Pix revision index"
+    }
+  ]
+}

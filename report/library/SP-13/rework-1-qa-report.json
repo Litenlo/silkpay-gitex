@@ -1,0 +1,52 @@
+{
+  "ok": false,
+  "sha": "16514cf4b40d22f74b9ee06d758a7b346e6485dc",
+  "fixture": "Exact archived Go build with disposable local synthetic SQLite data.",
+  "goChecks": {
+    "status": "passed",
+    "evidence": "qa-go.md",
+    "detail": "Uncached Go tests, vet, module verification, archived build."
+  },
+  "framePolicy": {
+    "status": "passed",
+    "evidence": "qa-frame-policy.json",
+    "detail": "Default and near-match CSP deny embedding; exact Center origin is allowed; X-Frame-Options was absent in each mode."
+  },
+  "browserChecks": [
+    {
+      "check": "Center recipient selection walkthrough",
+      "status": "failed",
+      "evidence": "walkthrough.json",
+      "detail": "The real destination select uses transfer-destinationId. The Center parser rejects step 8 because IDs must be lowercase letters, digits or hyphens. The lowercase fallback is absent in the live DOM. Confirmed on the rendered DOM in Desktop and clean Chromium."
+    },
+    {
+      "check": "Desktop synthetic login and Omar quote",
+      "status": "passed",
+      "evidence": "qa-desktop-omar-review.png",
+      "detail": "Sign-in reached Home with the documented fixture configured. Selecting Omar directly showed AED 125.50 and fee AED 0.00; the reviewed Desktop quote was not confirmed."
+    },
+    {
+      "check": "Chromium Activity and saved sender receipt at 390 CSS px",
+      "status": "passed",
+      "evidence": "qa-chromium.json",
+      "detail": "Fresh Activity was empty. A synthetic Omar transfer posted; Enter opened the filtered row; receipt survived reload; return restored the exact filter and row focus without horizontal overflow."
+    },
+    {
+      "check": "Chromium 320 CSS px print view and four-row A4 output",
+      "status": "passed",
+      "evidence": "qa-print.json",
+      "detail": "No horizontal overflow in the screen view; Chromium produced one 594.96 × 841.92 pt A4 page. Print styles hide chrome and controls and retain four installments and the demo notice. Printing left accounts and saved agreement unchanged."
+    },
+    {
+      "check": "Full Center iframe walkthrough",
+      "status": "not_run",
+      "detail": "The required recipient-selection step fails preflight. No Center playback was submitted."
+    },
+    {
+      "check": "Other manual acceptance checks",
+      "status": "not_run",
+      "detail": "Incoming browser view, complete lifecycle and replay in browser, restart against the same fixture, 200% zoom, native dialog dismissal/focus, long-schedule pagination, and full visual print comparison were not completed on this revision."
+    }
+  ],
+  "fixDirection": "Give the destination control a stable lowercase data-testid without changing its form name or option values. Confirm the Center runner can select the approved recipient using a supported action, then rerun the full walkthrough on the new revision."
+}

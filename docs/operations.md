@@ -4,6 +4,8 @@
 
 The default command serves one origin with a report at `/`, visitor bank at `/bank/` and guided bank at `/tour/`. HTTP requests under the respective API prefixes reach the same Go implementation. `GET /health` reports process readiness and the presence of the optional source archive.
 
+The [project library](library.md) is embedded with the site. `GET /documents.zip` streams the public project files, grouped by task, even without the optional source archive. Allow about 70 MB per download. Keep the content security policy for the six static Pix pages separate from the rest of the site. They use sandboxed frames with inline CSS and no script permissions.
+
 The default listener is `127.0.0.1:8080`. Set `PORT` to select another port. The Compose container binds to its internal interfaces through `SILKPAY_BIND` and publishes only to the host loopback address. For a reviewed HTTPS deployment set `SILKPAY_PUBLIC_HOST` to the exact external hostname without scheme or port. Terminate TLS at the reverse proxy and preserve the original Host. This option enables Secure guest cookies. Keep the report and banking client on the same origin. A static-only host cannot execute the Go service.
 
 Each guest scope has its own in-memory SQLite connection, path-scoped cookies and session. The first sign-in seeds AED 7,500 in current and AED 2,000 in savings. Signing out ends the session. Reset discards that scope’s database. An idle database expires after 30 minutes and a server restart clears all visitor data. Tabs sharing one browser profile share the manual demo. Starting a new tour resets that profile’s tour only.

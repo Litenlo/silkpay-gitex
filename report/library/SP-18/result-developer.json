@@ -1,0 +1,22 @@
+{
+  "summary": "Implemented and verified SP-18 in local commit 2e745e237c8afcc6f76631f3a3af9129ad52805d. Signed-in customers can list, add, rename and archive synthetic SQLite recipients with stable IDs. Tests verified restart persistence, Amina/Omar isolation, input validation, and unchanged ledger and balances. The Amina browser smoke test and live SHA check passed. No push.",
+  "files": [
+    {
+      "label": "SP-18 build report and tested SHA",
+      "name": "build.md"
+    },
+    {
+      "label": "Go integration and regression test output",
+      "name": "go-tests.md"
+    },
+    {
+      "label": "Desktop browser: renamed synthetic recipient",
+      "name": "sp18-saved-recipients.png"
+    },
+    {
+      "label": "SQLite evidence: archived row and unchanged ledger",
+      "name": "sqlite-evidence.json"
+    }
+  ],
+  "links": []
+}

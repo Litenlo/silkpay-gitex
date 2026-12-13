@@ -1,0 +1,38 @@
+{
+  "summary": "SP-20 QA passed on f2a29169cb8e143d574c548ef093b81cb67c86ba. Desktop and clean Chromium verified synthetic add, rename, confirmed archive, keyboard focus and reload persistence. Transfers stayed own-account-only; Go and frame policy passed. The saved 24-step walkthrough replayed to the archived empty state.",
+  "files": [
+    {
+      "name": "qa-report.json",
+      "label": "QA report and tested commit"
+    },
+    {
+      "name": "walkthrough.json",
+      "label": "Center walkthrough"
+    },
+    {
+      "name": "qa-rework-desktop-archived.png",
+      "label": "Desktop final archived directory"
+    },
+    {
+      "name": "qa-rework-archive-390.png",
+      "label": "Chromium archive confirmation at 390 px"
+    },
+    {
+      "name": "qa-rework-archive-1440.png",
+      "label": "Chromium archive confirmation at 1440 px"
+    },
+    {
+      "name": "qa-rework-chromium.json",
+      "label": "Chromium replay and regression evidence"
+    },
+    {
+      "name": "qa-rework-go.md",
+      "label": "Go verification"
+    },
+    {
+      "name": "qa-rework-frame.json",
+      "label": "Live framing headers"
+    }
+  ],
+  "links": []
+}

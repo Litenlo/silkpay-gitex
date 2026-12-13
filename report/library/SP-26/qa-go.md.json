@@ -1,0 +1,1 @@
+{"body": "<p>Pinned Git archive: 2898b51a4e9a880ca51981a2b69db5b0e1511eeb</p>\n<p>Go test -count=1 ./... (exit 0)\nok  \tsilkpay-personal\t12.781s</p>\n<p>Go vet ./... (exit 0)</p>\n<p>Go mod verify (exit 0)\nall modules verified</p>\n<p>Go build -buildvcs=false -o [local file] . (exit 0)</p>\n"}

@@ -1,0 +1,109 @@
+[
+  {
+    "action": "wait",
+    "id": "sign-in-submit",
+    "text": "Sign in"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-email",
+    "value": "amina@example.test"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-password",
+    "value": "demo-only"
+  },
+  {
+    "action": "click",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "wait",
+    "id": "home-balance",
+    "text": "AED 9,500.00"
+  },
+  {
+    "action": "click",
+    "id": "nav-accounts"
+  },
+  {
+    "action": "wait",
+    "id": "account-row",
+    "text": "AED 7,500.00"
+  },
+  {
+    "action": "click",
+    "id": "nav-transfers"
+  },
+  {
+    "action": "wait",
+    "id": "transfer-review",
+    "text": "Review transfer"
+  },
+  {
+    "action": "fill",
+    "id": "language-select",
+    "value": "ar"
+  },
+  {
+    "action": "wait",
+    "id": "transfer-review",
+    "text": "مراجعة التحويل"
+  },
+  {
+    "action": "fill",
+    "id": "transfer-amount",
+    "value": "١٢٥٫٥٠١"
+  },
+  {
+    "action": "click",
+    "id": "transfer-review"
+  },
+  {
+    "action": "wait",
+    "id": "transfer-error",
+    "text": "وبمنزلتين عشريتين"
+  },
+  {
+    "action": "hold",
+    "ms": 900
+  },
+  {
+    "action": "fill",
+    "id": "transfer-amount",
+    "value": "١٢٥٫٥٠"
+  },
+  {
+    "action": "click",
+    "id": "transfer-review"
+  },
+  {
+    "action": "wait",
+    "id": "transfer-summary-amount",
+    "text": "AED 125.50"
+  },
+  {
+    "action": "wait",
+    "id": "transfer-terms",
+    "text": "AED 0.00"
+  },
+  {
+    "action": "click",
+    "id": "transfer-confirm"
+  },
+  {
+    "action": "wait",
+    "id": "transfer-receipt",
+    "text": "تم تسجيل التحويل"
+  },
+  {
+    "action": "wait",
+    "id": "transfer-reference",
+    "text": "TR-"
+  },
+  {
+    "action": "hold",
+    "ms": 1800
+  }
+]

@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-32/qa-b';
+const { origin, sha } = JSON.parse(readFileSync(`${run}/replay-runtime.json`, 'utf8'));
+const debug = Number(process.env.SP32_CHROMIUM_PORT);
+const { email, password } = JSON.parse(readFileSync('.local/sp32-qa-b-d595a73/login.json', 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp32-qa-b-[a-f0-9]{7}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.innerText`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+const lang = (code, dir) => wait(`JSON.stringify([document.documentElement.lang,document.documentElement.dir]) === '${JSON.stringify([code,dir])}'`, code);
+async function select(code) {
+  await shown('language-select');
+  await evaluate(`(() => { const select = ${el('language-select')}; select.focus(); select.value = '${code}'; select.dispatchEvent(new Event('change', {bubbles:true})); })()`);
+  await lang(({en:'en-AE', ar:'ar-AE', fr:'fr'})[code], code === 'ar' ? 'rtl' : 'ltr');
+  assert.equal(await evaluate(`document.activeElement === ${el('language-select')}`), true);
+}
+async function fill(id, value) {
+  await shown(id);
+  await evaluate(`(() => {const input=${el(id)}; input.focus(); input.value='';})()`);
+  if (value) await send('Input.insertText', {text:value});
+}
+async function go(hash) { await evaluate(`location.hash=${JSON.stringify(hash)}; void 0`); }
+const api = path => evaluate(`fetch(${JSON.stringify(path)}).then(r=>r.json())`);
+const steps = JSON.parse(readFileSync(`${art}/walkthrough.json`, 'utf8').replace(/^\uFEFF/, ''));
+const completed = [];
+try {
+  await send('Page.enable');
+  await width(390, 844);
+  await send('Page.navigate', {url: origin});
+  for (const {action, id, text: expected, value, ms} of steps) {
+    if (action === 'wait') {
+      const selector = JSON.stringify(`[data-testid="${id}"]`);
+      await wait(`[...document.querySelectorAll(${selector})].some(n=>n.getClientRects().length ? (n.innerText||'').includes(${JSON.stringify(expected ?? '')}) : false)`, id);
+    } else if (action === 'fill') {
+      if (id === 'language-select') await select(value);
+      else await fill(id, value);
+    } else if (action === 'click') await click(id);
+    else if (action === 'hold') await new Promise(resolve => setTimeout(resolve, ms));
+    else throw new Error(`Unknown replay action: ${action}`);
+    completed.push({action, ...(id ? {id} : {})});
+  }
+  await has('transfer-receipt', 'Virement enregistr\u00e9');
+  await lang('fr','ltr');
+  const route = await evaluate('location.hash');
+  const receipt = await api(`/api/transfers/${encodeURIComponent(route.split('/').at(-1))}`);
+  assert.equal(receipt.amountFils, 12550);
+  await screenshot('qa-exact-walkthrough-390');
+  writeFileSync(`${art}/qa-exact-walkthrough-replay.json`, JSON.stringify({ok:true,sha,origin,steps:completed,route,reference:receipt.reference,amountFils:receipt.amountFils},null,2)+'\n');
+  console.log(`Passed ${completed.length} saved steps; exact amount ${receipt.amountFils} fils.`);
+} finally { socket.close(); }

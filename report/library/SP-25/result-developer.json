@@ -1,0 +1,18 @@
+{
+  "summary": "Implemented synthetic full-instalment settlements in SQLite without changing the accepted AED schedule. Verified exact remaining amounts, duplicate and conflicting events, customer isolation, and service restart persistence on local commit f3f20ad0222f0443d53ecbafb9209c94ee0c2c2a. The clean Go suite and Desktop smoke passed; formal walkthrough remains QA-owned.",
+  "files": [
+    {
+      "label": "Build report and tested commit",
+      "name": "build.md"
+    },
+    {
+      "label": "Clean-commit Go and JavaScript checks",
+      "name": "go-checks.md"
+    },
+    {
+      "label": "Live reconciliation, replay, restart, and ownership evidence",
+      "name": "settlement-runtime.json"
+    }
+  ],
+  "links": []
+}

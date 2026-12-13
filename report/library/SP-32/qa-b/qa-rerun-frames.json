@@ -1,0 +1,26 @@
+[
+  {
+    "port": 4213,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "sha": "d595a73a0b956e2eeb1d3935fdbcaad21e78a9f1",
+    "xFrameOptions": null,
+    "mode": "default",
+    "status": 200
+  },
+  {
+    "port": 4214,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "sha": "d595a73a0b956e2eeb1d3935fdbcaad21e78a9f1",
+    "xFrameOptions": null,
+    "mode": "near-miss",
+    "status": 200
+  },
+  {
+    "port": 4212,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "sha": "d595a73a0b956e2eeb1d3935fdbcaad21e78a9f1",
+    "xFrameOptions": null,
+    "mode": "center",
+    "status": 200
+  }
+]

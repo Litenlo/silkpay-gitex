@@ -1,0 +1,84 @@
+{
+  "ok": false,
+  "sha": "77ff15210d9e79bf008fc2fb0d028d3fdf1874aa",
+  "scope": "Полный сценарий финансирования оборудования на синтетических данных локального приложения Go/SQLite.",
+  "goChecks": {
+    "status": "passed",
+    "evidence": "qa-go.md",
+    "checks": [
+      "go test без кэша",
+      "go vet",
+      "go mod verify",
+      "go build"
+    ]
+  },
+  "framePolicy": {
+    "status": "passed",
+    "evidence": "qa-frame-policy.json",
+    "observed": "Без настройки и с завершающей косой чертой в значении фрейминг запрещён. Только точное значение разрешает . Проверены отсутствие конфликтующего X-Frame-Options и разрешающего CORS-заголовка, а также наличие nosniff."
+  },
+  "browserChecks": [
+    {
+      "check": "Полный мобильный сценарий в Gryphon Desktop",
+      "status": "passed",
+      "viewport": "390×844, DPR 1",
+      "observed": "Вход, загрузка иллюстрации каталога, черновик, подача заявки, три явно помеченных шага симуляции банка, оферта версии 1 на 4 400 AED, принятие клавишей Enter и печатное представление с тем же графиком из четырёх платежей.",
+      "agreement": "MA-a28d6fd5cd554debe13b0609d1b4e29c",
+      "screenshots": [
+        "qa-catalogue-390.png",
+        "qa-firm-offer-390.png",
+        "qa-agreement-390.png",
+        "qa-printable-agreement-390.png"
+      ]
+    },
+    {
+      "check": "Независимый прогон 29 шагов в Chromium",
+      "status": "passed",
+      "viewport": "1440×900, DPR 1",
+      "evidence": "qa-chromium.json",
+      "observed": "Единственное допустимое действие на каждом этапе, сохранение состояния после перезагрузки, четыре платежа по 1 100 AED, повторное открытие договора из списка и истории, неизменный баланс и генерация PDF в Chromium.",
+      "agreement": "MA-7a8227fc4ecf7d2237a48453bdb82a90",
+      "screenshots": [
+        "qa-awaiting-possession-1440.png",
+        "qa-firm-offer-1440.png",
+        "qa-printable-agreement-1440.png"
+      ]
+    },
+    {
+      "observed": "Center отклоняет шаг 15: сборка выводит data-testid murabaha-supplier_purchased и murabaha-possession_recorded, но валидатор не принимает подчёркивания. Оба действия обязательны до выдачи оферты.",
+      "status": "failed",
+      "evidence": "qa-center-walkthrough-validation.json",
+      "check": "Совместимость селекторов с обязательным сценарием Center"
+    }
+  ],
+  "sqlite": {
+    "desktopMobile": {
+      "agreement": "MA-a28d6fd5cd554debe13b0609d1b4e29c",
+      "offerVersion": 1,
+      "agreementRows": 1,
+      "activityRows": 1,
+      "balanceFils": {
+        "SP-A-CUR": 750000,
+        "SP-A-SAV": 200000
+      }
+    },
+    "untouchedCenterPreview": {
+      "agreementRows": 0,
+      "activityRows": 0,
+      "balanceFils": {
+        "SP-A-CUR": 750000,
+        "SP-A-SAV": 200000
+      }
+    }
+  },
+  "walkthrough": "walkthrough.json",
+  "preview": "/",
+  "notes": [
+    "При первом принятии оферты проверка ожидала другую формулировку. Фактический статус Active · Accepted подтверждён отдельной проверкой без повторного принятия.",
+    "Первый независимый прогон остановился на переходе из истории: запись открывала экран деталей, а не сам договор. После добавления шага по отдельной ссылке полный повторный прогон на чистой базе прошёл."
+  ],
+  "notRun": [
+    "Воспроизведение внутри iframe Center не наблюдалось; проверены фактические HTTP-заголовки и выполнены отдельные прямые прогоны.",
+    "Отдельная браузерная симуляция потери ответа при принятии оферты не выполнялась."
+  ]
+}

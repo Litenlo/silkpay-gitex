@@ -1,3 +1,5 @@
+import {lang,rtl,t,localize} from './locale.js';
+
 export function setupPresentation(stopReplay) {
   const $ = sel => document.querySelector(sel);
   const theatre = $('#theatre');
@@ -9,13 +11,13 @@ export function setupPresentation(stopReplay) {
   let clock, watchdog;
   function setIcon(selector, icon, title) {
     $(selector).querySelector('use').setAttribute('href','#'+icon);
-    $(selector).setAttribute('aria-label',title);
-    $(selector).title = title;
+    $(selector).setAttribute('aria-label',t(title));
+    $(selector).title = t(title);
   }
   function speak(cue) {
     audio.pause();
     audio.src = '/report/audio/'+cue.id+'.wav';
-    $('#chapter').textContent = names[cue.lang]+'   /   '+(cues.indexOf(cue.id)+1)+' of '+cues.length;
+    $('#chapter').textContent = names[cue.lang]+'   /   '+(cues.indexOf(cue.id)+1)+' '+t('of')+' '+cues.length;
     $('#caption').textContent = cue.text;
     $('#caption').lang = cue.lang;
     $('#caption').dir = cue.lang === 'ar' ? 'rtl' : 'ltr';
@@ -28,7 +30,7 @@ export function setupPresentation(stopReplay) {
       if (err.name==='AbortError' || !theatre.open) return;
       audio.muted = true;
       soundButton();
-      $('#chapter').textContent += ' · Tap sound to enable narration';
+      $('#chapter').textContent += ' · '+t('Tap sound to enable narration');
     });
   }
   function soundButton() {
@@ -47,9 +49,9 @@ export function setupPresentation(stopReplay) {
     finished = true;
     setIcon('#playback','play','Replay');
     $('#chapter').textContent = 'SilkPay · GITEX GLOBAL 2026';
-    $('#caption').dir='ltr';
-    $('#caption').lang='en';
-    $('#caption').textContent = 'Presentation complete';
+    $('#caption').dir=rtl?'rtl':'ltr';
+    $('#caption').lang=lang;
+    $('#caption').textContent = t('Presentation complete');
     $('#theatre progress').value = 1;
     stage.innerHTML = `<div class="outro">
       <div class="kicker">GITEX GLOBAL 2026</div><h2>Six agents. 41 tasks delivered.</h2>
@@ -57,6 +59,7 @@ export function setupPresentation(stopReplay) {
       <p>Requirements in Center, editable designs in Pix, a Go and SQLite application, then browser and API checks. An operator verified the final build and submitted the release result.</p>
       <div class="actions"><a class="btn primary" href="/bank/" target="_blank" rel="noopener">Try SilkPay ↗</a>
       <button class="btn" id="list-end">See all 41 tasks</button><button class="btn" id="again-end">Watch again</button></div></div>`;
+    localize(stage);
     $('#list-end').onclick = () => {theatre.close(); $('#browse').click();};
     $('#again-end').onclick = start;
   }
@@ -66,6 +69,7 @@ export function setupPresentation(stopReplay) {
     const cue = closing[recap++];
     stage.innerHTML = `<div class="outro"><div class="kicker">CodeGryphon · GITEX GLOBAL 2026</div>
       <h2>Analysis → Pix → Development → QA</h2>${$('.stats').outerHTML}</div>`;
+    localize(stage);
     speak(cue);
     seconds = (cue.ms+450)/1000;
     let last = performance.now();
@@ -79,10 +83,11 @@ export function setupPresentation(stopReplay) {
   function fail() {
     clearScene();
     finished = true;
-    $('#caption').dir='ltr';
-    $('#caption').textContent = 'The interactive session stopped. Restart to open a fresh demo.';
-    $('#chapter').textContent = 'Presentation interrupted';
+    $('#caption').dir=rtl?'rtl':'ltr';
+    $('#caption').textContent = t('The interactive session stopped. Restart to open a fresh demo.');
+    $('#chapter').textContent = t('Presentation interrupted');
     stage.innerHTML = '<button class="btn primary" id="retry-show">Restart presentation</button>';
+    localize(stage);
     $('#retry-show').onclick = start;
     setIcon('#playback','play','Replay');
   }
@@ -110,9 +115,9 @@ export function setupPresentation(stopReplay) {
     setIcon('#playback','pause','Pause');
     soundButton();
     $('#chapter').textContent = 'SilkPay Personal';
-    $('#caption').dir='ltr';
-    $('#caption').lang='en';
-    $('#caption').textContent = 'Opening a fresh demo…';
+    $('#caption').dir=rtl?'rtl':'ltr';
+    $('#caption').lang=lang;
+    $('#caption').textContent = t('Opening a fresh demo…');
     $('#theatre progress').value = 0;
     if (!theatre.open) theatre.showModal();
     try {
@@ -123,13 +128,13 @@ export function setupPresentation(stopReplay) {
       if (epoch!==sequence) return;
       if (!reset.ok) throw Error('reset failed');
       plan=data;
-      cues = mode==='highlights' ? ['en-home','en-transfer','en-receipt','en-plans','en-application','en-agreement'] :
+      cues = mode==='highlights' ? ['home','transfer','receipt','plans','application','agreement'].map(id=>lang+'-'+id) :
         Object.keys(plan.cues).filter(id=>!id.endsWith('workflow')&&(mode==='all'||id.startsWith(mode+'-')))
           .concat(plan.closing.filter(c=>mode==='all'||c.lang===mode).map(c=>c.id));
       frame = document.createElement('iframe');
-      frame.title='SilkPay live demo';
+      frame.title=t('SilkPay live demo');
       frame.allow='focus-without-user-activation';
-      frame.src='/tour/?mode='+mode;
+      frame.src='/tour/?mode='+mode+'&lang='+lang;
       stage.append(frame);
       watch();
     } catch { if (epoch===sequence) fail(); }
@@ -160,7 +165,7 @@ export function setupPresentation(stopReplay) {
   else $('#full').onclick=async()=>{
     if (document.fullscreenElement) await document.exitFullscreen();
     else await document.documentElement.requestFullscreen();
-    $('#full').setAttribute('aria-label',document.fullscreenElement?'Exit full screen':'Full screen');
+    $('#full').setAttribute('aria-label',t(document.fullscreenElement?'Exit full screen':'Full screen'));
   };
   document.addEventListener('visibilitychange',()=>{
     if (theatre.open && !finished && document.hidden) setPaused(true);

@@ -1,0 +1,23 @@
+[
+  {
+    "ok": true,
+    "status": 200,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "mode": "default",
+    "sha": "6c8eba3fd8282772ef5fc68dde912faad8bef41b"
+  },
+  {
+    "ok": true,
+    "status": 200,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "mode": "non-exact",
+    "sha": "6c8eba3fd8282772ef5fc68dde912faad8bef41b"
+  },
+  {
+    "ok": true,
+    "status": 200,
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "mode": "center",
+    "sha": "6c8eba3fd8282772ef5fc68dde912faad8bef41b"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "testedCommit": "6eb9c5d0838c0ece8edc6934e3fcbc5cb7b6e77a",
+  "origin": "",
+  "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "viewportCssPx": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "evidence": [
+    "Accounts focus and active marker at 1440",
+    "Activity announces loading at 1440",
+    "Activity announces error at 1440",
+    "Transfer review moves focus at 1440",
+    "Accounts focus and active marker at 390",
+    "Activity announces loading at 390",
+    "Activity announces error at 390",
+    "Transfer review moves focus at 390",
+    "Posted receipt includes reference and timestamp",
+    "Activity return restores saved row focus",
+    "RTL mirrors Back but not Receipt or nav glyphs"
+  ]
+}

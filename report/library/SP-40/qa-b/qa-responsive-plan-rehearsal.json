@@ -1,0 +1,23 @@
+{
+  "sha": "381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22",
+  "checks": [
+    {
+      "locale": "en",
+      "mobileCards": 2,
+      "desktopMatrix": true,
+      "direction": "ltr"
+    },
+    {
+      "locale": "ar",
+      "mobileCards": 2,
+      "desktopMatrix": true,
+      "direction": "rtl"
+    },
+    {
+      "locale": "fr",
+      "mobileCards": 2,
+      "desktopMatrix": true,
+      "direction": "ltr"
+    }
+  ]
+}

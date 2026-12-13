@@ -1,0 +1,110 @@
+[
+  {
+    "action": "wait",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-email",
+    "value": "amina@example.test"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-password",
+    "value": "demo-only"
+  },
+  {
+    "action": "click",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "wait",
+    "id": "home-balance",
+    "text": "AED 9,500.00"
+  },
+  {
+    "action": "click",
+    "id": "nav-recipients"
+  },
+  {
+    "action": "wait",
+    "id": "recipient-empty",
+    "text": "No saved recipients yet."
+  },
+  {
+    "action": "click",
+    "id": "recipient-add"
+  },
+  {
+    "action": "wait",
+    "id": "recipient-name"
+  },
+  {
+    "action": "fill",
+    "id": "recipient-name",
+    "value": "Maya QA Supplier"
+  },
+  {
+    "action": "fill",
+    "id": "recipient-reference",
+    "value": "DEMO-QASP20"
+  },
+  {
+    "action": "click",
+    "id": "recipient-save"
+  },
+  {
+    "action": "wait",
+    "id": "recipient-status",
+    "text": "Recipient saved."
+  },
+  {
+    "action": "wait",
+    "id": "recipient-list",
+    "text": "Maya QA Supplier"
+  },
+  {
+    "action": "click",
+    "id": "recipient-rename-demo-qasp20"
+  },
+  {
+    "action": "wait",
+    "id": "recipient-name"
+  },
+  {
+    "action": "fill",
+    "id": "recipient-name",
+    "value": "Maya QA Supplier Updated"
+  },
+  {
+    "action": "click",
+    "id": "recipient-save"
+  },
+  {
+    "action": "wait",
+    "id": "recipient-status",
+    "text": "Recipient name updated."
+  },
+  {
+    "action": "click",
+    "id": "recipient-archive-demo-qasp20"
+  },
+  {
+    "action": "wait",
+    "id": "recipient-archive-dialog",
+    "text": "Archive recipient?"
+  },
+  {
+    "action": "click",
+    "id": "recipient-confirm-archive"
+  },
+  {
+    "action": "wait",
+    "id": "recipient-empty",
+    "text": "No saved recipients yet."
+  },
+  {
+    "action": "hold",
+    "ms": 1600
+  }
+]

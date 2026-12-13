@@ -1,0 +1,29 @@
+[
+  {
+    "health": {
+      "sha": "5baf5aae4ffea02749693876731cd9594737be1a",
+      "status": "ok"
+    },
+    "configuredAncestor": "",
+    "origin": "",
+    "contentSecurityPolicy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'"
+  },
+  {
+    "health": {
+      "sha": "5baf5aae4ffea02749693876731cd9594737be1a",
+      "status": "ok"
+    },
+    "configuredAncestor": "",
+    "origin": "",
+    "contentSecurityPolicy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  },
+  {
+    "health": {
+      "sha": "5baf5aae4ffea02749693876731cd9594737be1a",
+      "status": "ok"
+    },
+    "configuredAncestor": "",
+    "origin": "",
+    "contentSecurityPolicy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  }
+]

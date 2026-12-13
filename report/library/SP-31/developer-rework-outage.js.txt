@@ -1,0 +1,138 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-31';
+const { origin, defaultOrigin, otherOrigin, debug, sha, email, password } = JSON.parse(readFileSync(`${run}/fixture.json`, 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp31-[a-f0-9]{12}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.innerText`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  assert.deepEqual(await evaluate('[innerWidth,innerHeight,devicePixelRatio]'), [w, h, 1]);
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+const lang = (code, dir) => wait(`JSON.stringify([document.documentElement.lang,document.documentElement.dir]) === '${JSON.stringify([code,dir])}'`, code);
+async function select(code) {
+  await shown('language-select');
+  await evaluate(`(() => { const select = ${el('language-select')}; select.focus(); select.value = '${code}'; select.dispatchEvent(new Event('change', {bubbles:true})); })()`);
+  await lang(({en:'en-AE',ar:'ar-AE',fr:'fr'})[code], code === 'ar' ? 'rtl' : 'ltr');
+  assert.equal(await evaluate(`document.activeElement === ${el('language-select')}`), true);
+}
+async function fill(id, value) {
+  await shown(id);
+  await evaluate(`(() => {const input=${el(id)}; input.focus(); input.value='';})()`);
+  if (value) await send('Input.insertText', {text:value});
+}
+async function go(hash) { await evaluate(`location.hash=${JSON.stringify(hash)}; void 0`); }
+const api = path => evaluate(`fetch(${JSON.stringify(path)}).then(r=>r.json())`);
+const evidence={sha,origin,csp,browser:(await send('Browser.getVersion')).product, cases:[]};
+async function outage(route, w, h, loadingLabel, errorLabel, recoverId, recoverText) {
+  await width(w,h);
+  let resolvePaused;
+  const paused=new Promise((resolve)=>{resolvePaused=resolve});
+  const onPaused=({data})=>{ const event=JSON.parse(data); if(event.method==='Fetch.requestPaused') resolvePaused(event.params); };
+  socket.addEventListener('message',onPaused);
+  await send('Fetch.enable',{patterns:[{urlPattern:`${origin}/api/accounts`,requestStage:'Request'}]});
+  try {
+    await click(route==='home'?'nav-home':'nav-accounts');
+    const failure=await Promise.race([paused,delay(5000).then(()=>{throw new Error('Accounts request did not pause')})]);
+    assert.equal(failure.request.method,'GET');
+    if(loadingLabel) await has('view-loading',loadingLabel);
+    await send('Fetch.failRequest',{requestId:failure.requestId,errorReason:'Failed'});
+    await has('view-unavailable',errorLabel);
+    const message=await evaluate("document.querySelector('[data-testid=view-unavailable] [role=alert]').textContent");
+    assert.equal(message,errorLabel);
+    await has('view-retry','إعادة المحاولة');
+    await screenshot(`developer-rework-${route}-error-${w}`);
+    await select('en');
+    await has('view-unavailable','Couldn’t load accounts.');
+    await select('fr');
+    await has('view-unavailable','Impossible de charger : les comptes.');
+    await select('ar');
+    await has('view-unavailable',errorLabel);
+    assert.equal(await evaluate('location.hash'),`#${route}`);
+    assert.equal(await evaluate("String(readStatusCopy('untranslated area'))"),'تعذّر تحميل هذه المعلومات.');
+  } finally {
+    socket.removeEventListener('message',onPaused);
+    await send('Fetch.disable');
+  }
+  await click('view-retry');
+  await has(recoverId,recoverText);
+  await lang('ar-AE','rtl');
+  assert.equal(await evaluate(`!!${el('view-unavailable')}`),false);
+  await screenshot(`developer-rework-${route}-recovered-${w}`);
+  evidence.cases.push({route,viewport:[w,h,1],loadingLabel,errorLabel,localizedInPlace:['en','fr','ar'],retry:`Restored ${recoverText} from the real service`});
+}
+try {
+  await send('Page.enable');
+  await send('Storage.clearDataForOrigin',{origin,storageTypes:'all'});
+  await width(390,844);
+  await send('Page.navigate',{url:origin});
+  await shown('sign-in-email');
+  await lang('en-AE','ltr');
+  await fill('sign-in-email',email);
+  await fill('sign-in-password',password);
+  await click('sign-in-submit');
+  await has('home-balance','AED 9,500.00');
+  await select('ar');
+  await click('nav-accounts');
+  await has('account-display-label','الحساب الجاري');
+  await outage('home',390,844,null,'تعذّر التحميل: الحسابات.','home-balance','AED 9,500.00');
+  await outage('accounts',1440,900,'جارٍ التحميل: الحسابات…','تعذّر التحميل: الحسابات.','account-display-label','الحساب الجاري');
+  writeFileSync(`${art}/developer-rework-outage.json`,JSON.stringify(evidence,null,2));
+  console.log(JSON.stringify(evidence));
+} finally { socket.close(); }

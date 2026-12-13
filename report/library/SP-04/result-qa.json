@@ -1,0 +1,26 @@
+{
+  "summary": "QA passed on local commit 5c23b1f324a4f6bddc38ea9a10574307cfa030e4. Six Go tests, vet, dependency verification, build, 29 live HTTP responses, and the two-customer desktop walkthrough confirmed session revocation, owner-scoped accounts and activity, and consistent AED balances against synthetic SQLite. Transfer posting and murabaha were outside this stage.",
+  "files": [
+    {
+      "label": "QA report: tested commit, commands, and outcomes",
+      "name": "qa-report.md"
+    },
+    {
+      "label": "Automated command output",
+      "name": "qa-commands.md"
+    },
+    {
+      "label": "Sanitized live HTTP API evidence",
+      "name": "qa-api.json"
+    },
+    {
+      "label": "Repeatable loopback QA runner",
+      "name": "qa-api.js"
+    },
+    {
+      "label": "Browser evidence: Omar’s owner-scoped Accounts view",
+      "name": "qa-omar-accounts.png"
+    }
+  ],
+  "links": []
+}

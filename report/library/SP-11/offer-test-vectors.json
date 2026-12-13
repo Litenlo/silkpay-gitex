@@ -1,0 +1,73 @@
+{
+  "ticket": "SP-11",
+  "scenario": "SP11-02",
+  "purpose": "Expected values for future checks, not executed results",
+  "currency": "AED",
+  "timeZone": "Asia/Dubai",
+  "unit": "fils",
+  "vectors": [
+    {
+      "id": "canonical-month-end",
+      "startDate": "2027-01-31",
+      "costFils": 400000,
+      "permittedExpenseFils": 0,
+      "markupFils": 40000,
+      "upfrontFils": 0,
+      "expectedTotalFils": 440000,
+      "expectedInstallments": [
+        {
+          "sequence": 1,
+          "dueDate": "2027-02-28",
+          "amountFils": 110000
+        },
+        {
+          "sequence": 2,
+          "dueDate": "2027-03-31",
+          "amountFils": 110000
+        },
+        {
+          "sequence": 3,
+          "dueDate": "2027-04-30",
+          "amountFils": 110000
+        },
+        {
+          "sequence": 4,
+          "dueDate": "2027-05-31",
+          "amountFils": 110000
+        }
+      ]
+    },
+    {
+      "id": "approved-service-fixture-with-remainder",
+      "note": "Controlled arithmetic fixture only; non-zero expense is not enabled in the MVP customer flow.",
+      "startDate": "2028-01-31",
+      "costFils": 400000,
+      "permittedExpenseFils": 102,
+      "markupFils": 40000,
+      "upfrontFils": 0,
+      "expectedTotalFils": 440102,
+      "expectedInstallments": [
+        {
+          "sequence": 1,
+          "dueDate": "2028-02-29",
+          "amountFils": 110026
+        },
+        {
+          "sequence": 2,
+          "dueDate": "2028-03-31",
+          "amountFils": 110026
+        },
+        {
+          "sequence": 3,
+          "dueDate": "2028-04-30",
+          "amountFils": 110025
+        },
+        {
+          "sequence": 4,
+          "dueDate": "2028-05-31",
+          "amountFils": 110025
+        }
+      ]
+    }
+  ]
+}

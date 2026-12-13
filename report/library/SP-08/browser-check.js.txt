@@ -1,0 +1,187 @@
+// Run from the project root with Node 22+ and an isolated Chromium CDP endpoint.
+// Only disposable SilkPay loopback origins and ephemeral fixture files are used.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const sha = '2df8d262fa902b3d800067efd743241d19ed1463';
+const run = '.local/sp08-2df8d262fa90';
+const artifacts = 'center-jobs/SP-08';
+const devtools = '';
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function connect(url) {
+  const ws = new WebSocket(url);
+  await new Promise((resolve, reject) => {
+    ws.addEventListener('open', resolve, { once: true });
+    ws.addEventListener('error', reject, { once: true });
+  });
+  let id = 0;
+  const pending = new Map();
+  ws.addEventListener('message', ({ data }) => {
+    const message = JSON.parse(data);
+    const call = pending.get(message.id);
+    if (!call) return;
+    pending.delete(message.id);
+    if (message.error) call.reject(Error(message.error.message));
+    else call.resolve(message.result);
+  });
+  return {
+    close: () => ws.close(),
+    send: (method, params = {}) => new Promise((resolve, reject) => {
+      pending.set(++id, { resolve, reject });
+      ws.send(JSON.stringify({ id, method, params }));
+    }),
+  };
+}
+
+async function exercise(width, height, port, amount) {
+  const origin = `:${port}`;
+  const health = await fetch(`${origin}/health`).then((response) => response.json());
+  assert.deepEqual(health, { sha, status: 'ok' });
+  const { webSocketDebuggerUrl, id } = await fetch(`${devtools}/json/new?about:blank`, { method: 'PUT' }).then((r) => r.json());
+  const { send, close } = await connect(webSocketDebuggerUrl);
+  const results = [];
+  const evaluate = async (expression) => {
+    const result = await send('Runtime.evaluate', { expression, returnByValue: true });
+    if (result.exceptionDetails) throw Error('Browser expression failed');
+    return result.result.value;
+  };
+  const selector = (name) => JSON.stringify(`[data-testid="${name}"]`);
+  const find = (name) => `document.querySelector(${selector(name)})`;
+  const wait = async (condition, description) => {
+    for (let i = 0; i < 80; i++) {
+      if (await evaluate(condition)) return;
+      await sleep(50);
+    }
+    throw Error(`Timed out at ${width}px: ${description}`);
+  };
+  const visible = (name) => wait(`!!${find(name)}?.getClientRects().length`, name);
+  const text = (name) => evaluate(`${find(name)}?.textContent`);
+  const click = async (name) => { await visible(name); await evaluate(`${find(name)}.click()`); };
+  const input = async (name, value) => {
+    await visible(name);
+    await evaluate(`${find(name)}.focus(); ${find(name)}.value = ''`);
+    await send('Input.insertText', { text: value });
+  };
+  const key = async (key, code, virtualKey) => {
+    for (const type of ['keyDown', 'keyUp'])
+      await send('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode: virtualKey, ...(type !== "keyDown" || key !== "Enter" ? {} : { text: "\r", unmodifiedText: "\r" }) });
+  };
+  const enter = () => key('Enter', 'Enter', 13);
+  const tab = () => key('Tab', 'Tab', 9);
+  const focus = (name) => wait(`document.activeElement === ${find(name)}`, `focus on ${name}`);
+  const fit = async () => assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true);
+  const shot = async (state) => {
+    await fit();
+    const { data } = await send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync(`${artifacts}/${state}-${width}.png`, data, 'base64');
+  };
+  const route = async (hash, expected) => { await evaluate(`location.hash = ${JSON.stringify(hash)}`); await visible(expected); };
+  try {
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+    await send('Page.navigate', { url: origin });
+    await wait('document.querySelector("#credentials")?.getClientRects().length > 0', 'sign-in form');
+    assert.deepEqual(await evaluate('[innerWidth, innerHeight, devicePixelRatio]'), [width, height, 1]);
+    const { email, password } = JSON.parse(fs.readFileSync(`${run}/login-${port}.json`, 'utf8'));
+    for (const [id, value] of [['email', email], ['password', password]]) {
+      await evaluate(`document.getElementById('${id}').focus()`);
+      await send('Input.insertText', { text: value });
+    }
+    await enter();
+    try { await wait('location.hash === "#home"', 'signed-in Home'); } catch (error) { console.error(await evaluate('document.body.innerText')); throw error; }
+    await route('accounts/SP-A-CUR', 'account-detail');
+    assert.equal(await text('account-id'), 'SP-A-CUR');
+    assert.equal(await text('account-balance'), 'AED 7,500.00');
+    assert.equal(await text('statement-results'), '0 posted movements.');
+    await route('transfers', 'transfer-form');
+    for (const invalid of ['0', '-1', '1.001', '7500.01']) {
+      await input('transfer-amount', invalid);
+      await enter();
+      await wait(`${find('transfer-error')}.textContent.length > 0`, 'authoritative rejection');
+      assert.match(await text('transfer-error'), invalid === '7500.01' ? /funds|balance/i : /positive AED amount/);
+      await focus('transfer-amount');
+      assert.equal(await evaluate(`${find('transfer-amount')}.getAttribute('aria-invalid')`), 'true');
+      assert.equal(await evaluate(`${find('transfer-amount')}.getAttribute('aria-describedby')`), 'transfer-error');
+      assert.equal(await evaluate(`getComputedStyle(${find('transfer-amount')}).outlineStyle`), 'solid');
+    }
+    await shot('rejected');
+    await input('transfer-amount', amount);
+    await enter();
+    await focus('transfer-review-heading');
+    assert.match(await text('transfer-terms'), /AED 0\.00/);
+    await tab();
+    await focus('transfer-confirm');
+    assert.equal(await evaluate(`getComputedStyle(${find('transfer-confirm')}).outlineWidth`), '2px');
+    await shot('review');
+    await tab();
+    await focus('transfer-edit');
+    await enter();
+    await focus('transfer-amount');
+    assert.equal(await evaluate(`${find('transfer-amount')}.value`), amount);
+    await enter();
+    await focus('transfer-review-heading');
+    await click('transfer-cancel');
+    await route('accounts/SP-A-CUR', 'account-detail');
+    assert.equal(await text('account-balance'), 'AED 7,500.00');
+    assert.equal(await text('statement-results'), '0 posted movements.');
+    results.push('Four rejected amounts showed authoritative feedback and focused the amount; Edit preserved the draft; Cancel posted nothing.');
+    await route('transfers', 'transfer-form');
+    await input('transfer-amount', amount);
+    await enter();
+    await focus('transfer-review-heading');
+    await tab();
+    await focus('transfer-confirm');
+    await enter();
+    await focus('transfer-receipt');
+    assert.equal(await text('transfer-summary-amount'), `AED ${amount}`);
+    const ref = (await text('transfer-reference')).replace('Reference: ', '');
+    assert.ok(ref && await evaluate(`${find('transfer-posted-at')}.dateTime`));
+    await shot('receipt');
+    await send('Page.reload');
+    await visible('transfer-receipt');
+    assert.equal(await text('transfer-reference'), `Reference: ${ref}`);
+    await click('transfer-receipt-back');
+    await input('activity-search', 'not-a-matching-reference');
+    await enter();
+    await focus('activity-results');
+    assert.equal(await text('activity-results'), '0 posted events.');
+    await input('activity-search', ref.toLowerCase());
+    await enter();
+    await focus('activity-results');
+    assert.equal(await text('activity-results'), '1 posted event.');
+    await click('activity-row');
+    await visible('transfer-receipt');
+    assert.equal(await text('transfer-reference'), `Reference: ${ref}`);
+    await click('transfer-receipt-back');
+    await visible('activity-search');
+    assert.equal(await evaluate(`${find('activity-search')}.value`), ref.toLowerCase());
+    await route('accounts/SP-A-CUR', 'account-detail');
+    assert.equal(await text('account-balance'), width === 390 ? 'AED 7,250.00' : 'AED 7,374.50');
+    await input('statement-search', `${ref.toLowerCase()} sent`);
+    await click('statement-apply');
+    await focus('statement-results');
+    assert.equal(await text('statement-results'), '1 posted movement.');
+    await shot('statement');
+    await click('activity-row');
+    await visible('transfer-receipt');
+    assert.equal(await text('transfer-reference'), `Reference: ${ref}`);
+    await click('transfer-receipt-back');
+    await visible('statement-search');
+    assert.equal(await evaluate(`${find('statement-search')}.value`), `${ref.toLowerCase()} sent`);
+    await route('accounts/SP-A-SAV', 'account-detail');
+    await wait('document.querySelector("[data-testid=account-id]")?.textContent === "SP-A-SAV"', 'Savings detail');
+    assert.equal(await text('account-balance'), width === 390 ? 'AED 2,250.00' : 'AED 2,125.50');
+    assert.match(await text('activity-row'), /Received transfer/);
+    results.push('Keyboard confirmation posted one real transfer; reload, Activity and the statement reopened the same receipt; searches and resulting balances matched.');
+    return { width, height, devicePixelRatio: 1, origin, amount, reference: ref, results };
+  } finally {
+    close();
+    await fetch(`${devtools}/json/close/${id}`);
+  }
+}
+
+(async () => {
+  const results = [];
+  for (const args of [[390, 844, 48181, '250.00'], [1440, 900, 48182, '125.50']]) results.push(await exercise(...args));
+  fs.writeFileSync(`${artifacts}/browser-checks.json`, JSON.stringify({ testedCommit: sha, results }, null, 2) + '\n');
+  console.log(JSON.stringify(results, null, 2));
+})().catch((error) => { console.error(error.message); process.exitCode = 1; });

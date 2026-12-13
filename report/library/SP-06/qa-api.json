@@ -1,0 +1,193 @@
+{
+  "sha": "d34a4cc7de854bd65eec47da7c2dbb199e46708a",
+  "origin": "",
+  "ok": true,
+  "signedInCustomers": [
+    "SP-A",
+    "SP-B"
+  ],
+  "requests": [
+    {
+      "path": "/health",
+      "status": 200,
+      "body": {
+        "sha": "d34a4cc7de854bd65eec47da7c2dbb199e46708a",
+        "status": "ok"
+      }
+    },
+    {
+      "path": "/api/accounts/SP-A-CUR",
+      "status": 401,
+      "body": {
+        "error": "Sign in to continue."
+      }
+    },
+    {
+      "path": "/api/accounts/SP-A-CUR",
+      "status": 200,
+      "body": {
+        "id": "SP-A-CUR",
+        "name": "Everyday Current",
+        "currency": "AED",
+        "balanceFils": 762475,
+        "activity": [
+          {
+            "reference": "QA06-OUT",
+            "kind": "transfer",
+            "amountFils": 12550,
+            "occurredAt": "2026-12-09T00:00:00+04:00",
+            "direction": "debit"
+          },
+          {
+            "reference": "QA06-IN",
+            "kind": "transfer",
+            "amountFils": 25025,
+            "occurredAt": "2026-12-08T23:59:59+04:00",
+            "direction": "credit"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/accounts/SP-A-CUR?from=2026-12-09&to=2026-12-09&direction=debit",
+      "status": 200,
+      "body": {
+        "id": "SP-A-CUR",
+        "name": "Everyday Current",
+        "currency": "AED",
+        "balanceFils": 762475,
+        "activity": [
+          {
+            "reference": "QA06-OUT",
+            "kind": "transfer",
+            "amountFils": 12550,
+            "occurredAt": "2026-12-09T00:00:00+04:00",
+            "direction": "debit"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/accounts/SP-A-CUR?from=2026-12-08&to=2026-12-08",
+      "status": 200,
+      "body": {
+        "id": "SP-A-CUR",
+        "name": "Everyday Current",
+        "currency": "AED",
+        "balanceFils": 762475,
+        "activity": [
+          {
+            "reference": "QA06-IN",
+            "kind": "transfer",
+            "amountFils": 25025,
+            "occurredAt": "2026-12-08T23:59:59+04:00",
+            "direction": "credit"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/accounts/SP-A-CUR?direction=credit",
+      "status": 200,
+      "body": {
+        "id": "SP-A-CUR",
+        "name": "Everyday Current",
+        "currency": "AED",
+        "balanceFils": 762475,
+        "activity": [
+          {
+            "reference": "QA06-IN",
+            "kind": "transfer",
+            "amountFils": 25025,
+            "occurredAt": "2026-12-08T23:59:59+04:00",
+            "direction": "credit"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/accounts/SP-A-CUR?from=2026-12-09&to=2026-12-09&direction=credit",
+      "status": 200,
+      "body": {
+        "id": "SP-A-CUR",
+        "name": "Everyday Current",
+        "currency": "AED",
+        "balanceFils": 762475,
+        "activity": []
+      }
+    },
+    {
+      "path": "/api/accounts/SP-A-CUR?direction=sideways",
+      "status": 400,
+      "body": {
+        "error": "Direction must be debit or credit."
+      }
+    },
+    {
+      "path": "/api/accounts/SP-A-CUR?from=2026-02-30",
+      "status": 400,
+      "body": {
+        "error": "Use YYYY-MM-DD for the from date."
+      }
+    },
+    {
+      "path": "/api/accounts/SP-A-CUR?from=2026-12-09&to=2026-12-08",
+      "status": 400,
+      "body": {
+        "error": "The start date must be on or before the end date."
+      }
+    },
+    {
+      "path": "/api/accounts/SP-A-CUR",
+      "status": 404,
+      "body": {
+        "error": "Account not found."
+      }
+    },
+    {
+      "path": "/api/accounts/QA06-MISSING",
+      "status": 404,
+      "body": {
+        "error": "Account not found."
+      }
+    },
+    {
+      "path": "/api/accounts/SP-A-SAV?direction=credit",
+      "status": 200,
+      "body": {
+        "id": "SP-A-SAV",
+        "name": "Savings",
+        "currency": "AED",
+        "balanceFils": 212550,
+        "activity": [
+          {
+            "reference": "QA06-OUT",
+            "kind": "transfer",
+            "amountFils": 12550,
+            "occurredAt": "2026-12-09T00:00:00+04:00",
+            "direction": "credit"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/accounts/SP-B-CUR",
+      "status": 200,
+      "body": {
+        "id": "SP-B-CUR",
+        "name": "Everyday Current",
+        "currency": "AED",
+        "balanceFils": 95700,
+        "activity": [
+          {
+            "reference": "QA06-PRIVATE",
+            "kind": "transfer",
+            "amountFils": 4300,
+            "occurredAt": "2026-12-09T00:00:00+04:00",
+            "direction": "debit"
+          }
+        ]
+      }
+    }
+  ]
+}

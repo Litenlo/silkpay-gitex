@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "sha": "6eb9c5d0838c0ece8edc6934e3fcbc5cb7b6e77a",
+  "summary": "The archived candidate passed visual-hierarchy, responsive, accessibility-name, focus, Arabic RTL and walkthrough checks against the real synthetic Go/SQLite app.",
+  "goChecks": [
+    "go test -count=1 ./...",
+    "go vet ./...",
+    "go mod verify",
+    "go build -buildvcs=false",
+    "node --check on archived root JavaScript"
+  ],
+  "browserChecks": [
+    {
+      "check": "Desktop sign-in to empty Activity",
+      "status": "passed",
+      "outcome": "A fresh tab signed in to Home showing AED 9,500.00, then the Activity tab opened 0 posted events with the View accounts action. At 390 CSS px the clock, active underline, and full-width empty action were visible.",
+      "evidence": "desktop-activity-390.png"
+    },
+    {
+      "check": "Eight-step Center walkthrough replay",
+      "status": "passed",
+      "outcome": "Clean Chrome 158 executed the exact saved selector sequence from sign-in through the visible empty Activity result.",
+      "evidence": "qa-chromium.json"
+    },
+    {
+      "check": "Responsive screens and accessible names",
+      "status": "passed",
+      "outcome": "At 1440 × 900 and 390 × 844 CSS px (DPR 1), Home, Accounts, Financing, Activity and AED 25.00 transfer review rendered without horizontal page overflow. All exposed links and buttons in these views had nonempty accessibility names; financing artwork loaded.",
+      "evidence": "qa-chromium.json"
+    },
+    {
+      "check": "Loading, error, Retry and genuine empty Activity",
+      "status": "passed",
+      "outcome": "At both widths a deliberately delayed and then failed Activity request showed an announced loading status and a distinct error, not an empty list. Retry reached the real zero-record response; View accounts opened Accounts.",
+      "evidence": "activity-loading-390.png, activity-error-390.png, activity-empty-390.png"
+    },
+    {
+      "check": "Keyboard focus and real synthetic receipt",
+      "status": "passed",
+      "outcome": "A real Tab showed the Accounts focus outline while retaining its active marker at both widths. Review focused its heading. One synthetic own-account transfer produced a saved receipt with a reference and timestamp; returning from the matching Activity receipt restored focus to its row.",
+      "evidence": "accounts-1440.png, transfer-review-1440.png, qa-chromium.json"
+    },
+    {
+      "check": "Arabic RTL receipt and direction",
+      "status": "passed",
+      "outcome": "At 390 px Arabic translated the receipt heading; Back mirrored while receipt and navigation icons did not. Navigation SVGs remained decorative to assistive technology.",
+      "evidence": "receipt-rtl-390.png"
+    },
+    {
+      "check": "Live framing policy",
+      "status": "passed",
+      "outcome": "Default and a trailing-slash near match denied all ancestors. The exact opt-in allowed only .",
+      "evidence": "qa-frames.json"
+    }
+  ],
+  "limitations": [
+    "Loading and failure were deliberately induced in the separate Chromium session; successful data came from the isolated local Go/SQLite app.",
+    "This is not a pixel-exact Pix comparison or a full accessibility audit.",
+    "Center opens the actual iframe after submission; it was not exercised during this QA run."
+  ]
+}

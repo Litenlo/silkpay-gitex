@@ -1,0 +1,29 @@
+# SilkPay project library
+
+The [catalog](../report/library/catalog.json) indexes 1,279 files delivered with the 41 exhibition tasks in Gryphon Center. The review set includes early screens, rework and test failures. Use the task history to see which version came later.
+
+| Material | Count |
+| --- | ---: |
+| Markdown documents, including requirements, acceptance criteria, design handoffs, build notes and test reports | 159 |
+| Screenshots and image assets | 648 |
+| Read-only Pix HTML exports | 6 |
+| Structured reports, test evidence and recorded stage submissions | 386 |
+| Test scripts displayed as text | 77 |
+| CSV samples | 3 |
+
+## Explore the collection
+
+Open [the library](http://127.0.0.1:8080/#library) with the server running. Each ticket also links to its files. Select **Print** in an article to print the document or save a PDF from the browser. The report interface and task titles support English, Arabic and French. The original material may include text in several languages.
+
+- [SP-01 requirements](../report/library/SP-01/requirements.md) describe the first customer journeys, synthetic fixture and acceptance criteria.
+- [SP-31 design handoff](../report/library/SP-31/design-handoff.md) covers Arabic screens. The web reader pairs six Pix exports with their captured renders. The HTML uses system fonts. Use the PNG for the precise appearance during testing. The editable master requires project access in Gryphon.
+- [SP-41 design handoff](../report/library/SP-41/design-handoff.md) explains the visual direction, source references and frame decisions.
+- [SP-40 QA](../report/library/SP-40/qa-b/qa-report.json) records the release rehearsal and its limitations.
+
+## Distribution format
+
+Each catalog `id` is the logical path in a task. The `file` field points to the distributed copy under `report/library/`. The 648 image references share 503 unique PNGs by content. The [downloadable ZIP](http://127.0.0.1:8080/documents.zip) restores each task's original filenames and directory layout. Test scripts retain a `.txt` suffix. They describe the original environment and can depend on private fixtures.
+
+The published snapshot omits machine logs, private browser profiles, local launch configuration, access credentials and the original private Pix routes. Some identifiers and paths use placeholders. Published HTML exports contain only the static presentation. Historical test findings apply to the build and fonts used at the exhibition.
+
+The article reader consumes pre-rendered `.md.json` companions. The export escapes raw HTML, keeps verified internal links and permits selected public references. Scripts and structured evidence are displayed as text. Treat these assets as reviewed application source. When changing a document, check its public copy and companion, then run `go test ./...` and `python tests/browser.py` with the server running.

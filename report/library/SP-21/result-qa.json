@@ -1,0 +1,26 @@
+{
+  "summary": "SP-21 passed QA on commit 3e63d8e5394b174eaa7fd1b764d590c1af4f22d0. Go checks, 57 live and fixture assertions, and the Desktop walkthrough passed. Exact UAE month boundaries, both owned transfer legs, empty months, and cross-customer isolation were verified against synthetic SQLite data.",
+  "files": [
+    {
+      "label": "QA report: tested commit, commands, and outcomes",
+      "name": "qa-report.md"
+    },
+    {
+      "label": "Go test, vet, module verification, and build output",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Live API and SQLite assertion results",
+      "name": "qa-api.json"
+    },
+    {
+      "label": "Desktop: posted month and negative net",
+      "name": "qa-posted-month.png"
+    },
+    {
+      "label": "Desktop: empty month and zero totals",
+      "name": "qa-empty-month.png"
+    }
+  ],
+  "links": []
+}

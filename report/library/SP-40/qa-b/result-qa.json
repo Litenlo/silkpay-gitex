@@ -1,0 +1,47 @@
+{
+  "summary": "Release QA passed on accepted revision 381dbff2c3dc5e7a0ddb1a6e7efec5121f4a1e22. Native Gryphon QA verified the Desktop walkthrough, servicing, estimates, framing and designs. Operator verification completed the three-language narrated finale, responsive comparison and Go checks.",
+  "files": [
+    {
+      "label": "Release QA report and tested SHA",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Gryphon QA walkthrough",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Three-language Center finale rehearsal",
+      "name": "qa-finale-rehearsal.json"
+    },
+    {
+      "label": "Go tests, vet and dependency verification",
+      "name": "qa-go-rehearsal.md"
+    },
+    {
+      "label": "Gryphon QA servicing and framing evidence",
+      "name": "qa-runtime.json"
+    },
+    {
+      "label": "Gryphon QA early-settlement evidence",
+      "name": "qa-estimate.json"
+    },
+    {
+      "label": "Gryphon Desktop walkthrough evidence",
+      "name": "qa-walkthrough-replay.json"
+    },
+    {
+      "name": "ar-print-390.png",
+      "label": "Arabic RTL agreement print view at 390 px"
+    },
+    {
+      "name": "qa-desktop-french-history.png",
+      "label": "Desktop walkthrough: saved French servicing history"
+    }
+  ],
+  "links": [
+    {
+      "url": "/",
+      "label": "Untouched synthetic TV preview on the tested revision"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+// Invoked by the isolated Chrome replay. It never selects Print or a printer.
+import { spawn } from 'node:child_process';
+
+export function dismissPrintPreview(browserPid) {
+  if (!Number.isSafeInteger(browserPid) || browserPid < 1) throw new TypeError('Invalid isolated browser process');
+  const script = `
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
+$p = Get-Process -Id ${browserPid}
+if ($p.ProcessName -ne 'chrome') { throw 'Not the isolated Chrome browser' }
+$root = [System.Windows.Automation.AutomationElement]::RootElement
+$type = [System.Windows.Automation.AutomationElement]
+$scope = [System.Windows.Automation.TreeScope]
+$process = New-Object System.Windows.Automation.PropertyCondition($type::ProcessIdProperty, [int]${browserPid})
+$cancel = New-Object System.Windows.Automation.PropertyCondition($type::NameProperty, 'Cancel')
+$print = New-Object System.Windows.Automation.PropertyCondition($type::NameProperty, 'Print')
+for ($i=0; $i -lt 20; $i++) {
+  foreach ($window in $root.FindAll($scope::Children, $process)) {
+    $cancelButton = $window.FindFirst($scope::Descendants, $cancel)
+    $printButton = $window.FindFirst($scope::Descendants, $print)
+    if ($null -ne $cancelButton -and $null -ne $printButton -and -not $cancelButton.Current.IsOffscreen) {
+      $pattern = $cancelButton.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
+      $pattern.Invoke()
+      Write-Output 'print-and-cancel-visible; cancelled'
+      exit 0
+    }
+  }
+  Start-Sleep -Milliseconds 250
+}
+Write-Output 'visible print and cancel controls not located'
+`;
+  return new Promise((resolve) => {
+    const child = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], {windowsHide: true});
+    let output = '';
+    let error = '';
+    child.stdout.on('data', (chunk) => { output += chunk; });
+    child.stderr.on('data', (chunk) => { error += chunk; });
+    const timeout = setTimeout(() => child.kill(), 15000);
+    child.on('error', (err) => { clearTimeout(timeout); resolve({status: 'probe could not start', detail: err.message}); });
+    child.on('close', (code) => { clearTimeout(timeout); resolve({code, result: output.trim(), detail: error.trim()}); });
+  });
+}

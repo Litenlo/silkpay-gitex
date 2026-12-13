@@ -1,0 +1,47 @@
+{
+  "summary": "QA passed on 4d6f549c6f3e656b16e255e810d840c7e14cc334. Verified both servicing entry points, English/Arabic/French UI, mobile validation and focus, one persisted synthetic reply through retry and reload, and exact-origin live framing. All 29 saved steps replayed in headed Desktop Chromium.",
+  "files": [
+    {
+      "label": "QA report and exact tested commit",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "29-step financing help walkthrough",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Desktop French request history after reload",
+      "name": "qa-desktop-french-history.png"
+    },
+    {
+      "label": "Mobile Arabic keyboard validation",
+      "name": "qa-validation-ar-390.png"
+    },
+    {
+      "label": "English desktop agreement servicing form",
+      "name": "qa-form-en-1440.png"
+    },
+    {
+      "label": "Independent browser and SQLite results",
+      "name": "qa-runtime.json"
+    },
+    {
+      "label": "Live framing headers and build identity",
+      "name": "qa-frames.json"
+    },
+    {
+      "label": "Exact-build Go checks",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Headed Desktop replay results",
+      "name": "qa-walkthrough-replay.json"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh synthetic QA preview on the tested revision",
+      "url": "/"
+    }
+  ]
+}

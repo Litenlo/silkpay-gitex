@@ -1,0 +1,47 @@
+{
+  "summary": "QA passed on 43bdd292d0245a8874946f1df3587a7fa148d528. Verified Go checks, EN/Arabic/French switching and persistence, Arabic RTL, unchanged transfer inputs and routes, exact AED/Dubai formatting, and the live Center framing policy. The synthetic sign-in walkthrough reached Accounts in Chromium and Desktop.",
+  "files": [
+    {
+      "label": "QA report and exact tested commit",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Center walkthrough: synthetic sign-in to Accounts",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Desktop walkthrough result",
+      "name": "qa-desktop-accounts.png"
+    },
+    {
+      "label": "Arabic RTL sign-in, 390 px",
+      "name": "qa-sign-in-ar-390.png"
+    },
+    {
+      "label": "Arabic Home, 390 px",
+      "name": "qa-home-ar-390.png"
+    },
+    {
+      "label": "French transfer form, 1440 px",
+      "name": "qa-transfer-fr-1440.png"
+    },
+    {
+      "label": "Live CSP framing response headers",
+      "name": "qa-frames.json"
+    },
+    {
+      "label": "Clean Chromium localization results",
+      "name": "qa-chromium.json"
+    },
+    {
+      "label": "Go and JavaScript check results",
+      "name": "qa-go.md"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh isolated preview at the tested revision",
+      "url": "/"
+    }
+  ]
+}

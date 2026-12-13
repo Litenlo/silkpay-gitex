@@ -1,0 +1,42 @@
+{
+  "sha": "5dfb0f4793e4258d4f32c423520253cd052a4b8b",
+  "origin": "",
+  "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+  "browser": "Chrome/158.0.8127.108",
+  "transfer": {
+    "invalidCases": 7,
+    "amountFils": 12550,
+    "deltas": [
+      -12550,
+      12550
+    ],
+    "reloadedLocale": "fr"
+  },
+  "financing": {
+    "version": 1,
+    "totalFils": 440000,
+    "dates": [
+      "2027-01-10",
+      "2027-02-10",
+      "2027-03-10",
+      "2027-04-10"
+    ],
+    "depositBalancesUnchanged": true,
+    "pdfBytes": {
+      "fr": 53507,
+      "en": 52030
+    }
+  },
+  "viewports": [
+    [
+      390,
+      844,
+      1
+    ],
+    [
+      1440,
+      1000,
+      1
+    ]
+  ]
+}

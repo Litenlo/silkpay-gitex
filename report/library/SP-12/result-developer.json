@@ -1,0 +1,19 @@
+{
+  "summary": "Fixed both Center-incompatible simulator selectors in commit 7e69f663fcbccc54c85788dbf204bd6a3eb635ab without changing API actions or statuses. The Desktop browser verified both controls and the transition to firm-offer readiness against the synthetic Go/SQLite build. Go checks and live frame-policy checks passed. The formal Center walkthrough remains QA-owned.",
+  "files": [
+    {
+      "label": "Development build report and tested SHA",
+      "name": "build.md"
+    },
+    {
+      "label": "Desktop selector regression and live framing evidence",
+      "name": "rework-developer-checks.json"
+    }
+  ],
+  "links": [
+    {
+      "label": "Running synthetic SP-12 rework preview",
+      "url": "/"
+    }
+  ]
+}

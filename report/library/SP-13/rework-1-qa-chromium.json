@@ -1,0 +1,37 @@
+{
+  "sha": "16514cf4b40d22f74b9ee06d758a7b346e6485dc",
+  "origin": "",
+  "viewport": {
+    "width": 390,
+    "height": 950,
+    "dpr": 1
+  },
+  "picker": {
+    "id": "transfer-destinationId",
+    "default": "SP-A-SAV",
+    "options": [
+      {
+        "value": "SP-A-CUR",
+        "text": "Everyday Current · AED 7,500.00"
+      },
+      {
+        "value": "SP-A-SAV",
+        "text": "Savings · AED 2,000.00"
+      },
+      {
+        "value": "DEMO-OMAR",
+        "text": "Omar Saleh"
+      }
+    ]
+  },
+  "centerParser": "Rejected the live ID; the lowercase ID accepted by the parser is absent in the live DOM.",
+  "checks": [
+    "Fresh empty Activity",
+    "Live destination selector mismatch reproduced",
+    "Synthetic Omar transfer posted",
+    "Keyboard opened saved sender receipt",
+    "Receipt persisted after reload",
+    "Filtered return restored row focus without horizontal overflow"
+  ],
+  "reference": "TR-aaf2eae86af264e441d025e23d05b45a"
+}

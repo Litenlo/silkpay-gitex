@@ -1,0 +1,23 @@
+{
+  "summary": "Two editable Pix frames show desktop upcoming instalments and mobile settlement progress, with remaining AED, next due date, status and a link to the matching saved agreement. Both renders were visually reviewed and the amounts match SP-25's recorded synthetic fixture. The handoff maps the tested API and defines runtime QA; no SP-26 live checks or settlement writes ran during design.",
+  "files": [
+    {
+      "label": "Financing payments design handoff and pinned Pix revisions",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Settled instalment at 390 px — Pix render",
+      "name": "payments-settled-390.png"
+    },
+    {
+      "label": "Upcoming instalments at 1440 px — Pix render",
+      "name": "payments-upcoming-1440.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Pinned editable Pix revisions and agreement reference",
+      "url": "/work/SP-26/design-handoff.md"
+    }
+  ]
+}

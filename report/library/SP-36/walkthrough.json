@@ -1,0 +1,113 @@
+[
+  {
+    "id": "sign-in-submit",
+    "action": "wait",
+    "text": "Sign in"
+  },
+  {
+    "value": "amina@example.test",
+    "id": "sign-in-email",
+    "action": "fill"
+  },
+  {
+    "value": "demo-only",
+    "id": "sign-in-password",
+    "action": "fill"
+  },
+  {
+    "id": "sign-in-submit",
+    "action": "click"
+  },
+  {
+    "id": "home-balance",
+    "action": "wait",
+    "text": "AED 9,500.00"
+  },
+  {
+    "id": "nav-equipment",
+    "action": "click"
+  },
+  {
+    "id": "equipment-create-draft",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-submitted",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-verified",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-supplier-purchased",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-possession-recorded",
+    "action": "click"
+  },
+  {
+    "id": "murabaha-review-offer",
+    "action": "click"
+  },
+  {
+    "id": "accept-offer",
+    "action": "click"
+  },
+  {
+    "id": "agreement-heading",
+    "action": "wait",
+    "text": "Murabaha agreement"
+  },
+  {
+    "id": "nav-home",
+    "action": "click"
+  },
+  {
+    "id": "nav-equipment",
+    "action": "click"
+  },
+  {
+    "id": "equipment-payments",
+    "action": "click"
+  },
+  {
+    "id": "payments-open-estimate",
+    "action": "click"
+  },
+  {
+    "id": "estimate-heading",
+    "action": "wait",
+    "text": "Early-settlement estimate"
+  },
+  {
+    "id": "estimate-synthetic",
+    "action": "wait",
+    "text": "Synthetic estimate"
+  },
+  {
+    "id": "estimate-status",
+    "action": "wait",
+    "text": "No payments recorded"
+  },
+  {
+    "id": "estimate-paid",
+    "action": "wait",
+    "text": "AED 0.00"
+  },
+  {
+    "id": "estimate-outstanding",
+    "action": "wait",
+    "text": "AED 4,400.00"
+  },
+  {
+    "id": "estimate-calculated-at",
+    "action": "wait",
+    "text": "UAE time"
+  },
+  {
+    "ms": 2200,
+    "action": "hold"
+  }
+]

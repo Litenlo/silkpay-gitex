@@ -1,0 +1,39 @@
+{
+  "health": {
+    "sha": "a413a9939f8e8d7477c98a67c3cc462683c2f812",
+    "status": "ok"
+  },
+  "reference": "MD-8b39722787840ea721a80390fbcbd4a9",
+  "events": [
+    {
+      "kind": "created",
+      "occurredAtUnix": 1796792740
+    },
+    {
+      "kind": "submitted",
+      "occurredAtUnix": 1796792797
+    },
+    {
+      "kind": "verified",
+      "occurredAtUnix": 1796792843
+    },
+    {
+      "kind": "supplier_purchased",
+      "occurredAtUnix": 1796792891
+    },
+    {
+      "kind": "possession_recorded",
+      "occurredAtUnix": 1796792953
+    }
+  ],
+  "demoBalancesFils": {
+    "SP-A-CUR": 750000,
+    "SP-A-SAV": 200000
+  },
+  "postedActivityCount": 0,
+  "estimate": {
+    "costFils": 400000,
+    "profitFils": 40000,
+    "installmentCount": 4
+  }
+}

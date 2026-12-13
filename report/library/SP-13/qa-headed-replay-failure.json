@@ -1,0 +1,28 @@
+{
+  "sha": "65d3c9e72672338464cf03dcbcdcd8a1f83af1e8",
+  "completed": [
+    {
+      "step": 1,
+      "action": "wait",
+      "id": "sign-in-submit"
+    },
+    {
+      "step": 2,
+      "action": "fill",
+      "id": "sign-in-email"
+    },
+    {
+      "step": 3,
+      "action": "fill",
+      "id": "sign-in-password"
+    },
+    {
+      "step": 4,
+      "action": "click",
+      "id": "sign-in-submit"
+    }
+  ],
+  "failedStep": 5,
+  "message": "Timed out: home-balance",
+  "visibleText": "SilkPay Personal\n\nWelcome back\n\nDemo · Synthetic data only\n\nEmail\nPassword\nSign in"
+}

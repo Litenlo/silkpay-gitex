@@ -1,0 +1,104 @@
+{
+  "activity-1440": {
+    "revision": "ref-97baaa50",
+    "canvas": [
+      1440,
+      820
+    ],
+    "dpr": 1,
+    "arabicLayers": 11,
+    "arabicFontLayers": 11,
+    "loadedFonts": [
+      "PixFont-63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e"
+    ],
+    "overflow": [],
+    "prototypeLinks": 0,
+    "expectedRevision": "ref-97baaa50",
+    "passed": true
+  },
+  "receipt-390": {
+    "revision": "ref-7dce476f",
+    "canvas": [
+      390,
+      844
+    ],
+    "dpr": 1,
+    "arabicLayers": 9,
+    "arabicFontLayers": 9,
+    "loadedFonts": [
+      "PixFont-63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e"
+    ],
+    "overflow": [],
+    "prototypeLinks": 0,
+    "expectedRevision": "ref-7dce476f",
+    "passed": true
+  },
+  "notifications-390": {
+    "revision": "ref-c5ec2c71",
+    "canvas": [
+      390,
+      844
+    ],
+    "dpr": 1,
+    "arabicLayers": 7,
+    "arabicFontLayers": 7,
+    "loadedFonts": [
+      "PixFont-63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e"
+    ],
+    "overflow": [],
+    "prototypeLinks": 0,
+    "expectedRevision": "ref-c5ec2c71",
+    "passed": true
+  },
+  "offer-1440": {
+    "revision": "ref-21cfcbb0",
+    "canvas": [
+      1440,
+      820
+    ],
+    "dpr": 1,
+    "arabicLayers": 10,
+    "arabicFontLayers": 10,
+    "loadedFonts": [
+      "PixFont-63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e"
+    ],
+    "overflow": [],
+    "prototypeLinks": 0,
+    "expectedRevision": "ref-21cfcbb0",
+    "passed": true
+  },
+  "instalments-390": {
+    "revision": "ref-66413f92",
+    "canvas": [
+      390,
+      844
+    ],
+    "dpr": 1,
+    "arabicLayers": 9,
+    "arabicFontLayers": 9,
+    "loadedFonts": [
+      "PixFont-63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e"
+    ],
+    "overflow": [],
+    "prototypeLinks": 0,
+    "expectedRevision": "ref-66413f92",
+    "passed": true
+  },
+  "agreement-a4": {
+    "revision": "ref-b5b11cf6",
+    "canvas": [
+      794,
+      1123
+    ],
+    "dpr": 1,
+    "arabicLayers": 12,
+    "arabicFontLayers": 12,
+    "loadedFonts": [
+      "PixFont-63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e"
+    ],
+    "overflow": [],
+    "prototypeLinks": 0,
+    "expectedRevision": "ref-b5b11cf6",
+    "passed": true
+  }
+}

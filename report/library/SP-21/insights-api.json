@@ -1,0 +1,43 @@
+{
+  "currentAccount": {
+    "accountId": "SP-A-CUR",
+    "accountName": "Everyday Current",
+    "currency": "AED",
+    "month": "2026-12",
+    "incomingFils": 0,
+    "outgoingFils": 12550,
+    "netFils": -12550
+  },
+  "emptyMonth": {
+    "accountId": "SP-A-CUR",
+    "accountName": "Everyday Current",
+    "currency": "AED",
+    "month": "2000-01",
+    "incomingFils": 0,
+    "outgoingFils": 0,
+    "netFils": 0
+  },
+  "health": {
+    "sha": "3e63d8e5394b174eaa7fd1b764d590c1af4f22d0",
+    "status": "ok"
+  },
+  "postedReference": "TR-0465298140b44a9d67963391559fb4f7",
+  "savingsAccount": {
+    "accountId": "SP-A-SAV",
+    "accountName": "Savings",
+    "currency": "AED",
+    "month": "2026-12",
+    "incomingFils": 12550,
+    "outgoingFils": 0,
+    "netFils": 12550
+  },
+  "unconfirmedQuote": {
+    "accountId": "SP-A-CUR",
+    "accountName": "Everyday Current",
+    "currency": "AED",
+    "month": "2026-12",
+    "incomingFils": 0,
+    "outgoingFils": 0,
+    "netFils": 0
+  }
+}

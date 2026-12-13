@@ -1,0 +1,12 @@
+{
+  "testedSha": "85083e7f1027ec79d558c5943c682cd5ba3f1850",
+  "name": "Omar · Demo supplier",
+  "reference": "DEMO-OMAR01",
+  "archived": true,
+  "activeRecipients": 0,
+  "rowCounts": {
+    "account_activity": 0,
+    "activity": 0,
+    "transfer_quotes": 0
+  }
+}

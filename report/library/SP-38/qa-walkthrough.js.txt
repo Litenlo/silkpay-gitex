@@ -1,0 +1,139 @@
+import { execFileSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const [run] = process.argv.slice(2);
+const art = 'center-jobs/SP-38';
+const { origin, sha } = JSON.parse(readFileSync(`${run}/runtime.json`, 'utf8'));
+const debug = Number(process.env.SP39_CHROMIUM_PORT);
+const { email, password } = JSON.parse(readFileSync(`${run}/credentials.json`, 'utf8'));
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.match(run, /^\.local\/sp38-qa-[a-f0-9]{8}$/);
+assert.equal((await fetch(`${origin}/health`).then(r => r.json())).sha, sha);
+const csp = (await fetch(origin)).headers.get('content-security-policy');
+assert.match(csp, /frame-ancestors http:\/\/127\.0\.0\.1:4203;/);
+const local = `:${debug}`;
+const target = await fetch(`${local}/json/new?about:blank`, { method: 'PUT' }).then(r => r.json());
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let serial = 0;
+const pending = new Map();
+socket.addEventListener('message', ({ data }) => {
+  const msg = JSON.parse(data);
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error.message));
+  else waiter.resolve(msg.result);
+});
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = ++serial;
+  pending.set(id, { resolve, reject });
+  socket.send(JSON.stringify({ id, method, params }));
+});
+const evaluate = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error('Browser evaluation failed');
+  return r.result.value;
+};
+const el = id => `document.querySelector('[data-testid="${id}"]')`;
+const text = id => `${el(id)}?.innerText`;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function wait(expression, label) {
+  for (let i = 0; i < 100; i += 1) {
+    if (await evaluate(expression)) return;
+    await delay(80);
+  }
+  throw new Error(`Condition not reached: ${label}`);
+}
+const shown = id => wait(`!!${el(id)}?.getClientRects().length`, id);
+const has = (id, value) => wait(`${text(id)}?.includes(${JSON.stringify(value)})`, `${id}: ${value}`);
+async function click(id) {
+  await shown(id);
+  const point = await evaluate(`(() => { const e = ${el(id)}; e.scrollIntoView({block:'nearest'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+}
+async function width(w, h) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  const [actualWidth,actualHeight,dpr]=await evaluate('[innerWidth,innerHeight,devicePixelRatio]'); assert.deepEqual([actualWidth,actualHeight],[w,h]); assert(Math.abs(dpr-1)<0.000001); return [actualWidth,actualHeight,dpr];
+}
+async function screenshot(name) {
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate('window.scrollTo(0,0)');
+  const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  writeFileSync(`${art}/${name}.png`, data, 'base64');
+}
+const lang = (code, dir) => wait(`JSON.stringify([document.documentElement.lang,document.documentElement.dir]) === '${JSON.stringify([code,dir])}'`, code);
+async function select(code) {
+  await shown('language-select');
+  await evaluate(`(() => { const select = ${el('language-select')}; select.focus(); select.value = '${code}'; select.dispatchEvent(new Event('change', {bubbles:true})); })()`);
+  await lang(({en:'en-AE', ar:'ar-AE', fr:'fr'})[code], code === 'ar' ? 'rtl' : 'ltr');
+  assert.equal(await evaluate(`document.activeElement === ${el('language-select')}`), true);
+}
+async function fill(id, value) {
+  await shown(id);
+  await evaluate(`(() => {const input=${el(id)}; input.focus(); input.value='';})()`);
+  if (value) await send('Input.insertText', {text:value});
+}
+async function go(hash) { await evaluate(`location.hash=${JSON.stringify(hash)}; void 0`); }
+const api = path => evaluate(`fetch(${JSON.stringify(path)}).then(r=>r.json())`);
+const {walkthroughSteps}=await import('../../.local/walkthrough-steps.mjs');
+const steps=walkthroughSteps(JSON.parse(readFileSync(`${art}/walkthrough.json`,'utf8')));
+const requests=[];
+const responses=[];
+socket.addEventListener('message',({data})=>{
+ const {method,params}=JSON.parse(data);
+ if(method==='Network.requestWillBeSent') {
+   if(params.request.method==='POST') if(params.request.url.endsWith('/servicing-requests')) requests.push(params.requestId);
+ }
+ if(method==='Network.responseReceived') if(requests.includes(params.requestId)) responses.push(params.response.status);
+});
+async function capture(name,id) {
+ await evaluate(`${el(id)}.scrollIntoView({block:'start',behavior:'instant'})`);
+ const {data}=await send('Page.captureScreenshot',{format:'png'});
+ writeFileSync(`${art}/${name}.png`,data,'base64');
+}
+let completed=0;
+try {
+ const browser=(await send('Browser.getVersion')).product;
+ await send('Page.enable'); await send('Network.enable'); await send('Page.bringToFront');
+ const viewport=await width(390,844); await send('Page.navigate',{url:origin});
+ let reference;
+ for(const step of steps) {
+   if(step.action==='hold') await delay(step.ms);
+   else if(step.action==='click') await click(step.id);
+   else if(step.action==='wait') {
+     await shown(step.id); if(step.text) await has(step.id,step.text);
+     if(step.id==='servicing-selected') await wait(`document.activeElement===${el(step.id)}`,'selected history heading focus');
+     if(step.id==='servicing-topic-error') {
+       assert.equal(requests.length,0);
+       assert(await evaluate(`document.activeElement===${el('servicing-topic')}`));
+       assert.equal(await evaluate(`${el('servicing-topic')}.getAttribute('aria-invalid')`),'true');
+       await capture('qa-desktop-validation','servicing-heading');
+     }
+     if(step.id==='servicing-open-request') reference=await evaluate(text(step.id));
+   } else if(step.id==='language-select') await select(step.value);
+   else if(step.id==='servicing-topic') {
+     await shown(step.id);
+     assert(await evaluate(`(()=>{const s=${el(step.id)}; s.value=${JSON.stringify(step.value)}; s.dispatchEvent(new Event('input',{bubbles:true})); s.dispatchEvent(new Event('change',{bubbles:true})); return s.value===${JSON.stringify(step.value)};})()`));
+   } else await fill(step.id,step.value);
+   completed++;
+ }
+ await send('Page.reload');
+ await has('servicing-reply','L’échéancier enregistré');
+ assert.equal(await evaluate(text('servicing-open-request')),reference);
+ assert.equal(await evaluate(`document.querySelectorAll('[data-testid="servicing-request"]').length`),1);
+ assert.deepEqual(responses,[201]);
+ const route=await evaluate('location.hash');
+ assert.equal(new URLSearchParams(route.split('?')[1]).get('request'),reference);
+ await capture('qa-desktop-french-history','servicing-selected');
+ const result={sha,origin,browser,mode:'headed Desktop Chromium',completed,total:steps.length,viewport,reference,route,responses,requiredTopicFocus:true,reloadPreservedReference:true};
+ writeFileSync(`${art}/qa-walkthrough-replay.json`,JSON.stringify(result,null,2));
+ console.log(JSON.stringify(result));
+} catch(error) {console.error(`Stopped after ${completed} steps: ${error.message}`); throw error;}
+finally {socket.close();}

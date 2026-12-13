@@ -1,0 +1,62 @@
+{
+  "summary": "Verified SP-39 on the archived rework: same-item AED estimates, no database writes before explicit save, keyboard and responsive comparison, Arabic RTL, and the French six-instalment draft. Desktop reopened the saved draft and clean Chromium replayed all 20 saved steps.",
+  "ok": true,
+  "goChecks": {
+    "evidence": "qa-go.md",
+    "status": "passed"
+  },
+  "browserChecks": [
+    {
+      "observed": "One laptop kit; AED 4,000 acquisition, 400 markup, zero fees and upfront, 4,400 total. Four payments of 1,100 or two of 733.34 and four of 733.33. Browser rounded display matched the Go schedule.",
+      "status": "passed",
+      "evidence": "qa-browser.json",
+      "id": "terms"
+    },
+    {
+      "observed": "Navigation, selection, locale changes, retry and reload emitted no POST, and the logical SQLite dump was unchanged.",
+      "status": "passed",
+      "evidence": "qa-browser.json",
+      "id": "read-only"
+    },
+    {
+      "observed": "On an isolated changed-markup fixture, stale terms reset the selection without saving. Explicit retry after a lost response recovered one extended draft and one created event, with unchanged balances.",
+      "status": "passed",
+      "evidence": "qa-browser.json",
+      "id": "stale-and-retry"
+    },
+    {
+      "observed": "Radio arrows and Tab-to-save checked at 390 and 1440 CSS px. English, French and Arabic captured at both widths; no document overflow, French AED formatting preserved, and Arabic AED tokens isolated LTR.",
+      "status": "passed",
+      "evidence": [
+        "qa-en-1440.png",
+        "qa-fr-390-save.png",
+        "qa-ar-390-save.png"
+      ],
+      "id": "keyboard-and-locales"
+    },
+    {
+      "observed": "Signed in, compared plans, selected six instalments, switched to French, saved once and reopened the same reference with the French heading and AED 4,400 total.",
+      "status": "passed",
+      "evidence": "qa-desktop-draft.png",
+      "id": "desktop"
+    },
+    {
+      "observed": "Clean Chromium completed all 20 steps using the stable extended-plan ID. One extended draft was saved and reopened. An earlier harness run stopped on an incorrect expected French heading; after correcting that expectation, the full replay passed on an untouched fixture.",
+      "status": "passed",
+      "evidence": "qa-walkthrough-replay.json",
+      "id": "walkthrough"
+    },
+    {
+      "observed": "Live default and trailing-slash configurations denied framing. Exact opt-in permitted only the Center origin, without conflicting X-Frame-Options.",
+      "status": "passed",
+      "evidence": "qa-frames.json",
+      "id": "framing"
+    },
+    {
+      "observed": "Center iframe playback, legacy draft migration, alternate same-name equipment and exhaustive localized error permutations were not exercised in browser.",
+      "status": "not_run",
+      "id": "extended-matrix"
+    }
+  ],
+  "sha": "aec79cad013ce83caadcfd47b742a02157cdb22f"
+}

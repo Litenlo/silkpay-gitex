@@ -1,0 +1,23 @@
+{
+  "summary": "Four editable Pix frames in the SilkPay master show the payment schedule entry and unpaid, partially settled, and fully settled estimates. The desktop prototype links the schedule and estimate in both directions. The English renders were reviewed and the displayed totals were reconciled with SP-35's synthetic API evidence. The handoff specifies shared English, Arabic, and French copy, the real API integration, and QA coverage. No SP-36 runtime or localized rendering checks were performed in this design stage.",
+  "files": [
+    {
+      "label": "SP-36 design handoff and pinned Pix revisions",
+      "name": "design-handoff.md"
+    },
+    {
+      "label": "Partially settled estimate at 1440 px — Pix render",
+      "name": "estimate-partial-1440.png"
+    },
+    {
+      "label": "Fully settled estimate at 390 px — Pix render",
+      "name": "estimate-settled-390.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Pinned editable Pix revisions and prototype entry",
+      "url": "/work/SP-36/design-handoff.md"
+    }
+  ]
+}

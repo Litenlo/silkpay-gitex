@@ -1,0 +1,34 @@
+{
+  "health": {
+    "sha": "5b8b2b51047497dda70a8edbd2cf7698014832e2",
+    "status": "ok"
+  },
+  "servicingUrl": "/#agreements/MA-4af34659e9b55621022e368593039045/servicing",
+  "before": {
+    "offerVersion": 1,
+    "requests": []
+  },
+  "afterBrowserSubmission": {
+    "offerVersion": 1,
+    "requests": [
+      {
+        "reference": "SR-NHJHRR7LW5LFDCS6J752CESMR7",
+        "offerVersion": 1,
+        "topic": "schedule",
+        "status": "replied",
+        "reply": "The saved installment schedule shows the agreed amounts and UAE due dates. This request does not change them.",
+        "events": [
+          {
+            "status": "submitted",
+            "at": "2026-12-10T14:19:10+04:00"
+          },
+          {
+            "status": "replied",
+            "at": "2026-12-10T14:19:10+04:00"
+          }
+        ]
+      }
+    ]
+  },
+  "observedAfterBrowserReload": "SR-NHJHRR7LW5LFDCS6J752CESMR7"
+}

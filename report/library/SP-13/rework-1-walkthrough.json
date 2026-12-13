@@ -1,0 +1,37 @@
+[
+  {
+    "action": "wait",
+    "id": "sign-in-email"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-email",
+    "value": "amina@example.test"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-password",
+    "value": "demo-only"
+  },
+  {
+    "action": "click",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "wait",
+    "id": "nav-transfers"
+  },
+  {
+    "action": "click",
+    "id": "nav-transfers"
+  },
+  {
+    "action": "wait",
+    "id": "transfer-amount"
+  },
+  {
+    "action": "fill",
+    "id": "transfer-destinationId",
+    "value": "DEMO-OMAR"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "summary": "SP-24 passed QA on 55b29d7ca65ef3349d8c34333410f6533036ab59. Verified owner scoping, the empty archive, exact saved reference/version/UAE acceptance date, the existing A4 print layout, and that a later unaccepted offer and service restart leave the older agreement unchanged. The 28-step walkthrough finished on the printable agreement in fresh headed Chrome.",
+  "files": [
+    {
+      "label": "QA report and pinned tested revision",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Final 28-step archive walkthrough",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Pinned archive and Go checks",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Live framing and build identity",
+      "name": "qa-frames.json"
+    },
+    {
+      "label": "Browser, A4 and restart evidence",
+      "name": "qa-chromium.json"
+    },
+    {
+      "label": "Empty archive at 390 px",
+      "name": "qa-empty-390.png"
+    },
+    {
+      "label": "Accepted agreement archive at 390 px",
+      "name": "qa-archive-390.png"
+    },
+    {
+      "label": "Accepted agreement archive at 1440 px",
+      "name": "qa-archive-1440.png"
+    },
+    {
+      "label": "Reopened saved agreement print view",
+      "name": "qa-print-390.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh synthetic exact-build preview",
+      "url": "/"
+    }
+  ]
+}

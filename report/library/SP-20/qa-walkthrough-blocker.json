@@ -1,0 +1,10 @@
+{
+  "sha": "85083e7f1027ec79d558c5943c682cd5ba3f1850",
+  "expected": "Same saved steps can edit and archive the recipient they create.",
+  "actual": "Center accepts the literal selector syntax, but the Desktop edit selector does not exist after creating the identical recipient in clean Chromium.",
+  "failedStep": 15,
+  "desktopEdit": "recipient-rename-5463a6fc2a39c2baeb2584bc59fe5ad3",
+  "chromiumEdit": "recipient-rename-a75e67b4eb21cec98ee0e7282bce7974",
+  "chromiumArchive": "recipient-archive-a75e67b4eb21cec98ee0e7282bce7974",
+  "syntheticReference": "DEMO-QASP20"
+}

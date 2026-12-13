@@ -1,0 +1,57 @@
+[
+  {
+    "mode": "default",
+    "origin": "",
+    "xFrameOptions": null,
+    "sha": "77ff15210d9e79bf008fc2fb0d028d3fdf1874aa",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "passed": true,
+    "accessControlAllowOrigin": null,
+    "status": 200,
+    "xContentTypeOptions": "nosniff"
+  },
+  {
+    "mode": "near",
+    "origin": "",
+    "xFrameOptions": null,
+    "sha": "77ff15210d9e79bf008fc2fb0d028d3fdf1874aa",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "passed": true,
+    "accessControlAllowOrigin": null,
+    "status": 200,
+    "xContentTypeOptions": "nosniff"
+  },
+  {
+    "mode": "preview",
+    "origin": "",
+    "xFrameOptions": null,
+    "sha": "77ff15210d9e79bf008fc2fb0d028d3fdf1874aa",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "passed": true,
+    "accessControlAllowOrigin": null,
+    "status": 200,
+    "xContentTypeOptions": "nosniff"
+  },
+  {
+    "mode": "browser",
+    "origin": "",
+    "xFrameOptions": null,
+    "sha": "77ff15210d9e79bf008fc2fb0d028d3fdf1874aa",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "passed": true,
+    "accessControlAllowOrigin": null,
+    "status": 200,
+    "xContentTypeOptions": "nosniff"
+  },
+  {
+    "mode": "wide",
+    "origin": "",
+    "xFrameOptions": null,
+    "sha": "77ff15210d9e79bf008fc2fb0d028d3fdf1874aa",
+    "csp": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors ; form-action 'self'",
+    "passed": true,
+    "accessControlAllowOrigin": null,
+    "status": 200,
+    "xContentTypeOptions": "nosniff"
+  }
+]

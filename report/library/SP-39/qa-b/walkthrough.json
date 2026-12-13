@@ -1,0 +1,93 @@
+[
+  {
+    "id": "sign-in-submit",
+    "action": "wait",
+    "text": "Sign in"
+  },
+  {
+    "value": "amina@example.test",
+    "id": "sign-in-email",
+    "action": "fill"
+  },
+  {
+    "value": "demo-only",
+    "id": "sign-in-password",
+    "action": "fill"
+  },
+  {
+    "id": "sign-in-submit",
+    "action": "click"
+  },
+  {
+    "id": "home-balance",
+    "action": "wait"
+  },
+  {
+    "id": "nav-equipment",
+    "action": "click"
+  },
+  {
+    "id": "equipment-compare-plans",
+    "action": "click"
+  },
+  {
+    "id": "equipment-plan-heading",
+    "action": "wait",
+    "text": "Compare financing plans"
+  },
+  {
+    "id": "equipment-plan-matrix",
+    "action": "wait",
+    "text": "AED 733.34"
+  },
+  {
+    "id": "equipment-plan-select-extended",
+    "action": "click"
+  },
+  {
+    "value": "fr",
+    "id": "language-select",
+    "action": "fill"
+  },
+  {
+    "id": "equipment-plan-save",
+    "action": "wait",
+    "text": "6 échéances"
+  },
+  {
+    "id": "equipment-plan-save",
+    "action": "click"
+  },
+  {
+    "id": "equipment-draft-plan",
+    "action": "wait",
+    "text": "6 échéances"
+  },
+  {
+    "id": "equipment-back-drafts",
+    "action": "click"
+  },
+  {
+    "id": "equipment-draft-row",
+    "action": "click"
+  },
+  {
+    "id": "equipment-draft-reference",
+    "action": "wait",
+    "text": "MD-"
+  },
+  {
+    "id": "equipment-draft-plan",
+    "action": "wait",
+    "text": "6 échéances"
+  },
+  {
+    "id": "equipment-draft-detail",
+    "action": "wait",
+    "text": "Brouillon d’estimation de mourabaha"
+  },
+  {
+    "ms": 1500,
+    "action": "hold"
+  }
+]

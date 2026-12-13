@@ -1,0 +1,47 @@
+{
+  "summary": "SP-27 passed clean-release QA: banking, Murabaha and the extended features, plus a 35-step Desktop Chrome TV walkthrough ending on upcoming instalments.",
+  "files": [
+    {
+      "label": "QA report and tested commit",
+      "name": "qa-report.json"
+    },
+    {
+      "label": "Verified 35-step TV walkthrough",
+      "name": "walkthrough.json"
+    },
+    {
+      "label": "Clean archive and Go checks",
+      "name": "qa-go.md"
+    },
+    {
+      "label": "Live preview headers and build identity",
+      "name": "qa-frames.json"
+    },
+    {
+      "label": "Desktop Chrome browser assertions",
+      "name": "qa-desktop-chrome.json"
+    },
+    {
+      "label": "Desktop Chrome posted transfer",
+      "name": "qa-desktop-chrome-transfer.png"
+    },
+    {
+      "label": "Desktop Chrome final TV frame",
+      "name": "qa-desktop-chrome-walkthrough-final.png"
+    },
+    {
+      "label": "Desktop Chrome settled instalment at 390 px",
+      "name": "qa-desktop-chrome-settled-390.png"
+    },
+    {
+      "label": "Embedded Desktop settled instalment",
+      "name": "qa-embedded-settled.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Fresh synthetic exact-build TV preview",
+      "url": "/"
+    }
+  ]
+}

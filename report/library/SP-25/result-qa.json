@@ -1,0 +1,31 @@
+{
+  "summary": "SP-25 passed QA on f3f20ad0222f0443d53ecbafb9209c94ee0c2c2a. The accepted AED schedule stayed intact, synthetic settlement records reconciled the remaining amount to AED 0.00, exact replay preserved the original timestamp, conflicts did not add rows, and customer scoping and restart persistence passed. Desktop screenshots show AED 4,400.00 before and AED 3,300.00 after the first settlement and restart.",
+  "links": [
+    {
+      "url": "/#agreements/MA-16cf65102ad8f3b39ae625b87367178c",
+      "label": "Local synthetic agreement after replay and restart"
+    }
+  ],
+  "files": [
+    {
+      "name": "qa-report.json",
+      "label": "Exact-revision QA report and observed outcomes"
+    },
+    {
+      "name": "qa-go.md",
+      "label": "Go command output and exit codes"
+    },
+    {
+      "name": "qa-runtime.json",
+      "label": "Live API, CLI, replay, restart and SQLite results"
+    },
+    {
+      "name": "qa-before.png",
+      "label": "Desktop: four upcoming instalments"
+    },
+    {
+      "name": "qa-after-restart.png",
+      "label": "Desktop: first settlement still visible after restart"
+    }
+  ]
+}

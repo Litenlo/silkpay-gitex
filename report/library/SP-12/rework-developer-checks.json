@@ -1,0 +1,36 @@
+{
+  "testedCommit": "7e69f663fcbccc54c85788dbf204bd6a3eb635ab",
+  "syntheticDraft": "MD-cd27bbce72a6ca39ada31db19d6dee87",
+  "desktopBrowser": {
+    "baseUrl": "/",
+    "centerStepIdPattern": "^[a-z0-9-]{1,75}$",
+    "checks": [
+      {
+        "control": "Simulate supplier purchase",
+        "data-testid": "murabaha-supplier-purchased",
+        "nextState": "Supplier purchase recorded. Waiting for simulated bank possession."
+      },
+      {
+        "control": "Simulate bank possession",
+        "data-testid": "murabaha-possession-recorded",
+        "nextState": "Simulated bank possession recorded.",
+        "nextControl": "Review firm offer"
+      }
+    ]
+  },
+  "liveFramePolicy": [
+    {
+      "port": 64560,
+      "healthStatus": "ok",
+      "frameAncestors": "",
+      "xFrameOptionsPresent": false
+    },
+    {
+      "port": 64561,
+      "healthStatus": "ok",
+      "frameAncestors": "'none'",
+      "xFrameOptionsPresent": false
+    }
+  ],
+  "notes": "Both /health responses returned the exact tested commit. The first header assertion incorrectly expected X-Frame-Options: DENY in default mode; source and live responses confirmed that framing is enforced by CSP. Center iframe acceptance and the full visible walkthrough remain QA-owned and were not run as part of this rework."
+}

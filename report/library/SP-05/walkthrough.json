@@ -1,0 +1,39 @@
+[
+  {
+    "action": "wait",
+    "id": "sign-in-submit",
+    "text": "Sign in"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-email",
+    "value": "amina@example.test"
+  },
+  {
+    "action": "fill",
+    "id": "sign-in-password",
+    "value": "demo-only"
+  },
+  {
+    "action": "click",
+    "id": "sign-in-submit"
+  },
+  {
+    "action": "wait",
+    "id": "home-balance",
+    "text": "AED 9,500.00"
+  },
+  {
+    "action": "click",
+    "id": "nav-activity"
+  },
+  {
+    "action": "wait",
+    "id": "activity-empty",
+    "text": "No activity yet."
+  },
+  {
+    "action": "hold",
+    "ms": 1600
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "summary": "Defined requirements for same-item equipment financing comparisons using server-calculated AED estimates, with no database writes until explicit draft save. Specified plan persistence, stale-term recovery, keyboard and mobile behavior, Arabic RTL and French localization, and a QA-owned Desktop walkthrough. Runtime checks were not run in this analyst stage.",
+  "files": [
+    {
+      "label": "Equipment plan comparison requirements and service contract",
+      "name": "requirements.md"
+    },
+    {
+      "label": "Acceptance scenarios and Desktop walkthrough",
+      "name": "acceptance-scenarios.md"
+    }
+  ],
+  "links": []
+}
