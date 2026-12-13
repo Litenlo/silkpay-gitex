@@ -14,6 +14,7 @@
   <link rel="preload" as="font" type="font/ttf" href="/report/fonts/plus-jakarta-600.ttf" crossorigin>
   <link rel="stylesheet" href="/report/site.css">
   <link rel="stylesheet" href="/report/library.css">
+  <link rel="stylesheet" href="/report/records.css">
   <script type="module" src="/report/site.js"></script>
 </head>
 <body>
@@ -39,7 +40,7 @@
     <div class="wrap top">
       <a href="#overview" class="brand"><img src="/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
       <nav id="links" aria-label="Report">
-        <a href="#overview" class="current">Overview</a><a href="#build">Build replay</a><a href="#team">AI team</a><a href="#product">The app</a><a href="#results">Results</a><a href="#library">Library</a>
+        <a href="#overview" class="current">Overview</a><a href="#build">Build replay</a><a href="#team">AI team</a><a href="#product">The app</a><a href="#results">Results</a><a href="#testing">Testing</a><a href="#library">Library</a>
       </nav>
       <select id="site-language" dir="ltr" aria-label="Site language"><option value="en" lang="en">EN</option><option value="ar" lang="ar">العربية</option><option value="fr" lang="fr">FR</option></select>
       <button class="btn subtle" aria-label="Source code" data-source><svg><use href="#code"/></svg>Source code</button>
@@ -119,11 +120,33 @@
             <h3>18,536.58 glyphs</h3><p>CodeGryphon recorded usage across the six participating chats in glyphs, its unit for measuring consumption.</p>
             <h3>9 returns for rework</h3><p>Some tasks went back for another pass. A human operator also helped recover the stand, checked the final build and submitted the last QA result.</p>
           </div>
-          <div class="checks"><h3>Final QA checks</h3><div id="checks"></div><button class="inline" data-task="SP-40">View release task ↗</button></div>
+          <div class="checks"><h3>Final QA checks</h3><div id="checks"></div><div class="report-links"><a class="inline" href="#file/SP-40/qa-b/qa-report.json">Read release report ↗</a><button class="inline" data-task="SP-40">View release task ↗</button></div></div>
+        </div>
+      </section>
+      <section id="testing">
+        <div class="kicker">05 / Testing</div>
+        <h2>Test reports</h2>
+        <p>Explore the final QA reports for 36 tasks and nine earlier reviews that sent work back to development. Each report keeps the findings from that run.</p>
+        <a class="release-card" href="#file/SP-40/qa-b/qa-report.json">
+          <div class="release-copy">
+            <div class="release-tag"><svg><use href="#check"/></svg><bdi>SP-40</bdi><span>Release rehearsal</span></div>
+            <h3>One journey, three languages</h3>
+            <p>Follow the last rehearsal from sign-in to a financing agreement. Compare mobile and desktop layouts in English, Arabic and French.</p>
+            <span class="btn">Read release report <svg><use href="#out"/></svg></span>
+          </div>
+          <div id="release-shots" aria-hidden="true"></div>
+        </a>
+        <div id="reviews">
+          <div class="review-tools">
+            <div id="review-filter"></div>
+            <input id="report-search" type="search" aria-label="Search reports" placeholder="Search reports…">
+          </div>
+          <div id="report-list"></div>
+          <div class="pagination"><button class="btn subtle" id="older-back">Previous</button><output id="report-count"></output><button class="btn subtle" id="older-next">Next</button></div>
         </div>
       </section>
       <section id="library">
-        <div class="kicker">05 / Library</div>
+        <div class="kicker">06 / Library</div>
         <div class="section-top">
           <div><h2>Project files</h2>
             <p>Read the requirements, inspect Pix designs and follow the tests behind each task. Files are in their original languages. Private links and local details have been removed.</p>
@@ -148,8 +171,9 @@
   </main>
   <dialog id="reader" aria-labelledby="file-title">
     <div class="panel-top">
+      <button id="reader-back" hidden aria-label="Back to document">←</button>
       <div><button id="file-task" class="inline"></button><span id="file-title" dir="auto"></span></div>
-      <button class="inline" id="print-file" hidden>Print</button>
+      <button id="print-file" class="btn subtle" aria-label="Print"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/></svg>Print</button>
       <a class="btn subtle" download id="download" aria-label="Download"><svg><use href="#down"/></svg>Download</a>
       <button class="icon" data-close aria-label="Close"><svg><use href="#x"/></svg></button>
     </div>

@@ -1,4 +1,6 @@
 import {t,number} from './locale.js';
+import {collectReports,setupReports,node as create} from './reviews.js';
+import {renderRecord} from './records.js';
 
 const $ = selector => document.querySelector(selector);
 const root = '/report/library/';
@@ -8,16 +10,10 @@ const featured = [
   'SP-31/pix-proof-2bf13e12.html','SP-41/design-handoff.md','SP-28/icon-library.png'
 ];
 const size = 6;
-const create = (tag, text, cls) => {
-  const node=document.createElement(tag);
-  if(text) node.textContent=text;
-  if(cls) node.className=cls;
-  return node;
-};
 const linkFor = item => '#file/'+item.id;
 const extOf = item => item.id.split('.').pop().replace(/^mjs$/,'js');
 const fileName = item => item.id.split('/').pop();
-const typeOf = item => extOf(item)==='html'?t('Pix export'):extOf(item).toUpperCase();
+const typeOf = item => item.review?t('Test report'):extOf(item)==='html'?t('Pix export'):extOf(item).toUpperCase();
 const byFeature = item => {
   const n=featured.indexOf(item.id);
   if(n>=0) return n;
@@ -30,19 +26,39 @@ const fetchFile = async path => {
   return res;
 };
 
-export function setupLibrary(tickets,stop,showTask) {
+export function setupLibrary(tickets,stop,showTask,agents) {
   const tasks=new Map(tickets.map(ticket=>[ticket.key,ticket]));
   const reader=$('#reader'), preview=$('#preview'), search=$('#file-search'), format=$('#format');
   const list=$('#files'), filters=$('#categories');
   const byID=new Map();
   $('#print-file').onclick=()=>window.print();
-  let group='all', page=0, items=[], current;
+  let group='all', page=0, items=[], current, origin='#library';
+  const trail=[];
+  const back=$('#reader-back');
+  // Print all nested observations, including details closed on screen.
+  const expandedForPrint=new Set();
+  window.addEventListener('beforeprint',()=>{
+    for(const fold of preview.querySelectorAll('.record-fold:not([open])')){
+      expandedForPrint.add(fold);
+      fold.open=true;
+    }
+  });
+  window.addEventListener('afterprint',()=>{
+    expandedForPrint.forEach(fold=>fold.open=false);
+    expandedForPrint.clear();
+  });
+  back.onclick=()=>history.back();
+  reader.addEventListener('click',event=>{
+    if(event.target.closest('a[href^="#file/"]') && current)
+      trail.push({id:current.id,scroll:reader.scrollTop});
+  });
   const titleOf=item=>tasks.get(item.key).title;
   function card(item) {
     const link=create('a',null,'asset');
     link.href=linkFor(item);
     const cover=create('div',null,'cover '+item.group);
     const ext=extOf(item);
+    if(item.review) cover.classList.add('report-cover');
     const badge=create('span',typeOf(item),'badge');
     if (ext==='png'||item.capture) {
       const img=create('img');
@@ -57,6 +73,12 @@ export function setupLibrary(tickets,stop,showTask) {
       cover.append(label);
     }
     cover.append(badge);
+    if(item.review){
+      const figure=create('span',null,'mini-bars');
+      for(let i=0;i<5;i++) figure.append(create('i'));
+      figure.setAttribute('aria-hidden','true');
+      cover.append(figure);
+    }
     const meta=create('div',null,'asset-meta');
     meta.append(create('bdi',item.key), create('span',t(groups[item.group])));
     const name=create('small',item.id.slice(6));
@@ -93,31 +115,22 @@ export function setupLibrary(tickets,stop,showTask) {
     reader.close();
     showTask(key);
   }
-  function displayChecks(data) {
-    if(!Array.isArray(data.browserChecks)) return;
-    const checks=create('div',null,'check-list');
-    for(const row of data.browserChecks) {
-      if(!row?.check || !row.status) continue;
-      const check=create('div');
-      check.append(create('b',row.status),create('span',row.check));
-      checks.append(check);
-    }
-    preview.append(checks);
-  }
   async function open(item) {
     stop();
     $('#drawer').close();
+    const previous=trail.at(-1)?.id===item.id?trail.pop():null;
+    back.hidden=!trail.length;
     current=item;
     preview.replaceChildren();
     reader.scrollTop=0;
-    $('#file-title').textContent=item.label || item.id.slice(6);
+    $('#file-title').textContent=item.review?t('Test report')+' · '+titleOf(item):item.label || item.id.slice(6);
     $('#file-task').textContent=item.key+' · '+t('View task')+' ↗';
     $('#file-task').onclick=()=>openTask(item.key);
     const url=root+item.file;
     const download=$('#download');
     download.href=url;
     download.download=item.id.replaceAll('/','-')+(item.file.endsWith('.txt')?'.txt':'');
-    $('#print-file').hidden=extOf(item)!=='md';
+    $('#print-file').hidden=['png','html'].includes(extOf(item));
     if(!reader.open) reader.showModal();
     const ext=extOf(item);
     if(ext==='png'||ext==='html') {
@@ -143,60 +156,30 @@ export function setupLibrary(tickets,stop,showTask) {
       frame.src=url;
       visual.append(full,frame);
       preview.append(visual);
+      if(previous) reader.scrollTop=previous.scroll;
       return;
     }
     try {
       const res=await fetchFile(item.file+(ext==='md'?'.json':''));
       const content=await res.text();
       if(current!==item) return;
-      const paper=create(ext==='md'?'article':'pre',null,ext==='md'?'paper':'raw');
-      paper.dir='ltr';
-      paper.lang='en';
-      if(ext==='md') {
-        // Only pre-rendered project documents from the embedded, escaped export.
-        paper.innerHTML=JSON.parse(content).body;
-        const headings=paper.querySelectorAll('h2');
-        if(headings.length>2) {
-          const contents=create('details',null,'contents');
-          contents.append(create('summary',t('Contents')+' · '+number(headings.length)));
-          for(const [index,heading] of headings.entries()){
-            const button=create('button',String(index+1).padStart(2,'0')+'   '+heading.textContent);
-            button.onclick=()=>{
-              heading.tabIndex=-1;
-              heading.focus({preventScroll:true});
-              reader.scrollTop+=heading.getBoundingClientRect().top-reader.querySelector('.panel-top').getBoundingClientRect().bottom-12;
-            };
-            contents.append(button);
-          }
-          headings[0].before(contents);
-        }
-        for(const link of paper.querySelectorAll('a[href^="#file/"]')){
-          const image=byID.get(link.getAttribute('href').slice(6));
-          if(image?.export){
-            const pix=create('a',t('Pix export'));
-            pix.href=linkFor(byID.get(image.export));
-            link.after(' · ',pix);
-          }
-        }
-        for(const table of paper.querySelectorAll('table')){
-          const wrap=create('div',null,'table-wrap');
-          table.replaceWith(wrap);
-          wrap.append(table);
-        }
-      } else {
-        if(ext==='json') displayChecks(JSON.parse(content));
-        paper.textContent=content;
-      }
+      const paper=renderRecord({item,ext,content,byID,title:titleOf(item),group:groups[item.group],reader});
       preview.append(paper);
+      if(previous) reader.scrollTop=previous.scroll;
     } catch { if(current===item) preview.textContent=t('File unavailable'); }
   }
   reader.onclose=()=>{
     if(reader.open) return;
     current=null;
+    trail.length=0;
     preview.replaceChildren();
-    if(location.hash.startsWith('#file/')) history.replaceState(null,'','#library');
+    if(location.hash.startsWith('#file/')) history.replaceState(null,'',origin);
   };
-  function route() {
+  function route(event) {
+    if(!reader.open && event?.oldURL) {
+      const hash=new URL(event.oldURL).hash;
+      origin=/^#(testing|results|build|team|product|library)$/.test(hash)?hash:'#library';
+    }
     const selected=items.find(item=>linkFor(item)===location.hash);
     if(selected) open(selected);
     else if(reader.open) reader.close();
@@ -208,6 +191,8 @@ export function setupLibrary(tickets,stop,showTask) {
       item.search=searchKey([item.id,item.label,titleOf(item),t(groups[item.group])].join(' '));
       return item;
     }).sort((a,b)=>byFeature(a)-byFeature(b));
+    const reports=collectReports(tickets,byID,agents);
+    setupReports(reports,byID);
     for(const [id,title] of Object.entries(groups)) {
       const n=id==='all'?items.length:items.filter(i=>i.group===id).length;
       const button=create('button',t(title));
@@ -233,7 +218,9 @@ export function setupLibrary(tickets,stop,showTask) {
       link.append(create('span',typeOf(item)),create('bdi',item.id.slice(6)));
       return link;
     };
-    const highlights=docs.filter(item=>['md','html','png'].includes(extOf(item))).slice(0,3);
+    const final=docs.find(item=>item.review?.result==='submitted');
+    const highlights=docs.filter(item=>!item.review&&['md','html','png'].includes(extOf(item))).slice(0,3);
+    if(final) highlights.unshift(final);
     for(const item of docs) details.append(row(item));
     slot.append(...highlights.map(row),details);
   }

@@ -20,6 +20,16 @@ Open [the library](http://127.0.0.1:8080/#library) with the server running. Each
 - [SP-41 design handoff](../report/library/SP-41/design-handoff.md) explains the visual direction, source references and frame decisions.
 - [SP-40 QA](../report/library/SP-40/qa-b/qa-report.json) records the release rehearsal and its limitations.
 
+## Reading test results
+
+[Testing](http://127.0.0.1:8080/#testing) lists 45 QA outcomes in Center, sorted by submission date in Dubai. Of the 41 tickets, 36 have a final QA report. Eight tickets went back for another pass, including two returns on SP-32. The library preserves all 50 report files, including five identical copies of returned reports. The archive test verifies that each excluded copy is byte-identical to its numbered handoff.
+
+The browser charts count individual rows from each report. Across the 34 distinct JSON reports there are 196 browser observations. The 11 Markdown reports retain their original written verdicts and tables. A submitted review may contain partial, failed or unexecuted cases. The report retains individual outcomes, limitations and the operator’s role in the release rehearsal. These are historical results from the exhibition.
+
+Evidence links stay within the corresponding task and review. For a numbered rework, the reader uses the numbered attachments. Thirteen additional references match files in the original reviewer folder whose recorded modification times fall within that exact assignment. The catalog identifies these by name in `originalEvidence`. The download retains the archived content.
+
+Use the report reader to open evidence and return to the same section. **Print** includes nested observations. Expand **Source data** to inspect the distributed JSON or CSV. Original scripts appear as read-only code.
+
 ## Distribution format
 
 Each catalog `id` is the logical path in a task. The `file` field points to the distributed copy under `report/library/`. The 648 image references share 503 unique PNGs by content. The [downloadable ZIP](http://127.0.0.1:8080/documents.zip) restores each task's original filenames and directory layout. Test scripts retain a `.txt` suffix. They describe the original environment and can depend on private fixtures.

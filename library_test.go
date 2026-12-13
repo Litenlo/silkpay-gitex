@@ -1,7 +1,9 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 	"io/fs"
 	"net/http/httptest"
 	"strings"
@@ -64,5 +66,99 @@ func TestPublishedLibrary(t *testing.T) {
 	}
 	if len(ids) != 1279 || len(keys) != 41 || totals[".md"] != 159 || totals[".png"] != 648 || totals[".html"] != 6 {
 		t.Fatalf("incomplete project library %v", totals)
+	}
+}
+
+// A QA return can be stored in both the first reviewer's working folder
+// and the numbered handoff. The index must never merge different findings.
+func TestReviewReports(t *testing.T) {
+	var history struct {
+		Tickets []struct {
+			Key  string
+			Work []struct{ Role, Result string }
+		}
+	}
+	var rows []struct {
+		ID               string
+		OriginalEvidence []string
+	}
+	read := func(name string) []byte {
+		t.Helper()
+		data, err := reportFiles.ReadFile("report/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return data
+	}
+	if json.Unmarshal(read("history.json"), &history) != nil || json.Unmarshal(read("library/catalog.json"), &rows) != nil {
+		t.Fatal("missing exhibition data")
+	}
+	ids := map[string]bool{}
+	for _, row := range rows {
+		ids[row.ID] = true
+	}
+	canonical := map[string]bool{}
+	returns := map[string]string{}
+	submitted, redo, duplicates, checks := 0, 0, 0, 0
+	for _, ticket := range history.Tickets {
+		attempt := 0
+		for _, w := range ticket.Work {
+			if !strings.HasPrefix(w.Role, "qa") || w.Result == "released" {
+				continue
+			}
+			attempt++
+			stem := ticket.Key + "/"
+			if w.Result == "rework" {
+				stem += fmt.Sprintf("rework-%d-", attempt)
+				redo++
+			} else {
+				submitted++
+				if w.Role == "qa-b" {
+					stem += "qa-b/"
+				}
+			}
+			id := stem + "qa-report.json"
+			if ids[id] {
+				var report struct {
+					OK            bool
+					SHA           string
+					BrowserChecks []json.RawMessage
+				}
+				if json.Unmarshal(read("library/"+id), &report) != nil || report.OK != (w.Result == "submitted") || len(report.SHA) != 40 {
+					t.Fatal(id)
+				}
+				checks += len(report.BrowserChecks)
+			} else {
+				id = stem + "qa-report.md"
+				if !ids[id] || w.Result != "submitted" {
+					t.Fatal(id)
+				}
+			}
+			if canonical[id] {
+				t.Fatal("duplicate review", id)
+			}
+			canonical[id] = true
+			if w.Result == "rework" {
+				returns[ticket.Key] = id
+			}
+		}
+	}
+	for _, row := range rows {
+		for _, name := range row.OriginalEvidence {
+			if !ids[row.ID[:6]+name] {
+				t.Fatal(row.ID, name)
+			}
+		}
+		if canonical[row.ID] || !(strings.HasSuffix(row.ID, "qa-report.md") || strings.HasSuffix(row.ID, "qa-report.json")) {
+			continue
+		}
+		primary := returns[row.ID[:5]]
+		if primary == "" || !bytes.Equal(read("library/"+primary), read("library/"+row.ID)) {
+			t.Fatalf("unmatched QA report %s", row.ID)
+		}
+		duplicates++
+	}
+	if submitted != 36 || redo != 9 || duplicates != 5 || checks != 196 {
+		t.Fatalf("report totals changed: %d submissions, %d returns, %d copies, %d browser records", submitted, redo, duplicates, checks)
 	}
 }

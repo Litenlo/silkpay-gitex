@@ -1457,7 +1457,13 @@
   "id": "SP-12/rework-1-qa-report.json",
   "group": "qa",
   "label": "",
-  "file": "SP-12/rework-1-qa-report.json"
+  "file": "SP-12/rework-1-qa-report.json",
+  "originalEvidence": [
+   "qa-firm-offer-390.png",
+   "qa-agreement-390.png",
+   "qa-firm-offer-1440.png",
+   "qa-printable-agreement-1440.png"
+  ]
  },
  {
   "id": "SP-12/rework-1-walkthrough.json",
@@ -2981,7 +2987,10 @@
   "id": "SP-20/rework-1-qa-report.json",
   "group": "qa",
   "label": "",
-  "file": "SP-20/rework-1-qa-report.json"
+  "file": "SP-20/rework-1-qa-report.json",
+  "originalEvidence": [
+   "qa-recipient-empty-390.png"
+  ]
  },
  {
   "id": "SP-20/rework-1-qa-walkthrough-blocker.json",
@@ -5133,7 +5142,16 @@
   "id": "SP-31/rework-1-qa-report.json",
   "group": "qa",
   "label": "",
-  "file": "SP-31/rework-1-qa-report.json"
+  "file": "SP-31/rework-1-qa-report.json",
+  "originalEvidence": [
+   "qa-arabic-error-390.png",
+   "qa-arabic-receipt-390.png",
+   "qa-arabic-notifications-390.png",
+   "qa-arabic-offer-1440.png",
+   "qa-arabic-payments-390.png",
+   "qa-print-pages.json",
+   "qa-walkthrough-receipt.png"
+  ]
  },
  {
   "id": "SP-31/rework-1-qa-runtime.json",
@@ -7513,7 +7531,10 @@
   "id": "SP-39/rework-1-qa-report.json",
   "group": "qa",
   "label": "",
-  "file": "SP-39/rework-1-qa-report.json"
+  "file": "SP-39/rework-1-qa-report.json",
+  "originalEvidence": [
+   "qa-walkthrough-draft.png"
+  ]
  },
  {
   "id": "SP-39/rework-1-qa-walkthrough-replay.json",

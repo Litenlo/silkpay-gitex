@@ -183,7 +183,91 @@ Restart presentation|Relancer la présentation|إعادة تشغيل العرض
 Resume|Reprendre|متابعة
 Opening a fresh demo…|Ouverture d’une nouvelle démo…|جارٍ فتح عرض جديد…
 SilkPay live demo|Démo interactive de SilkPay|عرض سيلك باي المباشر
-05 / Library|05 / Bibliothèque|05 / المكتبة
+05 / Testing|05 / Tests|05 / الاختبارات
+06 / Library|06 / Bibliothèque|06 / المكتبة
+Test reports|Rapports de test|تقارير الاختبار
+Test report|Rapport de test|تقرير الاختبار
+Explore the final QA reports for 36 tasks and nine earlier reviews that sent work back to development. Each report keeps the findings from that run.|Consultez les rapports finaux de 36 tâches et les neuf contrôles ayant entraîné un retour en développement. Chaque rapport conserve les observations du test concerné.|استعرض تقارير الاختبار النهائية لـ36 مهمة وتسع مراجعات سابقة أُعيدت بعدها المهام للتطوير. يحتفظ كل تقرير بنتائج اختباره.
+Release rehearsal|Répétition finale|التجربة النهائية
+One journey, three languages|Un parcours en trois langues|رحلة واحدة بثلاث لغات
+Follow the last rehearsal from sign-in to a financing agreement. Compare mobile and desktop layouts in English, Arabic and French.|Suivez la répétition finale de la connexion au contrat de financement. Comparez les écrans sur mobile et ordinateur en anglais, arabe et français.|تابع التجربة الأخيرة من تسجيل الدخول إلى عقد التمويل. قارن شاشات الهاتف والحاسوب بالإنجليزية والعربية والفرنسية.
+Read release report|Lire le rapport final|قراءة التقرير النهائي
+Read release report ↗|Lire le rapport final ↗|قراءة التقرير النهائي ↗
+Final reports|Rapports finaux|التقارير النهائية
+Sent back|Renvois|أُعيدت للتعديل
+All runs|Tous les tests|جميع الجولات
+Search reports|Rechercher un rapport|البحث في التقارير
+Search reports…|Rechercher un rapport…|البحث في التقارير…
+No matching reports.|Aucun rapport trouvé.|لا توجد تقارير مطابقة.
+reports|rapports|تقرير
+Final report|Rapport final|التقرير النهائي
+Back to document|Retour au document|العودة إلى المستند
+Tested build|Version testée|النسخة المختبرة
+Recorded on|Date du test|تاريخ الاختبار
+Reviewed by|Testé par|المختبر
+QA and exhibition operator|Équipe de test et opérateur|فريق الاختبار ومشغّل المعرض
+Browser checks|Tests du navigateur|اختبارات المتصفح
+Browser results|Résultats du navigateur|نتائج المتصفح
+Passed|Réussi|نجح
+Failed|Échec|فشل
+Partial|Partiel|جزئي
+Incomplete|Incomplet|غير مكتمل
+Not run|Non exécuté|لم يُنفذ
+Blocked|Bloqué|متعذر
+Recorded|Enregistré|مسجّل
+Coverage notes|Limites des tests|حدود الاختبار
+Test evidence|Preuves de test|أدلة الاختبار
+Related reports|Rapports associés|تقارير ذات صلة
+View report|Lire le rapport|عرض التقرير
+Build and automated tests|Compilation et tests automatisés|البناء والاختبارات الآلية
+Other findings|Autres observations|نتائج أخرى
+Screenshots|Captures d’écran|لقطات الشاشة
+Language checks|Tests linguistiques|اختبارات اللغات
+Plan comparison|Comparaison des offres|مقارنة الخطط
+Language|Langue|اللغة
+Direction|Sens de lecture|الاتجاه
+Mobile cards|Cartes sur mobile|بطاقات الهاتف
+Desktop matrix|Tableau sur ordinateur|جدول الحاسوب
+Yes|Oui|نعم
+No|Non|لا
+Recorded By|Vérification par|سجّله
+Limitations|Limites|القيود
+Outcome|Résultat|النتيجة
+Viewport|Taille de la fenêtre|أبعاد العرض
+Fixture|Jeu de données|بيانات الاختبار
+Environment|Environnement|البيئة
+Detail|Détail|التفاصيل
+Browser|Navigateur|المتصفح
+Not Run|Non exécuté|لم يُنفذ
+Source data|Données sources|البيانات المصدرية
+Test steps|Étapes du test|خطوات الاختبار
+Developer notes|Notes de développement|ملاحظات التطوير
+Project record|Fiche du projet|سجل المشروع
+File details|Détails du fichier|تفاصيل الملف
+Task summary|Synthèse de la tâche|ملخص المهمة
+Attachments|Pièces jointes|المرفقات
+No entries|Aucune entrée|لا توجد بيانات
+More details|Plus de détails|المزيد من التفاصيل
+Observed|Observé|الملاحظة
+Expected|Attendu|المتوقع
+Actual|Résultat|النتيجة
+Evidence|Preuves|الأدلة
+Screenshot|Capture|لقطة شاشة
+Checks|Contrôles|الفحوصات
+Commands|Commandes|الأوامر
+Notes|Remarques|ملاحظات
+Steps|Étapes|الخطوات
+Results by language|Résultats par langue|النتائج حسب اللغة
+Script|Script|برنامج نصي
+Data table|Tableau de données|جدول البيانات
+Status|Statut|الحالة
+Scope|Périmètre|النطاق
+Details|Détails|التفاصيل
+Included files|Fichiers inclus|الملفات المرفقة
+Open in library|Ouvrir dans la bibliothèque|فتح في المكتبة
+View comparison|Voir la comparaison|عرض المقارنة
+Back to reports|Retour aux rapports|العودة إلى التقارير
+Report submitted with partial, failed or unexecuted checks. See individual results below.|Ce rapport contient des tests partiels, échoués ou non exécutés. Consultez les résultats détaillés ci-dessous.|يتضمن التقرير اختبارات جزئية أو فاشلة أو غير منفّذة. راجع النتائج الفردية أدناه.
 Project files|Dossiers du projet|ملفات المشروع
 Read the requirements, inspect Pix designs and follow the tests behind each task. Files are in their original languages. Private links and local details have been removed.|Consultez les exigences, les maquettes Pix et les tests de chaque tâche dans leur langue d’origine. Les liens privés et les détails locaux ont été retirés.|اقرأ المتطلبات وتصفّح تصاميم Pix واختبارات كل مهمة بلغتها الأصلية. أُزيلت الروابط الخاصة والتفاصيل المحلية.
 All files|Tous les fichiers|كل الملفات

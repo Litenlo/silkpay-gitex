@@ -261,7 +261,7 @@ gallery.forEach(([label],i) => {
 });
 selectScreen(0);
 setupPresentation(stop);
-const library = setupLibrary(tickets,stop,showTask);
+const library = setupLibrary(tickets,stop,showTask,agents);
 
 function openLinkedTask() {
   const task = /^#(SP-\d{2})$/.exec(location.hash);
