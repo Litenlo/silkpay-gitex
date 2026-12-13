@@ -3,11 +3,6 @@ package main
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
-	"errors"
-	"io"
-	"mime"
-	"net/http"
 )
 
 func migrateTransfers(ctx context.Context, tx *sql.Tx) error {
@@ -139,19 +134,4 @@ func requireOne(result sql.Result, err error, otherwise error) error {
 		return otherwise
 	}
 	return nil
-}
-
-func readDemoJSON(w http.ResponseWriter, r *http.Request, target any) bool {
-	mediaType, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
-	if err != nil || mediaType != "application/json" {
-		apiError(w, http.StatusUnsupportedMediaType, "Send JSON request details.")
-		return false
-	}
-	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096))
-	dec.DisallowUnknownFields()
-	if dec.Decode(target) != nil || !errors.Is(dec.Decode(new(any)), io.EOF) {
-		apiError(w, http.StatusBadRequest, "Invalid request body.")
-		return false
-	}
-	return true
 }

@@ -68,11 +68,11 @@ func parseStatementFilter(rawQuery string) (statementFilter, error) {
 	var f statementFilter
 	values, err := url.ParseQuery(rawQuery)
 	if err != nil {
-		return f, errors.New("Invalid statement filters.")
+		return f, validationError("Invalid statement filters.")
 	}
 	for _, key := range []string{"from", "to", "direction"} {
 		if len(values[key]) > 1 {
-			return f, fmt.Errorf("Use only one %s filter.", key)
+			return f, validationError(fmt.Sprintf("Use only one %s filter.", key))
 		}
 	}
 	for _, date := range []struct {
@@ -82,17 +82,17 @@ func parseStatementFilter(rawQuery string) (statementFilter, error) {
 		if value := values.Get(date.key); value != "" {
 			parsed, err := time.ParseInLocation(time.DateOnly, value, dubaiTime)
 			if err != nil || parsed.Year() == 0 || parsed.Format(time.DateOnly) != value {
-				return f, fmt.Errorf("Use YYYY-MM-DD for the %s date.", date.key)
+				return f, validationError(fmt.Sprintf("Use YYYY-MM-DD for the %s date.", date.key))
 			}
 			*date.out = parsed
 		}
 	}
 	if !f.from.IsZero() && !f.through.IsZero() && f.from.After(f.through) {
-		return f, errors.New("The start date must be on or before the end date.")
+		return f, validationError("The start date must be on or before the end date.")
 	}
 	f.direction = values.Get("direction")
 	if f.direction != "" && f.direction != "debit" && f.direction != "credit" {
-		return f, errors.New("Direction must be debit or credit.")
+		return f, validationError("Direction must be debit or credit.")
 	}
 	return f, nil
 }

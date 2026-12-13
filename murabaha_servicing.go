@@ -2,9 +2,6 @@ package main
 
 import (
 	"crypto/rand"
-	"encoding/json"
-	"io"
-	"mime"
 	"net/http"
 	"regexp"
 )
@@ -59,14 +56,10 @@ func (a *customerAPI) createServicingRequest(w http.ResponseWriter, r *http.Requ
 		Topic         string `json:"topic"`
 		SubmissionKey string `json:"submissionKey"`
 	}
-	media, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
-	if err != nil || media != "application/json" {
-		apiError(w, http.StatusUnsupportedMediaType, "Send a JSON servicing request.")
+	if !readRequestJSON(w, r, &input, 2048, "Send a JSON servicing request.", "Invalid servicing request.") {
 		return
 	}
-	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 2048))
-	dec.DisallowUnknownFields()
-	if dec.Decode(&input) != nil || dec.Decode(new(any)) != io.EOF || input.OfferVersion < 1 || !servicingKey.MatchString(input.SubmissionKey) || servicingReplies[input.Topic] == "" {
+	if input.OfferVersion < 1 || !servicingKey.MatchString(input.SubmissionKey) || servicingReplies[input.Topic] == "" {
 		apiError(w, http.StatusBadRequest, "Invalid servicing request.")
 		return
 	}

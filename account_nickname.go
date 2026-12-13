@@ -22,15 +22,15 @@ const nicknameLimit = 32
 func normalizeNickname(value string) (string, error) {
 	for _, c := range value {
 		if unicode.IsControl(c) || unicode.Is(unicode.Bidi_Control, c) || c == '\u2028' || c == '\u2029' {
-			return "", errors.New("Use a single line without control characters.")
+			return "", validationError("Use a single line without control characters.")
 		}
 	}
 	value = strings.TrimSpace(value)
 	if value == "" {
-		return "", errors.New("Enter a nickname before saving.")
+		return "", validationError("Enter a nickname before saving.")
 	}
 	if utf8.RuneCountInString(value) > nicknameLimit {
-		return "", errors.New("Use 32 characters or fewer.")
+		return "", validationError("Use 32 characters or fewer.")
 	}
 	return value, nil
 }

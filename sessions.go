@@ -6,11 +6,7 @@ import (
 	"crypto/subtle"
 	"database/sql"
 	"encoding/base64"
-	"encoding/json"
 	"errors"
-	"io"
-	"log"
-	"mime"
 	"net/http"
 	"strings"
 	"time"
@@ -53,48 +49,37 @@ func (a *customerAPI) register(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/activity/{reference}", a.withCustomer(a.getActivity))
 }
 
-func writeJSON(w http.ResponseWriter, code int, body any) {
-	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.Header().Set("Cache-Control", "no-store")
-	w.WriteHeader(code)
-	_ = json.NewEncoder(w).Encode(body)
+type signInInput struct {
+	Email    string `json:"email"`
+	Password string `json:"password"`
 }
 
-func apiError(w http.ResponseWriter, code int, message string) {
-	writeJSON(w, code, map[string]string{"error": message})
-}
-
-// apiFieldError keeps legacy clients compatible and lets the UI select recovery by code.
-func apiFieldError(w http.ResponseWriter, status int, message, code string) {
-	writeJSON(w, status, map[string]string{"error": message, "code": code})
-}
-
-func storeError(w http.ResponseWriter, operation string, err error) {
-	log.Printf("%s: %v", operation, err)
-	apiError(w, http.StatusInternalServerError, "The local service could not complete the request.")
+func readSignIn(w http.ResponseWriter, r *http.Request) *signInInput {
+	var input signInInput
+	if !readRequestJSON(w, r, &input, 4096, "Send JSON credentials.", "Invalid sign-in request.") {
+		return nil
+	}
+	input.Email = strings.TrimSpace(input.Email)
+	if input.Email == "" || len(input.Email) > 254 || input.Password == "" || len(input.Password) > 1024 {
+		apiError(w, http.StatusUnauthorized, "Email or password is incorrect.")
+		return nil
+	}
+	return &input
 }
 
 func (a *customerAPI) signIn(w http.ResponseWriter, r *http.Request) {
-	mediaType, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
-	if err != nil || mediaType != "application/json" {
-		apiError(w, http.StatusUnsupportedMediaType, "Send JSON credentials.")
+	input := readSignIn(w, r)
+	if input == nil {
 		return
 	}
-	var input struct {
-		Email    string `json:"email"`
-		Password string `json:"password"`
+	if user := a.startSession(w, r, input); user != nil {
+		writeJSON(w, http.StatusOK, user)
 	}
-	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096))
-	dec.DisallowUnknownFields()
-	if dec.Decode(&input) != nil || !errors.Is(dec.Decode(new(any)), io.EOF) {
-		apiError(w, http.StatusBadRequest, "Invalid sign-in request.")
-		return
-	}
-	email := strings.TrimSpace(input.Email)
-	if email == "" || len(email) > 254 || input.Password == "" || len(input.Password) > 1024 {
-		apiError(w, http.StatusUnauthorized, "Email or password is incorrect.")
-		return
-	}
+}
+
+// On failure startSession writes the error. On success the caller can publish
+// a new guest and its cookie before sending the customer response.
+func (a *customerAPI) startSession(w http.ResponseWriter, r *http.Request, input *signInInput) *customer {
 	// Bound concurrent password derivations so an overloaded sign-in path
 	// cannot build an unbounded work queue or starve account reads.
 	select {
@@ -103,31 +88,31 @@ func (a *customerAPI) signIn(w http.ResponseWriter, r *http.Request) {
 	default:
 		w.Header().Set("Retry-After", "1")
 		apiError(w, http.StatusTooManyRequests, "Sign-in is busy. Try again shortly.")
-		return
+		return nil
 	}
 
 	ctx := r.Context()
 	var user customer
 	var expected, salt []byte
 	var iterations int
-	err = a.db.QueryRowContext(ctx, `SELECT id, display_name, email, password_hash, password_salt, password_iterations
-		FROM customers WHERE email = ?`, email).Scan(&user.ID, &user.Name, &user.Email, &expected, &salt, &iterations)
+	err := a.db.QueryRowContext(ctx, `SELECT id, display_name, email, password_hash, password_salt, password_iterations
+		FROM customers WHERE email = ?`, input.Email).Scan(&user.ID, &user.Name, &user.Email, &expected, &salt, &iterations)
 	missing := errors.Is(err, sql.ErrNoRows)
 	if missing {
 		// Give unknown addresses the same derivation work and error as a bad password.
 		expected, salt, iterations = make([]byte, 32), a.dummySalt, passwordIterations
 	} else if err != nil {
 		storeError(w, "read customer", err)
-		return
+		return nil
 	}
 	actual, err := pbkdf2.Key(sha256.New, input.Password, salt, iterations, 32)
 	if err != nil {
 		storeError(w, "derive password hash", err)
-		return
+		return nil
 	}
 	if subtle.ConstantTimeCompare(actual, expected) != 1 || missing {
 		apiError(w, http.StatusUnauthorized, "Email or password is incorrect.")
-		return
+		return nil
 	}
 
 	token := randBytes(tokenSize)
@@ -137,29 +122,29 @@ func (a *customerAPI) signIn(w http.ResponseWriter, r *http.Request) {
 	tx, err := a.db.BeginTx(ctx, nil)
 	if err != nil {
 		storeError(w, "begin session", err)
-		return
+		return nil
 	}
 	defer tx.Rollback()
 	if _, err = tx.ExecContext(ctx, `DELETE FROM sessions WHERE expires_at <= ? OR token_hash = ?`, now.Unix(), sessionHash(r)); err != nil {
 		storeError(w, "clean up sessions", err)
-		return
+		return nil
 	}
 	if _, err = tx.ExecContext(ctx, `INSERT INTO sessions (token_hash, customer_id, expires_at) VALUES (?, ?, ?)`, hash[:], user.ID, expires.Unix()); err != nil {
 		storeError(w, "create session", err)
-		return
+		return nil
 	}
 	if err = tx.Commit(); err != nil {
 		storeError(w, "commit session", err)
-		return
+		return nil
 	}
 	setSessionCookie(w, r, base64.RawURLEncoding.EncodeToString(token), expires, int(sessionTTL/time.Second))
-	writeJSON(w, http.StatusOK, user)
+	return &user
 }
 
 func sessionHash(r *http.Request) []byte {
 	name := sessionCookie
 	if _, ok := r.Context().Value(scopeKey{}).(scope); ok {
-		name = "silkpay_demo_session"
+		name = demoSessionCookie
 	}
 	cookie, err := r.Cookie(name)
 	if err != nil || len(cookie.Value) != base64.RawURLEncoding.EncodedLen(tokenSize) {
@@ -175,7 +160,7 @@ func sessionHash(r *http.Request) []byte {
 
 func setSessionCookie(w http.ResponseWriter, r *http.Request, value string, expires time.Time, maxAge int) {
 	if sc, ok := r.Context().Value(scopeKey{}).(scope); ok {
-		http.SetCookie(w, sc.cookie("silkpay_demo_session", value, maxAge))
+		http.SetCookie(w, sc.cookie(demoSessionCookie, value, maxAge))
 		return
 	}
 	http.SetCookie(w, &http.Cookie{

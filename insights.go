@@ -22,7 +22,7 @@ type monthlyAccountInsights struct {
 
 func parseInsightsMonth(query string, now time.Time) (time.Time, error) {
 	params, err := url.ParseQuery(query)
-	invalid := errors.New("Use one month in YYYY-MM format.")
+	invalid := validationError("Use one month in YYYY-MM format.")
 	if err != nil || len(params["month"]) > 1 {
 		return time.Time{}, invalid
 	}

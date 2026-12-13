@@ -42,9 +42,9 @@ func parseTransferAmount(value string) (int64, bool) {
 
 const maxTransferFils = 1<<53 - 1
 
-var errTransferFunds = errors.New("Insufficient funds in the source account.")
-var errTransferLimit = errors.New("The destination balance would exceed the demo limit.")
-var errTransferExpired = errors.New("This quote expired. Review a new transfer before confirming.")
+const errTransferFunds validationError = "Insufficient funds in the source account."
+const errTransferLimit validationError = "The destination balance would exceed the demo limit."
+const errTransferExpired validationError = "This quote expired. Review a new transfer before confirming."
 
 func (a *customerAPI) registerTransfers(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/transfers/quote", a.withCustomer(a.quoteTransfer))

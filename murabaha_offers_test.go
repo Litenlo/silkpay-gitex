@@ -96,7 +96,6 @@ func TestVersionedOfferLifecycle(t *testing.T) {
 	statusTest(t, accept(99, amina), 404)
 	clock.Add(86400)
 	amina = signInTest(t, server, fixtureEmail, primary)
-	omar = signInTest(t, server, secondFixtureEmail, secondary)
 	if got := read(); got.State != "expired" || got.Offer != nil {
 		t.Fatalf("deadline did not expire: %+v", got)
 	}

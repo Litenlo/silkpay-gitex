@@ -6,6 +6,7 @@ import (
 	"database/sql"
 	"embed"
 	"fmt"
+	"io/fs"
 	"log"
 	"net"
 	"net/http"
@@ -102,21 +103,32 @@ func frameAncestors(value string) string {
 	return "'none'"
 }
 
+// Both entry points serve the same explicitly embedded bank assets. The
+// standalone server also owns the root page and the tour scripts. In the
+// showcase those paths belong to the report handler.
+func registerWebAssets(mux *http.ServeMux, standalone bool) {
+	files := http.FileServerFS(webFiles)
+	if standalone {
+		mux.Handle("GET /{$}", files)
+	}
+	err := fs.WalkDir(webFiles, ".", func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() || path == "index.html" || (!standalone && strings.HasPrefix(path, "report/")) {
+			return nil
+		}
+		mux.Handle("GET /"+path, files)
+		return nil
+	})
+	if err != nil {
+		panic(err)
+	}
+}
+
 func newHandler(db *sql.DB, sha string) http.Handler {
 	mux := http.NewServeMux()
-	files := http.FileServerFS(webFiles)
-	for _, route := range []string{"/{$}", "/report/guest.js", "/report/player.js", "/report/gryphon.svg", "/report/pointer.css", "/style.css", "/brass_limestone.css", "/silkpay_components.css", "/silkpay_icons.js", "/translations.js", "/localization.js", "/ui.js", "/views.js", "/account_nickname_views.js", "/transfer_views.js", "/equipment_views.js", "/equipment_plan_views.js", "/recipient_views.js", "/insight_views.js", "/monthly_insight_views.js", "/agreement_print.js", "/agreement_views.js", "/servicing_views.js", "/financing_payments.js", "/early_settlement_views.js", "/notification_views.js", "/assets/work-laptop-kit.png",
-		"/assets/welcome-mobile-480.jpg",
-		"/assets/welcome-mobile-768.jpg",
-		"/assets/welcome-desktop-720.jpg",
-		"/assets/welcome-desktop-1440.jpg",
-		"/assets/catalogue-mobile-480.jpg",
-		"/assets/catalogue-mobile-768.jpg",
-		"/assets/catalogue-desktop-720.jpg",
-		"/assets/catalogue-desktop-1440.jpg",
-	} {
-		mux.Handle("GET "+route, files)
-	}
+	registerWebAssets(mux, true)
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
 		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
 		defer cancel()
@@ -126,7 +138,7 @@ func newHandler(db *sql.DB, sha string) http.Handler {
 		}
 		writeJSON(w, http.StatusOK, map[string]string{"status": "ok", "sha": sha})
 	})
-	registerBankAPI(mux, db)
+	newCustomerAPI(db).registerBankAPI(mux)
 	ancestors := frameAncestors(os.Getenv("SILKPAY_FRAME_ANCESTOR"))
 	csp := "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors " + ancestors + "; form-action 'self'"
 	protected := http.NewCrossOriginProtection().Handler(mux)
@@ -149,8 +161,7 @@ func newHandler(db *sql.DB, sha string) http.Handler {
 	})
 }
 
-func registerBankAPI(mux *http.ServeMux, db *sql.DB) {
-	api := newCustomerAPI(db)
+func (api *customerAPI) registerBankAPI(mux *http.ServeMux) {
 	api.register(mux)
 	api.registerMonthlyInsights(mux)
 	api.registerTransfers(mux)

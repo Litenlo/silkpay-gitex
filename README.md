@@ -6,7 +6,7 @@ Six CodeGryphon agents worked on 41 tasks to build a retail banking prototype fo
 
 ## Run the report and application
 
-With Go 1.27 installed, run these commands from the repository root.
+With Go 1.27.5 or later installed, run these commands from the repository root.
 
 ```sh
 go mod download
@@ -33,12 +33,32 @@ docker compose up --build
 
 Compose publishes the report on the loopback interface at port 8080. The image contains the Go binary and embedded assets. Its default build omits the optional downloadable ZIP.
 
+## Where to start in the code
+
+| Area | Entry points |
+| --- | --- |
+| Public site and guest lifecycle | [showcase.go](showcase.go), [visits.go](visits.go) |
+| Sign-in and shared request handling | [sessions.go](sessions.go), [http_api.go](http_api.go) |
+| Bank and demo data | [ui.js](ui.js), [storage.go](storage.go), [transfers.go](transfers.go), [murabaha_workflow.go](murabaha_workflow.go) |
+| Build replay and documents | [site.js](report/site.js), [timing.js](report/timing.js), [library.js](report/library.js), [records.js](report/records.js) |
+| Narrated tour | [presentation.js](report/presentation.js) controls the theatre. [player.js](report/player.js) drives the bank in the iframe. |
+
 ## Verify the build
 
 ```sh
 go mod verify
 go vet ./...
 go test -count=1 ./...
+```
+
+Run `python tests/publication.py` with Python 3.11 or later to verify the article markup and links. After packaging, add `--source dist/silkpay.zip` to check the archive structure and integrity. See [operating the showcase](docs/operations.md) for deployment checks.
+
+Go files follow `gofmt`. JavaScript and CSS use Prettier 3.5.0 with the repository configuration. With the optional tools installed, run the following checks from the repository root.
+
+```sh
+staticcheck ./...
+govulncheck ./...
+prettier --check "*.js" "*.css" "report/*.js" "report/*.css"
 ```
 
 For the optional browser test, use Python 3.11 or later in a virtual environment. Leave the Go service running in another terminal.

@@ -1,154 +1,17 @@
 package main
 
 import (
-	"context"
-	"database/sql"
 	"embed"
-	"encoding/base64"
-	"io/fs"
 	"log"
 	"net"
 	"net/http"
 	"os"
 	"strings"
-	"sync"
 	"time"
 )
 
 //go:embed report
 var reportFiles embed.FS
-
-const (
-	guestTTL    = 30 * time.Minute
-	maxGuests   = 96
-	guestCookie = "silkpay_visit"
-)
-
-type scopeKey struct{}
-type scope struct {
-	path   string
-	secure bool
-}
-
-func (s scope) cookie(name, value string, maxAge int) *http.Cookie {
-	return &http.Cookie{Name: name, Value: value, Path: s.path, HttpOnly: true, SameSite: http.SameSiteStrictMode, Secure: s.secure, MaxAge: maxAge}
-}
-
-type guest struct {
-	db      *sql.DB
-	api     http.Handler
-	last    time.Time
-	active  int
-	retired bool
-}
-type visits struct {
-	mu       sync.Mutex
-	guests   map[string]*guest
-	signIns  chan struct{}
-	creating int
-}
-
-func newVisits() *visits {
-	return &visits{guests: make(map[string]*guest), signIns: make(chan struct{}, 4)}
-}
-func (v *visits) retire(key string, g *guest) {
-	delete(v.guests, key)
-	g.retired = true
-	if g.active == 0 {
-		g.db.Close()
-	}
-}
-func (v *visits) expire(now time.Time) {
-	v.mu.Lock()
-	defer v.mu.Unlock()
-	for key, g := range v.guests {
-		if g.active == 0 && now.Sub(g.last) >= guestTTL {
-			v.retire(key, g)
-		}
-	}
-}
-func (v *visits) release(g *guest) {
-	v.mu.Lock()
-	defer v.mu.Unlock()
-	g.active--
-	if g.retired && g.active == 0 {
-		g.db.Close()
-	}
-}
-
-// A visitor's manual demo and narrated tour have separate, disposable ledgers.
-// Only a sign-in may allocate a database. Static files never allocate one.
-func (v *visits) handler(s scope) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Cache-Control", "no-store")
-		login := r.Method == "POST" && r.URL.Path == "/api/sign-in"
-		if login {
-			select {
-			case v.signIns <- struct{}{}:
-				defer func() { <-v.signIns }()
-			default:
-				apiError(w, 429, "Sign-in is busy. Please retry.")
-				return
-			}
-		}
-		var id string
-		if c, err := r.Cookie(guestCookie); err == nil {
-			id = c.Value
-		}
-		now := time.Now()
-		v.mu.Lock()
-		key := s.path + id
-		g := v.guests[key]
-		if g != nil && g.active == 0 && now.Sub(g.last) >= guestTTL {
-			v.retire(key, g)
-			g = nil
-		}
-		if r.Method == "POST" && r.URL.Path == "/api/reset" {
-			if g != nil {
-				v.retire(key, g)
-			}
-			v.mu.Unlock()
-			http.SetCookie(w, s.cookie(guestCookie, "", -1))
-			http.SetCookie(w, s.cookie("silkpay_demo_session", "", -1))
-			w.WriteHeader(http.StatusNoContent)
-			return
-		}
-		if g == nil {
-			if !login {
-				v.mu.Unlock()
-				apiError(w, 401, "Sign in to continue.")
-				return
-			}
-			if len(v.guests)+v.creating >= maxGuests {
-				v.mu.Unlock()
-				apiError(w, 503, "The demo is full. Try again later.")
-				return
-			}
-			v.creating++
-			v.mu.Unlock()
-			db, err := openDemoDB(r.Context(), ":memory:", "demo-only")
-			v.mu.Lock()
-			v.creating--
-			if err != nil {
-				v.mu.Unlock()
-				storeError(w, "start demo", err)
-				return
-			}
-			id = base64.RawURLEncoding.EncodeToString(randBytes(32))
-			key = s.path + id
-			api := http.NewServeMux()
-			registerBankAPI(api, db)
-			g = &guest{db: db, api: api}
-			v.guests[key] = g
-		}
-		g.last = now
-		g.active++
-		v.mu.Unlock()
-		defer v.release(g)
-		http.SetCookie(w, s.cookie(guestCookie, id, int(guestTTL.Seconds())))
-		g.api.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), scopeKey{}, s)))
-	}
-}
 
 func showcase(v *visits, publicHost string) http.Handler {
 	router := http.NewServeMux()
@@ -167,20 +30,13 @@ func showcase(v *visits, publicHost string) http.Handler {
 		pages.ServeHTTP(w, r)
 	})
 	router.HandleFunc("GET /documents.zip", downloadDocuments)
-	bank := http.FileServerFS(webFiles)
+	registerWebAssets(router, false)
 	for _, prefix := range []string{"/bank", "/tour"} {
 		router.HandleFunc("GET "+prefix+"/{$}", func(w http.ResponseWriter, r *http.Request) {
 			http.ServeFileFS(w, r, webFiles, "index.html")
 		})
 		router.Handle(prefix+"/api/", http.StripPrefix(prefix, v.handler(scope{path: prefix + "/", secure: publicHost != ""})))
 	}
-	// The bank's absolute asset paths stay compatible with the original web client.
-	fs.WalkDir(webFiles, ".", func(path string, d fs.DirEntry, err error) error {
-		if err == nil && !d.IsDir() && path != "index.html" && !strings.HasPrefix(path, "report/") {
-			router.Handle("GET /"+path, bank)
-		}
-		return err
-	})
 	info, err := os.Stat("dist/silkpay.zip")
 	sourceOK := err == nil && info.Mode().IsRegular()
 	router.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
@@ -200,7 +56,7 @@ func showcase(v *visits, publicHost string) http.Handler {
 		}
 		local := host == "127.0.0.1" || strings.EqualFold(host, "localhost")
 		if (publicHost == "" && !local) || (publicHost != "" && !strings.EqualFold(host, publicHost)) {
-			http.Error(w, "Unexpected host", 403)
+			http.Error(w, "Unexpected host", http.StatusForbidden)
 			return
 		}
 		w.Header().Set("X-Content-Type-Options", "nosniff")
