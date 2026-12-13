@@ -3,7 +3,15 @@ function transferPicker(label, name, accounts, selected) {
   const select = node('select', undefined, 'transfer-control', `transfer-${name.toLowerCase()}`);
   select.name = name;
   for (const account of accounts) {
-    const option = node('option', account.balanceFils == null ? account.name : copy('{label} · {amount}', { label: demoLabel(account.id, account.name), amount: money(account.balanceFils) }));
+    const option = node(
+      'option',
+      account.balanceFils == null
+        ? account.name
+        : copy('{label} · {amount}', {
+            label: demoLabel(account.id, account.name),
+            amount: money(account.balanceFils),
+          })
+    );
     option.value = account.id;
     select.append(option);
   }
@@ -30,7 +38,9 @@ async function transferAction(panel, output, controls, pendingText, operation, o
   const signal = currentRead.signal;
   const trigger = controls[0];
   const label = languageBindings.get(trigger)?.get('textContent') ?? trigger.textContent;
-  controls.forEach((control) => { control.disabled = true; });
+  controls.forEach((control) => {
+    control.disabled = true;
+  });
   setDisplay(trigger, copy(pendingText));
   panel.setAttribute('aria-busy', 'true');
   setTransferMessage(output);
@@ -43,7 +53,9 @@ async function transferAction(panel, output, controls, pendingText, operation, o
   } finally {
     setDisplay(trigger, label);
     panel.removeAttribute('aria-busy');
-    controls.forEach((control) => { control.disabled = false; });
+    controls.forEach((control) => {
+      control.disabled = false;
+    });
   }
   if (!panel.isConnected || signal.aborted) return;
   if (!failure) onSuccess(result);
@@ -52,14 +64,22 @@ async function transferAction(panel, output, controls, pendingText, operation, o
 }
 
 function transferRequest(path, { signal, body } = {}) {
-  return request(path, { signal, method: 'POST', ...(body ? {
-    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-  } : {}) });
+  return request(path, {
+    signal,
+    method: 'POST',
+    ...(body
+      ? {
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        }
+      : {}),
+  });
 }
 
 function normalizeTransferInput(raw, language) {
   if (language === 'ar') {
-    const normalized = raw.replace(/[٠-٩۰-۹]/g, (digit) => String((digit.codePointAt(0) - (digit <= '٩' ? 0x660 : 0x6f0))))
+    const normalized = raw
+      .replace(/[٠-٩۰-۹]/g, (digit) => String(digit.codePointAt(0) - (digit <= '٩' ? 0x660 : 0x6f0)))
       .replace(/٫/g, '.');
     if (!/^\d+(?:\.\d{1,2})?$/.test(normalized) || !/[1-9]/.test(normalized)) return null;
     return normalized;
@@ -71,10 +91,16 @@ function normalizeTransferInput(raw, language) {
 
 function renderTransferForm(accounts, recipients, draft = {}) {
   const heading = node('h2', copy(recipients.length ? 'Transfer money' : 'Transfer between your accounts'));
-  if (!accounts.length || accounts.length + recipients.length < 2) return detail(heading, node('p', copy('No eligible destinations are available.')));
+  if (!accounts.length || accounts.length + recipients.length < 2)
+    return detail(heading, node('p', copy('No eligible destinations are available.')));
   const fields = node('form', undefined, 'transfer-form', 'transfer-form');
   const source = transferPicker(copy('From account'), 'sourceId', accounts, draft.sourceId || accounts[0].id);
-  const destination = transferPicker(copy('To account'), 'destinationId', [...accounts, ...recipients], draft.destinationId || (accounts[1] || recipients[0]).id);
+  const destination = transferPicker(
+    copy('To account'),
+    'destinationId',
+    [...accounts, ...recipients],
+    draft.destinationId || (accounts[1] || recipients[0]).id
+  );
   const destinationControl = destination.querySelector('select');
   const amount = node('input', undefined, 'transfer-control', 'transfer-amount');
   amount.name = 'amount';
@@ -87,7 +113,12 @@ function renderTransferForm(accounts, recipients, draft = {}) {
   amount.value = draft.amount || '';
   const amountLabel = node('label', copy('Amount (AED)'));
   amountLabel.append(amount);
-  const hint = node('p', copy('Enter an ungrouped amount, for example 125.50 AED.'), 'secondary', 'transfer-amount-hint');
+  const hint = node(
+    'p',
+    copy('Enter an ungrouped amount, for example 125.50 AED.'),
+    'secondary',
+    'transfer-amount-hint'
+  );
   hint.id = 'transfer-amount-hint';
   amount.setAttribute('aria-describedby', hint.id);
   const output = transferMessage();
@@ -111,7 +142,19 @@ function renderTransferForm(accounts, recipients, draft = {}) {
   };
   fields.append(source, destination, amountLabel, hint, output, review);
   fields.addEventListener('input', clearError);
-  const panel = detail(heading, node('p', copy(recipients.length ? 'Move simulated AED between your accounts or send it to an approved recipient.' : 'Move simulated AED between accounts you own.'), 'secondary'), fields);
+  const panel = detail(
+    heading,
+    node(
+      'p',
+      copy(
+        recipients.length
+          ? 'Move simulated AED between your accounts or send it to an approved recipient.'
+          : 'Move simulated AED between accounts you own.'
+      ),
+      'secondary'
+    ),
+    fields
+  );
   panel.classList.add('transfer-entry');
   fields.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -127,21 +170,38 @@ function renderTransferForm(accounts, recipients, draft = {}) {
       showError('Enter a positive AED amount with at most two decimal places within the demo limit.', amount);
       return;
     }
-    transferAction(panel, output, [review, ...fields.querySelectorAll('select, input')], 'Preparing review…',
-      (signal) => transferRequest('/api/transfers/quote', { signal, body: { ...input, amount: canonicalAmount } }),
+    transferAction(
+      panel,
+      output,
+      [review, ...fields.querySelectorAll('select, input')],
+      'Preparing review…',
+      (signal) =>
+        transferRequest('/api/transfers/quote', { signal, body: { ...input, amount: canonicalAmount } }),
       (quote) => {
         view.replaceChildren(renderTransferReview(quote, accounts, recipients, input));
         focusContent();
-      }, (error) => showError(serviceErrorCopy(error), error.code === 'invalid_accounts' ? destinationControl : [400, 409].includes(error.status) ? amount : review));
+      },
+      (error) =>
+        showError(
+          serviceErrorCopy(error),
+          error.code === 'invalid_accounts'
+            ? destinationControl
+            : [400, 409].includes(error.status)
+              ? amount
+              : review
+        )
+    );
   });
   return panel;
 }
 
 function transferTerms(record) {
   const terms = node('dl', undefined, 'transfer-terms', 'transfer-terms');
-  const party = (name, id) => id ? copy('{label} · {reference}', { label: demoLabel(id, name), reference: id }) : name;
+  const party = (name, id) =>
+    id ? copy('{label} · {reference}', { label: demoLabel(id, name), reference: id }) : name;
   const fields = [
-    ['Debited from', party(record.sourceName, record.sourceId)], ['Credited to', party(record.destinationName, record.destinationId)],
+    ['Debited from', party(record.sourceName, record.sourceId)],
+    ['Credited to', party(record.destinationName, record.destinationId)],
   ];
   if (record.direction === 'credit') fields.push(['Amount credited', money(record.amountFils)]);
   else fields.push(['Fee', money(record.feeFils)], ['Total debit', money(record.totalDebitFils)]);
@@ -151,60 +211,137 @@ function transferTerms(record) {
 
 function transferSummary(title, record, testId) {
   const summary = node('div', undefined, 'transfer-overview');
-  summary.append(sectionHeading(title, testId === 'transfer-receipt' ? 'receipt' : 'transfers', testId),
-    node('bdi', money(record.amountFils), 'amount', 'transfer-summary-amount'));
+  summary.append(
+    sectionHeading(title, testId === 'transfer-receipt' ? 'receipt' : 'transfers', testId),
+    node('bdi', money(record.amountFils), 'amount', 'transfer-summary-amount')
+  );
   return summary;
 }
 
 function renderTransferReview(quote, accounts, recipients, draft) {
   const output = transferMessage();
-  const edit = button(copy('Edit transfer'), () => {
-    view.replaceChildren(renderTransferForm(accounts, recipients, draft));
-    view.querySelector('[data-testid="transfer-amount"]').focus();
-  }, 'transfer-edit');
-  const cancel = button(copy('Cancel'), () => {
-    view.replaceChildren(renderTransferForm(accounts, recipients));
-    focusContent();
-  }, 'transfer-cancel');
-  const confirm = button(copy('Confirm transfer'), () => transferAction(layout, output, [confirm, edit, cancel], 'Confirming transfer…',
-    (signal) => transferRequest(`/api/transfers/${encodeURIComponent(quote.reference)}/confirm`, { signal }),
-    (receipt) => {
-      location.hash = `#transfers/${encodeURIComponent(receipt.reference)}`;
-      refreshNotificationBadge();
+  const edit = button(
+    copy('Edit transfer'),
+    () => {
+      view.replaceChildren(renderTransferForm(accounts, recipients, draft));
+      view.querySelector('[data-testid="transfer-amount"]').focus();
     },
-    (error) => {
-      const uncertain = !error.status || error.status >= 500;
-      setTransferMessage(output, uncertain ? 'The result could not be confirmed. Retry this same quote to check whether it posted.' : serviceErrorCopy(error));
-      edit.hidden = cancel.hidden = uncertain;
-      setDisplay(confirm, copy(uncertain ? 'Retry confirmation' : 'Confirm transfer'));
-      confirm.focus();
-    }), 'transfer-confirm');
+    'transfer-edit'
+  );
+  const cancel = button(
+    copy('Cancel'),
+    () => {
+      view.replaceChildren(renderTransferForm(accounts, recipients));
+      focusContent();
+    },
+    'transfer-cancel'
+  );
+  const confirm = button(
+    copy('Confirm transfer'),
+    () =>
+      transferAction(
+        layout,
+        output,
+        [confirm, edit, cancel],
+        'Confirming transfer…',
+        (signal) =>
+          transferRequest(`/api/transfers/${encodeURIComponent(quote.reference)}/confirm`, { signal }),
+        (receipt) => {
+          location.hash = `#transfers/${encodeURIComponent(receipt.reference)}`;
+          refreshNotificationBadge();
+        },
+        (error) => {
+          const uncertain = !error.status || error.status >= 500;
+          setTransferMessage(
+            output,
+            uncertain
+              ? 'The result could not be confirmed. Retry this same quote to check whether it posted.'
+              : serviceErrorCopy(error)
+          );
+          edit.hidden = cancel.hidden = uncertain;
+          setDisplay(confirm, copy(uncertain ? 'Retry confirmation' : 'Confirm transfer'));
+          confirm.focus();
+        }
+      ),
+    'transfer-confirm'
+  );
   confirm.className = 'primary';
   const actions = node('div', undefined, 'statement-actions');
   actions.append(confirm, edit, cancel);
   const layout = node('div', undefined, 'transfer-layout transfer-review');
   const summary = transferSummary('Review transfer', quote, 'transfer-review-heading');
   const total = node('p', undefined, 'transfer-total-callout');
-  total.append(node('span', copy('Total debit'), 'secondary'), node('bdi', money(quote.totalDebitFils), undefined, 'transfer-review-total'));
+  total.append(
+    node('span', copy('Total debit'), 'secondary'),
+    node('bdi', money(quote.totalDebitFils), undefined, 'transfer-review-total')
+  );
   summary.append(total);
-  layout.append(summary, detail(transferTerms(quote),
-    node('p', copy('Quote expires {date} UAE time. No money moves until you confirm.', { date: liveFormat(() => dubaiTimestamp(quote.expiresAt)) }), 'secondary'), output, actions));
+  layout.append(
+    summary,
+    detail(
+      transferTerms(quote),
+      node(
+        'p',
+        copy('Quote expires {date} UAE time. No money moves until you confirm.', {
+          date: liveFormat(() => dubaiTimestamp(quote.expiresAt)),
+        }),
+        'secondary'
+      ),
+      output,
+      actions
+    )
+  );
   return layout;
 }
 
 function renderTransferReceipt(receipt, back = 'activity') {
-  const time = node('time', copy('{date} UAE time', { date: liveFormat(() => dubaiTimestamp(receipt.postedAt)) }), undefined, 'transfer-posted-at');
+  const time = node(
+    'time',
+    copy('{date} UAE time', { date: liveFormat(() => dubaiTimestamp(receipt.postedAt)) }),
+    undefined,
+    'transfer-posted-at'
+  );
   time.dateTime = receipt.postedAt;
   const layout = node('div', undefined, 'transfer-layout');
   const summary = transferSummary('Transfer posted', receipt, 'transfer-receipt');
-  summary.append(node('p', copy(({ internal: 'Between your own accounts', debit: 'Sent transfer', credit: 'Received transfer' })[receipt.direction] || 'Posted movement'), 'secondary'));
+  summary.append(
+    node(
+      'p',
+      copy(
+        { internal: 'Between your own accounts', debit: 'Sent transfer', credit: 'Received transfer' }[
+          receipt.direction
+        ] || 'Posted movement'
+      ),
+      'secondary'
+    )
+  );
   const actions = node('div', undefined, 'statement-actions');
-  const backLabel = back === 'notifications' ? 'Back to notifications' : back.startsWith('activity') ? 'View activity' : 'Back to statement';
-  actions.append(link(copy(backLabel), back, 'text-link back', 'transfer-receipt-back'),
+  const backLabel =
+    back === 'notifications'
+      ? 'Back to notifications'
+      : back.startsWith('activity')
+        ? 'View activity'
+        : 'Back to statement';
+  actions.append(
+    link(copy(backLabel), back, 'text-link back', 'transfer-receipt-back'),
     link(copy('View accounts'), 'accounts', 'text-link', 'transfer-receipt-accounts'),
-    documentPrintButton('Print receipt', 'print-transfer-receipt'));
-  layout.append(summary, detail(node('p', copy('Reference: {reference}', { reference: receipt.reference }), 'transfer-reference', 'transfer-reference'), time,
-    transferTerms(receipt), node('p', copy('Synthetic demo receipt'), 'secondary'), actions));
+    documentPrintButton('Print receipt', 'print-transfer-receipt')
+  );
+  layout.append(
+    summary,
+    detail(
+      node(
+        'p',
+        copy('Reference: {reference}', { reference: receipt.reference }),
+        'transfer-reference',
+        'transfer-reference'
+      ),
+      time,
+      transferTerms(receipt),
+      node('p', copy('Synthetic demo receipt'), 'secondary'),
+      actions
+    )
+  );
   layout.classList.add('posted-receipt');
   return layout;
 }

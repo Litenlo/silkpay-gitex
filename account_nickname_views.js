@@ -1,5 +1,10 @@
 function accountDisplayLabel(entry) {
-  const label = node('bdi', entry.nickname ?? demoLabel(entry.id, entry.name), 'account-display-label', 'account-display-label');
+  const label = node(
+    'bdi',
+    entry.nickname ?? demoLabel(entry.id, entry.name),
+    'account-display-label',
+    'account-display-label'
+  );
   return label;
 }
 
@@ -52,10 +57,11 @@ function nicknameEditor(entry, label) {
   let retryValue;
   const page = currentRead;
   const route = location.hash;
-  const active = () => section.isConnected && currentRead === page && location.hash === route && !signOut.disabled;
+  const active = () =>
+    section.isConnected && currentRead === page && location.hash === route && !signOut.disabled;
 
   function updateError(text = '', invalid = false) {
-    setDisplay(error, typeof (text) === 'string' ? copy(text) : (text));
+    setDisplay(error, typeof text === 'string' ? copy(text) : text);
     input.setAttribute('aria-describedby', invalid ? `${hint.id} ${error.id}` : hint.id);
     if (invalid) input.setAttribute('aria-invalid', 'true');
     else input.removeAttribute('aria-invalid');
@@ -82,7 +88,7 @@ function nicknameEditor(entry, label) {
     editor.hidden = true;
     edit.hidden = false;
     edit.setAttribute('aria-expanded', 'false');
-    setDisplay(status, typeof (text) === 'string' ? copy(text) : (text));
+    setDisplay(status, typeof text === 'string' ? copy(text) : text);
     edit.focus();
   }
 
@@ -126,7 +132,9 @@ function nicknameEditor(entry, label) {
     setDisplay(status, copy(nickname === null ? 'Restoring original label…' : 'Saving nickname…'));
     try {
       const result = await request(`/api/accounts/${encodeURIComponent(entry.id)}/nickname`, {
-        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nickname }),
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nickname }),
         signal: page?.signal,
       });
       if (!active()) return;
@@ -139,7 +147,9 @@ function nicknameEditor(entry, label) {
       setDisplay(status, copy(''));
       setPending(false);
       if (failure.status === 400 && nickname !== null) return reject(serviceErrorCopy(failure));
-      updateError('Could not confirm the nickname change. Retry or reopen the account to check the saved label.');
+      updateError(
+        'Could not confirm the nickname change. Retry or reopen the account to check the saved label.'
+      );
       retryValue = nickname;
       retryWrite.hidden = false;
       retryWrite.focus();

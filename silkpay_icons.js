@@ -16,11 +16,20 @@ function silkPayIcon(name) {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
   for (const [attribute, value] of Object.entries({
-    viewBox: '0 0 24 24', width: '24', height: '24', fill: 'none', stroke: 'currentColor',
-    'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-    'aria-hidden': 'true', focusable: 'false', class: `silk-icon${name === 'back' ? ' silk-icon-directional' : ''}`,
+    viewBox: '0 0 24 24',
+    width: '24',
+    height: '24',
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': '2',
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true',
+    focusable: 'false',
+    class: `silk-icon${name === 'back' ? ' silk-icon-directional' : ''}`,
     'data-icon': name,
-  })) svg.setAttribute(attribute, value);
+  }))
+    svg.setAttribute(attribute, value);
   const path = document.createElementNS(ns, 'path');
   path.setAttribute('d', silkPayIcons[name]);
   svg.append(path);

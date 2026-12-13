@@ -1,22 +1,22 @@
 // The site uses the English string as the key. Original project records stay verbatim.
 const requested = new URLSearchParams(location.search).get('lang');
-export const lang = ['ar','fr'].includes(requested) ? requested : 'en';
+export const lang = ['ar', 'fr'].includes(requested) ? requested : 'en';
 export const rtl = lang === 'ar';
-export const bankURL = '/bank/?lang='+lang;
+export const bankURL = '/bank/?lang=' + lang;
 const dictionary = new Map();
-const add = rows => {
+const add = (rows) => {
   for (const line of rows.trim().split('\n')) {
-    const [en,fr,ar] = line.split('|');
-    if (!en || !fr || !ar) throw Error('Incomplete translation: '+en);
-    dictionary.set(en, {fr,ar});
+    const [en, fr, ar] = line.split('|');
+    if (!en || !fr || !ar) throw Error('Incomplete translation: ' + en);
+    dictionary.set(en, { fr, ar });
   }
 };
-export const t = key => dictionary.get(key)?.[lang] ?? key;
-export const number = n => new Intl.NumberFormat(lang==='ar'?'ar-AE':lang).format(n);
-export const timeLabel = ms => {
-  const h = Math.floor(ms/3600000);
-  const m = String(Math.floor(ms/60000)%60).padStart(2,'0');
-  return lang==='fr'?h+' h '+m+' min':rtl?h+' س '+m+' د':h+'h '+m+'m';
+export const t = (key) => dictionary.get(key)?.[lang] ?? key;
+export const number = (n) => new Intl.NumberFormat(lang === 'ar' ? 'ar-AE' : lang).format(n);
+export const timeLabel = (ms) => {
+  const h = Math.floor(ms / 3600000);
+  const m = String(Math.floor(ms / 60000) % 60).padStart(2, '0');
+  return lang === 'fr' ? h + ' h ' + m + ' min' : rtl ? h + ' س ' + m + ' د' : h + 'h ' + m + 'm';
 };
 
 add(`
@@ -347,37 +347,41 @@ Permettre de demander de l’aide depuis son contrat|إتاحة طلب المس�
 Comparer les plans de financement avant la demande|مقارنة خطط تمويل المعدات قبل تقديم الطلب
 Répéter la démo multilingue de SilkPay pour le salon|تجربة نسخة سيلك باي متعددة اللغات للمعرض
 Repenser SilkPay Personal comme une banque numérique haut de gamme|إعادة تصميم سيلك باي للأفراد كمصرف رقمي فاخر
-`.trim().split('\n').map(line=>line.split('|'));
-export const translatedTitle = ({key,title}) => lang==='en' ? title : titles[Number(key.slice(3))-1]?.[rtl?1:0] ?? title;
+`
+  .trim()
+  .split('\n')
+  .map((line) => line.split('|'));
+export const translatedTitle = ({ key, title }) =>
+  lang === 'en' ? title : (titles[Number(key.slice(3)) - 1]?.[rtl ? 1 : 0] ?? title);
 
 export function localize(root) {
-  for (const link of root.querySelectorAll('a[href="/bank/"]')) link.href=bankURL;
-  if (lang==='en') return;
-  const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  for (const link of root.querySelectorAll('a[href="/bank/"]')) link.href = bankURL;
+  if (lang === 'en') return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
-    const node=walker.currentNode;
+    const node = walker.currentNode;
     if (node.parentElement.closest('script, [data-original]')) continue;
-    const key=node.data.trim();
-    if (dictionary.has(key)) node.data=node.data.replace(key,t(key));
+    const key = node.data.trim();
+    if (dictionary.has(key)) node.data = node.data.replace(key, t(key));
   }
-  for(const node of root.querySelectorAll('[aria-label],[placeholder],[alt]')) {
-    for(const attr of ['aria-label','placeholder','alt']) {
-      const key=node.getAttribute(attr);
-      if (key && dictionary.has(key)) node.setAttribute(attr,t(key));
+  for (const node of root.querySelectorAll('[aria-label],[placeholder],[alt]')) {
+    for (const attr of ['aria-label', 'placeholder', 'alt']) {
+      const key = node.getAttribute(attr);
+      if (key && dictionary.has(key)) node.setAttribute(attr, t(key));
     }
   }
 }
 
 export function setupLocale() {
-  document.documentElement.lang=lang;
-  document.documentElement.dir=rtl?'rtl':'ltr';
-  document.title=t('Six AI agents.')+' '+t('One banking app.')+' | CodeGryphon · GITEX GLOBAL 2026';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+  document.title = t('Six AI agents.') + ' ' + t('One banking app.') + ' | CodeGryphon · GITEX GLOBAL 2026';
   localize(document.body);
-  const selector=document.getElementById('site-language');
-  selector.value=lang;
-  selector.onchange=()=>{
-    const url=new URL(location.href);
-    url.searchParams.set('lang',selector.value);
+  const selector = document.getElementById('site-language');
+  selector.value = lang;
+  selector.onchange = () => {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', selector.value);
     location.assign(url);
   };
 }

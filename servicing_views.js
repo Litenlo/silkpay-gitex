@@ -1,4 +1,8 @@
-const servicingTopics = { statement: 'Financing statement', schedule: 'Payment schedule', agreement: 'Accepted agreement' };
+const servicingTopics = {
+  statement: 'Financing statement',
+  schedule: 'Payment schedule',
+  agreement: 'Accepted agreement',
+};
 const servicingStates = { submitted: 'Submitted', replied: 'Replied' };
 const servicingSelection = '[data-testid="servicing-selected"]';
 
@@ -16,8 +20,12 @@ function servicingEndpoint(reference) {
 }
 
 function servicingBack(entry) {
-  return link(copy(entry.via === 'payments' ? 'Back to financing payments' : 'Back to agreement'),
-    entry.back, 'text-link back', 'servicing-back');
+  return link(
+    copy(entry.via === 'payments' ? 'Back to financing payments' : 'Back to agreement'),
+    entry.back,
+    'text-link back',
+    'servicing-back'
+  );
 }
 
 function servicingReference(reference) {
@@ -34,8 +42,18 @@ function servicingRequestPath(entry, reference) {
 
 function servicingHistoryRow(item, entry, selected) {
   const row = node('li', undefined, undefined, 'servicing-request');
-  const title = node('h4', copy(servicingTopics[item.topic]), undefined, selected ? 'servicing-selected' : undefined);
-  const open = link(undefined, servicingRequestPath(entry, item.reference), 'text-link', 'servicing-open-request');
+  const title = node(
+    'h4',
+    copy(servicingTopics[item.topic]),
+    undefined,
+    selected ? 'servicing-selected' : undefined
+  );
+  const open = link(
+    undefined,
+    servicingRequestPath(entry, item.reference),
+    'text-link',
+    'servicing-open-request'
+  );
   open.append(servicingReference(item.reference));
   if (selected) open.setAttribute('aria-current', 'true');
   row.append(title, open, node('p', copy('Version {version}', { version: item.offerVersion }), 'secondary'));
@@ -47,14 +65,23 @@ function servicingHistoryRow(item, entry, selected) {
     event.append(node('span', copy('{status}: ', { status: copy(servicingStates[status]) })), time);
     events.append(event);
   }
-  row.append(events, node('p', copy('Synthetic reply'), 'secondary'), node('p', copy(item.reply), undefined, 'servicing-reply'));
+  row.append(
+    events,
+    node('p', copy('Synthetic reply'), 'secondary'),
+    node('p', copy(item.reply), undefined, 'servicing-reply')
+  );
   return row;
 }
 
 function renderServicingLoadError(error, entry) {
   const missing = error.status === 404;
   const heading = node('h2', copy('Financing help'));
-  const message = node('p', copy(missing ? 'This agreement is unavailable.' : 'Could not load request history.'), undefined, 'servicing-load-error');
+  const message = node(
+    'p',
+    copy(missing ? 'This agreement is unavailable.' : 'Could not load request history.'),
+    undefined,
+    'servicing-load-error'
+  );
   message.setAttribute('role', 'alert');
   const panel = detail(servicingBack(entry), heading, message);
   if (!missing) panel.append(button(copy('Retry'), () => routePage(true), 'servicing-load-retry'));
@@ -65,14 +92,27 @@ function renderServicingRequests(reference, { offerVersion, requests }, entry) {
   const metadata = node('p', undefined, 'servicing-reference');
   const token = servicingReference(reference);
   token.dataset.testid = 'servicing-agreement-reference';
-  metadata.append(node('span', copy('Agreement reference: {reference}', { reference: '' })), token,
-    node('span', copy('Version {version}', { version: offerVersion }), 'secondary'));
-  const panel = detail(servicingBack(entry), node('h2', copy('Financing help'), undefined, 'servicing-heading'), metadata);
+  metadata.append(
+    node('span', copy('Agreement reference: {reference}', { reference: '' })),
+    token,
+    node('span', copy('Version {version}', { version: offerVersion }), 'secondary')
+  );
+  const panel = detail(
+    servicingBack(entry),
+    node('h2', copy('Financing help'), undefined, 'servicing-heading'),
+    metadata
+  );
   panel.classList.add('servicing-page');
   const layout = node('div', undefined, 'servicing-layout');
   const formCard = node('section', undefined, 'servicing-card');
-  formCard.append(node('h3', copy('New request')),
-    node('p', copy('Demo requests receive an immediate synthetic reply. Do not enter personal information.'), 'secondary'));
+  formCard.append(
+    node('h3', copy('New request')),
+    node(
+      'p',
+      copy('Demo requests receive an immediate synthetic reply. Do not enter personal information.'),
+      'secondary'
+    )
+  );
   const form = node('form', undefined, undefined, 'servicing-form');
   form.noValidate = true; // Keep validation text and focus in the active app locale.
   const label = node('label', copy('Help topic'));
@@ -87,7 +127,12 @@ function renderServicingRequests(reference, { offerVersion, requests }, entry) {
     option.value = value;
     topic.append(option);
   }
-  const inlineError = node('p', copy('Choose a topic before sending.'), 'servicing-error', 'servicing-topic-error');
+  const inlineError = node(
+    'p',
+    copy('Choose a topic before sending.'),
+    'servicing-error',
+    'servicing-topic-error'
+  );
   inlineError.id = 'servicing-topic-error';
   inlineError.setAttribute('role', 'alert');
   inlineError.hidden = true;
@@ -96,7 +141,9 @@ function renderServicingRequests(reference, { offerVersion, requests }, entry) {
     topic.removeAttribute('aria-invalid');
     topic.removeAttribute('aria-describedby');
   };
-  topic.addEventListener('change', () => { if (Object.hasOwn(servicingTopics, topic.value)) clearError(); });
+  topic.addEventListener('change', () => {
+    if (Object.hasOwn(servicingTopics, topic.value)) clearError();
+  });
   const send = node('button', copy('Send request'), 'primary', 'servicing-send');
   send.type = 'submit';
   const feedback = node('p', undefined, 'secondary servicing-feedback', 'servicing-feedback');
@@ -107,7 +154,12 @@ function renderServicingRequests(reference, { offerVersion, requests }, entry) {
   const historyCard = node('section', undefined, 'servicing-card');
   const historyList = node('ul', undefined, 'archive-list');
   const empty = node('p', copy('No servicing requests yet.'), 'secondary', 'servicing-empty');
-  const missing = node('p', copy('This request is unavailable.'), 'secondary', 'servicing-request-unavailable');
+  const missing = node(
+    'p',
+    copy('This request is unavailable.'),
+    'secondary',
+    'servicing-request-unavailable'
+  );
   missing.setAttribute('role', 'alert');
   historyCard.append(node('h3', copy('Request history')), missing, empty, historyList);
   layout.append(formCard, historyCard);
@@ -119,7 +171,8 @@ function renderServicingRequests(reference, { offerVersion, requests }, entry) {
     empty.hidden = receipts.size > 0 || Boolean(selected);
     missing.hidden = !selected || receipts.has(selected);
     historyList.replaceChildren();
-    for (const item of receipts.values()) historyList.append(servicingHistoryRow(item, entry, item.reference === selected));
+    for (const item of receipts.values())
+      historyList.append(servicingHistoryRow(item, entry, item.reference === selected));
   };
   drawHistory();
   const page = currentRead;

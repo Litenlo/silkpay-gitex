@@ -39,7 +39,14 @@ function renderMonthlyInsights(data, accountRoute, params) {
     else location.hash = hash;
   });
 
-  const totalsHeading = node('h3', copy('Posted totals for {month}', { month: liveFormat(() => silkPayLanguage === 'fr' ? calendarMonth(new Date(`${data.month}-01T00:00:00Z`)) : data.month) }));
+  const totalsHeading = node(
+    'h3',
+    copy('Posted totals for {month}', {
+      month: liveFormat(() =>
+        silkPayLanguage === 'fr' ? calendarMonth(new Date(`${data.month}-01T00:00:00Z`)) : data.month
+      ),
+    })
+  );
   totalsHeading.id = 'monthly-totals';
   const totals = node('dl', undefined, 'transfer-terms', 'insights-totals');
   for (const [label, value, id] of [
@@ -49,10 +56,25 @@ function renderMonthlyInsights(data, accountRoute, params) {
   ]) {
     totals.append(node('dt', copy(label)), node('dd', insightMoney(value), undefined, id));
   }
-  const panel = detail(link(copy('Back to statement'), back, 'text-link back'), node('h2', copy('Monthly insights')),
-    node('p', copy('{label} · {reference}', { label: demoLabel(data.accountId, data.accountName), reference: data.accountId }), 'secondary'), form, totalsHeading, totals);
+  const panel = detail(
+    link(copy('Back to statement'), back, 'text-link back'),
+    node('h2', copy('Monthly insights')),
+    node(
+      'p',
+      copy('{label} · {reference}', {
+        label: demoLabel(data.accountId, data.accountName),
+        reference: data.accountId,
+      }),
+      'secondary'
+    ),
+    form,
+    totalsHeading,
+    totals
+  );
   if (data.incomingFils === 0n && data.outgoingFils === 0n) {
-    panel.append(node('p', copy('No posted movements in this UAE calendar month.'), 'secondary', 'insights-empty'));
+    panel.append(
+      node('p', copy('No posted movements in this UAE calendar month.'), 'secondary', 'insights-empty')
+    );
   }
   return panel;
 }

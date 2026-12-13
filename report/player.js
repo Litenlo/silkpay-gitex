@@ -3,14 +3,21 @@
   const center = location.origin;
   const mode = new URLSearchParams(location.search).get('mode');
   const requested = new URLSearchParams(location.search).get('lang');
-  const locale = ['ar','fr'].includes(requested) ? requested : 'en';
+  const locale = ['ar', 'fr'].includes(requested) ? requested : 'en';
   const short = mode === 'highlights';
   let stopped = false;
-  let frozenAt = 0, frozenMs = 0;
+  let frozenAt = 0,
+    frozenMs = 0;
   const now = () => (stopped ? frozenAt : performance.now()) - frozenMs;
-  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-  window.addEventListener('message', event => {
-    if (event.source !== parent || event.origin !== center || event.data?.type !== 'silkpay-pause' || stopped === event.data.paused) return;
+  const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  window.addEventListener('message', (event) => {
+    if (
+      event.source !== parent ||
+      event.origin !== center ||
+      event.data?.type !== 'silkpay-pause' ||
+      stopped === event.data.paused
+    )
+      return;
     stopped = event.data.paused;
     if (stopped) frozenAt = performance.now();
     else frozenMs += performance.now() - frozenAt;
@@ -19,25 +26,27 @@
       else if (animation.playState === 'paused') animation.play();
     }
   });
-  const plan = await fetch('/report/show.json').then(r => r.json());
+  const plan = await fetch('/report/show.json').then((r) => r.json());
   const steps = [];
   let active = true;
   for (const step of plan.steps) {
     if (step.id === 'sign-out') active = mode === 'all';
     if (step.id === 'language-select') active = mode === 'all' || step.value === (short ? locale : mode);
-    if (short && step.id === locale+'-accounts') active = false;
-    if (short && step.id === locale+'-transfer') active = true;
-    if (short && step.id === locale+'-servicing') break;
+    if (short && step.id === locale + '-accounts') active = false;
+    if (short && step.id === locale + '-transfer') active = true;
+    if (short && step.id === locale + '-servicing') break;
     if (active) steps.push(step);
   }
-  const pause = async ms => {
+  const pause = async (ms) => {
     const until = now() + ms;
-    while (stopped || now() < until) await delay(stopped ? 70 : Math.max(1,until - now()));
+    while (stopped || now() < until) await delay(stopped ? 70 : Math.max(1, until - now()));
   };
   const pace = short ? 0.79 : 1.45;
   const beat = (ms) => pause(ms * pace);
-  const send = (status, cue) => window.parent.postMessage({ type: 'silkpay-walkthrough', status, cue }, center);
-  const choose = (id) => document.querySelector(`[data-testid="${CSS.escape(id)}"]`) ?? document.getElementById(id);
+  const send = (status, cue) =>
+    window.parent.postMessage({ type: 'silkpay-walkthrough', status, cue }, center);
+  const choose = (id) =>
+    document.querySelector(`[data-testid="${CSS.escape(id)}"]`) ?? document.getElementById(id);
   const signOut = () => choose('sign-out') ?? document.querySelector('button[data-action="logout"]');
   const language = typeof applyLanguage === 'function' ? choose('language-select') : null;
   const page = document.querySelector('main');
@@ -59,8 +68,11 @@
   async function panPage(next) {
     if (!page || next.every((value, index) => Math.abs(value - pageOffset[index]) < 1)) return;
     const offset = ([x, y]) => `${x}px ${y}px`;
-    const motion = page.animate([{ translate: offset(pageOffset) }, { translate: offset(next) }],
-      { duration: 340 * pace, easing: 'ease-in-out', fill: 'forwards' });
+    const motion = page.animate([{ translate: offset(pageOffset) }, { translate: offset(next) }], {
+      duration: 340 * pace,
+      easing: 'ease-in-out',
+      fill: 'forwards',
+    });
     await motion.finished;
     page.style.translate = next.some(Boolean) ? offset(next) : originalTranslate;
     pageOffset = next;
@@ -85,21 +97,31 @@
     const next = [field ? fieldX : rect.left + rect.width / 2, rect.top + rect.height / 2];
     const distance = Math.hypot(next[0] - position[0], next[1] - position[1]);
     const duration = Math.max(350, Math.min(780, distance * 0.85)) * pace;
-    const motion = pointer.animate([{ transform: translate(position) }, { transform: translate(next) }],
-      { duration, easing: 'cubic-bezier(.22,.72,.23,1)', fill: 'forwards' });
+    const motion = pointer.animate([{ transform: translate(position) }, { transform: translate(next) }], {
+      duration,
+      easing: 'cubic-bezier(.22,.72,.23,1)',
+      fill: 'forwards',
+    });
     await motion.finished;
     pointer.style.transform = translate(next);
     position = next;
     motion.cancel();
-    ripple.animate([{ opacity: .95, transform: 'scale(.35)' }, { opacity: 0, transform: 'scale(1.5)' }],
-      { duration: 540 * pace, easing: 'ease-out' });
+    ripple.animate(
+      [
+        { opacity: 0.95, transform: 'scale(.35)' },
+        { opacity: 0, transform: 'scale(1.5)' },
+      ],
+      { duration: 540 * pace, easing: 'ease-out' }
+    );
   }
 
   async function waitFor(elements, label) {
     for (let attempt = 0; attempt < 100; attempt++) {
       const element = elements().find((item) => item?.getClientRects().length && !item.disabled);
       if (element && !document.querySelector('main[aria-busy="true"]')) return element;
-      if (document.querySelector('#error:not([hidden]), #sign-in-error:not([hidden])')?.getClientRects().length) {
+      if (
+        document.querySelector('#error:not([hidden]), #sign-in-error:not([hidden])')?.getClientRects().length
+      ) {
         throw new Error('SilkPay reported an error.');
       }
       await pause(120);
@@ -145,7 +167,10 @@
     const first = steps.find((step) => step.id);
     if (first) {
       const entry = await waitFor(() => [choose(first.id), signOut()], first.id);
-      if (entry !== choose(first.id)) { await pointAt(entry); entry.click(); }
+      if (entry !== choose(first.id)) {
+        await pointAt(entry);
+        entry.click();
+      }
     }
     let cueEndsAt = 0;
     for (const step of steps) {
@@ -158,15 +183,26 @@
       if (step.action === 'fill') await fill(step.id, step.value);
       if (step.action === 'click') await click(step.id);
       if (step.action === 'hold') await beat(step.ms);
-      if (step.action === 'wait') await waitFor(() => [choose(step.id)].filter((element) => !step.text ||
-        element?.textContent.replace(/\s+/g, ' ').includes(step.text)), step.id);
+      if (step.action === 'wait')
+        await waitFor(
+          () =>
+            [choose(step.id)].filter(
+              (element) => !step.text || element?.textContent.replace(/\s+/g, ' ').includes(step.text)
+            ),
+          step.id
+        );
     }
     await pause(Math.max(0, cueEndsAt - now()));
     send('finished');
   }
 
-  await play().catch(error => { console.error(error); send('failed'); }).finally(() => {
-    if (page) page.style.translate = originalTranslate;
-    document.documentElement.classList.remove('showcase-playing');
-  });
+  await play()
+    .catch((error) => {
+      console.error(error);
+      send('failed');
+    })
+    .finally(() => {
+      if (page) page.style.translate = originalTranslate;
+      document.documentElement.classList.remove('showcase-playing');
+    });
 })();

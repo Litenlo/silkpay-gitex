@@ -10,9 +10,13 @@
     const [page, action, section, detail] = location.hash.slice(1).split('?')[0].split('/');
     const task = {
       accounts: section === 'insights' ? '22' : '06',
-      transfers: '08', activity: '13', notifications: '19', recipients: '20',
+      transfers: '08',
+      activity: '13',
+      notifications: '19',
+      recipients: '20',
       agreements: section === 'servicing' ? '38' : section === 'print' ? '16' : '24',
-      equipment: action === 'compare' ? '39' : action === 'payments' ? (detail === 'estimate' ? '36' : '26') : '12'
+      equipment:
+        action === 'compare' ? '39' : action === 'payments' ? (detail === 'estimate' ? '36' : '26') : '12',
     };
     const report = silkPayLanguage === 'en' ? '/' : '/?lang=' + silkPayLanguage;
     document.querySelector('.report-nav a').href = report;
@@ -25,8 +29,10 @@
   byId('reset-demo').onclick = async () => {
     if (!confirm(translate('Reset this demo? This clears your simulated activity.'))) return;
     try {
-      await request('/api/reset', {method:'POST'});
+      await request('/api/reset', { method: 'POST' });
       location.replace('/bank/');
-    } catch { alert(translate('The reset failed. Please try again.')); }
+    } catch {
+      alert(translate('The reset failed. Please try again.'));
+    }
   };
 })();
