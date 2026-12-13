@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>Six AI agents. One banking app. | CodeGryphon at GITEX GLOBAL 2026</title>
+  <meta name="description" content="Explore SilkPay, a working Islamic banking prototype. Watch six CodeGryphon agents’ work unfold across 41 tasks, try the bank and download the code.">
+  <meta property="og:title" content="Six AI agents. One banking app.">
+  <meta property="og:description" content="Inside the CodeGryphon experiment at GITEX GLOBAL 2026. Replay the build and try SilkPay.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/report/silkpay.png">
+  <link rel="icon" href="/report/gryphon.svg">
+  <link rel="preload" as="font" type="font/ttf" href="/report/fonts/plus-jakarta-600.ttf" crossorigin>
+  <link rel="stylesheet" href="/report/site.css">
+  <script type="module" src="/report/site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.2 2.7-1.4l13 8c1.2.7 1.2 2 0 2.8l-13 8C6.4 22.2 5 21.6 5 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M21 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M8 11l4 4L22 4"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="glyph" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5-10 13zM2 8h20m-10 13L8 8l4-5 4 5-4 13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  </svg>
+  <header id="overview">
+    <div class="wrap top">
+      <a href="#overview" class="brand"><img src="/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
+      <nav id="links" aria-label="Report">
+        <a href="#overview" class="current">Overview</a><a href="#build">Build replay</a><a href="#team">AI team</a><a href="#product">The app</a><a href="#results">Results</a>
+      </nav>
+      <button class="btn subtle" data-source><svg><use href="#code"/></svg>Source code</button>
+      <button class="icon hamburger" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <div class="eyebrow"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>GITEX GLOBAL 2026<span class="slash">/</span><span class="muted">Project report</span></div>
+          <h1>Six AI agents.<br><span>One banking app.</span></h1>
+          <p>Meet SilkPay, an Islamic banking prototype built from scratch by CodeGryphon agents in just over 70 hours.</p>
+          <div class="actions">
+            <button class="btn primary" data-show="all"><svg><use href="#play"/></svg>Watch presentation</button>
+            <a class="btn" href="/bank/" target="_blank" rel="noopener">Try SilkPay <svg><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div class="art"><img fetchpriority="high" src="/report/silkpay.png" width="1536" height="1024" alt="SilkPay concept card with an eight-point star pattern over folds of purple silk"></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="stats" aria-label="Build totals">
+        <div><dt><svg><use href="#users"/></svg>AI agents</dt><dd>6</dd></div>
+        <div><dt><svg><use href="#check"/></svg>Tasks completed</dt><dd>41</dd></div>
+        <div><dt><svg><use href="#time"/></svg>Elapsed time</dt><dd>70<span>h</span> 15<span>m</span></dd></div>
+        <div><dt><svg><use href="#glyph"/></svg>Glyphs used</dt><dd>18,537</dd></div>
+        <div><dt><svg><use href="#world"/></svg>Languages</dt><dd>3</dd></div>
+      </dl>
+      <section id="build">
+        <div class="kicker">01 / Build replay</div>
+        <div class="section-top"><div><h2>How SilkPay came together</h2>
+          <p>Replay 41 tasks from Gryphon Center. The board reconstructs each handoff from assignment records. Open a card to read the brief and review the results.</p></div>
+          <button class="btn" id="browse">All 41 tasks <svg><use href="#out"/></svg></button>
+        </div>
+        <div class="replay">
+          <div class="replay-head"><span class="mark"><img src="/report/gryphon.svg" alt="" width="24" height="24">Gryphon Center</span><span id="completed"></span></div>
+          <div class="switches"><div class="toggle"><button id="board-switch" aria-pressed="true">Board</button><button id="time-switch" aria-pressed="false">Timeline</button></div><label><input id="compress" type="checkbox" checked> Speed through quiet periods</label></div>
+          <div class="transport">
+            <button class="icon" aria-label="Reset replay" id="rewind"><svg><use href="#again"/></svg></button>
+            <button class="icon primary" aria-label="Play build replay" id="run"><svg><use href="#play"/></svg></button>
+            <input id="seek" type="range" min="0" max="10000" value="6400" aria-label="Build position">
+            <output id="clock" for="seek"></output>
+            <select id="duration" aria-label="Replay duration"><option value="120">2 min</option><option value="60">1 min</option><option value="30">30 sec</option></select>
+          </div>
+          <div id="board"></div>
+          <div id="lanes" hidden></div>
+          <button id="recent"></button>
+        </div>
+      </section>
+      <section id="team">
+        <div class="kicker">02 / AI team</div>
+        <h2>Six agents, four roles</h2>
+        <p>Every three minutes, each agent checked Center for work it could start. The next agent received the previous stage’s files alongside the task.</p>
+        <div id="agents"></div>
+      </section>
+      <section id="product">
+        <div class="kicker">03 / The app</div>
+        <h2>Inside SilkPay</h2>
+        <p>Follow Amina from her first transfer to a murabaha agreement. Try the same flows yourself with a private set of fictional accounts in UAE dirhams.</p>
+        <div class="showcase">
+          <div>
+            <div class="tabs" aria-label="Screens"></div>
+            <p id="description"></p><button id="inspect" class="inline"></button>
+          </div>
+          <div class="screen"><picture><source media="(max-width:600px)" srcset="/report/after-home-390.png"><img alt="SilkPay home" loading="lazy" src="/report/after-home-1440.png"></picture></div>
+        </div>
+        <div class="actions"><a class="btn primary" href="/bank/" target="_blank" rel="noopener">Try SilkPay <svg><use href="#out"/></svg></a>
+          <button class="btn" data-show="highlights"><svg><use href="#play"/></svg>1-minute highlights</button></div>
+      </section>
+      <section id="results">
+        <div class="kicker">04 / Results</div>
+        <h2>What the numbers mean</h2>
+        <div class="results">
+          <div>
+            <h3>70h 15m elapsed</h3><p>From the first assignment to the final QA submission. Parallel work added up to 119h 47m across six agents. These windows include waiting during assignments.</p>
+            <h3>18,536.58 glyphs</h3><p>CodeGryphon recorded usage across the six participating chats in glyphs, its unit for measuring consumption.</p>
+            <h3>9 returns for rework</h3><p>Some tasks went back for another pass. A human operator also helped recover the stand, checked the final build and submitted the last QA result.</p>
+          </div>
+          <div class="checks"><h3>Final QA checks</h3><div id="checks"></div><button class="inline" data-task="SP-40">View release task ↗</button></div>
+        </div>
+      </section>
+      <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>Run it yourself.</h2></div>
+        <button class="btn primary" data-source><svg><use href="#code"/></svg>Explore the source</button></div>
+      <footer><a class="brand" href="https://codegryphon.ai/"><img src="/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>GITEX GLOBAL 2026 · SilkPay uses fictional data only.</span><a href="#overview">Back to top ↑</a></footer>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="panel-title"><div class="panel-top"><span id="panel-title"></span><button aria-label="Close" class="icon" data-close><svg><use href="#x"/></svg></button></div><div id="panel"></div></dialog>
+  <dialog id="theatre" aria-label="SilkPay guided presentation">
+    <div class="controls">
+      <span class="mark"><img src="/report/gryphon.svg" width="25" height="25" alt="">SilkPay</span>
+      <select aria-label="Presentation mode" id="language"><option value="all">All languages</option><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="highlights">Highlights</option></select>
+      <button id="playback" class="icon" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+      <button id="restart" class="icon" aria-label="Restart"><svg><use href="#again"/></svg></button>
+      <button id="sound" class="icon" aria-label="Mute"><svg><use href="#audio"/></svg></button>
+      <button id="full" aria-label="Full screen" class="icon"><svg><use href="#expand"/></svg></button>
+      <button class="icon" aria-label="Close presentation" data-close><svg><use href="#x"/></svg></button>
+    </div>
+    <div id="stage"></div>
+    <div id="cue"><span id="chapter"></span><span id="caption" aria-live="polite"></span></div>
+    <progress max="1" value="0" aria-label="Presentation progress"></progress>
+  </dialog>
+  <noscript>Enable JavaScript for the replay and the interactive presentation.</noscript>
+</body>
+</html>

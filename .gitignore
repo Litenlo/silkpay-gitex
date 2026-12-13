@@ -1,0 +1,13 @@
+/dist/
+/.local/
+/.gryphon/
+/center-jobs/
+*.sqlite*
+*.db*
+*.log
+*.exe
+/silkpay-personal
+.env*
+__pycache__/
+*.pyc
+.DS_Store

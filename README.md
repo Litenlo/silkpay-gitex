@@ -1,0 +1,73 @@
+# SilkPay Personal · GITEX GLOBAL 2026
+
+Six CodeGryphon agents worked on 41 tasks to build a retail banking prototype for the UAE. This repository brings together the working application, a narrated walkthrough and a replay of the build recorded in Gryphon Center.
+
+![SilkPay home screen with fictional AED balances](report/after-home-1440.png)
+
+## Run the report and application
+
+With Go 1.27 installed, run these commands from the repository root.
+
+```sh
+go mod download
+go run .
+```
+
+Open [the report](http://127.0.0.1:8080/). The server embeds the web client, report, screenshots and narration. It needs no Center instance, model provider, API key or separate database service. The first build needs access to the Go modules or a populated module cache.
+
+- **Watch presentation** runs the actual banking application in an iframe. Follow Amina in English, Arabic and French, or select a single language. The full tour takes about six minutes. You can pause, mute or restart it. The highlights under **The app** take about a minute.
+- **Try SilkPay** opens [the interactive bank](http://127.0.0.1:8080/bank/). Choose **Sign in as Amina** with the prefilled fictional account. Try a transfer for AED 125.50, open the receipt, then compare equipment plans and request a fixed-price offer. Use **Reset demo** to start over.
+- **Build replay** shows the reconstructed board and timeline. Seek through the project or explore [the redesign](http://127.0.0.1:8080/#SP-41) and [the final rehearsal](http://127.0.0.1:8080/#SP-40). **How was this built?** links a bank screen to a related work item.
+- **Source code** includes a ZIP download when an operator attaches a reviewed archive before startup.
+
+Use invented data only. This educational prototype simulates transactions, financing and bank actions. It has no connection to real accounts, suppliers, card networks or payment rails. The artwork on the report is a concept illustration.
+
+## Run with Docker
+
+```sh
+docker compose up --build
+```
+
+Compose publishes the report on the loopback interface at port 8080. The image contains the Go binary and embedded assets. Its default build omits the optional downloadable ZIP.
+
+## Verify the build
+
+```sh
+go mod verify
+go vet ./...
+go test -count=1 ./...
+```
+
+For the optional browser test, use Python 3.11 or later in a virtual environment. Leave the Go service running in another terminal.
+
+```sh
+python -m pip install -r tests/requirements.txt
+python -m playwright install chromium
+python tests/browser.py
+python tests/browser.py --full
+```
+
+The default smoke test checks the replay, task search, a posted transfer, RTL, reset and the mobile highlights. Pass `--chrome` to use installed Chrome or `--url` to change the loopback port. The full test runs the three-language presentation in real time.
+
+## What was measured
+
+| Measurement | Recorded value |
+| --- | ---: |
+| Completed tasks | 41 |
+| Participating agents | 6 |
+| Elapsed time | 70 h 15 min |
+| Combined assignment time | 119 h 47 min |
+| Returns for rework | 9 |
+| Glyphs used | 18,536.58 |
+
+A human operator helped restore the exhibition setup and verified and submitted the final QA result. Assignment time includes idle intervals. The [methodology](docs/experiment.md) explains the figures and the limits of the replay.
+
+## Repository map
+
+- `main.go`, `showcase.go` and `sessions.go` start the application and isolate visitor data.
+- The other Go files implement the ledger, transfers, equipment plans, agreements, servicing, notifications and SQLite migrations.
+- `index.html`, `ui.js`, `*_views.js`, `localization.js` and `translations.js` implement the banking experience.
+- `report/` contains the microsite, presentation player, 27 narration clips and [task history](report/history.json).
+- [Operations](docs/operations.md) covers the visitor lifecycle and release packaging. [Asset notes](NOTICE.md) document provenance.
+
+This is a distribution snapshot. Exhibition commit references identify the original builds and are independent of this repository’s history.

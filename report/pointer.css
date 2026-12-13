@@ -1,0 +1,46 @@
+.showcase-playing body {
+  overflow-x: clip;
+}
+
+.showcase-pointer {
+  position: fixed;
+  z-index: 2147483647;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.showcase-pointer-tip {
+  position: absolute;
+  width: 24px;
+  height: 32px;
+  filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 1px #000);
+}
+.showcase-pointer-tip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #f9fdff;
+  clip-path: polygon(0 0, 97% 67%, 57% 69%, 75% 91%, 58% 100%, 39% 75%, 15% 100%);
+}
+.showcase-pointer > span {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  top: -17px;
+  left: -17px;
+  border: 3px solid #2cdab3;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 7px #0b473d;
+}
+.report-nav:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4%;background:#15141a;color:#ddd9ee;font:500 14px/1.5 system-ui;border-bottom:1px solid #3c3742}
+.report-nav button,.report-nav a{min-height:0;font:inherit;color:#e3dafb;padding:6px 12px;border:1px solid #50495d;border-radius:8px;text-decoration:none;background:none;cursor:pointer}
+.report-nav button:hover,.report-nav a:hover{background:#292433}
+@media(max-width:670px){.report-nav span{display:none}}
+@media print{.report-nav:not([hidden]){display:none}}
+
+.report-nav span{margin-inline-end:auto}
+@media(max-width:900px){.report-nav span{display:none}}
+@media(max-width:650px){.report-nav:not([hidden]){padding:9px 14px;gap:6px;flex-wrap:wrap;font-size:12px}.report-nav a,.report-nav button{padding:6px 8px}#related{order:3;flex:1 0 100%;text-align:center;border:0;color:#d0baff}}
