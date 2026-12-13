@@ -9,3 +9,6 @@
 !assets/**
 !report/
 !report/**
+
+!site/
+!site/**

@@ -1,4 +1,4 @@
-import { lang, rtl, t, number } from './locale.js';
+import { base, lang, rtl, t, number } from './locale.js';
 import { node, reportDate, reportLabel } from './reviews.js';
 
 const labels = {
@@ -149,7 +149,7 @@ export function renderRecord({ item, ext, content, byID, title, group, reader })
           : group;
   const brand = node('div', null, 'folio');
   const mark = node('img');
-  mark.src = '/report/gryphon.svg';
+  mark.src = base + '/report/gryphon.svg';
   mark.alt = '';
   brand.append(mark, node('strong', 'SilkPay'), node('span', t(type)), node('bdi', item.key));
   paper.append(brand);
@@ -193,7 +193,7 @@ export function renderRecord({ item, ext, content, byID, title, group, reader })
           const image = node('img');
           image.alt = '';
           image.loading = 'lazy';
-          image.src = '/report/library/' + target.file;
+          image.src = base + '/report/library/' + target.file;
           link.prepend(image);
           link.classList.add('proof');
         }

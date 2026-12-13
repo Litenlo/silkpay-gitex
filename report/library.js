@@ -1,9 +1,9 @@
-import { t, number } from './locale.js';
+import { base, taskURL, t, number } from './locale.js';
 import { collectReports, setupReports, node as create } from './reviews.js';
 import { renderRecord } from './records.js';
 
 const $ = (selector) => document.querySelector(selector);
-const root = '/report/library/';
+const root = base + '/report/library/';
 const groups = {
   all: 'All files',
   requirements: 'Requirements',
@@ -161,9 +161,7 @@ export function setupLibrary(tickets, stop, showTask, agents) {
   search.oninput = update;
   format.onchange = update;
   function openTask(key) {
-    history.replaceState(null, '', '#' + key);
-    reader.close();
-    showTask(key);
+    location.assign(taskURL(key));
   }
   async function open(item) {
     stop();

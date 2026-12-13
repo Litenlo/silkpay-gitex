@@ -1,5 +1,5 @@
 (async () => {
-  if (window.parent === window || location.pathname !== '/tour/') return;
+  if (window.parent === window || !location.pathname.endsWith('/tour/')) return;
   const center = location.origin;
   const mode = new URLSearchParams(location.search).get('mode');
   const requested = new URLSearchParams(location.search).get('lang');
@@ -26,7 +26,7 @@
       else if (animation.playState === 'paused') animation.play();
     }
   });
-  const plan = await fetch('/report/show.json').then((r) => r.json());
+  const plan = await fetch(bankBase + '/report/show.json').then((r) => r.json());
   const steps = [];
   let active = true;
   for (const step of plan.steps) {
@@ -116,7 +116,9 @@
   }
 
   async function waitFor(elements, label) {
-    for (let attempt = 0; attempt < 100; attempt++) {
+    // A cold Pages visit also downloads and compiles the Go module on sign-in.
+    const attempts = document.documentElement.dataset.runtime === 'browser' ? 400 : 100;
+    for (let attempt = 0; attempt < attempts; attempt++) {
       const element = elements().find((item) => item?.getClientRects().length && !item.disabled);
       if (element && !document.querySelector('main[aria-busy="true"]')) return element;
       if (

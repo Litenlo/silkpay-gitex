@@ -1,4 +1,7 @@
-const sandboxPath = ['/bank/', '/tour/'].includes(location.pathname) ? location.pathname.slice(0, -1) : '';
+const bankBase = document.documentElement.dataset.base || '';
+const bankRoute = location.pathname.slice(bankBase.length);
+const sandboxPath = ['/bank/', '/tour/'].includes(bankRoute) ? bankRoute.slice(0, -1) : '';
+const browserRuntime = document.documentElement.dataset.runtime === 'browser';
 const byId = (id) => document.getElementById(id);
 const view = byId('customer-view');
 const form = byId('credentials');
@@ -33,12 +36,15 @@ function link(label, route, className = 'text-link', testId) {
 }
 
 async function request(path, { signal, reviver, ...options } = {}) {
-  const timeout = AbortSignal.timeout(10000);
-  const response = await fetch(sandboxPath + path, {
+  const timeout = AbortSignal.timeout(browserRuntime ? 45000 : 10000);
+  const settings = {
     cache: 'no-store',
     ...options,
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-  });
+  };
+  const response = browserRuntime
+    ? await window.browserBank(path, settings)
+    : await fetch(sandboxPath + path, settings);
   if (!response.ok) {
     const payload = await response.json().catch(() => ({}));
     const message =

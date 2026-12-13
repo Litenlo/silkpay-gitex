@@ -13,7 +13,7 @@ The [catalog](../report/library/catalog.json) indexes 1,279 files delivered with
 
 ## Explore the collection
 
-Open [Project artifacts](http://127.0.0.1:8080/#artifacts) with the server running. Select Requirements, Pix designs, Development or Testing to browse a single stage. Each ticket also links to its files. Select **Print** in an article to print the document or save a PDF from the browser. The report interface and task titles support English, Arabic and French. The original material may include text in several languages.
+Open [Project artifacts](http://127.0.0.1:8080/en/artifacts/) with the server running. Select Requirements, Pix designs, Development or Testing to browse a single stage. Open the [task directory](http://127.0.0.1:8080/en/artifacts/#tasks) for a dedicated page per task. The language switcher keeps the same task open. Each page links to its files and prerequisite tasks. Select **Print** in an article to print the document or save a PDF from the browser. The report interface and task titles support English, Arabic and French. The original material may include text in several languages.
 
 - [SP-01 requirements](../report/library/SP-01/requirements.md) describe the first customer journeys, synthetic fixture and acceptance criteria.
 - [SP-31 design handoff](../report/library/SP-31/design-handoff.md) covers Arabic screens. The web reader pairs six Pix exports with their captured renders. The HTML uses system fonts. Use the PNG for the precise appearance during testing. The editable master requires project access in Gryphon.

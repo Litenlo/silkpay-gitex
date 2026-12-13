@@ -1,4 +1,4 @@
-import { lang, number, t } from './locale.js';
+import { base, lang, number, t } from './locale.js';
 
 export function node(tag, text, cls) {
   const element = document.createElement(tag);
@@ -72,7 +72,7 @@ export function setupReports(runs, byID) {
     const img = node('img');
     img.loading = 'lazy';
     img.alt = '';
-    img.src = '/report/library/' + byID.get('SP-40/qa-b/' + path).file;
+    img.src = base + '/report/library/' + byID.get('SP-40/qa-b/' + path).file;
     $('#release-shots').append(img);
   }
   const select = (key) => runs.filter((run) => key === 'all' || run.result === key);

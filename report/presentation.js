@@ -1,6 +1,6 @@
-import { lang, rtl, t, localize } from './locale.js';
+import { base, lang, rtl, t, localize } from './locale.js';
 
-export function setupPresentation(stopReplay) {
+export function setupPresentation(stopReplay, listTasks) {
   const $ = (sel) => document.querySelector(sel);
   const theatre = $('#theatre');
   const stage = $('#stage');
@@ -25,7 +25,7 @@ export function setupPresentation(stopReplay) {
   }
   function speak(cue) {
     audio.pause();
-    audio.src = '/report/audio/' + cue.id + '.wav';
+    audio.src = base + '/report/audio/' + cue.id + '.wav';
     $('#chapter').textContent =
       names[cue.lang] + '   /   ' + (cues.indexOf(cue.id) + 1) + ' ' + t('of') + ' ' + cues.length;
     $('#caption').textContent = cue.text;
@@ -72,7 +72,7 @@ export function setupPresentation(stopReplay) {
     localize(stage);
     $('#list-end').onclick = () => {
       theatre.close();
-      $('#browse').click();
+      listTasks();
     };
     $('#again-end').onclick = start;
   }
@@ -137,12 +137,14 @@ export function setupPresentation(stopReplay) {
     $('#theatre progress').value = 0;
     if (!theatre.open) theatre.showModal();
     try {
-      const [data, reset] = await Promise.all([
-        plan || fetch('/report/show.json').then((r) => r.json()),
-        fetch('/tour/api/reset', { method: 'POST' }),
-      ]);
+      const data = plan || (await fetch(base + '/report/show.json').then((r) => r.json()));
       if (epoch !== sequence) return;
-      if (!reset.ok) throw Error('reset failed');
+      // The static tour starts a fresh worker with each iframe.
+      if (document.documentElement.dataset.runtime !== 'browser') {
+        const reset = await fetch(base + '/tour/api/reset', { method: 'POST' });
+        if (epoch !== sequence) return;
+        if (!reset.ok) throw Error('reset failed');
+      }
       plan = data;
       cues =
         mode === 'highlights'
@@ -153,7 +155,7 @@ export function setupPresentation(stopReplay) {
       frame = document.createElement('iframe');
       frame.title = t('SilkPay live demo');
       frame.allow = 'focus-without-user-activation';
-      frame.src = '/tour/?mode=' + mode + '&lang=' + lang;
+      frame.src = base + '/tour/?mode=' + mode + '&lang=' + lang;
       stage.append(frame);
       watch();
     } catch {

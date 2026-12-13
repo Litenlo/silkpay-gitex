@@ -1,7 +1,10 @@
+//go:build !js
+
 package main
 
 import (
 	"embed"
+	"fmt"
 	"log"
 	"net"
 	"net/http"
@@ -16,9 +19,7 @@ var reportFiles embed.FS
 func showcase(v *visits, publicHost string) http.Handler {
 	router := http.NewServeMux()
 	pages := http.FileServerFS(reportFiles)
-	router.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFileFS(w, r, reportFiles, "report/index.html")
-	})
+	registerReport(router, publicHost)
 	router.HandleFunc("GET /report/", func(w http.ResponseWriter, r *http.Request) {
 		if strings.HasSuffix(r.URL.Path, "/") {
 			http.NotFound(w, r)
@@ -62,11 +63,20 @@ func showcase(v *visits, publicHost string) http.Handler {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "same-origin")
 		w.Header().Set("Content-Security-Policy", "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'self'")
+		if strings.HasPrefix(r.URL.Path, "/bank/") || strings.HasPrefix(r.URL.Path, "/tour/") || strings.HasPrefix(r.URL.Path, "/report/") || strings.HasSuffix(r.URL.Path, ".zip") {
+			w.Header().Set("X-Robots-Tag", "noindex")
+		}
 		protected.ServeHTTP(w, r)
 	})
 }
 
 func runShowcase() error {
+	if len(os.Args) > 1 {
+		if len(os.Args) != 4 {
+			return fmt.Errorf("usage: silkpay export PUBLIC_URL DIRECTORY")
+		}
+		return exportReport(os.Args[2], os.Args[3])
+	}
 	cfg, err := loadConfig()
 	if err != nil {
 		return err

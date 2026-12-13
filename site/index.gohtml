@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="{{.Lang}}" dir="{{if eq .Lang "ar"}}rtl{{else}}ltr{{end}}" data-base="{{.Base}}" data-page="{{.Kind}}" {{if .Base}}data-runtime="browser"{{end}}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>{{.Title}}</title>
+  <meta name="description" content="{{.Description}}">
+  <link rel="canonical" href="{{.Canonical}}">
+  {{range .LabelsForLinks}}<link rel="alternate" hreflang="{{.}}" href="{{$.Origin}}{{$.Link .}}">
+  {{end}}<link rel="alternate" hreflang="x-default" href="{{.Origin}}{{.Link "en"}}">
+  <meta property="og:url" content="{{.Canonical}}">
+  <meta property="og:title" content="{{.Title}}">
+  <meta property="og:description" content="{{.Description}}">
+  <meta property="og:type" content="{{if eq .Kind "task"}}article{{else}}website{{end}}">
+  <meta property="og:image" content="{{.Origin}}{{.Image}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{.Base}}/report/gryphon.svg">
+  <link rel="preload" as="font" type="font/ttf" href="{{.Base}}/report/fonts/plus-jakarta-600.ttf" crossorigin>
+  <link rel="stylesheet" href="{{.Base}}/report/site.css">
+  <link rel="stylesheet" href="{{.Base}}/report/library.css">
+  <link rel="stylesheet" href="{{.Base}}/report/records.css">
+  <link rel="stylesheet" href="{{.Base}}/report/pages.css">
+  <script type="module" src="{{.Base}}/report/site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.2 2.7-1.4l13 8c1.2.7 1.2 2 0 2.8l-13 8C6.4 22.2 5 21.6 5 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-17a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M21 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M8 11l4 4L22 4"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="glyph" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5-10 13zM2 8h20m-10 13L8 8l4-5 4 5-4 13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  </svg>
+  <header id="overview">
+    <div class="wrap top">
+      <a href="{{.Home}}" class="brand"><img src="{{.Base}}/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
+      <nav id="links" aria-label="{{.T "Report"}}">
+        <a href="{{.Home}}" {{if eq .Kind "home"}}class="current" aria-current="page"{{end}}>{{.T "Overview"}}</a>
+        <a href="{{.Home}}demo/" {{if eq .Kind "demo"}}class="current" aria-current="page"{{end}}>{{.T "Demo"}}</a>
+        <a href="{{.Home}}build/" {{if eq .Kind "build"}}class="current" aria-current="page"{{end}}>{{.T "Build replay"}}</a>
+        <a href="{{.Home}}artifacts/" {{if or (eq .Kind "artifacts") (eq .Kind "task")}}class="current"{{end}}>{{.T "Artifacts"}}</a>
+        <a href="{{.Home}}#results">{{.T "Results"}}</a>
+      </nav>
+      <select id="site-language" dir="ltr" aria-label="{{.T "Site language"}}"><option value="en" lang="en" {{if eq .Lang "en"}}selected{{end}}>EN</option><option value="ar" lang="ar" {{if eq .Lang "ar"}}selected{{end}}>العربية</option><option value="fr" lang="fr" {{if eq .Lang "fr"}}selected{{end}}>FR</option></select>
+      <button class="btn subtle" aria-label="{{.T "Source code"}}" data-source><svg><use href="#code"/></svg>{{.T "Source code"}}</button>
+      <button class="icon hamburger" aria-label="{{.T "Menu"}}" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    {{if eq .Kind "home"}}<div class="hero">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <div class="eyebrow"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>GITEX GLOBAL 2026<span class="slash">/</span><span class="muted">{{.T "Project report"}}</span></div>
+          <h1>{{.T "Six AI agents."}}<br><span>{{.T "One banking app."}}</span></h1>
+          <p>{{.T "Meet SilkPay, an Islamic banking prototype built from scratch by CodeGryphon agents for the UAE."}}</p>
+          <div class="actions">
+            <button class="btn primary" data-show="all"><svg><use href="#play"/></svg>{{.T "Watch presentation"}}</button>
+            <a class="btn" href="{{.Base}}/bank/?lang={{.Lang}}" target="_blank" rel="noopener">{{.T "Try SilkPay"}} <svg><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div class="art"><img fetchpriority="high" src="{{.Base}}/report/silkpay.png" width="1536" height="1024" alt="{{.T "SilkPay concept card with an eight-point star pattern over folds of purple silk"}}"></div>
+      </div>
+    </div>
+    {{end}}<div class="wrap">
+      {{if eq .Kind "demo"}}<div class="page-head"><div class="kicker">SilkPay Personal · GITEX GLOBAL 2026</div><h1>{{.T "Watch SilkPay in action"}}</h1><p>{{.Description}}</p><div class="actions"><button class="btn primary" data-show="all"><svg><use href="#play"/></svg>{{.T "Watch presentation"}}</button><a class="btn" href="{{.Base}}/bank/?lang={{.Lang}}" target="_blank" rel="noopener">{{.T "Try SilkPay"}} ↗</a><button class="btn" data-show="{{.Lang}}">{{.T "Play this language"}}</button></div>{{if .Base}}<p class="small">{{.T "The demo uses fictional accounts. All actions run in this browser tab."}}</p>{{end}}</div>{{end}}
+      {{if or (eq .Kind "home") (eq .Kind "demo")}}<dl class="stats" aria-label="{{.T "Build totals"}}">
+        <div><dt><svg><use href="#users"/></svg>{{.T "AI agents"}}</dt><dd>6</dd></div>
+        <div><dt><svg><use href="#check"/></svg>{{.T "Tasks completed"}}</dt><dd>41</dd></div>
+        <div><dt><svg><use href="#time"/></svg>{{.T "Stage time"}}</dt><dd data-total>{{.StageTime}}</dd></div>
+        <div><dt><svg><use href="#glyph"/></svg>{{.T "Glyphs used"}}</dt><dd><bdi id="glyphs">{{.Glyphs}}</bdi><small><bdi dir="ltr" data-cost>{{.Cost}}</bdi></small></dd></div>
+        <div><dt><svg><use href="#world"/></svg>{{.T "Languages"}}</dt><dd>3</dd></div>
+      </dl>
+      {{end}}
+      {{if eq .Kind "home"}}
+      <div class="jump-grid">
+        <a href="{{.Home}}demo/"><span>01</span>{{.T "Watch SilkPay in action"}} ↗</a>
+        <a href="{{.Home}}build/"><span>02</span>{{.T "How SilkPay came together"}} ↗</a>
+        <a href="{{.Home}}artifacts/"><span>03</span>{{.T "Project artifacts"}} ↗</a>
+      </div>
+      {{end}}
+      {{if eq .Kind "build"}}<section id="build" class="detail">
+        <div class="kicker">{{.T "Build replay"}}</div>
+        <div class="section-top"><div><h1>{{.T "How SilkPay came together"}}</h1>
+          <p>{{.T "Replay 41 tasks from Gryphon Center. The clock skips breaks and counts parallel stages once. Open a card to read the brief and see each handoff."}}</p></div>
+          <button class="btn" id="browse">{{.T "All 41 tasks"}} <svg><use href="#out"/></svg></button>
+        </div>
+        <div class="replay">
+          <div class="replay-head"><span class="mark"><img src="{{.Base}}/report/gryphon.svg" alt="" width="24" height="24">Gryphon Center</span><span id="completed"></span></div>
+          <div class="switches"><div class="toggle"><button id="board-switch" aria-pressed="true">{{.T "Board"}}</button><button id="time-switch" aria-pressed="false">{{.T "Timeline"}}</button></div><label><input id="compress" type="checkbox" checked> {{.T "Even pacing"}}</label></div>
+          <div class="transport">
+            <button class="icon" aria-label="{{.T "Reset replay"}}" id="rewind"><svg><use href="#again"/></svg></button>
+            <button class="icon primary" aria-label="{{.T "Play build replay"}}" id="run"><svg><use href="#play"/></svg></button>
+            <input id="seek" type="range" min="0" max="10000" value="6400" aria-label="{{.T "Build position"}}">
+            <output id="clock" for="seek"></output>
+            <select id="duration" aria-label="{{.T "Replay duration"}}"><option value="120">{{.T "2 min"}}</option><option value="60">{{.T "1 min"}}</option><option value="30">{{.T "30 sec"}}</option></select>
+          </div>
+          <div id="board"></div>
+          <div id="lanes" hidden></div>
+          <button id="recent"></button>
+        </div>
+      </section>
+      {{template "directory" .}}
+      {{end}}
+      {{if eq .Kind "home"}}<section id="team">
+        <div class="kicker">{{.T "02 / AI team"}}</div>
+        <h2>{{.T "Six agents, four roles"}}</h2>
+        <p>{{.T "Every three minutes, each agent checked Center for work it could start. The next agent received the previous stage’s files alongside the task."}}</p>
+        <div id="agents">{{range .Agents}}<div class="agent"><span class="person">{{$.T .Title}}</span><span class="muted">{{$.AgentText .ID}}</span></div>{{end}}</div>
+      </section>
+      {{end}}
+      {{if eq .Kind "demo"}}<section id="product">
+        <div class="kicker">{{.T "03 / The app"}}</div>
+        <h2>{{.T "Inside SilkPay"}}</h2>
+        <p>{{.T "Follow Amina from her first transfer to a murabaha agreement. Try the same flows yourself with a private set of fictional accounts in UAE dirhams."}}</p>
+        <div class="showcase">
+          <div>
+            <div class="tabs" aria-label="{{.T "Screens"}}"></div>
+            <p id="description"></p><button id="inspect" class="inline"></button>
+          </div>
+          <div class="screen"><picture><source media="(max-width:600px)" srcset="{{.Base}}/report/after-home-390.png"><img alt="{{.T "SilkPay home"}}" loading="lazy" src="{{.Base}}/report/after-home-1440.png"></picture></div>
+        </div>
+        <div class="actions"><a class="btn primary" href="{{.Base}}/bank/?lang={{.Lang}}" target="_blank" rel="noopener">{{.T "Try SilkPay"}} <svg><use href="#out"/></svg></a>
+          <button class="btn" data-show="highlights"><svg><use href="#play"/></svg>{{.T "1-minute highlights"}}</button></div>
+      </section>
+      <section class="transcript"><div class="kicker">SilkPay · {{.Lang}}</div><h2>{{.T "Presentation transcript"}}</h2>
+      <ol>{{range .Transcript}}<li>{{.}}</li>{{end}}</ol></section>
+      {{end}}
+      {{if eq .Kind "home"}}<section id="results">
+        <div class="kicker">{{.T "04 / Results"}}</div>
+        <h2>{{.T "What the numbers mean"}}</h2>
+        <div class="results">
+          <div>
+            <h3><span data-total>{{.StageTime}}</span> {{.T "of recorded stages"}}</h3><p>{{.T "We count the time between assignment and a submission or return for rework. Overlaps count once. Breaks and 67 attempts released without a result are excluded."}}</p><p>{{.T "Across individual agents the same stages total"}} <strong data-agents-total>{{.AgentTime}}</strong>{{.T ". These records measure handoffs and can include waiting within a stage."}}</p>
+            <h3><span id="exact-usage">{{.Usage}}</span> <bdi dir="ltr" data-cost>{{.Cost}}</bdi></h3>
+            <p id="cost-basis">{{.Basis}}</p>
+            <h3>{{.T "9 returns for rework"}}</h3><p>{{.T "Some tasks went back for another pass. A human operator also helped recover the stand, checked the final build and submitted the last QA result."}}</p>
+          </div>
+          <div class="checks"><h3>{{.T "Final QA checks"}}</h3><div id="checks">{{range .Verification.Checks}}<div><svg><use href="#check"/></svg>{{$.T .Check}}</div>{{end}}</div><div class="report-links"><a class="inline" href="{{.Home}}artifacts/#file/SP-40/qa-b/qa-report.json">{{.T "Read release report ↗"}}</a><button class="inline" data-task="SP-40">{{.T "View release task ↗"}}</button></div></div>
+        </div>
+      </section>
+      {{end}}
+      {{if eq .Kind "artifacts"}}<section id="artifacts" class="detail">
+        <div class="kicker">{{.T "05 / Artifacts"}}</div>
+        <div class="section-top">
+          <div><h1>{{.T "Project artifacts"}}</h1>
+            <p>{{.T "Explore requirements, Pix designs, development notes and test reports from all 41 tasks. Files are in their original languages. Private links and local details have been removed."}}</p>
+          </div>
+          <a class="btn" href="{{.Base}}/documents.zip" download><svg><use href="#down"/></svg>{{.T "Download all files"}}</a>
+        </div>
+        <a class="inline" href="#tasks">{{.T "Task pages"}} ↓</a>
+        <div id="categories" role="group" aria-label="{{.T "Project artifacts"}}"></div>
+        <div id="qa-reports" hidden>
+          <div class="report-heading">
+            <h3>{{.T "Test reports"}}</h3>
+            <a class="inline" href="#testing-files">{{.T "Browse all testing files →"}}</a>
+          </div>
+          <p>{{.T "Explore the final QA reports for 36 tasks and nine earlier reviews that sent work back to development. Each report keeps the findings from that run."}}</p>
+          <a class="release-card" href="#file/SP-40/qa-b/qa-report.json">
+            <div class="release-copy">
+              <div class="release-tag"><svg><use href="#check"/></svg><bdi>SP-40</bdi><span>{{.T "Release rehearsal"}}</span></div>
+              <h3>{{.T "One journey, three languages"}}</h3>
+              <p>{{.T "Follow the last rehearsal from sign-in to a financing agreement. Compare mobile and desktop layouts in English, Arabic and French."}}</p>
+              <span class="btn">{{.T "Read release report"}} <svg><use href="#out"/></svg></span>
+            </div>
+            <div id="release-shots" aria-hidden="true"></div>
+          </a>
+          <div id="reviews">
+            <div class="review-tools">
+              <div id="review-filter"></div>
+              <input id="report-search" type="search" aria-label="{{.T "Search reports"}}" placeholder="{{.T "Search reports…"}}">
+            </div>
+            <div id="report-list"></div>
+            <div class="pagination"><button class="btn subtle" id="older-back">{{.T "Previous"}}</button><output id="report-count"></output><button class="btn subtle" id="older-next">{{.T "Next"}}</button></div>
+          </div>
+        </div>
+        <div id="artifact-files">
+          <a class="inline" href="#testing" hidden>{{.T "← Back to test reports"}}</a>
+          <div class="filters">
+            <input type="search" id="file-search" aria-label="{{.T "Search files"}}" placeholder="{{.T "Search by task, title or filename…"}}">
+            <select id="format" aria-label="{{.T "File format"}}">
+              <option value="">{{.T "All formats"}}</option><option value="md">{{.T "Documents"}}</option><option value="png">{{.T "Images"}}</option>
+              <option value="html">{{.T "Pix exports"}}</option><option value="json">JSON</option><option value="csv">CSV</option><option value="js">{{.T "Test scripts"}}</option>
+            </select>
+          </div>
+          <div id="files"></div>
+          <div class="pagination"><button class="btn subtle" id="prev">{{.T "Previous"}}</button><output id="count"></output><button class="btn subtle" id="next">{{.T "Next"}}</button></div>
+        </div>
+      </section>
+      {{template "directory" .}}
+      {{end}}
+      {{if eq .Kind "task"}}{{template "task" .}}{{end}}
+      <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>{{.T "Run it yourself."}}</h2></div>
+        <button class="btn primary" data-source><svg><use href="#code"/></svg>{{.T "Explore the source"}}</button></div>
+      <div class="language-links">{{range .LabelsForLinks}}<a href="{{$.Link .}}" lang="{{.}}" hreflang="{{.}}">{{if eq . "ar"}}العربية{{else if eq . "fr"}}Français{{else}}English{{end}}</a>{{end}}</div>
+      <footer><a class="brand" href="https://codegryphon.ai/"><img src="{{.Base}}/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>{{.T "GITEX GLOBAL 2026 · SilkPay uses fictional data only."}}</span><a href="https://github.com/Litenlo/silkpay-gitex">GitHub ↗</a><a href="#overview">{{.T "Back to top ↑"}}</a></footer>
+    </div>
+  </main>
+  {{if eq .Kind "artifacts"}}<dialog id="reader" aria-labelledby="file-title">
+    <div class="panel-top">
+      <button id="reader-back" hidden aria-label="{{.T "Back to document"}}">←</button>
+      <div><button id="file-task" class="inline"></button><span id="file-title" dir="auto"></span></div>
+      <button id="print-file" class="btn subtle" aria-label="{{.T "Print"}}"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/></svg>{{.T "Print"}}</button>
+      <a class="btn subtle" download id="download" aria-label="{{.T "Download"}}"><svg><use href="#down"/></svg>{{.T "Download"}}</a>
+      <button class="icon" data-close aria-label="{{.T "Close"}}"><svg><use href="#x"/></svg></button>
+    </div>
+    <div id="preview"></div>
+  </dialog>
+  {{end}}<dialog id="drawer" aria-labelledby="panel-title"><div class="panel-top"><span id="panel-title"></span><button aria-label="{{.T "Close"}}" class="icon" data-close><svg><use href="#x"/></svg></button></div><div id="panel"></div></dialog>
+  {{if or (eq .Kind "home") (eq .Kind "demo")}}<dialog id="theatre" aria-label="{{.T "SilkPay guided presentation"}}">
+    <div class="controls">
+      <span class="mark"><img src="{{.Base}}/report/gryphon.svg" width="25" height="25" alt="">SilkPay</span>
+      <select aria-label="{{.T "Presentation mode"}}" id="language"><option value="all">{{.T "All languages"}}</option><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="highlights">{{.T "Highlights"}}</option></select>
+      <button id="playback" class="icon" aria-label="{{.T "Pause"}}"><svg><use href="#pause"/></svg></button>
+      <button id="restart" class="icon" aria-label="{{.T "Restart"}}"><svg><use href="#again"/></svg></button>
+      <button id="sound" class="icon" aria-label="{{.T "Mute"}}"><svg><use href="#audio"/></svg></button>
+      <button id="full" aria-label="{{.T "Full screen"}}" class="icon"><svg><use href="#expand"/></svg></button>
+      <button class="icon" aria-label="{{.T "Close presentation"}}" data-close><svg><use href="#x"/></svg></button>
+    </div>
+    <div id="stage"></div>
+    <div id="cue"><span id="chapter"></span><span id="caption" aria-live="polite"></span></div>
+    <progress max="1" value="0" aria-label="{{.T "Presentation progress"}}"></progress>
+  </dialog>
+  {{end}}<noscript>{{.T "Enable JavaScript for the replay and the interactive presentation."}}</noscript>
+</body>
+</html>

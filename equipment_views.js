@@ -65,7 +65,7 @@ function equipmentArt(item) {
   const picture = node('picture', undefined, 'photo-slot equipment-art');
   const mobile = node('source');
   mobile.media = '(max-width: 59.999rem)';
-  mobile.srcset = '/assets/catalogue-mobile-480.jpg 480w, /assets/catalogue-mobile-768.jpg 768w';
+  mobile.srcset = `${bankBase}/assets/catalogue-mobile-480.jpg 480w, ${bankBase}/assets/catalogue-mobile-768.jpg 768w`;
   mobile.sizes = '(max-width: 25rem) calc(100vw - 5rem), 80vw';
   mobile.setAttribute('width', '768');
   mobile.setAttribute('height', '576');
@@ -83,8 +83,8 @@ function equipmentArt(item) {
   );
   setDisplay(art, copy('Graphite laptop with power adapter and coiled cable on a wood desk.'), 'alt');
   art.sizes = '(min-width: 90rem) 41.25rem, 50vw';
-  art.srcset = '/assets/catalogue-desktop-720.jpg 720w, /assets/catalogue-desktop-1440.jpg 1440w';
-  art.src = '/assets/catalogue-desktop-720.jpg';
+  art.srcset = `${bankBase}/assets/catalogue-desktop-720.jpg 720w, ${bankBase}/assets/catalogue-desktop-1440.jpg 1440w`;
+  art.src = `${bankBase}/assets/catalogue-desktop-720.jpg`;
   picture.append(mobile, art);
   return picture;
 }

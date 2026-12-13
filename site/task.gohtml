@@ -1,0 +1,65 @@
+{{define "directory"}}
+<section class="directory" id="tasks">
+  <div class="kicker">Gryphon Center</div>
+  <h2>{{.T "Task pages"}}</h2>
+  <div class="directory-grid">
+    {{range .Tickets}}
+    <a class="story-card" href="{{$.TicketURL .Key}}">
+      <bdi>{{.Key}}</bdi><strong>{{$.TaskTitle .Key}}</strong>
+    </a>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+{{define "task"}}
+<article class="story">
+  <div class="crumbs"><a href="{{.Home}}">SilkPay</a> / <a href="{{.Home}}artifacts/">{{.T "Artifacts"}}</a> / <bdi>{{.Task.Key}}</bdi></div>
+  <div class="story-head {{if .Artwork}}with-art{{end}}">
+    <div><div class="kicker"><bdi>{{.Task.Key}}</bdi> · {{.T "Completed"}}</div>
+      <h1>{{.TaskTitle .Task.Key}}</h1>
+      <p>{{.Description}}</p>
+      <div class="actions">
+        <a class="btn primary" href="#evidence">{{.T "Task files"}} ↓</a>
+        <a class="btn" href="{{.Home}}demo/">{{.T "Demo"}} ↗</a>
+      </div>
+    </div>
+    {{with .Artwork}}
+      <a class="story-art" href="{{$.FileURL .ID}}"><img src="{{$.Base}}/report/library/{{.File}}" alt="{{$.TaskTitle $.Task.Key}}" width="{{.Width}}" height="{{.Height}}"></a>
+    {{end}}
+  </div>
+  <div class="story-columns">
+    <div>
+      <h2>{{.T "Task history"}}</h2>
+      <details class="original"><summary>{{.T "Original brief"}} · EN</summary><p dir="ltr" lang="en">{{.Task.Brief}}</p></details>
+      <ol class="handoffs">
+        {{range .Task.Work}}{{if ne .Result "released"}}
+        <li>
+          <strong>{{$.Role .Role}}</strong> <span class="outcome {{.Result}}">{{$.Status .Result}}</span>
+          {{if .Summary}}<details><summary>{{$.T "Original records"}} · EN</summary><p dir="ltr" lang="en">{{.Summary}}</p></details>{{end}}
+        </li>
+        {{end}}{{end}}
+      </ol>
+      {{if .Task.DependsOn}}<h3>{{.T "Prerequisites"}}</h3>
+      {{range .Task.DependsOn}}<a class="inline task-ref" href="{{$.TicketURL .}}"><bdi>{{.}}</bdi> · {{$.TaskTitle .}}</a>{{end}}{{end}}
+    </div>
+    <div id="evidence">
+      <h2>{{.T "Task files"}}</h2>
+      <p>{{.T "Original files are shown in their recorded languages."}}</p>
+      {{range $group := .Sections}}
+        {{with $.FilesFor $group}}
+        <details class="bundle" open>
+          <summary>{{$.Group $group}} <span>{{len .}}</span></summary>
+          <div>{{range .}}<a href="{{$.FileURL .ID}}"><bdi dir="ltr">{{.ID}}</bdi> <span>↗</span></a>{{end}}</div>
+        </details>
+        {{end}}
+      {{end}}
+      <a class="inline" href="{{.Home}}artifacts/">{{.T "All project artifacts"}} ↗</a>
+    </div>
+  </div>
+  <div class="turn-page">
+    {{if .Prev}}<a href="{{.TicketURL .Prev}}">{{.T "Previous task"}} · <bdi>{{.Prev}}</bdi></a>{{end}}
+    {{if .Next}}<a href="{{.TicketURL .Next}}">{{.T "Next task"}} · <bdi>{{.Next}}</bdi></a>{{end}}
+  </div>
+</article>
+{{end}}

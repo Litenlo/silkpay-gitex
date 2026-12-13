@@ -8,8 +8,6 @@ import (
 	"encoding/hex"
 	"fmt"
 	"os"
-
-	_ "modernc.org/sqlite"
 )
 
 const (

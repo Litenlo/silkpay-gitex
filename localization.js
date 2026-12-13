@@ -250,7 +250,7 @@ function initializeLanguage() {
   }
   const url = new URL(location.href);
   const requested = url.searchParams.get('lang');
-  if (url.pathname === '/bank/' && requested && Object.hasOwn(localeSettings, requested)) {
+  if (url.pathname.endsWith('/bank/') && requested && Object.hasOwn(localeSettings, requested)) {
     saved = requested;
     url.searchParams.delete('lang');
     history.replaceState(history.state, '', url);

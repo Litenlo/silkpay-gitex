@@ -18,9 +18,9 @@
       equipment:
         action === 'compare' ? '39' : action === 'payments' ? (detail === 'estimate' ? '36' : '26') : '12',
     };
-    const report = silkPayLanguage === 'en' ? '/' : '/?lang=' + silkPayLanguage;
+    const report = bankBase + '/' + silkPayLanguage + '/';
     document.querySelector('.report-nav a').href = report;
-    byId('related').href = report + '#SP-' + (Object.hasOwn(task, page) ? task[page] : '41');
+    byId('related').href = report + 'artifacts/sp-' + (Object.hasOwn(task, page) ? task[page] : '41') + '/';
   }
   window.addEventListener('hashchange', linkToBuild);
   byId('language-select').addEventListener('change', linkToBuild);
@@ -30,7 +30,7 @@
     if (!confirm(translate('Reset this demo? This clears your simulated activity.'))) return;
     try {
       await request('/api/reset', { method: 'POST' });
-      location.replace('/bank/');
+      location.replace(bankBase + '/bank/');
     } catch {
       alert(translate('The reset failed. Please try again.'));
     }

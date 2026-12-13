@@ -7,4 +7,8 @@
 - The [project library](docs/library.md) contains exhibition deliverables and historical QA evidence. Six static Pix exports omit private project URLs, scripts and embedded font programs. The original renders are available as screenshots. External design references are credited in the respective handoff documents.
 - The dependency list and checksums are in [go.mod](go.mod) and [go.sum](go.sum).
 
-The software license and public distribution terms for the campaign assets are pending owner review.
+## Scope of the MIT license
+
+The [MIT license](LICENSE) covers the original SilkPay source code, tests and build scripts by Kirill Ivanov. It excludes the exhibition records and documents, Pix designs, screenshots, photographs, illustrations, voice recordings, logos, names and other branding. Publication of those materials for viewing does not grant permission to reuse them under MIT.
+
+Third-party software, fonts and other third-party materials retain their own terms. The static browser distribution includes the Go runtime support script and sql.js 1.17.0, with their respective license notices in `runtime/Go-LICENSE.txt` and `runtime/sql.js-LICENSE.txt`.
