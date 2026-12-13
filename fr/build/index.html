@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="fr" dir="ltr" data-base="/silkpay-gitex" data-page="build" data-runtime="browser">
+<html lang="fr" dir="ltr" data-base="" data-page="build" data-runtime="browser">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090e">
   <title>Comment SilkPay a pris forme · SilkPay</title>
   <meta name="description" content="Revivez le travail de six agents CodeGryphon sur 41 tâches, des exigences aux tests en passant par les maquettes Pix et le code Go.">
-  <link rel="canonical" href="https://litenlo.github.io/silkpay-gitex/fr/build/">
-  <link rel="alternate" hreflang="en" href="https://litenlo.github.io/silkpay-gitex/en/build/">
-  <link rel="alternate" hreflang="ar" href="https://litenlo.github.io/silkpay-gitex/ar/build/">
-  <link rel="alternate" hreflang="fr" href="https://litenlo.github.io/silkpay-gitex/fr/build/">
-  <link rel="alternate" hreflang="x-default" href="https://litenlo.github.io/silkpay-gitex/en/build/">
-  <meta property="og:url" content="https://litenlo.github.io/silkpay-gitex/fr/build/">
+  <link rel="canonical" href="https://gitex.codegryphon.ai/fr/build/">
+  <link rel="alternate" hreflang="en" href="https://gitex.codegryphon.ai/en/build/">
+  <link rel="alternate" hreflang="ar" href="https://gitex.codegryphon.ai/ar/build/">
+  <link rel="alternate" hreflang="fr" href="https://gitex.codegryphon.ai/fr/build/">
+  <link rel="alternate" hreflang="x-default" href="https://gitex.codegryphon.ai/en/build/">
+  <meta property="og:url" content="https://gitex.codegryphon.ai/fr/build/">
   <meta property="og:title" content="Comment SilkPay a pris forme · SilkPay">
   <meta property="og:description" content="Revivez le travail de six agents CodeGryphon sur 41 tâches, des exigences aux tests en passant par les maquettes Pix et le code Go.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://litenlo.github.io/silkpay-gitex/report/silkpay.png">
+  <meta property="og:image" content="https://gitex.codegryphon.ai/report/silkpay.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/silkpay-gitex/report/gryphon.svg">
-  <link rel="preload" as="font" type="font/ttf" href="/silkpay-gitex/report/fonts/plus-jakarta-600.ttf" crossorigin>
-  <link rel="stylesheet" href="/silkpay-gitex/report/site.css">
-  <link rel="stylesheet" href="/silkpay-gitex/report/library.css">
-  <link rel="stylesheet" href="/silkpay-gitex/report/records.css">
-  <link rel="stylesheet" href="/silkpay-gitex/report/pages.css">
-  <script type="module" src="/silkpay-gitex/report/site.js"></script>
+  <link rel="icon" href="/report/gryphon.svg">
+  <link rel="preload" as="font" type="font/ttf" href="/report/fonts/plus-jakarta-600.ttf" crossorigin>
+  <link rel="stylesheet" href="/report/site.css">
+  <link rel="stylesheet" href="/report/library.css">
+  <link rel="stylesheet" href="/report/records.css">
+  <link rel="stylesheet" href="/report/pages.css">
+  <script type="module" src="/report/site.js"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -46,13 +46,13 @@
   </svg>
   <header id="overview">
     <div class="wrap top">
-      <a href="/silkpay-gitex/fr/" class="brand"><img src="/silkpay-gitex/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
+      <a href="/fr/" class="brand"><img src="/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
       <nav id="links" aria-label="Rapport">
-        <a href="/silkpay-gitex/fr/" >Aperçu</a>
-        <a href="/silkpay-gitex/fr/demo/" >Démo</a>
-        <a href="/silkpay-gitex/fr/build/" class="current" aria-current="page">Déroulement</a>
-        <a href="/silkpay-gitex/fr/artifacts/" >Livrables</a>
-        <a href="/silkpay-gitex/fr/#results">Résultats</a>
+        <a href="/fr/" >Aperçu</a>
+        <a href="/fr/demo/" >Démo</a>
+        <a href="/fr/build/" class="current" aria-current="page">Déroulement</a>
+        <a href="/fr/artifacts/" >Livrables</a>
+        <a href="/fr/#results">Résultats</a>
       </nav>
       <select id="site-language" dir="ltr" aria-label="Langue du site"><option value="en" lang="en" >EN</option><option value="ar" lang="ar" >العربية</option><option value="fr" lang="fr" selected>FR</option></select>
       <button class="btn subtle" aria-label="Code source" data-source><svg><use href="#code"/></svg>Code source</button>
@@ -71,7 +71,7 @@
           <button class="btn" id="browse">Les 41 tâches <svg><use href="#out"/></svg></button>
         </div>
         <div class="replay">
-          <div class="replay-head"><span class="mark"><img src="/silkpay-gitex/report/gryphon.svg" alt="" width="24" height="24">Gryphon Center</span><span id="completed"></span></div>
+          <div class="replay-head"><span class="mark"><img src="/report/gryphon.svg" alt="" width="24" height="24">Gryphon Center</span><span id="completed"></span></div>
           <div class="switches"><div class="toggle"><button id="board-switch" aria-pressed="true">Tableau</button><button id="time-switch" aria-pressed="false">Chronologie</button></div><label><input id="compress" type="checkbox" checked> Rythme régulier</label></div>
           <div class="transport">
             <button class="icon" aria-label="Revenir au début" id="rewind"><svg><use href="#again"/></svg></button>
@@ -91,167 +91,167 @@
   <h2>Pages des tâches</h2>
   <div class="directory-grid">
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-01/">
+    <a class="story-card" href="/fr/artifacts/sp-01/">
       <bdi>SP-01</bdi><strong>Cartographier les parcours bancaires aux Émirats</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-02/">
+    <a class="story-card" href="/fr/artifacts/sp-02/">
       <bdi>SP-02</bdi><strong>Concevoir le fichier principal de SilkPay dans Pix</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-03/">
+    <a class="story-card" href="/fr/artifacts/sp-03/">
       <bdi>SP-03</bdi><strong>Configurer le service Go et les données fictives SQLite</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-04/">
+    <a class="story-card" href="/fr/artifacts/sp-04/">
       <bdi>SP-04</bdi><strong>Créer les sessions et l’API du tableau de bord</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-05/">
+    <a class="story-card" href="/fr/artifacts/sp-05/">
       <bdi>SP-05</bdi><strong>Construire l’interface et l’accueil dynamique de SilkPay</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-06/">
+    <a class="story-card" href="/fr/artifacts/sp-06/">
       <bdi>SP-06</bdi><strong>Créer les détails du compte, les relevés et le grand livre</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-07/">
+    <a class="story-card" href="/fr/artifacts/sp-07/">
       <bdi>SP-07</bdi><strong>Calculer et confirmer les virements en AED</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-08/">
+    <a class="story-card" href="/fr/artifacts/sp-08/">
       <bdi>SP-08</bdi><strong>Livrer les relevés et le parcours de virement</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-09/">
+    <a class="story-card" href="/fr/artifacts/sp-09/">
       <bdi>SP-09</bdi><strong>Créer le catalogue et le brouillon de mourabaha</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-10/">
+    <a class="story-card" href="/fr/artifacts/sp-10/">
       <bdi>SP-10</bdi><strong>Enregistrer la décision simulée de la banque et la prise de possession</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-11/">
+    <a class="story-card" href="/fr/artifacts/sp-11/">
       <bdi>SP-11</bdi><strong>Gérer les versions de l’offre et du contrat</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-12/">
+    <a class="story-card" href="/fr/artifacts/sp-12/">
       <bdi>SP-12</bdi><strong>Livrer le parcours de financement d’équipement</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-13/">
+    <a class="story-card" href="/fr/artifacts/sp-13/">
       <bdi>SP-13</bdi><strong>Finaliser l’activité, les reçus et l’impression</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-14/">
+    <a class="story-card" href="/fr/artifacts/sp-14/">
       <bdi>SP-14</bdi><strong>Tester les régressions dans le navigateur et en Go</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-15/">
+    <a class="story-card" href="/fr/artifacts/sp-15/">
       <bdi>SP-15</bdi><strong>Répéter la démo depuis une copie vierge du dépôt</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-16/">
+    <a class="story-card" href="/fr/artifacts/sp-16/">
       <bdi>SP-16</bdi><strong>Concevoir le contrat imprimable dans Pix</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-17/">
+    <a class="story-card" href="/fr/artifacts/sp-17/">
       <bdi>SP-17</bdi><strong>Exporter le relevé filtré au format CSV</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-18/">
+    <a class="story-card" href="/fr/artifacts/sp-18/">
       <bdi>SP-18</bdi><strong>Conserver les bénéficiaires du client</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-19/">
+    <a class="story-card" href="/fr/artifacts/sp-19/">
       <bdi>SP-19</bdi><strong>Afficher les notifications et leur état de lecture</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-20/">
+    <a class="story-card" href="/fr/artifacts/sp-20/">
       <bdi>SP-20</bdi><strong>Gérer les bénéficiaires dans SilkPay</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-21/">
+    <a class="story-card" href="/fr/artifacts/sp-21/">
       <bdi>SP-21</bdi><strong>Calculer les indicateurs mensuels à partir des écritures</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-22/">
+    <a class="story-card" href="/fr/artifacts/sp-22/">
       <bdi>SP-22</bdi><strong>Afficher les indicateurs mensuels du compte</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-23/">
+    <a class="story-card" href="/fr/artifacts/sp-23/">
       <bdi>SP-23</bdi><strong>Permettre de renommer ses comptes</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-24/">
+    <a class="story-card" href="/fr/artifacts/sp-24/">
       <bdi>SP-24</bdi><strong>Rouvrir les contrats de financement acceptés depuis les archives</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-25/">
+    <a class="story-card" href="/fr/artifacts/sp-25/">
       <bdi>SP-25</bdi><strong>Enregistrer les échéances à venir et réglées</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-26/">
+    <a class="story-card" href="/fr/artifacts/sp-26/">
       <bdi>SP-26</bdi><strong>Afficher les échéances à venir et les versements effectués</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-27/">
+    <a class="story-card" href="/fr/artifacts/sp-27/">
       <bdi>SP-27</bdi><strong>Répéter la version étendue du salon</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-28/">
+    <a class="story-card" href="/fr/artifacts/sp-28/">
       <bdi>SP-28</bdi><strong>Affiner les icônes et la hiérarchie visuelle dans Pix</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-29/">
+    <a class="story-card" href="/fr/artifacts/sp-29/">
       <bdi>SP-29</bdi><strong>Créer les visuels de SilkPay dans le fichier Pix</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-30/">
+    <a class="story-card" href="/fr/artifacts/sp-30/">
       <bdi>SP-30</bdi><strong>Ajouter un sélecteur de langue et un catalogue de traductions</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-31/">
+    <a class="story-card" href="/fr/artifacts/sp-31/">
       <bdi>SP-31</bdi><strong>Adapter SilkPay à l’arabe et à la lecture de droite à gauche</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-32/">
+    <a class="story-card" href="/fr/artifacts/sp-32/">
       <bdi>SP-32</bdi><strong>Traduire les services bancaires et le financement en français</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-33/">
+    <a class="story-card" href="/fr/artifacts/sp-33/">
       <bdi>SP-33</bdi><strong>Appliquer les nouvelles icônes et la hiérarchie visuelle</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-34/">
+    <a class="story-card" href="/fr/artifacts/sp-34/">
       <bdi>SP-34</bdi><strong>Intégrer les images générées dans SilkPay</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-35/">
+    <a class="story-card" href="/fr/artifacts/sp-35/">
       <bdi>SP-35</bdi><strong>Calculer le montant indicatif du règlement anticipé de la mourabaha</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-36/">
+    <a class="story-card" href="/fr/artifacts/sp-36/">
       <bdi>SP-36</bdi><strong>Afficher le montant indicatif à côté de l’échéancier</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-37/">
+    <a class="story-card" href="/fr/artifacts/sp-37/">
       <bdi>SP-37</bdi><strong>Enregistrer les demandes liées aux contrats acceptés</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-38/">
+    <a class="story-card" href="/fr/artifacts/sp-38/">
       <bdi>SP-38</bdi><strong>Permettre de demander de l’aide depuis son contrat</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-39/">
+    <a class="story-card" href="/fr/artifacts/sp-39/">
       <bdi>SP-39</bdi><strong>Comparer les plans de financement avant la demande</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-40/">
+    <a class="story-card" href="/fr/artifacts/sp-40/">
       <bdi>SP-40</bdi><strong>Répéter la démo multilingue de SilkPay pour le salon</strong>
     </a>
     
-    <a class="story-card" href="/silkpay-gitex/fr/artifacts/sp-41/">
+    <a class="story-card" href="/fr/artifacts/sp-41/">
       <bdi>SP-41</bdi><strong>Repenser SilkPay Personal comme une banque numérique haut de gamme</strong>
     </a>
     
@@ -266,8 +266,8 @@
       
       <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>Lancez l’application.</h2></div>
         <button class="btn primary" data-source><svg><use href="#code"/></svg>Explorer le code</button></div>
-      <div class="language-links"><a href="/silkpay-gitex/en/build/" lang="en" hreflang="en">English</a><a href="/silkpay-gitex/ar/build/" lang="ar" hreflang="ar">العربية</a><a href="/silkpay-gitex/fr/build/" lang="fr" hreflang="fr">Français</a></div>
-      <footer><a class="brand" href="https://codegryphon.ai/"><img src="/silkpay-gitex/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>GITEX GLOBAL 2026 · SilkPay utilise uniquement des données fictives.</span><a href="https://github.com/Litenlo/silkpay-gitex">GitHub ↗</a><a href="#overview">Haut de page ↑</a></footer>
+      <div class="language-links"><a href="/en/build/" lang="en" hreflang="en">English</a><a href="/ar/build/" lang="ar" hreflang="ar">العربية</a><a href="/fr/build/" lang="fr" hreflang="fr">Français</a></div>
+      <footer><a class="brand" href="https://codegryphon.ai/"><img src="/report/gryphon.svg" alt="" width="28" height="28">CodeGryphon</a><span>GITEX GLOBAL 2026 · SilkPay utilise uniquement des données fictives.</span><a href="https://github.com/Litenlo/silkpay-gitex">GitHub ↗</a><a href="#overview">Haut de page ↑</a></footer>
     </div>
   </main>
   <dialog id="drawer" aria-labelledby="panel-title"><div class="panel-top"><span id="panel-title"></span><button aria-label="Fermer" class="icon" data-close><svg><use href="#x"/></svg></button></div><div id="panel"></div></dialog>

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://litenlo.github.io/silkpay-gitex/sitemap.xml
+Sitemap: https://gitex.codegryphon.ai/sitemap.xml
