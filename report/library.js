@@ -5,6 +5,10 @@ import {renderRecord} from './records.js';
 const $ = selector => document.querySelector(selector);
 const root = '/report/library/';
 const groups = {all:'All files',requirements:'Requirements',pix:'Pix designs',development:'Development',qa:'Testing'};
+const sections = {all:'#artifacts',requirements:'#requirements',pix:'#design',development:'#development',qa:'#testing'};
+const sectionGroups = new Map(Object.entries(sections).map(([id,hash])=>[hash,id]));
+sectionGroups.set('#library','all'); // Existing links to the old file index.
+sectionGroups.set('#testing-files','qa');
 const featured = [
   'SP-01/requirements.md','SP-41/home-1440.png','SP-40/qa-b/qa-report.json',
   'SP-31/pix-proof-2bf13e12.html','SP-41/design-handoff.md','SP-28/icon-library.png'
@@ -32,7 +36,8 @@ export function setupLibrary(tickets,stop,showTask,agents) {
   const list=$('#files'), filters=$('#categories');
   const byID=new Map();
   $('#print-file').onclick=()=>window.print();
-  let group='all', page=0, items=[], current, origin='#library';
+  let group='all', page=0, items=[], current, origin='#artifacts';
+  let directFile=false;
   const trail=[];
   const back=$('#reader-back');
   // Print all nested observations, including details closed on screen.
@@ -91,11 +96,10 @@ export function setupLibrary(tickets,stop,showTask,agents) {
     const matches=items.filter(item=>(group==='all'||item.group===group) &&
       (!format.value || extOf(item)===format.value) && item.search.includes(term));
     const offset=page*size;
-    for(const button of filters.children) button.setAttribute('aria-pressed',group===button.dataset.group);
     list.replaceChildren(...matches.slice(offset,offset+size).map(card));
     if(!matches.length) {
       const reset=create('button',t('Reset filters'),'inline');
-      reset.onclick=()=>{group='all'; format.value=''; search.value=''; update();};
+      reset.onclick=()=>{format.value=''; search.value=''; update();};
       const empty=create('div',null,'empty');
       empty.append(create('p',t('No matching files.')),reset);
       list.append(empty);
@@ -173,16 +177,51 @@ export function setupLibrary(tickets,stop,showTask,agents) {
     current=null;
     trail.length=0;
     preview.replaceChildren();
-    if(location.hash.startsWith('#file/')) history.replaceState(null,'',origin);
-  };
-  function route(event) {
-    if(!reader.open && event?.oldURL) {
-      const hash=new URL(event.oldURL).hash;
-      origin=/^#(testing|results|build|team|product|library)$/.test(hash)?hash:'#library';
+    if(location.hash.startsWith('#file/')) {
+      history.replaceState(null,'',origin);
+      if(directFile) $('#artifacts').scrollIntoView();
     }
-    const selected=items.find(item=>linkFor(item)===location.hash);
-    if(selected) open(selected);
-    else if(reader.open) reader.close();
+    directFile=false;
+  };
+  function selectSection(hash) {
+    const next=sectionGroups.get(hash);
+    if(group!==next) {
+      search.value='';
+      format.value='';
+      group=next;
+      page=0;
+    }
+    for(const button of filters.children) button.setAttribute('aria-pressed',group===button.dataset.group);
+    const reports=hash===sections.qa;
+    $('#qa-reports').hidden=!reports;
+    $('#artifact-files').hidden=reports;
+    $('#artifact-files a[href="#testing"]').hidden=group!=='qa';
+    if(!reports) render();
+  }
+  function route(event) {
+    const hash=location.hash;
+    const from=event?.oldURL ? new URL(event.oldURL).hash : '';
+    const selected=items.find(item=>linkFor(item)===hash);
+    if(selected) {
+      if(!reader.open) {
+        directFile=!event;
+        if(directFile) {
+          origin=selected.group==='qa'&&!selected.review ? '#testing-files' : sections[selected.group];
+          selectSection(origin);
+        } else {
+          origin=sectionGroups.has(from)||/^#(results|build|team|product)$/.test(from) ? from : sections[group];
+        }
+      }
+      open(selected);
+      return;
+    }
+    if(reader.open) reader.close();
+    if(sectionGroups.has(hash)) {
+      selectSection(hash);
+      if(!from.startsWith('#file/')) {
+        $('#artifacts').scrollIntoView();
+      }
+    }
   }
   const ready=fetchFile('catalog.json').then(res=>res.json()).then(data=>{
     items=data.map(item=>{
@@ -198,10 +237,13 @@ export function setupLibrary(tickets,stop,showTask,agents) {
       const button=create('button',t(title));
       button.dataset.group=id;
       button.append(create('span',number(n)));
-      button.onclick=()=>{group=id; update();};
+      button.onclick=()=>{
+        history.replaceState(null,'',sections[id]);
+        selectSection(sections[id]);
+      };
       filters.append(button);
     }
-    update();
+    if(!sectionGroups.has(location.hash) && !items.some(item=>linkFor(item)===location.hash)) selectSection(sections.all);
     window.addEventListener('hashchange',route);
     route();
   }).catch(()=>{list.textContent=t('File unavailable');});

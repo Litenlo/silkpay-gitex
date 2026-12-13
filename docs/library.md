@@ -1,4 +1,4 @@
-# SilkPay project library
+# SilkPay project artifacts
 
 The [catalog](../report/library/catalog.json) indexes 1,279 files delivered with the 41 exhibition tasks in Gryphon Center. The review set includes early screens, rework and test failures. Use the task history to see which version came later.
 
@@ -13,7 +13,7 @@ The [catalog](../report/library/catalog.json) indexes 1,279 files delivered with
 
 ## Explore the collection
 
-Open [the library](http://127.0.0.1:8080/#library) with the server running. Each ticket also links to its files. Select **Print** in an article to print the document or save a PDF from the browser. The report interface and task titles support English, Arabic and French. The original material may include text in several languages.
+Open [Project artifacts](http://127.0.0.1:8080/#artifacts) with the server running. Select Requirements, Pix designs, Development or Testing to browse a single stage. Each ticket also links to its files. Select **Print** in an article to print the document or save a PDF from the browser. The report interface and task titles support English, Arabic and French. The original material may include text in several languages.
 
 - [SP-01 requirements](../report/library/SP-01/requirements.md) describe the first customer journeys, synthetic fixture and acceptance criteria.
 - [SP-31 design handoff](../report/library/SP-31/design-handoff.md) covers Arabic screens. The web reader pairs six Pix exports with their captured renders. The HTML uses system fonts. Use the PNG for the precise appearance during testing. The editable master requires project access in Gryphon.
@@ -22,7 +22,7 @@ Open [the library](http://127.0.0.1:8080/#library) with the server running. Each
 
 ## Reading test results
 
-[Testing](http://127.0.0.1:8080/#testing) lists 45 QA outcomes in Center, sorted by submission date in Dubai. Of the 41 tickets, 36 have a final QA report. Eight tickets went back for another pass, including two returns on SP-32. The library preserves all 50 report files, including five identical copies of returned reports. The archive test verifies that each excluded copy is byte-identical to its numbered handoff.
+The [Testing view](http://127.0.0.1:8080/#testing) lists 45 QA outcomes in Center, sorted by submission date in Dubai. Of the 41 tickets, 36 have a final QA report. Eight tickets went back for another pass, including two returns on SP-32. [All testing files](http://127.0.0.1:8080/#testing-files) includes all 50 report files, including five identical copies of returned reports. The archive test verifies that each excluded copy is byte-identical to its numbered handoff.
 
 The browser charts count individual rows from each report. Across the 34 distinct JSON reports there are 196 browser observations. The 11 Markdown reports retain their original written verdicts and tables. A submitted review may contain partial, failed or unexecuted cases. The report retains individual outcomes, limitations and the operator’s role in the release rehearsal. These are historical results from the exhibition.
 

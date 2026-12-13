@@ -1,4 +1,4 @@
-import { setupLocale, t, translatedTitle, localize, number, timeLabel as hours } from './locale.js';
+import { lang, setupLocale, t, translatedTitle, localize, number, timeLabel as hours } from './locale.js';
 import { setupLibrary } from './library.js';
 import { buildClock, recorded } from './timing.js';
 import { setupPresentation } from './presentation.js';
@@ -7,7 +7,6 @@ const $ = selector => document.querySelector(selector);
 const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
 const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 setupLocale();
-$('#glyphs').textContent = number(18537);
 const timestamp = ms => new Date(ms).toISOString().slice(5, 16).replace('T', ' ') + ' UTC';
 const drawer = $('#drawer');
 const panel = $('#panel');
@@ -38,7 +37,17 @@ drawer.onclick = event => {
 };
 
 const historyData = await fetch('/report/history.json').then(res => res.json());
-const { verification } = historyData;
+const { verification, glyphs } = historyData;
+// USD reference package from the international CodeGryphon catalog, 2026-12-13.
+const pro = { usd:39, glyphs:2500 };
+const usd = new Intl.NumberFormat(lang==='ar'?'en-US':lang, {style:'currency',currency:'USD'});
+$('#glyphs').textContent = number(Math.round(glyphs));
+$('#exact-usage').textContent = t('{count} glyphs').replace('{count}',number(Number(glyphs.toFixed(2))));
+for (const label of document.querySelectorAll('[data-cost]')) {
+  label.textContent = '≈ '+usd.format(glyphs*pro.usd/pro.glyphs);
+}
+$('#cost-basis').textContent = t('Estimated value of usage across the six chats at the Pro rate of USD {price} per {count} glyphs on December 13, 2026. Actual charges depend on the packages purchased.')
+  .replace('{price}',number(pro.usd)).replace('{count}',number(pro.glyphs));
 const tickets = historyData.tickets.map(ticket=>({...ticket,title:translatedTitle(ticket)}));
 const {tickets: replay, agents, stageMs, agentMs} = buildClock({...historyData,tickets,agents:historyData.agents.map(a=>({...a,title:t(a.title)}))});
 for (const el of document.querySelectorAll('[data-total]')) el.textContent = hours(stageMs);

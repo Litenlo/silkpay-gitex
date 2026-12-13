@@ -18,6 +18,6 @@ The union of the 114 recorded intervals covers 17 h 39 min. Overlapping interval
 
 The replay uses that same time axis. Each card shows the role on a recorded stage or the queue for its next handoff. The timeline displays only intervals with an outcome. Even pacing gives each transition equal playback time, including brief resubmissions. Turning it off advances in proportion to the recorded duration. Both modes skip periods outside those intervals.
 
-A glyph is CodeGryphon’s usage unit. The value comes from the six participating chats. The report rounds the headline to the nearest whole glyph and shows the total to two decimal places. It assigns no currency amount or individual cost to tasks.
+A glyph is CodeGryphon’s usage unit. The value comes from the six participating chats. The report rounds the headline to the nearest whole glyph and shows the total to two decimal places. The [international CodeGryphon catalog](https://codegryphon.ai/api/ext/payments/catalog) listed the Pro package at US$39 for 2,500 glyphs on December 13, 2026. Applying that rate to the unrounded total gives 18,536.580049 × US$39 ÷ 2,500 ≈ US$289.17. This estimates the value of the glyphs consumed. The records contain no purchase history or individual task costs.
 
 The browser controls drive the actual UI using the recorded selectors and synthetic fixture. Three languages each have eight scenes plus a workflow recap. New references and dates in a visitor’s session can differ from the original screenshots. The guided tour and hands-on bank use separate SQLite databases.

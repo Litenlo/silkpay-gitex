@@ -56,6 +56,8 @@ p{font-size:17px;line-height:1.72;font-weight:400;color:#b7b6c4;max-width:680px}
 .stats svg{width:20px;height:20px;color:var(--purple)}
 .stats dd{font-size:clamp(32px,2.65vw,42px);line-height:1.13;font-weight:600;letter-spacing:-.05em;margin-top:13px}
 .stats dd span{font-size:.77em}
+.stats dd small{display:block;color:var(--purple);font-size:clamp(12px,1.1vw,17px);margin-top:7px;letter-spacing:0;font-weight:500;line-height:1.35}
+.results [data-cost]{white-space:nowrap;color:var(--purple)}
 section{padding:100px 0;border-bottom:1px solid var(--line)}
 .kicker{margin-bottom:16px;display:flex;align-items:center;gap:12px}
 .kicker:before{content:'';display:block;width:24px;height:1px;background:currentColor}

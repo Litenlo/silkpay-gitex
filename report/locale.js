@@ -26,7 +26,7 @@ AI team|Équipe IA|فريق الذكاء الاصطناعي
 The app|Application|التطبيق
 Results|Résultats|النتائج
 Source code|Code source|الكود المصدري
-Library|Bibliothèque|المكتبة
+Artifacts|Livrables|المخرجات
 Report|Rapport|التقرير
 Menu|Menu|القائمة
 Site language|Langue du site|لغة الموقع
@@ -123,8 +123,8 @@ of recorded stages|d’étapes enregistrées|من المراحل المسجلة
 We count the time between assignment and a submission or return for rework. Overlaps count once. Breaks and 67 attempts released without a result are excluded.|Nous comptons le temps entre l’attribution et la remise ou le retour pour correction. Les chevauchements ne comptent qu’une fois. Les pauses et les 67 tentatives sans résultat sont exclues.|نحسب الوقت من الإسناد حتى التسليم أو الإعادة للتعديل، مع احتساب التداخل مرة واحدة واستبعاد فترات التوقف و67 محاولة انتهت دون نتيجة.
 Across individual agents the same stages total|Pour l’ensemble des agents, ces étapes cumulent|عند جمع مدد المراحل لكل وكيل يصبح الإجمالي
 . These records measure handoffs and can include waiting within a stage.|. Les durées peuvent inclure des attentes pendant une étape.|. وقد تشمل المدة بعض الانتظار داخل المرحلة.
-18,536.58 glyphs|18 536,58 glyphes|18٬536٫58 غليف
-CodeGryphon recorded usage across the six participating chats in glyphs, its unit for measuring consumption.|CodeGryphon mesure la consommation des six conversations en glyphes.|قاس CodeGryphon الاستهلاك في المحادثات الست بوحدة الغليف.
+{count} glyphs|{count} glyphes|{count} غليف
+Estimated value of usage across the six chats at the Pro rate of USD {price} per {count} glyphs on December 13, 2026. Actual charges depend on the packages purchased.|Estimation de la consommation des six conversations au tarif Pro du 13 décembre 2026, soit {price} $ US pour {count} glyphes. Le montant facturé dépend des forfaits achetés.|تقدير لقيمة استهلاك المحادثات الست وفق سعر باقة Pro في 13 ديسمبر 2026، وهو {price} دولارًا أمريكيًا لكل {count} غليف. تعتمد التكلفة الفعلية على الباقات المشتراة.
 9 returns for rework|9 retours pour correction|9 مرات للإعادة للتعديل
 Some tasks went back for another pass. A human operator also helped recover the stand, checked the final build and submitted the last QA result.|Des tâches ont nécessité des corrections. Un opérateur a aussi relancé le stand, vérifié la version finale et transmis le dernier rapport de test.|أُعيدت بعض المهام للمراجعة. وساعد مشغّل بشري في استعادة عمل المنصة وفحص الإصدار النهائي وتسليم نتيجة الاختبار الأخيرة.
 Final QA checks|Tests finaux|الاختبارات النهائية
@@ -183,8 +183,9 @@ Restart presentation|Relancer la présentation|إعادة تشغيل العرض
 Resume|Reprendre|متابعة
 Opening a fresh demo…|Ouverture d’une nouvelle démo…|جارٍ فتح عرض جديد…
 SilkPay live demo|Démo interactive de SilkPay|عرض سيلك باي المباشر
-05 / Testing|05 / Tests|05 / الاختبارات
-06 / Library|06 / Bibliothèque|06 / المكتبة
+05 / Artifacts|05 / Livrables|05 / المخرجات
+Browse all testing files →|Voir tous les fichiers de test →|تصفّح جميع ملفات الاختبار ←
+← Back to test reports|← Retour aux rapports de test|→ العودة إلى تقارير الاختبار
 Test reports|Rapports de test|تقارير الاختبار
 Test report|Rapport de test|تقرير الاختبار
 Explore the final QA reports for 36 tasks and nine earlier reviews that sent work back to development. Each report keeps the findings from that run.|Consultez les rapports finaux de 36 tâches et les neuf contrôles ayant entraîné un retour en développement. Chaque rapport conserve les observations du test concerné.|استعرض تقارير الاختبار النهائية لـ36 مهمة وتسع مراجعات سابقة أُعيدت بعدها المهام للتطوير. يحتفظ كل تقرير بنتائج اختباره.
@@ -268,8 +269,8 @@ Open in library|Ouvrir dans la bibliothèque|فتح في المكتبة
 View comparison|Voir la comparaison|عرض المقارنة
 Back to reports|Retour aux rapports|العودة إلى التقارير
 Report submitted with partial, failed or unexecuted checks. See individual results below.|Ce rapport contient des tests partiels, échoués ou non exécutés. Consultez les résultats détaillés ci-dessous.|يتضمن التقرير اختبارات جزئية أو فاشلة أو غير منفّذة. راجع النتائج الفردية أدناه.
-Project files|Dossiers du projet|ملفات المشروع
-Read the requirements, inspect Pix designs and follow the tests behind each task. Files are in their original languages. Private links and local details have been removed.|Consultez les exigences, les maquettes Pix et les tests de chaque tâche dans leur langue d’origine. Les liens privés et les détails locaux ont été retirés.|اقرأ المتطلبات وتصفّح تصاميم Pix واختبارات كل مهمة بلغتها الأصلية. أُزيلت الروابط الخاصة والتفاصيل المحلية.
+Project artifacts|Livrables du projet|مخرجات المشروع
+Explore requirements, Pix designs, development notes and test reports from all 41 tasks. Files are in their original languages. Private links and local details have been removed.|Retrouvez les exigences, les maquettes Pix, les notes de développement et les rapports de test des 41 tâches. Les fichiers sont dans leur langue d’origine. Les liens privés et les détails locaux ont été retirés.|تصفّح المتطلبات وتصاميم Pix وملاحظات التطوير وتقارير الاختبار للمهام الـ41. الملفات بلغاتها الأصلية، وقد أُزيلت الروابط الخاصة والتفاصيل المحلية.
 All files|Tous les fichiers|كل الملفات
 Requirements|Exigences|المتطلبات
 Pix designs|Maquettes Pix|تصاميم Pix

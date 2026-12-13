@@ -2,6 +2,12 @@
   overflow-x: clip;
 }
 
+/* During the guided tour, route changes focus the new heading for context.
+   Keep that focus, but reserve the visible ring for interactive controls. */
+.showcase-playing #customer-view :is(h1, h2, h3, h4, h5, h6)[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 .showcase-pointer {
   position: fixed;
   z-index: 2147483647;

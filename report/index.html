@@ -40,7 +40,7 @@
     <div class="wrap top">
       <a href="#overview" class="brand"><img src="/report/gryphon.svg" width="36" height="36" alt="">CodeGryphon</a>
       <nav id="links" aria-label="Report">
-        <a href="#overview" class="current">Overview</a><a href="#build">Build replay</a><a href="#team">AI team</a><a href="#product">The app</a><a href="#results">Results</a><a href="#testing">Testing</a><a href="#library">Library</a>
+        <a href="#overview" class="current">Overview</a><a href="#build">Build replay</a><a href="#team">AI team</a><a href="#product">The app</a><a href="#results">Results</a><a href="#artifacts">Artifacts</a>
       </nav>
       <select id="site-language" dir="ltr" aria-label="Site language"><option value="en" lang="en">EN</option><option value="ar" lang="ar">العربية</option><option value="fr" lang="fr">FR</option></select>
       <button class="btn subtle" aria-label="Source code" data-source><svg><use href="#code"/></svg>Source code</button>
@@ -67,7 +67,7 @@
         <div><dt><svg><use href="#users"/></svg>AI agents</dt><dd>6</dd></div>
         <div><dt><svg><use href="#check"/></svg>Tasks completed</dt><dd>41</dd></div>
         <div><dt><svg><use href="#time"/></svg>Stage time</dt><dd data-total>…</dd></div>
-        <div><dt><svg><use href="#glyph"/></svg>Glyphs used</dt><dd id="glyphs">18,537</dd></div>
+        <div><dt><svg><use href="#glyph"/></svg>Glyphs used</dt><dd><bdi id="glyphs"></bdi><small><bdi dir="ltr" data-cost></bdi></small></dd></div>
         <div><dt><svg><use href="#world"/></svg>Languages</dt><dd>3</dd></div>
       </dl>
       <section id="build">
@@ -117,52 +117,58 @@
         <div class="results">
           <div>
             <h3><span data-total></span> of recorded stages</h3><p>We count the time between assignment and a submission or return for rework. Overlaps count once. Breaks and 67 attempts released without a result are excluded.</p><p>Across individual agents the same stages total <strong data-agents-total></strong>. These records measure handoffs and can include waiting within a stage.</p>
-            <h3>18,536.58 glyphs</h3><p>CodeGryphon recorded usage across the six participating chats in glyphs, its unit for measuring consumption.</p>
+            <h3><span id="exact-usage"></span> <bdi dir="ltr" data-cost></bdi></h3>
+            <p id="cost-basis"></p>
             <h3>9 returns for rework</h3><p>Some tasks went back for another pass. A human operator also helped recover the stand, checked the final build and submitted the last QA result.</p>
           </div>
           <div class="checks"><h3>Final QA checks</h3><div id="checks"></div><div class="report-links"><a class="inline" href="#file/SP-40/qa-b/qa-report.json">Read release report ↗</a><button class="inline" data-task="SP-40">View release task ↗</button></div></div>
         </div>
       </section>
-      <section id="testing">
-        <div class="kicker">05 / Testing</div>
-        <h2>Test reports</h2>
-        <p>Explore the final QA reports for 36 tasks and nine earlier reviews that sent work back to development. Each report keeps the findings from that run.</p>
-        <a class="release-card" href="#file/SP-40/qa-b/qa-report.json">
-          <div class="release-copy">
-            <div class="release-tag"><svg><use href="#check"/></svg><bdi>SP-40</bdi><span>Release rehearsal</span></div>
-            <h3>One journey, three languages</h3>
-            <p>Follow the last rehearsal from sign-in to a financing agreement. Compare mobile and desktop layouts in English, Arabic and French.</p>
-            <span class="btn">Read release report <svg><use href="#out"/></svg></span>
-          </div>
-          <div id="release-shots" aria-hidden="true"></div>
-        </a>
-        <div id="reviews">
-          <div class="review-tools">
-            <div id="review-filter"></div>
-            <input id="report-search" type="search" aria-label="Search reports" placeholder="Search reports…">
-          </div>
-          <div id="report-list"></div>
-          <div class="pagination"><button class="btn subtle" id="older-back">Previous</button><output id="report-count"></output><button class="btn subtle" id="older-next">Next</button></div>
-        </div>
-      </section>
-      <section id="library">
-        <div class="kicker">06 / Library</div>
+      <section id="artifacts">
+        <div class="kicker">05 / Artifacts</div>
         <div class="section-top">
-          <div><h2>Project files</h2>
-            <p>Read the requirements, inspect Pix designs and follow the tests behind each task. Files are in their original languages. Private links and local details have been removed.</p>
+          <div><h2>Project artifacts</h2>
+            <p>Explore requirements, Pix designs, development notes and test reports from all 41 tasks. Files are in their original languages. Private links and local details have been removed.</p>
           </div>
           <a class="btn" href="/documents.zip" download><svg><use href="#down"/></svg>Download all files</a>
         </div>
-        <div class="filters">
-          <div id="categories"></div>
-          <input type="search" id="file-search" aria-label="Search files" placeholder="Search by task, title or filename…">
-          <select id="format" aria-label="File format">
-            <option value="">All formats</option><option value="md">Documents</option><option value="png">Images</option>
-            <option value="html">Pix exports</option><option value="json">JSON</option><option value="csv">CSV</option><option value="js">Test scripts</option>
-          </select>
+        <div id="categories" role="group" aria-label="Project artifacts"></div>
+        <div id="qa-reports" hidden>
+          <div class="report-heading">
+            <h3>Test reports</h3>
+            <a class="inline" href="#testing-files">Browse all testing files →</a>
+          </div>
+          <p>Explore the final QA reports for 36 tasks and nine earlier reviews that sent work back to development. Each report keeps the findings from that run.</p>
+          <a class="release-card" href="#file/SP-40/qa-b/qa-report.json">
+            <div class="release-copy">
+              <div class="release-tag"><svg><use href="#check"/></svg><bdi>SP-40</bdi><span>Release rehearsal</span></div>
+              <h3>One journey, three languages</h3>
+              <p>Follow the last rehearsal from sign-in to a financing agreement. Compare mobile and desktop layouts in English, Arabic and French.</p>
+              <span class="btn">Read release report <svg><use href="#out"/></svg></span>
+            </div>
+            <div id="release-shots" aria-hidden="true"></div>
+          </a>
+          <div id="reviews">
+            <div class="review-tools">
+              <div id="review-filter"></div>
+              <input id="report-search" type="search" aria-label="Search reports" placeholder="Search reports…">
+            </div>
+            <div id="report-list"></div>
+            <div class="pagination"><button class="btn subtle" id="older-back">Previous</button><output id="report-count"></output><button class="btn subtle" id="older-next">Next</button></div>
+          </div>
         </div>
-        <div id="files"></div>
-        <div class="pagination"><button class="btn subtle" id="prev">Previous</button><output id="count"></output><button class="btn subtle" id="next">Next</button></div>
+        <div id="artifact-files">
+          <a class="inline" href="#testing" hidden>← Back to test reports</a>
+          <div class="filters">
+            <input type="search" id="file-search" aria-label="Search files" placeholder="Search by task, title or filename…">
+            <select id="format" aria-label="File format">
+              <option value="">All formats</option><option value="md">Documents</option><option value="png">Images</option>
+              <option value="html">Pix exports</option><option value="json">JSON</option><option value="csv">CSV</option><option value="js">Test scripts</option>
+            </select>
+          </div>
+          <div id="files"></div>
+          <div class="pagination"><button class="btn subtle" id="prev">Previous</button><output id="count"></output><button class="btn subtle" id="next">Next</button></div>
+        </div>
       </section>
       <div class="ending"><div><div class="kicker">Go · SQLite · JavaScript</div><h2>Run it yourself.</h2></div>
         <button class="btn primary" data-source><svg><use href="#code"/></svg>Explore the source</button></div>
