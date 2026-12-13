@@ -30,15 +30,15 @@ The publication check tests filenames, ZIP integrity and the local HTML companio
 
 ## Static browser edition
 
-The public site has 45 URLs per language. The overview, demo, build replay and artifacts directory link to 41 task pages per locale. The Go templates produce readable HTML, canonical links and reciprocal language links. The exporter writes `sitemap.xml` at the project URL. A crawler looks for `robots.txt` at the domain root, which a project on a shared Pages host cannot configure. Submit the sitemap URL directly in the verified search property.
+The public site has 45 URLs per language. The overview, demo, build replay and artifacts directory link to 41 task pages per locale. The Go templates produce readable HTML, canonical links and reciprocal language links. The [sitemap](https://gitex.codegryphon.ai/sitemap.xml) and [robots.txt](https://gitex.codegryphon.ai/robots.txt) are served from the root of the dedicated CodeGryphon hostname.
 
-Build from a clean, committed checkout with Go, Git and Python 3.11 or later. Use a fresh directory, a project path and the exact HTTPS URL. The exporter packages the source at HEAD. The script downloads the pinned sql.js release from npm and checks its SHA-512 digest. Use `--sqlite path/to/sql.js-1.17.0.tgz` to supply a local copy.
+Build from a clean, committed checkout with Go, Git and Python 3.11 or later. Use a fresh directory and the exact public URL. Pass `--custom-domain` for a dedicated HTTPS hostname. This writes the Pages `CNAME` file and uses root-relative asset paths. For a project hosted in a subdirectory, include that path in the URL and omit the flag. The exporter packages the source at HEAD. The script downloads the pinned sql.js release from npm and checks its SHA-512 digest. Use `--sqlite path/to/sql.js-1.17.0.tgz` to supply a local copy.
 
 ```sh
-python pages/build.py https://litenlo.github.io/silkpay-gitex dist/pages
+python pages/build.py https://gitex.codegryphon.ai dist/pages --custom-domain
 python tests/publication.py --source dist/pages/silkpay.zip
 ```
 
-Publish only the generated directory, including `.nojekyll`, at the root of the `gh-pages` branch. Select that branch and the root directory in Pages settings. Updating `main` alone does not change the live site. The service must serve `.wasm` as `application/wasm`.
+Publish only the generated directory, including `.nojekyll` and `CNAME` for the custom domain, at the root of the `gh-pages` branch. Select that branch and the root directory in Pages settings. Updating `main` alone does not change the live site. The service must serve `.wasm` as `application/wasm`.
 
 The browser demo compiles the banking handlers to WebAssembly. A dedicated worker runs the Go code against SQLite through sql.js. The manual demo stores a snapshot of fictional account activity in session storage for the tab, with a 30-minute idle limit checked on requests. Reset clears that snapshot. Guided tours start in separate workers and do not save snapshots. The static edition has no server-side banking or session API. Use the HTTP build for server integration tests.

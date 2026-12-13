@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{.Lang}}" dir="{{if eq .Lang "ar"}}rtl{{else}}ltr{{end}}" data-base="{{.Base}}" data-page="{{.Kind}}" {{if .Base}}data-runtime="browser"{{end}}>
+<html lang="{{.Lang}}" dir="{{if eq .Lang "ar"}}rtl{{else}}ltr{{end}}" data-base="{{.Base}}" data-page="{{.Kind}}" {{if .Browser}}data-runtime="browser"{{end}}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,7 +73,7 @@
       </div>
     </div>
     {{end}}<div class="wrap">
-      {{if eq .Kind "demo"}}<div class="page-head"><div class="kicker">SilkPay Personal · GITEX GLOBAL 2026</div><h1>{{.T "Watch SilkPay in action"}}</h1><p>{{.Description}}</p><div class="actions"><button class="btn primary" data-show="all"><svg><use href="#play"/></svg>{{.T "Watch presentation"}}</button><a class="btn" href="{{.Base}}/bank/?lang={{.Lang}}" target="_blank" rel="noopener">{{.T "Try SilkPay"}} ↗</a><button class="btn" data-show="{{.Lang}}">{{.T "Play this language"}}</button></div>{{if .Base}}<p class="small">{{.T "The demo uses fictional accounts. All actions run in this browser tab."}}</p>{{end}}</div>{{end}}
+      {{if eq .Kind "demo"}}<div class="page-head"><div class="kicker">SilkPay Personal · GITEX GLOBAL 2026</div><h1>{{.T "Watch SilkPay in action"}}</h1><p>{{.Description}}</p><div class="actions"><button class="btn primary" data-show="all"><svg><use href="#play"/></svg>{{.T "Watch presentation"}}</button><a class="btn" href="{{.Base}}/bank/?lang={{.Lang}}" target="_blank" rel="noopener">{{.T "Try SilkPay"}} ↗</a><button class="btn" data-show="{{.Lang}}">{{.T "Play this language"}}</button></div>{{if .Browser}}<p class="small">{{.T "The demo uses fictional accounts. All actions run in this browser tab."}}</p>{{end}}</div>{{end}}
       {{if or (eq .Kind "home") (eq .Kind "demo")}}<dl class="stats" aria-label="{{.T "Build totals"}}">
         <div><dt><svg><use href="#users"/></svg>{{.T "AI agents"}}</dt><dd>6</dd></div>
         <div><dt><svg><use href="#check"/></svg>{{.T "Tasks completed"}}</dt><dd>41</dd></div>

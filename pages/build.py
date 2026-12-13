@@ -1,4 +1,4 @@
-"""Build the standalone browser edition under a GitHub Pages project path."""
+"""Build the standalone browser edition at the site root or under a project path."""
 
 import argparse
 import base64
@@ -76,23 +76,43 @@ def bank(root, prefix, archive):
 
 def build():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("url", help="Public HTTPS base including the project path")
+    parser.add_argument("url", help="Public origin with an optional project path")
     parser.add_argument("directory", type=Path, help="Fresh build directory")
     parser.add_argument("--sqlite", type=Path, default=Path("dist/sql.js-1.17.0.tgz"))
+    parser.add_argument(
+        "--custom-domain",
+        action="store_true",
+        help="Publish the HTTPS hostname in the GitHub Pages CNAME file",
+    )
     args = parser.parse_args()
     base = args.url.rstrip("/")
     url = urlsplit(base)
     if (
         url.scheme not in ("http", "https")
         or not url.netloc
-        or not re.fullmatch(r"(/[\w-]+)+", url.path)
+        or not url.hostname
+        or url.username is not None
+        or url.query
+        or url.fragment
+        or not re.fullmatch(r"(/[\w-]+)*", url.path)
     ):
         raise ValueError("Invalid Pages URL")
+    if args.custom_domain and (
+        url.scheme != "https"
+        or url.path
+        or url.netloc != url.hostname
+        or not re.fullmatch(r"[a-z0-9.-]+", url.hostname)
+    ):
+        raise ValueError("A custom domain requires the HTTPS site root")
     root = args.directory
     root.mkdir(exist_ok=True, parents=True)
     if (root / ".git").exists() or root.resolve() == Path.cwd():
         raise ValueError("Use a build directory outside the source tree")
     Path("dist").mkdir(exist_ok=True)
+    if args.custom_domain:
+        (root / "CNAME").write_text(url.hostname + "\n", encoding="ascii", newline="\n")
+    elif (root / "CNAME").exists():
+        raise ValueError("Use a fresh build directory without a previous CNAME")
     (root / ".nojekyll").touch()
     for name in ("LICENSE", "NOTICE.md"):
         shutil.copyfile(name, root / name)

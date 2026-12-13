@@ -2,11 +2,11 @@
 
 Six CodeGryphon agents worked on 41 tasks to build a retail banking prototype for the UAE. This repository brings together the working application, a narrated walkthrough and a replay of the build recorded in Gryphon Center.
 
-[English](https://litenlo.github.io/silkpay-gitex/en/) · [العربية](https://litenlo.github.io/silkpay-gitex/ar/) · [Français](https://litenlo.github.io/silkpay-gitex/fr/)
+[English](https://gitex.codegryphon.ai/en/) · [العربية](https://gitex.codegryphon.ai/ar/) · [Français](https://gitex.codegryphon.ai/fr/)
 
-[Try the bank](https://litenlo.github.io/silkpay-gitex/bank/) · [Watch the presentation](https://litenlo.github.io/silkpay-gitex/en/demo/) · [Replay the build](https://litenlo.github.io/silkpay-gitex/en/build/) · [Explore all 41 tasks](https://litenlo.github.io/silkpay-gitex/en/artifacts/#tasks)
+[Try the bank](https://gitex.codegryphon.ai/bank/) · [Watch the presentation](https://gitex.codegryphon.ai/en/demo/) · [Replay the build](https://gitex.codegryphon.ai/en/build/) · [Explore all 41 tasks](https://gitex.codegryphon.ai/en/artifacts/#tasks)
 
-The GitHub Pages demo runs the Go handlers and SQLite inside your browser. Use the commands below to run the HTTP server locally. Both versions use fictional accounts.
+The [live SilkPay demo](https://gitex.codegryphon.ai/bank/) runs the Go handlers and SQLite inside your browser. Use the commands below to run the HTTP server locally. Both versions use fictional accounts.
 
 ![SilkPay home screen with fictional AED balances](report/after-home-1440.png)
 

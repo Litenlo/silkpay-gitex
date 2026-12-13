@@ -53,6 +53,7 @@ type project struct {
 type page struct {
 	*project
 	Lang, Kind, Slug, Base, Origin, Title, Description, Image string
+	Browser                                                   bool
 	Task                                                      *ticket
 	Prev, Next                                                string
 	Artwork                                                   *resource
@@ -263,6 +264,7 @@ func exportReport(address, directory string) error {
 		return os.WriteFile(file, data, 0644)
 	}
 	for _, p := range pages {
+		p.Browser = true
 		body, err := p.render()
 		if err != nil {
 			return err

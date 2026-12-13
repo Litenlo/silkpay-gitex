@@ -7,6 +7,8 @@ import (
 	"html"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -94,5 +96,40 @@ func TestReportRoutes(t *testing.T) {
 		if want == 200 && !strings.Contains(res.Body.String(), "https://example.org/") {
 			t.Errorf("Missing public origin on %s", path)
 		}
+	}
+}
+
+func TestStaticExportAtDomainRoot(t *testing.T) {
+	const origin = "https://gitex.codegryphon.ai"
+	root := t.TempDir()
+	if err := exportReport(origin, root); err != nil {
+		t.Fatal(err)
+	}
+	check := func(file string, want ...string) {
+		t.Helper()
+		b, err := os.ReadFile(filepath.Join(root, file))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, marker := range want {
+			if !strings.Contains(string(b), marker) {
+				t.Errorf("%s missing %s", file, marker)
+			}
+		}
+		if strings.Contains(string(b), "/silkpay-gitex/") {
+			t.Errorf("project prefix leaked into %s", file)
+		}
+	}
+	check("index.html", `data-runtime="browser"`, `href="`+origin+`/en/"`)
+	check("fr/demo/index.html", `data-runtime="browser"`, `src="/report/site.js"`, `href="/bank/?lang=fr"`)
+	check("ar/artifacts/sp-31/index.html", `dir="rtl"`, origin+"/fr/artifacts/sp-31/")
+	check("sitemap.xml", origin+"/ar/artifacts/sp-31/", origin+"/fr/demo/")
+	check("robots.txt", "Sitemap: "+origin+"/sitemap.xml")
+	mux := http.NewServeMux()
+	registerReport(mux, "gitex.codegryphon.ai")
+	res := httptest.NewRecorder()
+	mux.ServeHTTP(res, httptest.NewRequest("GET", "/en/demo/", nil))
+	if strings.Contains(res.Body.String(), `data-runtime="browser"`) {
+		t.Error("HTTP server must use native handlers")
 	}
 }
