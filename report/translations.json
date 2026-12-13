@@ -392,25 +392,41 @@
       "fr": "04 / Résultats",
       "ar": "04 / النتائج"
     },
-    "What the numbers mean": {
-      "fr": "Comprendre les chiffres",
-      "ar": "ماذا تعني الأرقام؟"
+    "What six AI agents built for": {
+      "fr": "Ce que six agents IA ont créé pour",
+      "ar": "ما أنجزه ستة وكلاء ذكاء اصطناعي مقابل"
     },
-    "of recorded stages": {
-      "fr": "d’étapes enregistrées",
-      "ar": "من المراحل المسجلة"
+    "In the SilkPay demo, you can send AED, compare Murabaha plans and track repayments.": {
+      "fr": "Dans SilkPay, testez un virement en AED, comparez les offres de mourabaha et suivez vos remboursements.",
+      "ar": "في النسخة التجريبية من SilkPay، يمكنك تحويل الأموال بالدرهم الإماراتي ومقارنة خطط المرابحة ومتابعة سداد الأقساط."
     },
-    "We count the time between assignment and a submission or return for rework. Overlaps count once. Breaks and 67 attempts released without a result are excluded.": {
-      "fr": "Nous comptons le temps entre l’attribution et la remise ou le retour pour correction. Les chevauchements ne comptent qu’une fois. Les pauses et les 67 tentatives sans résultat sont exclues.",
-      "ar": "نحسب الوقت من الإسناد حتى التسليم أو الإعادة للتعديل، مع احتساب التداخل مرة واحدة واستبعاد فترات التوقف و67 محاولة انتهت دون نتيجة."
+    "Recorded stage time": {
+      "fr": "Durée mesurée des étapes",
+      "ar": "الوقت المسجّل للمراحل"
     },
-    "Across individual agents the same stages total": {
-      "fr": "Pour l’ensemble des agents, ces étapes cumulent",
-      "ar": "عند جمع مدد المراحل لكل وكيل يصبح الإجمالي"
+    "Languages supported": {
+      "fr": "Langues disponibles",
+      "ar": "اللغات المدعومة"
     },
-    ". These records measure handoffs and can include waiting within a stage.": {
-      "fr": ". Les durées peuvent inclure des attentes pendant une étape.",
-      "ar": ". وقد تشمل المدة بعض الانتظار داخل المرحلة."
+    "Working banking app": {
+      "fr": "Application bancaire fonctionnelle",
+      "ar": "تطبيق مصرفي قابل للتجربة"
+    },
+    "How we measured it": {
+      "fr": "Comment nous avons mesuré ces résultats",
+      "ar": "كيف قِسنا هذه النتائج؟"
+    },
+    "We timed each stage from assignment to submission or return for rework. We counted overlapping periods once and excluded breaks between stages and 67 assignments that ended without a recorded result.": {
+      "fr": "Nous avons mesuré chaque étape depuis son attribution jusqu’à sa livraison ou son renvoi pour correction. Les périodes qui se chevauchent ne comptent qu’une fois. Nous avons exclu les pauses entre les étapes et les 67 tentatives sans résultat enregistré.",
+      "ar": "قِسنا مدة كل مرحلة من إسنادها حتى تسليم العمل أو إعادته للتعديل. احتسبنا الفترات المتداخلة مرة واحدة واستبعدنا فترات التوقف بين المراحل و67 محاولة انتهت دون تسجيل نتيجة."
+    },
+    "Adding up the six agents’ individual times gives": {
+      "fr": "En additionnant les durées des six agents, on obtient",
+      "ar": "يبلغ مجموع أوقات الوكلاء الستة"
+    },
+    ". These times can include waiting within a stage.": {
+      "fr": ". Ces durées peuvent inclure des temps d’attente au cours d’une étape.",
+      "ar": ". وقد تشمل هذه المدد وقت الانتظار خلال المرحلة."
     },
     "{count} glyphs": {
       "fr": "{count} glyphes",
@@ -422,11 +438,11 @@
     },
     "9 returns for rework": {
       "fr": "9 retours pour correction",
-      "ar": "9 مرات للإعادة للتعديل"
+      "ar": "9 طلبات تعديل"
     },
-    "Some tasks went back for another pass. A human operator also helped recover the stand, checked the final build and submitted the last QA result.": {
-      "fr": "Des tâches ont nécessité des corrections. Un opérateur a aussi relancé le stand, vérifié la version finale et transmis le dernier rapport de test.",
-      "ar": "أُعيدت بعض المهام للمراجعة. وساعد مشغّل بشري في استعادة عمل المنصة وفحص الإصدار النهائي وتسليم نتيجة الاختبار الأخيرة."
+    "Eight tasks went back for corrections, one of them twice. A human operator helped restore the exhibition setup, checked the final build and submitted the last QA result.": {
+      "fr": "Huit tâches ont été renvoyées pour correction, dont une à deux reprises. Un opérateur a aidé à remettre le stand en service, vérifié la version finale et transmis le dernier résultat des tests.",
+      "ar": "أُعيدت ثماني مهام للتعديل، إحداها مرتين. ساعد مشغّل بشري في إعادة تشغيل منصة العرض وفحص الإصدار النهائي وأرسل نتيجة الاختبار الأخيرة."
     },
     "Final QA checks": {
       "fr": "Tests finaux",

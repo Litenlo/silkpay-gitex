@@ -138,16 +138,36 @@
       {{end}}
       {{if eq .Kind "home"}}<section id="results">
         <div class="kicker">{{.T "04 / Results"}}</div>
-        <h2>{{.T "What the numbers mean"}}</h2>
-        <div class="results">
-          <div>
-            <h3><span data-total>{{.StageTime}}</span> {{.T "of recorded stages"}}</h3><p>{{.T "We count the time between assignment and a submission or return for rework. Overlaps count once. Breaks and 67 attempts released without a result are excluded."}}</p><p>{{.T "Across individual agents the same stages total"}} <strong data-agents-total>{{.AgentTime}}</strong>{{.T ". These records measure handoffs and can include waiting within a stage."}}</p>
-            <h3><span id="exact-usage">{{.Usage}}</span> <bdi dir="ltr" data-cost>{{.Cost}}</bdi></h3>
-            <p id="cost-basis">{{.Basis}}</p>
-            <h3>{{.T "9 returns for rework"}}</h3><p>{{.T "Some tasks went back for another pass. A human operator also helped recover the stand, checked the final build and submitted the last QA result."}}</p>
+        <h2>{{.T "What six AI agents built for"}} <bdi dir="ltr">{{.RoundedCost}}</bdi></h2>
+        <p>{{.T "In the SilkPay demo, you can send AED, compare Murabaha plans and track repayments."}}</p>
+        <dl class="outcomes">
+          <div><dt>{{.T "Tasks completed"}}</dt><dd>{{len .Tickets}}</dd></div>
+          <div><dt>{{.T "Recorded stage time"}}</dt><dd data-total>{{.StageTime}}</dd></div>
+          <div><dt>{{.T "Languages supported"}}</dt><dd>{{len .LabelsForLinks}}</dd></div>
+          <div><dt>{{.T "Working banking app"}}</dt><dd>1</dd></div>
+        </dl>
+        <details class="method">
+          <summary>{{.T "How we measured it"}}</summary>
+          <div class="results">
+            <div>
+              <h3><span id="exact-usage">{{.Usage}}</span> <bdi dir="ltr" data-cost>{{.Cost}}</bdi></h3>
+              <p id="cost-basis">{{.Basis}}</p>
+              <h3>{{.T "Recorded stage time"}}</h3>
+              <p>{{.T "We timed each stage from assignment to submission or return for rework. We counted overlapping periods once and excluded breaks between stages and 67 assignments that ended without a recorded result."}}</p>
+              <p>{{.T "Adding up the six agents’ individual times gives"}} <strong data-agents-total>{{.AgentTime}}</strong>{{.T ". These times can include waiting within a stage."}}</p>
+              <h3>{{.T "9 returns for rework"}}</h3>
+              <p>{{.T "Eight tasks went back for corrections, one of them twice. A human operator helped restore the exhibition setup, checked the final build and submitted the last QA result."}}</p>
+            </div>
+            <div class="checks">
+              <h3>{{.T "Final QA checks"}}</h3>
+              <div id="checks">{{range .Verification.Checks}}<div><svg aria-hidden="true"><use href="#check"/></svg>{{$.T .Check}}</div>{{end}}</div>
+              <div class="report-links">
+                <a class="inline" href="{{.Home}}artifacts/#file/SP-40/qa-b/qa-report.json">{{.T "Read release report ↗"}}</a>
+                <button class="inline" data-task="SP-40">{{.T "View release task ↗"}}</button>
+              </div>
+            </div>
           </div>
-          <div class="checks"><h3>{{.T "Final QA checks"}}</h3><div id="checks">{{range .Verification.Checks}}<div><svg><use href="#check"/></svg>{{$.T .Check}}</div>{{end}}</div><div class="report-links"><a class="inline" href="{{.Home}}artifacts/#file/SP-40/qa-b/qa-report.json">{{.T "Read release report ↗"}}</a><button class="inline" data-task="SP-40">{{.T "View release task ↗"}}</button></div></div>
-        </div>
+        </details>
       </section>
       {{end}}
       {{if eq .Kind "artifacts"}}<section id="artifacts" class="detail">

@@ -337,8 +337,11 @@ func (p *page) Usage() string {
 
 const proUSD, proGlyphs = 39, 2500
 
-func (p *page) Cost() string {
-	price := p.decimal(p.GlyphCount*proUSD/proGlyphs, 2)
+func (p *page) Cost() string        { return p.estimatedCost(2) }
+func (p *page) RoundedCost() string { return p.estimatedCost(0) }
+
+func (p *page) estimatedCost(digits int) string {
+	price := p.decimal(p.GlyphCount*proUSD/proGlyphs, digits)
 	if p.Lang == "fr" {
 		return "≈ " + price + " $US"
 	}
