@@ -36,7 +36,7 @@ function link(label, route, className = 'text-link', testId) {
 }
 
 async function request(path, { signal, reviver, ...options } = {}) {
-  const timeout = AbortSignal.timeout(browserRuntime ? 45000 : 10000);
+  const timeout = AbortSignal.timeout(browserRuntime ? 75000 : 10000);
   const settings = {
     cache: 'no-store',
     ...options,
