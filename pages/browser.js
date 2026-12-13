@@ -47,7 +47,10 @@ window.browserBank = (() => {
       if (saved && now - saved.time < ttl) snapshot = saved;
       else sessionStorage.removeItem(key);
     }
-    if (!worker && !snapshot && path === '/api/session') return new Response('{}', { status: 401 });
+    // The tour checks its empty session through Go so the sign-in form
+    // becomes available only once the runtime and SQLite are ready.
+    if (persist && !worker && !snapshot && path === '/api/session')
+      return new Response('{}', { status: 401 });
     if (!worker) start();
     last = now;
     const id = ++serial;

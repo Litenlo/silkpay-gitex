@@ -116,8 +116,8 @@
   }
 
   async function waitFor(elements, label) {
-    // A cold Pages visit also downloads and compiles the Go module on sign-in.
-    const attempts = document.documentElement.dataset.runtime === 'browser' ? 400 : 100;
+    // Only the first session check in the browser edition may need a cold download.
+    const attempts = browserRuntime && label === 'sign-in-submit' ? 650 : 100;
     for (let attempt = 0; attempt < attempts; attempt++) {
       const element = elements().find((item) => item?.getClientRects().length && !item.disabled);
       if (element && !document.querySelector('main[aria-busy="true"]')) return element;
@@ -162,6 +162,8 @@
   }
 
   async function play() {
+    // Keep the opening caption on screen until the bank can accept input.
+    if (browserRuntime) await visible('sign-in-submit');
     if (language && language.value !== 'en') {
       language.value = 'en';
       applyLanguage('en');

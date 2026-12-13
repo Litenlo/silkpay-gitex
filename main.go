@@ -11,6 +11,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
@@ -46,7 +47,9 @@ func loadConfig() (config, error) {
 }
 
 func main() {
-	if len(os.Args) == 1 || os.Args[1] == "export" {
+	// The browser worker only runs the API. This compile-time condition
+	// excludes the HTTP server, CLI and embedded site from its WebAssembly.
+	if runtime.GOOS == "js" || len(os.Args) == 1 || os.Args[1] == "export" {
 		if err := runShowcase(); err != nil {
 			log.Fatal(err)
 		}
